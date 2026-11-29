@@ -2,7 +2,7 @@
 title: "Claude Code Permissions: Stop Clicking 'Allow' on Everything"
 seoTitle: "Claude Code Permissions: How to Allow All Commands Safely"
 description: "Stop clicking Allow on every command. Allow rules for the safe ones, auto mode for fewer prompts, and when bypass mode is too risky. What to set and why."
-checkedOn: "2026-11-16"
+checkedOn: "2026-11-29"
 sources:
   - title: "Claude Code permissions"
     url: "https://code.claude.com/docs/en/permissions"
@@ -68,6 +68,10 @@ Read operations are always safe. Your test and lint commands are safe. Anything 
 Mind the space before the `*`. `Bash(ls *)` matches `ls -la` but not `lsof`. `Bash(ls*)` with no space matches both.
 
 When rules overlap, deny wins, then ask, then allow. A deny rule like `Bash(rm -rf *)` blocks the command even if a broader allow rule also matches it.
+
+Rules combine across every settings level and CLI flags, and a deny at any level beats an allow at any other level. A user-level deny blocks a project-level allow, and a project-level deny blocks a user-level allow. `--allowedTools` can't override a deny, including one in managed settings, and `--disallowedTools` can add restrictions beyond managed settings. See [settings precedence](https://code.claude.com/docs/en/permissions#settings-precedence) for the full boundary rules, including hooks and mods.
+
+Two exceptions change what loads. Project allow rules wait for [workspace trust](https://code.claude.com/docs/en/permissions#project-allow-rules-and-workspace-trust), while project deny and ask rules still apply right away. An admin can also set `allowManagedPermissionRulesOnly` so [managed settings](https://code.claude.com/docs/en/permissions#managed-settings) are the only settings source of permission rules.
 
 There's a third place for rules too: `.claude/settings.local.json` applies to one project and stays on your machine, out of git.
 

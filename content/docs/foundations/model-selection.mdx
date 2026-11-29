@@ -34,6 +34,15 @@ Fable 5.2 is Anthropic's top model, released 9 November 2026. Its models page sa
 
 **Fast mode on Fable** runs up to 2.5x faster at $16 / $80 and bills usage credits, not your plan. See [fast mode and what it costs](/docs/foundations/fast-mode).
 
+**Fable usage-credits consent.** When Fable bills to usage credits instead of your plan limits, Claude Code asks you to confirm before sending the request. If you sign in with `/login` and continue on Fable in the terminal or VS Code, Claude Code saves that choice for later sessions.
+
+With Remote Control connected to an interactive terminal session (v2.1.323 or later), you can answer the mid-session prompt from your device for that session only. Normally the prompt waits until you answer. In these sessions, it closes at `dialogExpiry` (5 minutes by default) and ends the turn without sending the request:
+
+- In Remote Control or split-pane teammate sessions, press the right arrow key at the terminal to cancel the deadline.
+- In background sessions or Agent SDK apps like VS Code, answer before the deadline, even with Remote Control connected.
+
+In `-p` mode or an Agent SDK app that doesn't show the prompt, any Fable request that needs usage credits bills them without asking. See Anthropic's [Fable and usage credits](https://code.claude.com/docs/en/model-config#fable-and-usage-credits).
+
 Prefer to watch? This video walks through Fable 5.2 and the 5.5 models and when each one is worth it.
 
 <YouTubeEmbed id="7HWB0ytfksY" medium="docs" />
@@ -92,6 +101,12 @@ On **Claude Pro** ($20/month), **Max**, **Team** and **Enterprise**, Claude Code
 On **Claude Max** (from $100/month) you get 5x or 20x the usage of Pro. Get here when you're hitting Pro limits daily, not before.
 
 On the **API** (pay per use) you pick the model per request. Full control, full responsibility for the bill.
+
+### Model allowlists aren't version pins
+
+If your organization restricts models with `availableModels`, prefix matching lets an entry like `claude-sonnet-5` match newer IDs that extend it. That lets an unpinned `sonnet` run Sonnet 5.5, including from v2.1.332 on Google Cloud's Agent Platform and Microsoft Foundry.
+
+To block a release that `availableModels` would permit, add it to `deniedModels`. To restrict each ID in `availableModels` to its exact version, set `availableModelsMatch: "exact"`. Both keys work only in managed settings, require v2.1.283 or later, and are ignored with a warning in user, project, or local settings, or with `--settings`. Pair them with `requiredMinimumVersion` so older clients can't bypass them. See Anthropic's [Restrict model selection](https://code.claude.com/docs/en/model-config#restrict-model-selection) and [Block specific models or versions](https://code.claude.com/docs/en/model-config#block-specific-models-or-versions) before changing organization policy.
 
 ### Switching Models Mid-Session
 

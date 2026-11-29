@@ -75,6 +75,14 @@ The ones to know on day one:
 
 Learn more: [Complete Command Cheatsheet](/docs/foundations/shortcuts)
 
+### Publishing a React design system
+
+`/design-sync [hint]` (for example, `/design-sync Acme DS`) is a bundled skill that publishes your repo's React design system to claude.ai as a Design System artifact. It uploads your components, so treat it as publishing rather than a local preview.
+
+Artifact syncing requires Claude Code v2.1.329 or later, feature-flag fetching on, and a local session where [artifacts are available](https://code.claude.com/docs/en/artifacts#availability). The command is unavailable on third-party providers or through a Claude apps gateway, and cloud sessions or `claude remote-control` sessions can't sync to an artifact. Team and Enterprise org settings (including the Design systems toggle and custom-role capability) apply, and updating an existing artifact requires owner or editor access with no public link.
+
+If those requirements aren't met, sync stops, offers a local build, or uploads to standalone claude.ai/design (closing by December 14, 2026). See [Sync a design system from your repository](https://code.claude.com/docs/en/artifacts#sync-a-design-system-from-your-repository) for the full steps.
+
 ---
 
 ## What are Skills?
