@@ -9,7 +9,7 @@ sources:
     url: "https://code.claude.com/docs/en/memory"
   - title: "Claude Code commands"
     url: "https://code.claude.com/docs/en/commands"
-sourceHash: "100295ae7c79993a"
+sourceHash: "563e69f19943df9e"
 translatedAt: "2026-11-16"
 ---
 
@@ -63,6 +63,8 @@ CLAUDE.md না থাকলে প্রতিটা session শুরু হ�
 CLAUDE.md থাকে আপনার project-এর root-এ, আর Claude Code-কে বলে দেয় কীভাবে কাজ করতে হবে। team-এ নতুন একজন যোগ দিলে কী করেন, ভাবুন। আপনি তার হাতে একটা laptop দিয়ে "যাও, code লেখো" বলবেন না। তাকে বলবেন project-টা কী, কোন tech stack ব্যবহার হয়, কাজ কীভাবে করা পছন্দ করেন, আর কোন ভুলগুলো এড়াতে হবে।
 
 CLAUDE.md ঠিক এই কাজটাই করে। পার্থক্য একটাই: এই নতুন সহকর্মী প্রতিটা session-এর শুরুতে আপনার instruction নিজে থেকেই পড়ে নেয়, মনে করিয়ে দিতে হয় না। Claude file-টাকে context হিসেবে ধরে, তাই মাঝে মাঝে সেখান থেকে সরে যেতেও পারে। কোনো rule যদি কখনোই ভাঙা চলবে না, তাহলে সেটা রাখুন একটা [PreToolUse hook](/docs/patterns/hooks)-এ।
+
+আগে একটা file copy করে নিতে চান, কেন-র ব্যাখ্যা পরে পড়বেন? তাহলে নিচের worked example-এ চলে যান, অথবা আপনার stack-এর জন্য একটা [CLAUDE.md template](/docs/templates) নিয়ে নিন।
 
 ## আপনার CLAUDE.md-তে যে পাঁচটা জিনিস লাগবেই
 
