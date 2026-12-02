@@ -13,7 +13,8 @@ An earlier "Dub.co-inspired" redesign brief used to live in this file. It never 
 ## Build Commands
 ```
 npm run dev      # Dev server with Turbopack
-npm run build    # Production build
+npm run build    # Production build (runs check:bn and check:links first)
+npm run check:links  # Fail on broken internal links in content/docs
 vercel --prod    # Deploy to production
 ```
 
