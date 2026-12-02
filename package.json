@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "check:bn": "node --no-warnings scripts/check-bn-sync.ts",
-    "prebuild": "npm run check:bn",
+    "check:links": "node --no-warnings scripts/check-links.ts",
+    "prebuild": "npm run check:bn && npm run check:links",
     "build": "next build",
     "start": "next start",
     "postinstall": "fumadocs-mdx"
