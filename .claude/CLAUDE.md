@@ -1,8 +1,8 @@
 # CLAUDE.md - Claude Code Guide
 
-Documentation site at `_opensource/claudecode-guide/`.
+Documentation site at the root of the `claudecode-guide` repo.
 Stack: Next.js 16, Fumadocs, Tailwind CSS 4, Vercel.
-Live: https://claudecode-guide.vercel.app
+Live: https://claudecodeguide.dev
 
 ## Product and design direction
 
