@@ -1,7 +1,7 @@
 ---
 title: Claude Code MCP Servers
 description: "Claude Code can only see your filesystem by default. MCP servers fix that. Slack, GitHub, Jira, databases: all in one conversation."
-checkedOn: "2026-11-16"
+checkedOn: "2026-12-02"
 sources:
   - title: "Claude Code MCP docs"
     url: "https://code.claude.com/docs/en/mcp"
@@ -70,6 +70,23 @@ A server your whole project shares lives in a `.mcp.json` file at your project r
 When Claude Code starts, it reads `.mcp.json`, asks you to approve the project's servers, then launches them and discovers their tools. Now "show me my open PRs" just works.
 
 For OAuth-based servers (Slack, Figma), there's an authorization flow instead of a static token: run `/mcp` and follow the steps in your browser, or run `claude mcp login <name>` from your shell.
+
+### Add a remote server to claude.ai instead
+
+To use a remote server everywhere you use Claude, add it to your claude.ai account as a connector. Run `claude mcp add --web` with a name you choose and the server's `https://` address:
+
+```bash
+claude mcp add --web notion https://mcp.notion.com/mcp
+```
+
+Claude Code opens claude.ai in your browser, where you connect the server. Back in Claude Code, run `/reload-plugins` or start a new session, then check `/mcp` to confirm the connector is listed.
+
+A few things to know before you run it:
+
+- **Version and plan:** you need a claude.ai login and Claude Code v2.1.330 or later on a Pro, Max, or Ultra plan. On a Team or Enterprise plan, you need v2.1.332 or later.
+- **Where it lives:** the connector is saved on your claude.ai account, so your Claude Code config files don't change.
+- **What it takes:** `--web` accepts only a name and an `https://` address. To set a scope, headers, or OAuth options, use `claude mcp add --transport http` instead.
+- **Removing it:** `claude mcp remove` can't delete a connector. Remove it at [claude.ai/customize/connectors](https://claude.ai/customize/connectors).
 
 ## A real setup: GitHub + Linear
 
