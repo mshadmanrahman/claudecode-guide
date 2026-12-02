@@ -1,8 +1,8 @@
 ---
-title: "Claude Code Environment Variables: How to Set Them, and the 31 Worth Knowing"
-seoTitle: "Claude Code Environment Variables: Setup and 31 Key Ones"
+title: "Claude Code Environment Variables: How to Set Them, and the 32 Worth Knowing"
+seoTitle: "Claude Code Environment Variables: Setup and 32 Key Ones"
 description: "Where to set Claude Code environment variables, which value wins, and what CLAUDE_CODE_DISABLE_1M_CONTEXT and BASH_DEFAULT_TIMEOUT_MS do."
-checkedOn: "2026-11-16"
+checkedOn: "2026-12-02"
 sources:
   - title: "Claude Code environment variables reference"
     url: "https://code.claude.com/docs/en/env-vars"
@@ -16,7 +16,7 @@ import { FaqSchema } from '@/components/faq-schema';
 
 Environment variables control which model Claude Code uses, which account it bills, where its requests go, how long it waits, and a long list of on/off switches. Many of them overlap with a `settings.json` key, a CLI flag or a slash command. A few exist only as a variable.
 
-Anthropic's [full list](https://code.claude.com/docs/en/env-vars) runs to well over a hundred entries, most of them for gateways, cloud providers and enterprise setups. This page covers how to set them, which value wins when two places disagree, and the 31 a working practitioner actually reaches for.
+Anthropic's [full list](https://code.claude.com/docs/en/env-vars) runs to well over a hundred entries, most of them for gateways, cloud providers and enterprise setups. This page covers how to set them, which value wins when two places disagree, and the 32 a working practitioner actually reaches for.
 
 ## Where to set them
 
@@ -91,7 +91,7 @@ You can set a variable in a settings file, but you can't delete one. To cancel a
 
 For switches, `1`, `true`, `yes` and `on` turn a feature on, and `0`, `false`, `no` and `off` turn it off. A handful only check whether the variable is set at all. For `DISABLE_TELEMETRY` and `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`, even `0` counts as on. To turn those back off, unset them.
 
-## The 31 worth knowing
+## The 32 worth knowing
 
 ### Account and model
 
@@ -135,6 +135,7 @@ If your test suite takes four minutes, `BASH_DEFAULT_TIMEOUT_MS` is the one that
 | Variable | What it does |
 |---|---|
 | `ANTHROPIC_BASE_URL` | Sends requests through a proxy or gateway. On a non-Anthropic host, MCP tool search turns off by default. |
+| `CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE` | Behind a gateway or proxy, Claude Code retries an unrecognized `400` or `422` error up to twice: once unchanged, then without the thinking blocks from earlier turns. Set to `1` to turn off both retries. Direct connections to the Claude API don't retry this way. Since v2.1.334. |
 | `HTTPS_PROXY` | HTTPS proxy for all network connections |
 | `DISABLE_TELEMETRY` | Opts out of telemetry. Events never include your code, file paths or commands. Any non-empty value counts. |
 | `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` | One switch for auto-updates, telemetry, error reporting, `/feedback` and release notes |
