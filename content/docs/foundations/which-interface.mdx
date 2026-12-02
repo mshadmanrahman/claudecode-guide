@@ -3,12 +3,14 @@ title: "Which Claude to Use? All 16 Surfaces"
 seoTitle: "Which Claude Product Is Best for Coding?"
 description: "Which Claude product is best for an unfamiliar codebase? Why the answer is Claude Code, not Chrome, Slack or Excel, plus all 16 Claude products compared."
 full: true
-checkedOn: "2026-11-16"
+checkedOn: "2026-12-02"
 sources:
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
   - title: "Claude Code on the web"
     url: "https://code.claude.com/docs/en/claude-code-on-the-web"
+  - title: "Claude Code Desktop: Windows virtual desktops"
+    url: "https://code.claude.com/docs/en/desktop#run-the-code-tab-on-windows-virtual-desktops-vdi"
   - title: "Claude Code on mobile"
     url: "https://code.claude.com/docs/en/mobile"
   - title: "Claude Code in Slack"
@@ -182,6 +184,8 @@ This is the surface this guide was originally written for. If you're a developer
 Start with the [CLI](/docs/foundations/installation) if you're comfortable in a terminal, or the [web version](https://claude.ai/code) if you want to try it without installing anything. If you live in VS Code or JetBrains, the IDE extension is probably what you want. For a first real project, follow the tutorial to [start a Next.js project with Claude Code](/tutorials/nextjs-with-claude). The VS Code panel typesets LaTeX math in Claude's answers (v2.1.301), and the `claudeCode.attachSelection` setting stops text you've selected in the editor from riding along with your messages (v2.1.300).
 
 The desktop app's Code tab can also run a session on a remote machine over SSH. On macOS and Linux it uses your own OpenSSH client, so host aliases, keys, certificates and `ProxyJump` from `~/.ssh/config` all work. If the route takes longer than 30 seconds to connect, set `ConnectTimeout` in that host entry and restart Desktop. The remote machine needs an SSH server with SFTP turned on, `MaxSessions` above 1, and a home folder that isn't mounted `noexec`, because Desktop installs its helpers under `~/.claude/remote/`. A task there can keep going while Desktop is disconnected, but with a Claude account it stops when the sign-in expires. Windows remote machines need Desktop v2.31226.0 or later and Microsoft's OpenSSH Server, and they get less testing: the terminal won't open in a Windows-path folder, for one.
+
+If your IT team runs the desktop app on Windows virtual desktops (VDI), the Code tab's local, cloud and SSH sessions work without nested virtualization, though Cowork and WSL sessions still need it. On non-persistent desktops, IT has to persist each user's `%LOCALAPPDATA%` folders `Claude-Data`, `Claude-3p` and `Packages\Claude_pzs8sxrjxfjjc`. Roaming profiles skip `%LOCALAPPDATA%` by default, so add a profile container or another tool that keeps them, and if you use FSLogix, check that it keeps all three. Without those folders, users lose Desktop's data at every Windows sign-in: they sign in again, lose their list of local and SSH sessions, and re-add their SSH connections.
 
 </JobBlock>
 
