@@ -3,12 +3,14 @@ title: "কোন Claude ব্যবহার করবেন? ১৬টা sur
 seoTitle: "Coding-এর জন্য কোন Claude product সবচেয়ে ভালো?"
 description: "অচেনা codebase-এ কাজ করতে কোন Claude product সবচেয়ে ভালো? উত্তর কেন Claude Code, Chrome, Slack বা Excel নয়, সঙ্গে ১৬টা Claude product-এর তুলনা।"
 full: true
-checkedOn: "2026-11-16"
+checkedOn: "2026-12-02"
 sources:
   - title: "Claude pricing"
     url: "https://claude.com/pricing"
   - title: "Claude Code on the web"
     url: "https://code.claude.com/docs/en/claude-code-on-the-web"
+  - title: "Claude Code Desktop: Windows virtual desktops"
+    url: "https://code.claude.com/docs/en/desktop#run-the-code-tab-on-windows-virtual-desktops-vdi"
   - title: "Claude Code on mobile"
     url: "https://code.claude.com/docs/en/mobile"
   - title: "Claude Code in Slack"
@@ -19,8 +21,8 @@ sources:
     url: "https://claude.com/product/cowork"
   - title: "Claude for Excel, PowerPoint, Word and Outlook"
     url: "https://claude.com/claude-for-excel"
-sourceHash: "e5f2fdcce41bfdab"
-translatedAt: "2026-11-16"
+sourceHash: "3324627414b849cd"
+translatedAt: "2026-12-02"
 ---
 
 import { JobBlock } from '@/components/job-block';
@@ -185,6 +187,8 @@ Terminal-এ স্বচ্ছন্দ হলে [CLI](/bn/docs/foundations/in
 
 Desktop app-এর Code tab SSH দিয়ে remote machine-এও session চালাতে পারে। macOS আর Linux-এ এটা আপনার নিজের OpenSSH client ব্যবহার করে, তাই `~/.ssh/config`-এর host alias, key, certificate আর `ProxyJump` সবই কাজ করে। Connect হতে ৩০ সেকেন্ডের বেশি লাগলে, ওই host entry-তে `ConnectTimeout` set করে Desktop restart করুন। Remote machine-এ SFTP চালু করা একটা SSH server, ১-এর বেশি `MaxSessions`, আর এমন একটা home folder লাগবে যেটা `noexec` হিসেবে mount করা নয়, কারণ Desktop তার helper-গুলো `~/.claude/remote/`-এ install করে। Desktop disconnected থাকলেও সেখানে একটা task চলতে পারে, কিন্তু Claude account দিয়ে চালালে sign-in expire হলে থেমে যায়। Windows remote machine-এ Desktop v2.31226.0 বা তার পরের version আর Microsoft-এর OpenSSH Server লাগে, আর এগুলোর testing কম হয়েছে: যেমন, Windows-path folder-এ terminal খোলে না।
 
+আপনার IT team যদি desktop app-টা Windows virtual desktop (VDI)-এ চালায়, তাহলে Code tab-এর local, cloud আর SSH session nested virtualization ছাড়াই চলে, যদিও Cowork আর WSL session-এর জন্য এখনও সেটা লাগে। Non-persistent desktop-এ IT-কে প্রত্যেক user-এর `%LOCALAPPDATA%`-এর `Claude-Data`, `Claude-3p` আর `Packages\Claude_pzs8sxrjxfjjc` folder টিকিয়ে রাখতে হবে। Roaming profile default-ভাবে `%LOCALAPPDATA%` বাদ দেয়, তাই একটা profile container বা এমন অন্য কোনো tool যোগ করুন যেটা এগুলো রেখে দেয়, আর FSLogix ব্যবহার করলে দেখে নিন তিনটাই রাখছে কি না। এই folder-গুলো না থাকলে প্রতিবার Windows-এ sign in করার সময় user-রা Desktop-এর data হারান: আবার sign in করতে হয়, local আর SSH session-এর list হারিয়ে যায়, আর SSH connection-গুলো আবার যোগ করতে হয়।
+
 </JobBlock>
 
 <JobBlock
@@ -313,24 +317,24 @@ Surface বেছে ফেলেছেন আর এখন আসলেই ক�
 <FaqSchema
   items={[
     {
-      question: 'শুধু একটা plan কিনলে কোনটা কিনব?',
+      question: 'শুধু একটা Claude plan কিনলে কোনটা কিনব?',
       answer:
-        'Pro (বছরে নিলে $17/mo) দিয়ে বেশিরভাগ মানুষ যে surface-গুলো ব্যবহার করবেন তার সবই পাবেন: Excel, PowerPoint, Word, Cowork (computer-use এখনও preview-তে), Chrome, Claude.ai, mobile, Microsoft 365 Connector, আর Claude Code। আপনি যদি প্রতিদিন Claude Code চালান বা লম্বা agentic কাজে Cowork ব্যবহার করেন, তাহলে Max নেওয়া ঠিক হবে, কারণ Pro-র usage cap-এ আটকে যাবেন। Team আর Enterprise হলো seat আর admin-এর ব্যাপার, feature-এর নয়।',
+        'বছরে নিলে মাসে $17-এর Pro দিয়ে বেশিরভাগ মানুষ যে surface-গুলো ব্যবহার করবেন তার সবই পাবেন: Excel, PowerPoint, Word, Cowork (computer-use এখনও preview-তে), Chrome, Claude.ai, mobile, Microsoft 365 Connector, আর Claude Code। আপনি যদি প্রতিদিন Claude Code চালান বা লম্বা agentic কাজে Cowork ব্যবহার করেন, তাহলে Max নেওয়া ঠিক হবে, কারণ Pro-র usage cap-এ আটকে যাবেন। Team আর Enterprise হলো seat আর admin-এর ব্যাপার, feature-এর নয়।',
     },
     {
       question: 'Excel-এ Claude কি Microsoft Copilot-এর চেয়ে ভালো কাজ করে?',
       answer:
-        'দুটোর শক্তি আলাদা জায়গায়। Formula বানানো আর আগের sheet বুঝিয়ে দেওয়ায় Claude বেশি ধারালো, আর cell reference-ও ভালো দেয়। "এই table-টাকে chart বানিয়ে দিন" ধরনের কাজে Microsoft Copilot এখনও একটু বেশি মসৃণ। আমি যত finance-এর মানুষের সঙ্গে কথা বলেছি, বেশিরভাগই দুটো পাশাপাশি চালান, আর যেটা আগে উত্তর দেয় সেটা ব্যবহার করেন। আপনিও সেটা করতে পারেন।',
+        'দুটোর শক্তি আলাদা জায়গায়। Formula বানানো আর আগের sheet বুঝিয়ে দেওয়ায় Claude বেশি ধারালো, আর cell reference-ও ভালো দেয়। Table-কে chart বানানোর কাজে Microsoft Copilot এখনও বেশি মসৃণ। অনেক finance team দুটো পাশাপাশি চালায়, আর যেটা আগে উত্তর দেয় সেটা ব্যবহার করে।',
     },
     {
       question: 'Phone-এ কি Cowork ব্যবহার করতে পারব?',
       answer:
-        'Desktop control-এর জন্য না। Dispatch handoff দিয়ে mobile থেকে একটা Cowork task শুরু করে পরে desktop-এ ফিরে আসতে পারবেন, কিন্তু আসল computer-use অংশটা চলে আপনার Mac বা Windows machine-এ। Phone নিজে Cowork চালায় না।',
+        'Desktop control-এর জন্য না। Dispatch handoff দিয়ে mobile থেকে একটা Cowork task শুরু করে পরে desktop-এ ধরতে পারবেন, কিন্তু computer-use অংশটা চলে আপনার Mac বা Windows machine-এ। Phone নিজে Cowork চালায় না।',
     },
     {
       question: 'Cowork আর Claude Code-এর মধ্যে পার্থক্য কী?',
       answer:
-        'Cowork হলো সাধারণ agent-এর কাজ: research, document draft করা, spreadsheet ভরা, আপনার কম্পিউটার চালানো। Claude Code বিশেষ করে software engineering-এর জন্য: code repo পড়া, কোড লেখা আর চালানো, debug করা। Parent model একই, tuning একদম আলাদা। আপনি developer না হলে Claude Code আপনার দরকার নেই। Developer হলে Cowork আর Claude Code আপনার দিনের আলাদা আলাদা অংশ সামলাবে।',
+        'Cowork হলো সাধারণ agent-এর কাজ: research, document draft করা, spreadsheet ভরা, আপনার কম্পিউটার চালানো। Claude Code বিশেষ করে software engineering-এর জন্য: code repository পড়া, অচেনা codebase ঘুরে দেখা, কোড লেখা আর চালানো, debug করা। Parent model একই, tuning একদম আলাদা।',
     },
     {
       question: 'Outlook-এর জন্য কি Claude আছে?',
@@ -338,14 +342,14 @@ Surface বেছে ফেলেছেন আর এখন আসলেই ক�
         'হ্যাঁ। Claude for Outlook একটা add-in, সব paid plan-এ beta-তে আছে। এটা আপনার inbox গুছিয়ে দিতে পারে, কয়েকজনের calendar মিলিয়ে সময় খুঁজে দিতে পারে, আর reply draft করে রাখতে পারে যেগুলো আপনি পাঠানোর জন্য অপেক্ষা করে। Microsoft 365 Connector হলো আলাদা একটা পথ, শুধু read-only।',
     },
     {
-      question: 'এই ধরনের কাজে Gemini বা ChatGPT কেমন?',
+      question: 'এর বদলে কি Gemini বা ChatGPT ব্যবহার করা উচিত?',
       answer:
-        'কাজ আর personal knowledge-এর জন্য আমি Claude ব্যবহার করি। Image বানাতে মাঝে মাঝে ChatGPT ব্যবহার করি। Gemini অনেক আগেই ছেড়ে দিয়েছি। তবে আসল উত্তর হলো: brand-এর চেয়ে surface map বেশি জরুরি। যে tool নির্দিষ্ট একটা কাজের জন্য tune করা, সেটাই জেতে। কাল যদি Gemini আরও ভালো একটা PowerPoint flow আনে, আমি try করব। Tool বদলায়। কাজ বদলায় না।',
+        'Brand-এর চেয়ে surface map বেশি জরুরি। যে tool নির্দিষ্ট একটা কাজের জন্য tune করা, সেটাই জেতে, তাই vendor নয়, আপনার যে surface দরকার সেটা তুলনা করুন। কোনো competitor আরও ভালো একটা PowerPoint flow আনলে, সেটা try করে দেখার মতো।',
     },
     {
-      question: 'নতুন surface-এর খবর কীভাবে রাখব?',
+      question: 'নতুন Claude surface-এর খবর কীভাবে রাখব?',
       answer:
-        'Anthropic খুব দ্রুত নতুন জিনিস আনে। শুধু Q1-এই তিনটা নতুন surface এসেছে। আমি প্রতি মাসে এই page update করি। নিচের newsletter-এ subscribe করলে নতুন কিছু এলে update পাবেন। আমার জানা সবচেয়ে নির্ভরযোগ্য উপায় এটাই।',
+        'Anthropic খুব দ্রুত নতুন জিনিস আনে, শুধু 2026-এর Q1-এই তিনটা নতুন surface এসেছে। এই page প্রতি মাসে update হয়, আর নতুন surface এলে newsletter-এ update পাঠানো হয়।',
     },
   ]}
 />
