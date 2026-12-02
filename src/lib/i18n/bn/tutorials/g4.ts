@@ -298,8 +298,8 @@ Peaches - Justin Bieber`,
   },
 
   "ship-a-landing-page": {
-    sourceHash: "3d6d8fab20b02711",
-    translatedAt: "2026-10-06",
+    sourceHash: "b5bbf107e1a8007d",
+    translatedAt: "2026-12-02",
     content: {
       title: "৩০ মিনিটে একটা Landing Page live করুন",
       slug: "ship-a-landing-page",
