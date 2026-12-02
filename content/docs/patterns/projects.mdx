@@ -1,0 +1,97 @@
+---
+title: "Claude Code Projects: Coordinator and Threads"
+seoTitle: "Claude Code Projects: How the Coordinator and Threads Work"
+description: "A project is one long conversation where Claude splits your work into parallel cloud sessions called threads. How the coordinator routes work, how to create a project, and the limits to plan around."
+---
+
+## One conversation, many sessions
+
+You probably juggle several Claude Code sessions already: one fixing a bug, one writing tests, one looking into a slow query. You start each one, give it context, and check on it yourself.
+
+A project hands that juggling to Claude. You keep one conversation open and drop work into it as it comes up. Claude decides what becomes a task, starts a separate session for each one, and tells you when something is done or needs you.
+
+Projects are in public beta on Pro, Max, Ultra, Team and Enterprise plans. You use them at [claude.ai/code](https://claude.ai/code), in the Code tab of the desktop app, or in the Claude mobile app. They aren't in the terminal CLI or the IDE extensions.
+
+## The coordinator and its threads
+
+A project has two kinds of session.
+
+- **The coordinator.** This is the project conversation itself, one long-running session where you write to Claude. It answers quick questions in place, turns new work into threads, and keeps track of every thread it started. It sees what threads report back, not every step they take.
+- **Threads.** These are the workers. Each one is a separate [cloud session](https://code.claude.com/docs/en/claude-code-on-the-web) with its own context window, its own sandbox and its own branch. A thread does one piece of work, opens a pull request when the work calls for one, and reports back to the coordinator.
+
+Several unrelated tasks in one message become separate threads that run in parallel. A follow-up about work already in progress goes to the thread that owns it. If Claude routes something the wrong way, say so: "answer that here instead of starting a thread" works.
+
+The **Overview** pane beside the conversation groups threads by state: ready for review, waiting on you, working, idle and resolved. When you come back after a few hours, **Waiting on you** is where to look first.
+
+You can open any thread and write in it directly. A message there goes straight to that thread. A permission prompt inside a thread also has to be answered there: telling the coordinator to proceed doesn't unblock it.
+
+## Create a project
+
+Before you start, check two things:
+
+- **Your plan shows a New project button.** On Pro, Max and Ultra, Projects are rolling out gradually, so you may need to join the waitlist. On Team and Enterprise, an Owner has to turn on the **Project coordinator** setting for the organization.
+- **GitHub is set up, if the work touches code.** Your code is on github.com, your connected GitHub account can push to the repository, and the Claude GitHub App is installed on it.
+
+Then create it:
+
+1. At claude.ai/code or in the desktop app's Code tab, select **Projects** in the sidebar (or under **More**), then **New project**.
+2. Give it a **Name**, and optionally a one-line goal in **What do you want to work on?**, such as "Hold p95 API latency under 200 ms".
+3. Under **Context**, add the one or two repositories most tasks need, plus any files or folders threads should read. Every thread clones every repository you add here, so don't add everything the work might touch. A thread can pull in another repository on its own when a task needs it.
+4. Leave the **Project coordinator** toggle on. Turning it off creates an old-style classic project with no threads.
+5. Click **Create project**.
+
+If you already have a cloud session doing the work, you can also open its sidebar menu and choose **Continue in project** on Pro, Max and Ultra plans.
+
+## Set it up before the first batch
+
+Write **project instructions** before you send real work. They are the brief every new thread starts from, up to 16,000 characters, under **Project settings > Memory > Project instructions**. Cover which branch to start from, how a thread checks its own work, and what needs your go-ahead.
+
+```text title="Project instructions"
+This project keeps the docs site accurate, in the claudecode-guide repository.
+
+- Branch from main and open one draft pull request per thread.
+- Before you call work done, run `npm run build` and paste the result.
+- If you can't reach something you need, say what's missing and stop.
+- Don't merge or force-push without asking me in the thread.
+```
+
+Project memory is separate. When you correct a thread, tell Claude to remember the correction, and later threads start with it. Memory is stored as files you can read and edit under **Project settings > Memory**.
+
+Then send one small task first, read how the thread reports back, and fix your instructions before you send the rest. Ten threads that all guessed the same wrong branch cost more than one.
+
+## The limits to plan around
+
+These are the ones that catch people out.
+
+### You can't share a project
+
+A project belongs to one user. You can't invite a teammate, and you can't move a thread into another project or merge two projects. If several people need to give Claude work together, Anthropic points you to Claude Tag in Slack instead.
+
+### CLAUDE.md loads, but hooks and settings don't
+
+A cloud thread reads each repository's [`CLAUDE.md`](/docs/foundations/claude-md), `.claude/CLAUDE.md` and `.claude/rules/` when it starts, and loads the repository's skills, agents and commands. It does **not** pick up the rest of your repository setup.
+
+- **[Hooks](/docs/patterns/hooks)** in `.claude/settings.json` don't run.
+- **[Permission rules](/docs/foundations/permissions)** in `.claude/settings.json` aren't applied. Threads run in auto mode where it's available, and you answer any remaining prompts inside the thread.
+- **`env`** in `.claude/settings.json` isn't applied. Set environment variables in the project's cloud environment instead.
+- **[MCP servers](/docs/patterns/mcp-servers)** in `.mcp.json` aren't loaded. Threads use the connectors on your claude.ai account.
+
+Nothing from your own machine's Claude Code setup reaches a cloud thread either. If a task really needs your local hooks, tools or database, ask Claude to run that one thread on your computer through Remote Control.
+
+So put repository rules in `CLAUDE.md`, where every thread will see them, and don't rely on a hook to enforce something in a project.
+
+### Commit often
+
+A thread's sandbox pauses between turns. If it can't be resumed, the thread continues from a fresh clone, and anything it hadn't committed is gone. On long tasks, tell threads to commit and push work in progress. A line in your project instructions such as "commit and push after each finished step" covers every thread at once.
+
+### It uses your plan faster
+
+Every running thread is a full session, the coordinator spends tokens reading what threads report, and a thread watching a pull request wakes up again when CI fails or a review comment lands. On a Pro plan especially, you reach your limits sooner than with one session. Ask the coordinator to run fewer threads at a time, or pick a smaller model for threads in **Project settings > General**.
+
+## When a project is the wrong tool
+
+- **One task that fits in a session.** Start a cloud session yourself.
+- **Work where every task needs your machine**, such as a local database or an API behind your VPN. Run local sessions, and use [git worktrees](/docs/patterns/git-worktrees) to keep them apart.
+- **A side task inside one session.** That's a [sub-agent](/docs/patterns/agents), which returns a summary to the session that started it. A project's threads are whole sessions that report to the coordinator.
+
+Source: Anthropic's [Projects documentation](https://code.claude.com/docs/en/claude-projects), read December 2, 2026.
