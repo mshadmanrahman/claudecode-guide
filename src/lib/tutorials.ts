@@ -839,7 +839,7 @@ npx serve .`,
             },
             {
               role: "claude",
-              text: 'Easiest free option: **Vercel**. It takes about 2 minutes.\n\n1. Go to vercel.com and sign up with GitHub\n2. Click "Add New Project"\n3. Upload your 3 files (index.html, styles.css, script.js)\n4. Click Deploy\n\nYou\'ll get a free `.vercel.app` URL instantly, shareable, HTTPS, fast worldwide.\n\nAlternately, if you have a terminal open, run: `npx vercel` in your project folder and follow the prompts.',
+              text: 'Easiest free option: **Vercel**. It takes about 2 minutes.\n\n1. Go to vercel.com and sign up with GitHub\n2. Click "Add New Project"\n3. Upload your 3 files (index.html, styles.css, script.js)\n4. Click Deploy\n\nYou\'ll get a free `.vercel.app` URL instantly, shareable, HTTPS, fast worldwide.\n\nAlternatively, if you have a terminal open, run: `npx vercel` in your project folder and follow the prompts.',
             },
           ],
         },
