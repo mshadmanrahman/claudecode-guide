@@ -37,6 +37,12 @@ Key differences from interactive mode: nobody is there to click Allow, so any to
 
 For CI, add `--bare`. It skips auto-discovery of hooks, skills, plugins, MCP servers, auto memory and `CLAUDE.md`, so the run starts faster and behaves the same on every machine. Without it, a `-p` run in a cloned repo runs that repo's hooks and connects its MCP servers, even in a folder you never trusted. Bare mode needs `ANTHROPIC_API_KEY` set.
 
+### Restricted mode for evaluation harnesses
+
+`claude --restricted -p "query"` (v2.1.248 or later) removes WebFetch and built-in tools that run commands or code. It confines built-in file tools to working directories and some of Claude Code's own files, loads only managed settings and `--settings`, and refuses bypass permissions and new cloud sessions.
+
+This is not an operating-system sandbox. Hooks, plugins, and MCP servers passed with flags can still run commands, and naming a removed tool individually in `--tools` keeps it available. Use it for evaluation harnesses that need those limits, not as a guarantee that untrusted code can't execute. See [`--restricted` in the official CLI reference](https://code.claude.com/docs/en/cli-reference#cli-flags).
+
 ## CI/CD integration
 
 ### GitHub Actions
