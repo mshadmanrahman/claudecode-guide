@@ -141,5 +141,5 @@ Start there and adjust based on what you actually see, not what you imagine migh
 
 1. **Lower effort before you lower the model.** `/effort low` on Opus 5.5 keeps the stronger model and cuts thinking. Drop to Sonnet when you need speed.
 2. **Use Sonnet or Haiku for mechanical sub-agents.** Test runs and lookups in the background don't need Opus-level reasoning. Keep code review on Opus.
-3. **Watch your context window.** The 1M token limit sounds massive, but loading whole codebases repeatedly adds up. Use `/compact` to trim.
+3. **Watch your context window.** The 1M token limit sounds massive, but loading whole codebases repeatedly adds up. Use `/compact` to trim. By default, Claude Code auto-compacts near 400K tokens on 1M-context models, not at 1M, so long sessions cost less. To keep the full 1M window, run `/autocompact 1m`, and run `/autocompact auto` to go back. Source: Anthropic's [model configuration docs](https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model), read 2 December 2026.
 4. **You pay for thinking.** Thinking tokens bill as output, even when Claude Code collapses them on screen. Effort is the dial: `/effort low` on Opus 5.5 thinks less and costs less. See [thinking modes](/docs/patterns/thinking-modes).
