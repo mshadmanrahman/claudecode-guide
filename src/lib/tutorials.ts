@@ -51,6 +51,10 @@ export interface TutorialStep {
   variants?: Record<string, Pick<TutorialStep, "appDemo" | "ideDemo">>;
   /** A Files pane beside the Code tab mock. Each path (folders end in "/") appears once session step `at` has finished running. */
   files?: Array<{ path: string; at: number }>;
+  /** A diagram shown under the description, by name. */
+  figure?: "semantic-search-flow";
+  /** One link shown under the description. `sponsored` marks an affiliate link (rel="sponsored"). */
+  link?: { label: string; href: string; sponsored?: boolean };
 }
 
 export interface Tutorial {
@@ -7075,190 +7079,87 @@ npx vercel office-quiz.html
     slug: "pinecone-semantic-search",
     duration: "20 min",
     difficulty: "intermediate",
-    availableRoutes: ["terminal"],
+    availableRoutes: ["app", "terminal"],
     folder: "my-docs",
     description:
-      "Index a folder of docs once, then ask Claude Code questions in plain language, including questions whose wording does not match your file names.",
+      "Set up Pinecone in the Claude app with no terminal, index a folder of docs once, then find things by asking in your own words.",
     intro:
-      "If your notes and docs already live in a repo, and you can find what you want with a keyword search, keep using plain files and grep. That is still the setup I reach for first. You probably need more than grep when the question and the answer use different words, when docs live in more than one folder or outside the repo Claude Code is in, or when you want the same search to work across sessions without pasting the files back into the chat. Until then, a vector database is extra moving parts. Skip this page and come back later.\n\nDisclosure: This page includes an affiliate link to Pinecone. If you create an account through that link, I may earn a commission, at no extra cost to you. I am recommending Pinecone because I tested it on a real project, not because of the commission.",
+      "If your notes and docs already live in a repo, and you can find what you want with a keyword search, keep using plain files and grep. That is still the setup I reach for first. You probably need more than grep when the question and the answer use different words, when docs live in more than one folder or outside the repo Claude Code is in, or when you want the same search to work across sessions without pasting the files back into the chat. Until then, a vector database is extra moving parts. Skip this page and come back later.\n\nEverything below works in the Claude app on a Mac, with no terminal. If you use Claude Code in a terminal, the same steps work there too.\n\nDisclosure: This page includes an affiliate link to Pinecone. If you create an account through it, I may earn a commission, at no extra cost to you. I recommend Pinecone because I set it up from scratch in the Claude app and searched this site's own pages with it before writing this, not because of the commission.",
     steps: [
       {
-        title: "Get an API key",
+        title: "Get a free Pinecone API key",
         description:
-          "Create a free Pinecone account and copy an API key from the console. The Starter plan is free and is enough for this walkthrough. It gives you up to 5 serverless indexes, 2 GB of storage, and monthly caps of 1 million read units, 2 million write units, and 1 GB of egress. Starter indexes run in AWS us-east-1 only. If you hit a monthly cap, new usage is blocked until the next billing period or until you upgrade. It is not silently billed.",
+          "Create a free Pinecone account and copy an API key from the console. The free Starter plan covers this whole walkthrough: up to 5 serverless indexes, 2 GB of storage, and each month 1 million read units, 2 million write units and 5 million embedding tokens per model. Starter indexes run in AWS us-east-1 only. If you hit a monthly limit, Pinecone refuses new requests until the next month or until you upgrade, so there is no surprise bill. The link below is an affiliate link; going to pinecone.io directly works the same.",
+        link: {
+          label: "Create a free Pinecone account (affiliate link)",
+          href: "https://try.pinecone.io/yqs5xk836ri4",
+          sponsored: true,
+        },
+      },
+      {
+        title: "Put the key where Claude can read it",
+        description:
+          "Open ~/.claude/settings.json in any text editor, creating it if it does not exist, and add your key to its env block as shown. If the file already has settings, put the env block next to them inside the outer braces. Then quit Claude fully (Cmd+Q on a Mac) and open it again, so the plugin starts with the key. Do not use export in a terminal for this: the Claude app does not see your shell's variables, so the plugin would start without a key. Claude Code in a terminal reads the same file, so you set it once.",
         code: {
-          snippet: `# Create your account at:
-# https://try.pinecone.io/yqs5xk836ri4 (affiliate link)
-# or go directly to: https://www.pinecone.io
-
-# Once you have your API key, store it in your environment
-export PINECONE_API_KEY="YOUR_API_KEY"`,
+          snippet: `{
+  "env": {
+    "PINECONE_API_KEY": "paste-your-key-here"
+  }
+}`,
+          language: "json",
+        },
+      },
+      {
+        title: "Install the Pinecone plugin",
+        description:
+          "In a Claude Code session, type the command below and pick User scope when asked, so the plugin works in every project. The plugin adds Pinecone's MCP server and ten skills, among them quickstart, query, assistant, cli and docs. Quit and reopen Claude once more after the install. If the install fails with 'Marketplace claude-plugins-official not found', your network or your organization's Claude setup is blocking the official marketplace.",
+        code: {
+          snippet: "/plugin install pinecone",
+          language: "text",
+        },
+      },
+      {
+        title: "Check that Claude can reach Pinecone",
+        description:
+          "Ask Claude to list your indexes. It calls the plugin's list-indexes tool with your key. A new account has no indexes yet, and Claude will say so; that still proves the key works. If you get an authentication error instead, Claude most likely started before you saved settings.json, so quit fully and reopen.",
+        code: {
+          snippet: `claude "List my Pinecone indexes."`,
           language: "bash",
         },
-        demo: {
-          title: "Set your API key",
+        appDemo: {
           steps: [
-            { type: "cmd", text: "export PINECONE_API_KEY=pcsk_abc123..." },
-            {
-              type: "success",
-              text: "API key set. It will persist for this terminal session.",
-            },
-            {
-              type: "warn",
-              text: "Tip: add this export to ~/.zshrc or ~/.bashrc to persist across sessions.",
-            },
+            { role: "user", text: "List my Pinecone indexes." },
+            { role: "claude", text: "You have one index, search-tutorial: ready, in AWS us-east-1. The plugin is connected." },
           ],
         },
         cliDemo: {
           steps: [
-            { kind: "prompt", text: "how do I set up my Pinecone API key?" },
-            {
-              kind: "say",
-              text: "Store it in your shell environment:\n\n```bash\nexport PINECONE_API_KEY=\"pcsk_...\"\n```\n\nAdd it to ~/.zshrc or ~/.bashrc to persist across sessions. I will read it from the environment when you run the plugin.",
-            },
+            { kind: "prompt", text: "List my Pinecone indexes." },
+            { kind: "tool", name: "list-indexes", arg: "", result: "1 index" },
+            { kind: "say", text: "You have one index, search-tutorial: ready, in AWS us-east-1. The plugin is connected." },
           ],
         },
       },
       {
-        title: "Install the official plugin",
+        title: "Index a folder of your docs",
         description:
-          "The official Pinecone plugin bundles the MCP server plus slash commands. The install needs access to the official Anthropic marketplace. If the install fails with 'Marketplace claude-plugins-official not found', your network or organization's Claude Code setup is probably blocking it.",
+          "Pick one folder of markdown or text files you actually search, and ask Claude to index it. The plugin works with integrated indexes, where Pinecone turns each passage into numbers for you, so Claude only sends plain text. Keep each passage readable on its own and store the file path next to it, so answers can point back to the file. The run shown here indexed 13 workflow pages from this site into 27 passages, well inside the free limits.",
         code: {
-          snippet: `# From your terminal:
-claude plugin install pinecone
-
-# Or inside Claude Code:
-# /plugin install pinecone
-
-# After installing, restart Claude Code, then run:
-# /pinecone:help`,
+          snippet: `claude "Using the Pinecone plugin, create an integrated index called ccg-docs
+with the llama-text-embed-v2 model. Split each file in ./workflows into passages
+of a paragraph or two, store each file path in a field called file, and upsert
+them to the namespace workflows. Tell me how many passages went in."`,
           language: "bash",
         },
-        demo: {
-          title: "Install the Pinecone plugin",
+        appDemo: {
           steps: [
-            { type: "cmd", text: "claude plugin install pinecone" },
             {
-              type: "out",
-              text: "Fetching plugin from marketplace...",
-              delay: 600,
-            },
-            { type: "out", text: "Installing @pinecone-database/mcp..." },
-            { type: "success", text: "Plugin installed: pinecone" },
-            {
-              type: "warn",
-              text: "Restart Claude Code, then run /pinecone:help to confirm.",
-            },
-          ],
-        },
-        cliDemo: {
-          steps: [
-            { kind: "prompt", text: "/pinecone:help" },
-            {
-              kind: "say",
-              text: "Pinecone plugin loaded. Available commands:\n\n/pinecone:quickstart - Interactive onboarding\n/pinecone:query - Search an integrated index\n/pinecone:assistant - Create and chat with Pinecone Assistants\n/pinecone:cli - Guide for the Pinecone CLI\n/pinecone:docs - Links to official documentation\n\nRun /pinecone:quickstart to test the connection.",
-            },
-          ],
-        },
-      },
-      {
-        title: "Test the connection",
-        description:
-          "The quickstart walks you through creating an index, upserting sample data, and running a query. It uses uv to run bundled Python scripts, so uv needs to be installed. When it finishes, ask a question whose wording does not match the sample text and confirm you get a ranked result.",
-        code: {
-          snippet: `# Inside Claude Code, run the interactive quickstart:
-# /pinecone:quickstart
-
-# Or use a plain-language prompt to test the connection:
-claude "Create an index for dense vectors with integrated embedding,
-upsert 20 sentences about dogs, wait 10 seconds,
-search the index, and rerank the results."`,
-          language: "bash",
-        },
-        demo: {
-          title: "Run the quickstart",
-          steps: [
-            { type: "cmd", text: "/pinecone:quickstart" },
-            { type: "out", text: "Creating test index...", delay: 800 },
-            { type: "out", text: "Index 'quickstart-demo' created in us-east-1" },
-            { type: "out", text: "Upserting sample data...", delay: 600 },
-            { type: "out", text: "20 sentences upserted" },
-            { type: "out", text: "Waiting for index to sync...", delay: 1200 },
-            { type: "out", text: "Searching for 'loyal companion'..." },
-            {
-              type: "success",
-              text: "Top result: 'Dogs are known for their loyalty and companionship.'",
+              role: "user",
+              text: "Using the Pinecone plugin, create an integrated index called ccg-docs with the llama-text-embed-v2 model. Split each file in ./workflows into passages of a paragraph or two, store each file path in a field called file, and upsert them to the namespace workflows. Tell me how many passages went in.",
             },
             {
-              type: "success",
-              text: "Connection verified. Ready to index your own docs.",
-            },
-          ],
-        },
-        cliDemo: {
-          steps: [
-            { kind: "prompt", text: "/pinecone:quickstart" },
-            { kind: "thinking", verb: "Setting up", ms: 1200 },
-            {
-              kind: "tool",
-              name: "create-index-for-model",
-              arg: "quickstart-demo",
-              result: "Index created in us-east-1",
-            },
-            {
-              kind: "tool",
-              name: "upsert-records",
-              arg: "20 sentences about dogs",
-              result: "Upserted 20 records",
-            },
-            {
-              kind: "tool",
-              name: "search-records",
-              arg: "loyal companion",
-              result: "3 results returned",
-            },
-            {
-              kind: "say",
-              text: "Quickstart complete. The index is live and searchable. Try a question that uses different words than the sample text to confirm semantic matching works.",
-            },
-          ],
-        },
-      },
-      {
-        title: "Index your own docs",
-        description:
-          "Pick a folder of real markdown or text files in your project. The MCP server supports only indexes with integrated embedding, so you upsert plain text and Pinecone embeds it for you. Chunk each file into passages that are still readable on their own, and store the file path as metadata.",
-        code: {
-          snippet: `# Inside Claude Code, ask it to index a folder:
-claude "Using the Pinecone plugin, create an index with integrated embedding
-for the markdown and text files in ./docs.
-Chunk each file into passages that are still readable on their own,
-upsert them, and store the file path as metadata.
-Then tell me the index name, the record count, and one example record."`,
-          language: "bash",
-        },
-        demo: {
-          title: "Index your docs folder",
-          steps: [
-            { type: "cmd", text: "claude 'Index the files in ./docs with Pinecone'" },
-            { type: "out", text: "Reading ./docs...", delay: 400 },
-            { type: "out", text: "Found 23 markdown files" },
-            { type: "out", text: "Creating index 'my-docs-index'...", delay: 800 },
-            { type: "out", text: "Chunking files into passages..." },
-            { type: "out", text: "Upserting 147 passages...", delay: 1200 },
-            { type: "success", text: "Index 'my-docs-index' ready" },
-            { type: "out", text: "Example record:" },
-            {
-              type: "out",
-              text: '  id: "docs-claude-md-chunk-3"',
-            },
-            {
-              type: "out",
-              text: '  text: "A CLAUDE.md file tells Claude who you are..."',
-            },
-            {
-              type: "out",
-              text: '  metadata: { file: "docs/claude-md.md", chunk: 3 }',
+              role: "claude",
+              text: "Indexed 27 passages from 13 files into ccg-docs, namespace workflows. Each record holds the passage text and its file path, for example workflows/ci-cd.mdx.",
             },
           ],
         },
@@ -7266,105 +7167,72 @@ Then tell me the index name, the record count, and one example record."`,
           steps: [
             {
               kind: "prompt",
-              text: "Create an integrated embedding index for the markdown files in ./docs. Chunk them and store file paths as metadata.",
+              text: "Using the Pinecone plugin, create an integrated index called ccg-docs with the llama-text-embed-v2 model. Split each file in ./workflows into passages of a paragraph or two, store each file path in a field called file, and upsert them to the namespace workflows. Tell me how many passages went in.",
             },
             { kind: "thinking", verb: "Reading files", ms: 800 },
-            { kind: "tool", name: "Glob", arg: "docs/**/*.md", result: "23 files found" },
+            { kind: "tool", name: "Glob", arg: "workflows/*.mdx", result: "13 files" },
             {
               kind: "tool",
               name: "create-index-for-model",
-              arg: "my-docs-index",
-              result: "Index created",
+              arg: "ccg-docs",
+              result: "llama-text-embed-v2, 1024 dimensions, us-east-1",
             },
-            {
-              kind: "tool",
-              name: "upsert-records",
-              arg: "147 chunks",
-              result: "147 records upserted",
-            },
+            { kind: "tool", name: "upsert-records", arg: "ccg-docs / workflows", result: "27 records" },
             {
               kind: "say",
-              text: "Index ready: my-docs-index\n\nRecord count: 147\nExample:\n- id: docs-claude-md-chunk-3\n- text: \"A CLAUDE.md file tells Claude who you are...\"\n- metadata: { file: \"docs/claude-md.md\", chunk: 3 }\n\nYou can now search with /pinecone:query or ask me directly.",
+              text: "Indexed 27 passages from 13 files into ccg-docs, namespace workflows. Each record holds the passage text and its file path, for example workflows/ci-cd.mdx.",
             },
           ],
         },
       },
       {
-        title: "Search from Claude Code",
+        title: "Search by meaning, then by exact word",
         description:
-          "Ask something you know is in the docs, but phrase it the way you would ask a person, not the way the heading is written. Try one keyword that should hit exactly, like an error code or flag name, and one question that only matches by meaning. If both come back with the right file path, the setup is doing the job.",
+          "Ask one question in your own words, then search for one exact term. The diagram shows what happens to the question. The first question below never says 'catch up' or 'codebase', and still lands on the catch-up page. The second looks for a command-line flag, the kind of search grep is good at, to check that exact terms still work. Higher scores mean closer matches.",
+        figure: "semantic-search-flow",
         code: {
-          snippet: `# Ask a question in plain language:
-claude "Search the docs index I just created for this question:
-'How do I keep a long Claude Code session from getting expensive?'
-Return the top matches with file paths and a one-line reason
-each match was chosen. If nothing is close enough, say so."
-
-# Or use the slash command on an integrated index:
-# /pinecone:query`,
+          snippet: `claude "Search ccg-docs for: I was off last week. What changed while I was gone?
+Show the top 3 with file paths."`,
           language: "bash",
         },
-        demo: {
-          title: "Search by meaning",
+        appDemo: {
           steps: [
             {
-              type: "cmd",
-              text: "claude 'Search my docs index: How do I keep sessions from getting expensive?'",
-            },
-            { type: "out", text: "Searching my-docs-index...", delay: 600 },
-            { type: "out", text: "" },
-            { type: "out", text: "Top matches:" },
-            { type: "out", text: "" },
-            {
-              type: "out",
-              text: "1. docs/cost-optimization.md (chunk 2)",
+              role: "user",
+              text: "Search ccg-docs for: I was off last week. What changed while I was gone? Show the top 3 with file paths.",
             },
             {
-              type: "out",
-              text: '   "Use compact mode to reduce context window usage..."',
+              role: "claude",
+              text: "1. workflows/catch-up-on-a-codebase-after-a-week-away.mdx (0.34)\n2. workflows/review-your-branch-before-pushing.mdx (0.15)\n3. workflows/ci-cd.mdx (0.12)",
             },
-            {
-              type: "out",
-              text: "   Match: cost management, token efficiency",
-            },
-            { type: "out", text: "" },
-            {
-              type: "out",
-              text: "2. docs/session-lifecycle.md (chunk 5)",
-            },
-            {
-              type: "out",
-              text: '   "Long sessions accumulate context. Start fresh when..."',
-            },
-            {
-              type: "out",
-              text: "   Match: session length, context accumulation",
-            },
-            {
-              type: "success",
-              text: "Both results match by meaning, not keyword.",
-            },
+            { role: "user", text: "Now search ccg-docs for the exact flag --allowedTools." },
+            { role: "claude", text: "1. workflows/ci-cd.mdx (0.22)" },
           ],
         },
         cliDemo: {
           steps: [
             {
               kind: "prompt",
-              text: "Search my docs index: How do I keep a long Claude Code session from getting expensive?",
+              text: "Search ccg-docs for: I was off last week. What changed while I was gone? Show the top 3 with file paths.",
             },
-            { kind: "thinking", verb: "Searching", ms: 600 },
-            {
-              kind: "tool",
-              name: "search-records",
-              arg: "my-docs-index: cost + sessions",
-              result: "3 results",
-            },
+            { kind: "tool", name: "search-records", arg: "ccg-docs / workflows", result: "3 hits" },
             {
               kind: "say",
-              text: "Top matches:\n\n1. docs/cost-optimization.md (chunk 2)\n   \"Use compact mode to reduce context window usage...\"\n   Matched on: cost management, token efficiency\n\n2. docs/session-lifecycle.md (chunk 5)\n   \"Long sessions accumulate context. Start fresh when...\"\n   Matched on: session length, context accumulation\n\nNeither file has 'expensive' in the text. The match is by meaning.\n\nTry an exact keyword search too: an error code, flag name, or heading. If both work, the setup is solid.",
+              text: "1. workflows/catch-up-on-a-codebase-after-a-week-away.mdx (0.34)\n   \"Welcome back. Here's the week in plain English...\"\n2. workflows/review-your-branch-before-pushing.mdx (0.15)\n3. workflows/ci-cd.mdx (0.12)\n\nThe first one is the catch-up workflow, even though your question never mentions catching up.",
+            },
+            { kind: "prompt", text: "Now search ccg-docs for the exact flag --allowedTools." },
+            { kind: "tool", name: "search-records", arg: "ccg-docs / workflows", result: "3 hits" },
+            {
+              kind: "say",
+              text: "1. workflows/ci-cd.mdx (0.22)\n   \"Pre-approve what the job needs with --allowedTools...\"\n\nExact terms still find their page.",
             },
           ],
         },
+      },
+      {
+        title: "Where this pays off",
+        description:
+          "Three places where this beats grep. Catching up: index your team's docs, decision notes or meeting notes, then ask what changed about a topic while you were away, in your own words. Notes outside the repo: index a folder in Documents or a second repo once, and every Claude session can search it without you pasting files into the chat. Finding a page when you do not know its name: index onboarding or support docs, and a new teammate's question in their own words still finds the right page. If none of these sound like your week, grep is still the better tool.",
       },
     ],
     nextLink: {

@@ -4,6 +4,7 @@ import { EmailCapture } from "@/components/email-capture";
 import { TutorialTracker } from "@/components/tutorial-tracker";
 import { TutorialCompleteButton } from "@/components/tutorial-complete-button";
 import { TutorialStepBody } from "@/components/tutorial-step-demo";
+import { SemanticSearchFlow } from "@/components/figures/semantic-search-flow";
 import { RouteSwitcher } from "@/components/route-switcher";
 import { PersonaSwitcher } from "@/components/persona-switcher";
 import { ShareCard } from "@/components/share-card";
@@ -211,6 +212,19 @@ export function TutorialArticle({ tutorial, locale, alternateHref, stale }: Tuto
               </p>
               <h2 className="mt-2 text-xl font-semibold tracking-[-0.03em] md:text-2xl">{step.title}</h2>
               <p className="mt-2 mb-5 text-ui leading-relaxed text-[var(--muted)]">{step.description}</p>
+              {step.link && (
+                <p className="-mt-2 mb-5 text-ui">
+                  <a
+                    href={step.link.href}
+                    target="_blank"
+                    rel={step.link.sponsored ? "sponsored noopener" : "noopener"}
+                    className="font-medium text-[var(--acc)] underline underline-offset-4"
+                  >
+                    {step.link.label}
+                  </a>
+                </p>
+              )}
+              {step.figure === "semantic-search-flow" && <SemanticSearchFlow />}
               <TutorialStepBody
                 availableRoutes={routes}
                 code={step.code}
