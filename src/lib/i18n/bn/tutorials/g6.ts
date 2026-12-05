@@ -1144,197 +1144,94 @@ gh pr review 247 --request-changes --body "$(cat review-draft.md)"`,
     },
   },
   "pinecone-semantic-search": {
-    sourceHash: "bef46696df0160ef",
+    sourceHash: "4ed7aed16c612c97",
     translatedAt: "2026-12-05",
     content: {
       title: "Pinecone দিয়ে Claude Code-কে semantic search দিন",
       slug: "pinecone-semantic-search",
       duration: "২০ মিনিট",
       difficulty: "intermediate",
-      availableRoutes: ["terminal"],
+      availableRoutes: ["app", "terminal"],
       folder: "my-docs",
       description:
-        "Docs-এর একটা folder একবার index করে নিন, তারপর Claude Code-কে সাধারণ ভাষায় প্রশ্ন করুন, এমনকি সেই প্রশ্নও যার শব্দ আপনার file-এর নামের সাথে মেলে না।",
+        "Terminal ছাড়াই Claude app-এ Pinecone setup করুন, docs-এর একটা folder একবার index করে নিন, তারপর নিজের ভাষায় জিজ্ঞেস করে দরকারি জিনিস খুঁজে নিন।",
       intro:
-        "আপনার note আর docs যদি আগে থেকেই একটা repo-তে থাকে, আর keyword search করেই দরকারি জিনিস খুঁজে পান, তাহলে সাধারণ file আর grep-ই ব্যবহার করতে থাকুন। আমি এখনও প্রথমে এই setup-টাই বেছে নিই। Grep-এর চেয়ে বেশি কিছু সম্ভবত তখন লাগবে, যখন প্রশ্ন আর উত্তরে আলাদা শব্দ থাকে, যখন docs একাধিক folder-এ বা Claude Code যে repo-তে চলছে তার বাইরে থাকে, অথবা যখন চান একই search প্রতিটি session-এ কাজ করুক, file-গুলো বারবার chat-এ paste না করেই। সেই অবস্থায় না পৌঁছানো পর্যন্ত vector database মানে শুধু বাড়তি ঝামেলা। এই page বাদ দিয়ে পরে ফিরে আসুন।\n\nDisclosure: এই page-এ Pinecone-এর একটা affiliate link আছে। সেই link দিয়ে account খুললে আমি একটা commission পেতে পারি, আপনার কোনো বাড়তি খরচ ছাড়াই। আমি Pinecone recommend করছি কারণ একটা আসল project-এ এটা test করেছি, commission-এর জন্য নয়।",
+        "আপনার note আর docs যদি আগে থেকেই একটা repo-তে থাকে, আর keyword search করেই দরকারি জিনিস খুঁজে পান, তাহলে সাধারণ file আর grep-ই ব্যবহার করতে থাকুন। আমি এখনও প্রথমে এই setup-টাই বেছে নিই। Grep-এর চেয়ে বেশি কিছু সম্ভবত তখন লাগবে, যখন প্রশ্ন আর উত্তরে আলাদা শব্দ থাকে, যখন docs একাধিক folder-এ বা Claude Code যে repo-তে চলছে তার বাইরে থাকে, অথবা যখন চান একই search প্রতিটি session-এ কাজ করুক, file-গুলো বারবার chat-এ paste না করেই। সেই অবস্থায় না পৌঁছানো পর্যন্ত vector database মানে শুধু বাড়তি ঝামেলা। এই page বাদ দিয়ে পরে ফিরে আসুন।\n\nনিচের সবকিছু Mac-এর Claude app-এ terminal ছাড়াই কাজ করে। আপনি terminal-এ Claude Code ব্যবহার করলে সেখানেও একই step-গুলো কাজ করবে।\n\nDisclosure: এই page-এ Pinecone-এর একটা affiliate link আছে। সেই link দিয়ে account খুললে আমি একটা commission পেতে পারি, আপনার কোনো বাড়তি খরচ ছাড়াই। আমি Pinecone recommend করছি কারণ এই page লেখার আগে Claude app-এ শুরু থেকে এটা setup করেছি আর এই site-এরই page-গুলোতে এটা দিয়ে search করে দেখেছি, commission-এর জন্য নয়।",
       steps: [
         {
-          title: "একটা API key নিন",
+          title: "একটা free Pinecone API key নিন",
           description:
-            "একটা free Pinecone account খুলুন আর console থেকে একটা API key copy করে নিন। Starter plan free, আর এই walkthrough-এর জন্য যথেষ্ট। এতে পাবেন সর্বোচ্চ ৫টা serverless index, 2 GB storage, আর মাসে 1 million read unit, 2 million write unit ও 1 GB egress-এর limit। Starter index শুধু AWS us-east-1-এ চলে। মাসের limit পার হয়ে গেলে পরের billing period পর্যন্ত, বা upgrade না করা পর্যন্ত, নতুন usage block থাকবে। চুপচাপ bill করা হয় না।",
+            "একটা free Pinecone account খুলুন আর console থেকে একটা API key copy করে নিন। Free Starter plan-এই পুরো walkthrough হয়ে যায়: সর্বোচ্চ ৫টা serverless index, 2 GB storage, আর প্রতি মাসে 1 million read unit, 2 million write unit ও প্রতিটি model-এর জন্য 5 million embedding token। Starter index শুধু AWS us-east-1-এ চলে। মাসের কোনো limit পার হয়ে গেলে পরের মাস পর্যন্ত, বা upgrade না করা পর্যন্ত, Pinecone নতুন request নেবে না, তাই হঠাৎ কোনো bill আসবে না। নিচের link-টা একটা affiliate link; সরাসরি pinecone.io-তে গেলেও একই কাজ হবে।",
+          link: {
+            label: "Free Pinecone account খুলুন (affiliate link)",
+            href: "https://try.pinecone.io/yqs5xk836ri4",
+            sponsored: true,
+          },
+        },
+        {
+          title: "Key-টা এমন জায়গায় রাখুন যেখান থেকে Claude পড়তে পারে",
+          description:
+            "যেকোনো text editor-এ ~/.claude/settings.json খুলুন (file না থাকলে বানিয়ে নিন), আর নিচের মতো করে এর env block-এ আপনার key যোগ করুন। File-এ আগে থেকেই setting থাকলে env block-টা বাইরের brace-এর ভেতরে সেগুলোর পাশে রাখুন। তারপর Claude পুরোপুরি বন্ধ করুন (Mac-এ Cmd+Q) আর আবার খুলুন, যাতে plugin key নিয়ে চালু হয়। এই কাজে terminal-এ export ব্যবহার করবেন না: Claude app আপনার shell-এর variable দেখতে পায় না, তাই plugin key ছাড়াই চালু হবে। Terminal-এর Claude Code-ও এই একই file পড়ে, তাই একবার set করলেই হবে।",
           code: {
-            snippet: `# এখানে account খুলুন:
-# https://try.pinecone.io/yqs5xk836ri4 (affiliate link)
-# অথবা সরাসরি যান: https://www.pinecone.io
-
-# API key পেয়ে গেলে environment-এ রেখে দিন
-export PINECONE_API_KEY="YOUR_API_KEY"`,
+            snippet: `{
+  "env": {
+    "PINECONE_API_KEY": "paste-your-key-here"
+  }
+}`,
+            language: "json",
+          },
+        },
+        {
+          title: "Pinecone plugin install করুন",
+          description:
+            "একটা Claude Code session-এ নিচের command-টা লিখুন, আর জিজ্ঞেস করলে User scope বেছে নিন, যাতে plugin প্রতিটি project-এ কাজ করে। Plugin-টা Pinecone-এর MCP server আর দশটা skill যোগ করে, তার মধ্যে আছে quickstart, query, assistant, cli আর docs। Install-এর পর Claude আরেকবার বন্ধ করে আবার খুলুন। Install যদি 'Marketplace claude-plugins-official not found' দেখিয়ে fail করে, তাহলে আপনার network বা organization-এর Claude setup official marketplace block করছে।",
+          code: {
+            snippet: "/plugin install pinecone",
+            language: "text",
+          },
+        },
+        {
+          title: "Claude Pinecone-এ পৌঁছাতে পারছে কি না check করুন",
+          description:
+            "Claude-কে আপনার index-গুলোর list দিতে বলুন। এটা আপনার key দিয়ে plugin-এর list-indexes tool call করবে। নতুন account-এ এখনও কোনো index থাকে না, আর Claude সেটাই বলবে; তাতেও প্রমাণ হয় যে key কাজ করছে। এর বদলে authentication error পেলে, সম্ভবত settings.json save করার আগেই Claude চালু হয়েছিল, তাই পুরোপুরি বন্ধ করে আবার খুলুন।",
+          code: {
+            snippet: `claude "আমার Pinecone index-গুলোর list দিন।"`,
             language: "bash",
           },
-          demo: {
-            title: "API key set করুন",
+          appDemo: {
             steps: [
-              { type: "cmd", text: "export PINECONE_API_KEY=pcsk_abc123..." },
-              {
-                type: "success",
-                text: "API key set হয়েছে। এই terminal session-এ এটা থেকে যাবে।",
-              },
-              {
-                type: "warn",
-                text: "Tip: সব session-এ রাখতে এই export ~/.zshrc বা ~/.bashrc-এ যোগ করুন।",
-              },
+              { role: "user", text: "আমার Pinecone index-গুলোর list দিন।" },
+              { role: "claude", text: "আপনার একটা index আছে, search-tutorial: ready, AWS us-east-1-এ। Plugin connected আছে।" },
             ],
           },
           cliDemo: {
             steps: [
-              { kind: "prompt", text: "আমার Pinecone API key কীভাবে set up করব?" },
-              {
-                kind: "say",
-                text: "এটা আপনার shell environment-এ রাখুন:\n\n```bash\nexport PINECONE_API_KEY=\"pcsk_...\"\n```\n\nসব session-এ রাখতে ~/.zshrc বা ~/.bashrc-এ যোগ করুন। Plugin চালালে আমি environment থেকেই এটা পড়ে নেব।",
-              },
+              { kind: "prompt", text: "আমার Pinecone index-গুলোর list দিন।" },
+              { kind: "tool", name: "list-indexes", arg: "", result: "1 index" },
+              { kind: "say", text: "আপনার একটা index আছে, search-tutorial: ready, AWS us-east-1-এ। Plugin connected আছে।" },
             ],
           },
         },
         {
-          title: "Official plugin install করুন",
+          title: "আপনার docs-এর একটা folder index করুন",
           description:
-            "Official Pinecone plugin-এ MCP server আর slash command একসাথে আছে। Install করতে official Anthropic marketplace-এ access লাগবে। Install যদি 'Marketplace claude-plugins-official not found' দেখিয়ে fail করে, তাহলে সম্ভবত আপনার network বা organization-এর Claude Code setup এটা block করছে।",
+            "Markdown বা text file-এর এমন একটা folder বেছে নিন যেটাতে আপনি সত্যিই search করেন, আর Claude-কে সেটা index করতে বলুন। Plugin integrated index নিয়ে কাজ করে, যেখানে Pinecone নিজেই প্রতিটি passage-কে সংখ্যায় রূপান্তর করে, তাই Claude শুধু সাধারণ text পাঠায়। প্রতিটি passage এমন রাখুন যেন আলাদাভাবেও পড়ে বোঝা যায়, আর এর পাশে file path রেখে দিন, যাতে উত্তর থেকে file-টায় ফিরে যাওয়া যায়। এখানে দেখানো run-এ এই site-এর 13টা workflow page থেকে 27টা passage index হয়েছে, free limit-এর অনেক ভেতরে।",
           code: {
-            snippet: `# আপনার terminal থেকে:
-claude plugin install pinecone
-
-# অথবা Claude Code-এর ভেতরে:
-# /plugin install pinecone
-
-# Install হয়ে গেলে Claude Code restart করুন, তারপর চালান:
-# /pinecone:help`,
+            snippet: `claude "Pinecone plugin দিয়ে llama-text-embed-v2 model সহ ccg-docs নামে একটা
+integrated index বানান। ./workflows-এর প্রতিটি file-কে এক-দুই paragraph-এর
+passage-এ ভাগ করুন, প্রতিটির file path file নামের একটা field-এ রাখুন, আর
+সেগুলো workflows namespace-এ upsert করুন। কতগুলো passage গেল আমাকে বলুন।"`,
             language: "bash",
           },
-          demo: {
-            title: "Pinecone plugin install করুন",
+          appDemo: {
             steps: [
-              { type: "cmd", text: "claude plugin install pinecone" },
               {
-                type: "out",
-                text: "Fetching plugin from marketplace...",
-                delay: 600,
-              },
-              { type: "out", text: "Installing @pinecone-database/mcp..." },
-              { type: "success", text: "Plugin installed: pinecone" },
-              {
-                type: "warn",
-                text: "Claude Code restart করুন, তারপর confirm করতে /pinecone:help চালান।",
-              },
-            ],
-          },
-          cliDemo: {
-            steps: [
-              { kind: "prompt", text: "/pinecone:help" },
-              {
-                kind: "say",
-                text: "Pinecone plugin load হয়েছে। যে command-গুলো আছে:\n\n/pinecone:quickstart - Interactive onboarding\n/pinecone:query - Integrated index-এ search\n/pinecone:assistant - Pinecone Assistant বানানো আর তার সাথে chat\n/pinecone:cli - Pinecone CLI-এর guide\n/pinecone:docs - Official documentation-এর link\n\nConnection test করতে /pinecone:quickstart চালান।",
-              },
-            ],
-          },
-        },
-        {
-          title: "Connection test করুন",
-          description:
-            "Quickstart আপনাকে ধাপে ধাপে একটা index বানানো, sample data upsert করা আর একটা query চালানো দেখিয়ে দেয়। এটা bundled Python script চালাতে uv ব্যবহার করে, তাই uv install করা থাকতে হবে। শেষ হলে এমন একটা প্রশ্ন করুন যার শব্দ sample text-এর সাথে মেলে না, আর confirm করুন যে একটা ranked result আসছে।",
-          code: {
-            snippet: `# Claude Code-এর ভেতরে interactive quickstart চালান:
-# /pinecone:quickstart
-
-# অথবা সাধারণ ভাষার prompt দিয়ে connection test করুন:
-claude "Integrated embedding সহ dense vector-এর জন্য একটা index বানান,
-কুকুর নিয়ে ২০টা বাক্য upsert করুন, ১০ সেকেন্ড অপেক্ষা করুন,
-index-এ search করুন, তারপর result-গুলো rerank করুন।"`,
-            language: "bash",
-          },
-          demo: {
-            title: "Quickstart চালান",
-            steps: [
-              { type: "cmd", text: "/pinecone:quickstart" },
-              { type: "out", text: "Creating test index...", delay: 800 },
-              { type: "out", text: "Index 'quickstart-demo' created in us-east-1" },
-              { type: "out", text: "Upserting sample data...", delay: 600 },
-              { type: "out", text: "20 sentences upserted" },
-              { type: "out", text: "Waiting for index to sync...", delay: 1200 },
-              { type: "out", text: "Searching for 'loyal companion'..." },
-              {
-                type: "success",
-                text: "Top result: 'Dogs are known for their loyalty and companionship.'",
+                role: "user",
+                text: "Pinecone plugin দিয়ে llama-text-embed-v2 model সহ ccg-docs নামে একটা integrated index বানান। ./workflows-এর প্রতিটি file-কে এক-দুই paragraph-এর passage-এ ভাগ করুন, প্রতিটির file path file নামের একটা field-এ রাখুন, আর সেগুলো workflows namespace-এ upsert করুন। কতগুলো passage গেল আমাকে বলুন।",
               },
               {
-                type: "success",
-                text: "Connection verified. Ready to index your own docs.",
-              },
-            ],
-          },
-          cliDemo: {
-            steps: [
-              { kind: "prompt", text: "/pinecone:quickstart" },
-              { kind: "thinking", verb: "Setting up", ms: 1200 },
-              {
-                kind: "tool",
-                name: "create-index-for-model",
-                arg: "quickstart-demo",
-                result: "Index created in us-east-1",
-              },
-              {
-                kind: "tool",
-                name: "upsert-records",
-                arg: "20 sentences about dogs",
-                result: "Upserted 20 records",
-              },
-              {
-                kind: "tool",
-                name: "search-records",
-                arg: "loyal companion",
-                result: "3 results returned",
-              },
-              {
-                kind: "say",
-                text: "Quickstart শেষ। Index live আর search করা যাচ্ছে। Sample text-এর চেয়ে আলাদা শব্দ দিয়ে একটা প্রশ্ন করে দেখুন, তাহলে বুঝবেন semantic matching কাজ করছে কি না।",
-              },
-            ],
-          },
-        },
-        {
-          title: "নিজের docs index করুন",
-          description:
-            "আপনার project থেকে আসল markdown বা text file-এর একটা folder বেছে নিন। MCP server শুধু integrated embedding-ওয়ালা index support করে, তাই আপনি সাধারণ text upsert করবেন আর Pinecone নিজেই সেটা embed করে নেবে। প্রতিটি file-কে এমন passage-এ chunk করুন যেগুলো আলাদাভাবেও পড়ে বোঝা যায়, আর file path metadata হিসেবে রেখে দিন।",
-          code: {
-            snippet: `# Claude Code-এর ভেতরে একটা folder index করতে বলুন:
-claude "Pinecone plugin দিয়ে ./docs-এর markdown আর text file-গুলোর জন্য
-integrated embedding সহ একটা index বানান।
-প্রতিটি file-কে এমন passage-এ chunk করুন যেগুলো আলাদাভাবেও পড়ে বোঝা যায়,
-সেগুলো upsert করুন, আর file path metadata হিসেবে রাখুন।
-তারপর আমাকে index-এর নাম, record count আর একটা example record বলুন।"`,
-            language: "bash",
-          },
-          demo: {
-            title: "আপনার docs folder index করুন",
-            steps: [
-              { type: "cmd", text: "claude './docs-এর file-গুলো Pinecone দিয়ে index করুন'" },
-              { type: "out", text: "Reading ./docs...", delay: 400 },
-              { type: "out", text: "Found 23 markdown files" },
-              { type: "out", text: "Creating index 'my-docs-index'...", delay: 800 },
-              { type: "out", text: "Chunking files into passages..." },
-              { type: "out", text: "Upserting 147 passages...", delay: 1200 },
-              { type: "success", text: "Index 'my-docs-index' ready" },
-              { type: "out", text: "Example record:" },
-              {
-                type: "out",
-                text: '  id: "docs-claude-md-chunk-3"',
-              },
-              {
-                type: "out",
-                text: '  text: "A CLAUDE.md file tells Claude who you are..."',
-              },
-              {
-                type: "out",
-                text: '  metadata: { file: "docs/claude-md.md", chunk: 3 }',
+                role: "claude",
+                text: "13টা file থেকে 27টা passage ccg-docs-এর workflows namespace-এ index করেছি। প্রতিটি record-এ passage-এর text আর তার file path আছে, যেমন workflows/ci-cd.mdx।",
               },
             ],
           },
@@ -1342,105 +1239,72 @@ integrated embedding সহ একটা index বানান।
             steps: [
               {
                 kind: "prompt",
-                text: "./docs-এর markdown file-গুলোর জন্য একটা integrated embedding index বানান। File-গুলো chunk করুন আর file path metadata হিসেবে রাখুন।",
+                text: "Pinecone plugin দিয়ে llama-text-embed-v2 model সহ ccg-docs নামে একটা integrated index বানান। ./workflows-এর প্রতিটি file-কে এক-দুই paragraph-এর passage-এ ভাগ করুন, প্রতিটির file path file নামের একটা field-এ রাখুন, আর সেগুলো workflows namespace-এ upsert করুন। কতগুলো passage গেল আমাকে বলুন।",
               },
               { kind: "thinking", verb: "Reading files", ms: 800 },
-              { kind: "tool", name: "Glob", arg: "docs/**/*.md", result: "23 files found" },
+              { kind: "tool", name: "Glob", arg: "workflows/*.mdx", result: "13 files" },
               {
                 kind: "tool",
                 name: "create-index-for-model",
-                arg: "my-docs-index",
-                result: "Index created",
+                arg: "ccg-docs",
+                result: "llama-text-embed-v2, 1024 dimensions, us-east-1",
               },
-              {
-                kind: "tool",
-                name: "upsert-records",
-                arg: "147 chunks",
-                result: "147 records upserted",
-              },
+              { kind: "tool", name: "upsert-records", arg: "ccg-docs / workflows", result: "27 records" },
               {
                 kind: "say",
-                text: "Index ready: my-docs-index\n\nRecord count: 147\nExample:\n- id: docs-claude-md-chunk-3\n- text: \"A CLAUDE.md file tells Claude who you are...\"\n- metadata: { file: \"docs/claude-md.md\", chunk: 3 }\n\nএখন /pinecone:query দিয়ে search করতে পারেন, অথবা সরাসরি আমাকে জিজ্ঞেস করুন।",
+                text: "13টা file থেকে 27টা passage ccg-docs-এর workflows namespace-এ index করেছি। প্রতিটি record-এ passage-এর text আর তার file path আছে, যেমন workflows/ci-cd.mdx।",
               },
             ],
           },
         },
         {
-          title: "Claude Code থেকে search করুন",
+          title: "প্রথমে অর্থ দিয়ে, তারপর হুবহু শব্দ দিয়ে search করুন",
           description:
-            "এমন কিছু জিজ্ঞেস করুন যেটা আপনি জানেন docs-এ আছে, কিন্তু heading যেভাবে লেখা সেভাবে না, একজন মানুষকে যেভাবে জিজ্ঞেস করতেন সেভাবে। একটা keyword দিয়ে চেষ্টা করুন যেটা হুবহু মিলে যাওয়ার কথা, যেমন একটা error code বা flag-এর নাম, আর একটা প্রশ্ন দিয়ে যেটা শুধু অর্থে মেলে। দুটোতেই ঠিক file path ফিরে এলে বুঝবেন setup ঠিকমতো কাজ করছে।",
+            "নিজের ভাষায় একটা প্রশ্ন করুন, তারপর একটা exact term দিয়ে search করুন। Diagram-এ দেখানো আছে প্রশ্নটার কী হয়। নিচের প্রথম প্রশ্নে কোথাও 'catch up' বা 'codebase' শব্দ নেই, তবুও এটা catch-up page-এই গিয়ে পৌঁছায়। দ্বিতীয়টা একটা command-line flag খোঁজে, যে ধরনের search-এ grep ভালো, যাতে check করা যায় exact term-ও এখনও কাজ করে। Score যত বেশি, match তত কাছের।",
+          figure: "semantic-search-flow",
           code: {
-            snippet: `# সাধারণ ভাষায় একটা প্রশ্ন করুন:
-claude "এইমাত্র যে docs index বানালাম, সেখানে এই প্রশ্নের জন্য search করুন:
-'লম্বা একটা Claude Code session-এর খরচ বেড়ে যাওয়া কীভাবে আটকাব?'
-সবচেয়ে কাছের match-গুলো file path সহ দিন, আর প্রতিটি match কেন বেছে নিলেন
-সেটা এক লাইনে বলুন। কিছুই যথেষ্ট কাছাকাছি না হলে সেটাই বলুন।"
-
-# অথবা integrated index-এ slash command ব্যবহার করুন:
-# /pinecone:query`,
+            snippet: `claude "ccg-docs-এ search করুন: আমি গত সপ্তাহ ছুটিতে ছিলাম। এর মধ্যে কী কী বদলেছে?
+File path সহ top 3 দেখান।"`,
             language: "bash",
           },
-          demo: {
-            title: "অর্থ দিয়ে search করুন",
+          appDemo: {
             steps: [
               {
-                type: "cmd",
-                text: "claude 'আমার docs index-এ search করুন: session-এর খরচ বেড়ে যাওয়া কীভাবে আটকাব?'",
-              },
-              { type: "out", text: "Searching my-docs-index...", delay: 600 },
-              { type: "out", text: "" },
-              { type: "out", text: "Top matches:" },
-              { type: "out", text: "" },
-              {
-                type: "out",
-                text: "1. docs/cost-optimization.md (chunk 2)",
+                role: "user",
+                text: "ccg-docs-এ search করুন: আমি গত সপ্তাহ ছুটিতে ছিলাম। এর মধ্যে কী কী বদলেছে? File path সহ top 3 দেখান।",
               },
               {
-                type: "out",
-                text: '   "Use compact mode to reduce context window usage..."',
+                role: "claude",
+                text: "1. workflows/catch-up-on-a-codebase-after-a-week-away.mdx (0.34)\n2. workflows/review-your-branch-before-pushing.mdx (0.15)\n3. workflows/ci-cd.mdx (0.12)",
               },
-              {
-                type: "out",
-                text: "   Match: cost management, token efficiency",
-              },
-              { type: "out", text: "" },
-              {
-                type: "out",
-                text: "2. docs/session-lifecycle.md (chunk 5)",
-              },
-              {
-                type: "out",
-                text: '   "Long sessions accumulate context. Start fresh when..."',
-              },
-              {
-                type: "out",
-                text: "   Match: session length, context accumulation",
-              },
-              {
-                type: "success",
-                text: "দুটো result-ই অর্থ দিয়ে মিলেছে, keyword দিয়ে নয়।",
-              },
+              { role: "user", text: "এবার ccg-docs-এ হুবহু --allowedTools flag-টা search করুন।" },
+              { role: "claude", text: "1. workflows/ci-cd.mdx (0.22)" },
             ],
           },
           cliDemo: {
             steps: [
               {
                 kind: "prompt",
-                text: "আমার docs index-এ search করুন: লম্বা একটা Claude Code session-এর খরচ বেড়ে যাওয়া কীভাবে আটকাব?",
+                text: "ccg-docs-এ search করুন: আমি গত সপ্তাহ ছুটিতে ছিলাম। এর মধ্যে কী কী বদলেছে? File path সহ top 3 দেখান।",
               },
-              { kind: "thinking", verb: "Searching", ms: 600 },
-              {
-                kind: "tool",
-                name: "search-records",
-                arg: "my-docs-index: cost + sessions",
-                result: "3 results",
-              },
+              { kind: "tool", name: "search-records", arg: "ccg-docs / workflows", result: "3 hits" },
               {
                 kind: "say",
-                text: "সবচেয়ে কাছের match:\n\n1. docs/cost-optimization.md (chunk 2)\n   \"Use compact mode to reduce context window usage...\"\n   যেটার সাথে মিলেছে: cost management, token efficiency\n\n2. docs/session-lifecycle.md (chunk 5)\n   \"Long sessions accumulate context. Start fresh when...\"\n   যেটার সাথে মিলেছে: session length, context accumulation\n\nকোনো file-এর text-এই 'expensive' শব্দটা নেই। Match হয়েছে অর্থ দিয়ে।\n\nএকটা exact keyword দিয়েও search করে দেখুন: একটা error code, flag-এর নাম বা heading। দুটোই কাজ করলে setup পাকা।",
+                text: "1. workflows/catch-up-on-a-codebase-after-a-week-away.mdx (0.34)\n   \"Welcome back. Here's the week in plain English...\"\n2. workflows/review-your-branch-before-pushing.mdx (0.15)\n3. workflows/ci-cd.mdx (0.12)\n\nপ্রথমটা catch-up workflow, যদিও আপনার প্রশ্নে catch up করার কথা কোথাও নেই।",
+              },
+              { kind: "prompt", text: "এবার ccg-docs-এ হুবহু --allowedTools flag-টা search করুন।" },
+              { kind: "tool", name: "search-records", arg: "ccg-docs / workflows", result: "3 hits" },
+              {
+                kind: "say",
+                text: "1. workflows/ci-cd.mdx (0.22)\n   \"Pre-approve what the job needs with --allowedTools...\"\n\nExact term দিয়েও ঠিক page-টাই পাওয়া যাচ্ছে।",
               },
             ],
           },
+        },
+        {
+          title: "এটা কোথায় কাজে লাগে",
+          description:
+            "তিনটা জায়গায় এটা grep-এর চেয়ে ভালো কাজ করে। Catch up করা: team-এর docs, decision note বা meeting note index করে নিন, তারপর আপনি না থাকার সময় কোনো topic নিয়ে কী বদলেছে, সেটা নিজের ভাষায় জিজ্ঞেস করুন। Repo-র বাইরের note: Documents-এর একটা folder বা আরেকটা repo একবার index করে নিন, তাহলে প্রতিটি Claude session file chat-এ paste না করেই সেখানে search করতে পারবে। নাম না জেনে page খুঁজে পাওয়া: onboarding বা support docs index করে রাখুন, তাহলে নতুন teammate নিজের ভাষায় প্রশ্ন করলেও ঠিক page-টা খুঁজে পাবে। এগুলোর কোনোটাই যদি আপনার কাজের সাথে না মেলে, তাহলে grep-ই এখনও ভালো tool।",
         },
       ],
       nextLink: {
