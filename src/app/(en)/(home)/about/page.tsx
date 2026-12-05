@@ -21,7 +21,14 @@ const personJsonLd = {
   sameAs: SAME_AS,
 };
 
-const TOOLS = [
+interface Tool {
+  name: string;
+  href: string;
+  hrefDirect?: string;
+  use: string;
+}
+
+const TOOLS: Tool[] = [
   {
     name: 'Wispr Flow',
     href: 'https://ref.wisprflow.ai/shadman-rahman',
@@ -36,6 +43,12 @@ const TOOLS = [
     name: 'Granola',
     href: 'https://www.granola.ai?via=shadman-rahman',
     use: 'meeting notes that Claude Code can read through MCP and turn into tickets and follow-ups.',
+  },
+  {
+    name: 'Pinecone',
+    href: 'https://try.pinecone.io/yqs5xk836ri4',
+    hrefDirect: 'https://www.pinecone.io',
+    use: 'a managed vector database with an official Claude Code plugin, so you can give Claude semantic search over a folder of docs. Plain files and grep are enough until meaning-based search starts to matter. I tested it on a real project for both free-text and vector search, and it was much better than Elasticsearch on the vector side.',
   },
 ];
 
@@ -180,10 +193,27 @@ export default function AboutPage() {
                   href={tool.href}
                   className="font-medium text-fd-foreground underline underline-offset-4 hover:text-fd-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acc)]"
                   target="_blank"
-                  rel="sponsored nofollow noopener"
+                  rel="sponsored noopener"
                 >
                   {tool.name}
                 </a>
+                {tool.hrefDirect && (
+                  <>
+                    {' '}
+                    <span className="text-sm">
+                      (
+                      <a
+                        href={tool.hrefDirect}
+                        className="underline underline-offset-4 hover:text-fd-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acc)]"
+                        target="_blank"
+                        rel="noopener"
+                      >
+                        or direct
+                      </a>
+                      )
+                    </span>
+                  </>
+                )}
                 : {tool.use}
               </li>
             ))}
