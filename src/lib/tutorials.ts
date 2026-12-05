@@ -7069,4 +7069,307 @@ npx vercel office-quiz.html
       href: "/tutorials/meme-generator",
     },
   },
+
+  "pinecone-semantic-search": {
+    title: "Give Claude Code Semantic Search with Pinecone",
+    slug: "pinecone-semantic-search",
+    duration: "20 min",
+    difficulty: "intermediate",
+    availableRoutes: ["terminal"],
+    folder: "my-docs",
+    description:
+      "Index a folder of docs once, then ask Claude Code questions in plain language, including questions whose wording does not match your file names.",
+    intro:
+      "If your notes and docs already live in a repo, and you can find what you want with a keyword search, keep using plain files and grep. That is still the setup I reach for first. You probably need more than grep when the question and the answer use different words, when docs live in more than one folder or outside the repo Claude Code is in, or when you want the same search to work across sessions without pasting the files back into the chat. Until then, a vector database is extra moving parts. Skip this page and come back later.\n\nDisclosure: This page includes an affiliate link to Pinecone. If you create an account through that link, I may earn a commission, at no extra cost to you. I am recommending Pinecone because I tested it on a real project, not because of the commission.",
+    steps: [
+      {
+        title: "Get an API key",
+        description:
+          "Create a free Pinecone account and copy an API key from the console. The Starter plan is free and is enough for this walkthrough. It gives you up to 5 serverless indexes, 2 GB of storage, and monthly caps of 1 million read units, 2 million write units, and 1 GB of egress. Starter indexes run in AWS us-east-1 only. If you hit a monthly cap, new usage is blocked until the next billing period or until you upgrade. It is not silently billed.",
+        code: {
+          snippet: `# Create your account at:
+# https://try.pinecone.io/yqs5xk836ri4 (affiliate link)
+# or go directly to: https://www.pinecone.io
+
+# Once you have your API key, store it in your environment
+export PINECONE_API_KEY="YOUR_API_KEY"`,
+          language: "bash",
+        },
+        demo: {
+          title: "Set your API key",
+          steps: [
+            { type: "cmd", text: "export PINECONE_API_KEY=pcsk_abc123..." },
+            {
+              type: "success",
+              text: "API key set. It will persist for this terminal session.",
+            },
+            {
+              type: "warn",
+              text: "Tip: add this export to ~/.zshrc or ~/.bashrc to persist across sessions.",
+            },
+          ],
+        },
+        cliDemo: {
+          steps: [
+            { kind: "prompt", text: "how do I set up my Pinecone API key?" },
+            {
+              kind: "say",
+              text: "Store it in your shell environment:\n\n```bash\nexport PINECONE_API_KEY=\"pcsk_...\"\n```\n\nAdd it to ~/.zshrc or ~/.bashrc to persist across sessions. I will read it from the environment when you run the plugin.",
+            },
+          ],
+        },
+      },
+      {
+        title: "Install the official plugin",
+        description:
+          "The official Pinecone plugin bundles the MCP server plus slash commands. The install needs access to the official Anthropic marketplace. If the install fails with 'Marketplace claude-plugins-official not found', your network or organization's Claude Code setup is probably blocking it.",
+        code: {
+          snippet: `# From your terminal:
+claude plugin install pinecone
+
+# Or inside Claude Code:
+# /plugin install pinecone
+
+# After installing, restart Claude Code, then run:
+# /pinecone:help`,
+          language: "bash",
+        },
+        demo: {
+          title: "Install the Pinecone plugin",
+          steps: [
+            { type: "cmd", text: "claude plugin install pinecone" },
+            {
+              type: "out",
+              text: "Fetching plugin from marketplace...",
+              delay: 600,
+            },
+            { type: "out", text: "Installing @pinecone-database/mcp..." },
+            { type: "success", text: "Plugin installed: pinecone" },
+            {
+              type: "warn",
+              text: "Restart Claude Code, then run /pinecone:help to confirm.",
+            },
+          ],
+        },
+        cliDemo: {
+          steps: [
+            { kind: "prompt", text: "/pinecone:help" },
+            {
+              kind: "say",
+              text: "Pinecone plugin loaded. Available commands:\n\n/pinecone:quickstart - Interactive onboarding\n/pinecone:query - Search an integrated index\n/pinecone:assistant - Create and chat with Pinecone Assistants\n/pinecone:cli - Guide for the Pinecone CLI\n/pinecone:docs - Links to official documentation\n\nRun /pinecone:quickstart to test the connection.",
+            },
+          ],
+        },
+      },
+      {
+        title: "Test the connection",
+        description:
+          "The quickstart walks you through creating an index, upserting sample data, and running a query. It uses uv to run bundled Python scripts, so uv needs to be installed. When it finishes, ask a question whose wording does not match the sample text and confirm you get a ranked result.",
+        code: {
+          snippet: `# Inside Claude Code, run the interactive quickstart:
+# /pinecone:quickstart
+
+# Or use a plain-language prompt to test the connection:
+claude "Create an index for dense vectors with integrated embedding,
+upsert 20 sentences about dogs, wait 10 seconds,
+search the index, and rerank the results."`,
+          language: "bash",
+        },
+        demo: {
+          title: "Run the quickstart",
+          steps: [
+            { type: "cmd", text: "/pinecone:quickstart" },
+            { type: "out", text: "Creating test index...", delay: 800 },
+            { type: "out", text: "Index 'quickstart-demo' created in us-east-1" },
+            { type: "out", text: "Upserting sample data...", delay: 600 },
+            { type: "out", text: "20 sentences upserted" },
+            { type: "out", text: "Waiting for index to sync...", delay: 1200 },
+            { type: "out", text: "Searching for 'loyal companion'..." },
+            {
+              type: "success",
+              text: "Top result: 'Dogs are known for their loyalty and companionship.'",
+            },
+            {
+              type: "success",
+              text: "Connection verified. Ready to index your own docs.",
+            },
+          ],
+        },
+        cliDemo: {
+          steps: [
+            { kind: "prompt", text: "/pinecone:quickstart" },
+            { kind: "thinking", verb: "Setting up", ms: 1200 },
+            {
+              kind: "tool",
+              name: "create-index-for-model",
+              arg: "quickstart-demo",
+              result: "Index created in us-east-1",
+            },
+            {
+              kind: "tool",
+              name: "upsert-records",
+              arg: "20 sentences about dogs",
+              result: "Upserted 20 records",
+            },
+            {
+              kind: "tool",
+              name: "search-records",
+              arg: "loyal companion",
+              result: "3 results returned",
+            },
+            {
+              kind: "say",
+              text: "Quickstart complete. The index is live and searchable. Try a question that uses different words than the sample text to confirm semantic matching works.",
+            },
+          ],
+        },
+      },
+      {
+        title: "Index your own docs",
+        description:
+          "Pick a folder of real markdown or text files in your project. The MCP server supports only indexes with integrated embedding, so you upsert plain text and Pinecone embeds it for you. Chunk each file into passages that are still readable on their own, and store the file path as metadata.",
+        code: {
+          snippet: `# Inside Claude Code, ask it to index a folder:
+claude "Using the Pinecone plugin, create an index with integrated embedding
+for the markdown and text files in ./docs.
+Chunk each file into passages that are still readable on their own,
+upsert them, and store the file path as metadata.
+Then tell me the index name, the record count, and one example record."`,
+          language: "bash",
+        },
+        demo: {
+          title: "Index your docs folder",
+          steps: [
+            { type: "cmd", text: "claude 'Index the files in ./docs with Pinecone'" },
+            { type: "out", text: "Reading ./docs...", delay: 400 },
+            { type: "out", text: "Found 23 markdown files" },
+            { type: "out", text: "Creating index 'my-docs-index'...", delay: 800 },
+            { type: "out", text: "Chunking files into passages..." },
+            { type: "out", text: "Upserting 147 passages...", delay: 1200 },
+            { type: "success", text: "Index 'my-docs-index' ready" },
+            { type: "out", text: "Example record:" },
+            {
+              type: "out",
+              text: '  id: "docs-claude-md-chunk-3"',
+            },
+            {
+              type: "out",
+              text: '  text: "A CLAUDE.md file tells Claude who you are..."',
+            },
+            {
+              type: "out",
+              text: '  metadata: { file: "docs/claude-md.md", chunk: 3 }',
+            },
+          ],
+        },
+        cliDemo: {
+          steps: [
+            {
+              kind: "prompt",
+              text: "Create an integrated embedding index for the markdown files in ./docs. Chunk them and store file paths as metadata.",
+            },
+            { kind: "thinking", verb: "Reading files", ms: 800 },
+            { kind: "tool", name: "Glob", arg: "docs/**/*.md", result: "23 files found" },
+            {
+              kind: "tool",
+              name: "create-index-for-model",
+              arg: "my-docs-index",
+              result: "Index created",
+            },
+            {
+              kind: "tool",
+              name: "upsert-records",
+              arg: "147 chunks",
+              result: "147 records upserted",
+            },
+            {
+              kind: "say",
+              text: "Index ready: my-docs-index\n\nRecord count: 147\nExample:\n- id: docs-claude-md-chunk-3\n- text: \"A CLAUDE.md file tells Claude who you are...\"\n- metadata: { file: \"docs/claude-md.md\", chunk: 3 }\n\nYou can now search with /pinecone:query or ask me directly.",
+            },
+          ],
+        },
+      },
+      {
+        title: "Search from Claude Code",
+        description:
+          "Ask something you know is in the docs, but phrase it the way you would ask a person, not the way the heading is written. Try one keyword that should hit exactly, like an error code or flag name, and one question that only matches by meaning. If both come back with the right file path, the setup is doing the job.",
+        code: {
+          snippet: `# Ask a question in plain language:
+claude "Search the docs index I just created for this question:
+'How do I keep a long Claude Code session from getting expensive?'
+Return the top matches with file paths and a one-line reason
+each match was chosen. If nothing is close enough, say so."
+
+# Or use the slash command on an integrated index:
+# /pinecone:query`,
+          language: "bash",
+        },
+        demo: {
+          title: "Search by meaning",
+          steps: [
+            {
+              type: "cmd",
+              text: "claude 'Search my docs index: How do I keep sessions from getting expensive?'",
+            },
+            { type: "out", text: "Searching my-docs-index...", delay: 600 },
+            { type: "out", text: "" },
+            { type: "out", text: "Top matches:" },
+            { type: "out", text: "" },
+            {
+              type: "out",
+              text: "1. docs/cost-optimization.md (chunk 2)",
+            },
+            {
+              type: "out",
+              text: '   "Use compact mode to reduce context window usage..."',
+            },
+            {
+              type: "out",
+              text: "   Match: cost management, token efficiency",
+            },
+            { type: "out", text: "" },
+            {
+              type: "out",
+              text: "2. docs/session-lifecycle.md (chunk 5)",
+            },
+            {
+              type: "out",
+              text: '   "Long sessions accumulate context. Start fresh when..."',
+            },
+            {
+              type: "out",
+              text: "   Match: session length, context accumulation",
+            },
+            {
+              type: "success",
+              text: "Both results match by meaning, not keyword.",
+            },
+          ],
+        },
+        cliDemo: {
+          steps: [
+            {
+              kind: "prompt",
+              text: "Search my docs index: How do I keep a long Claude Code session from getting expensive?",
+            },
+            { kind: "thinking", verb: "Searching", ms: 600 },
+            {
+              kind: "tool",
+              name: "search-records",
+              arg: "my-docs-index: cost + sessions",
+              result: "3 results",
+            },
+            {
+              kind: "say",
+              text: "Top matches:\n\n1. docs/cost-optimization.md (chunk 2)\n   \"Use compact mode to reduce context window usage...\"\n   Matched on: cost management, token efficiency\n\n2. docs/session-lifecycle.md (chunk 5)\n   \"Long sessions accumulate context. Start fresh when...\"\n   Matched on: session length, context accumulation\n\nNeither file has 'expensive' in the text. The match is by meaning.\n\nTry an exact keyword search too: an error code, flag name, or heading. If both work, the setup is solid.",
+            },
+          ],
+        },
+      },
+    ],
+    nextLink: {
+      label: "MCP servers pattern",
+      href: "/docs/patterns/mcp-servers",
+    },
+  },
 };

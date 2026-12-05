@@ -283,6 +283,23 @@ export const TRACKS: ReadonlyArray<Track> = [
       },
     ],
   },
+  {
+    id: "extend-your-stack",
+    title: "Extend your stack",
+    description:
+      "Connect Claude Code to external tools and services. MCP servers, vector databases, and plugins that give Claude new capabilities.",
+    entries: [
+      {
+        slug: "pinecone-semantic-search",
+        title: "Give Claude Code Semantic Search with Pinecone",
+        description:
+          "Index a folder of docs once, then ask Claude Code questions in plain language, including questions whose wording does not match your file names.",
+        outcome:
+          "A searchable Pinecone index of your docs, connected to Claude Code through the official plugin, with semantic search working from the terminal.",
+        personas: ["dev"],
+      },
+    ],
+  },
 ];
 
 /**
