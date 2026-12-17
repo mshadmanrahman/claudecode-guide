@@ -69,7 +69,9 @@ jobs:
 
       - name: Re-translate drifted pages
         if: steps.drift.outputs.drifted == 'true'
-        uses: anthropics/claude-code-action@v1
+        # Pinned: v1 moved to bbf0250 (Claude Code 2.1.345) and every edit was refused
+        # on 2026-12-17. This is the last good commit (2.1.337). Test with test_slug before moving it.
+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           # The push job re-dispatches with the job token, so the actor is this bot
