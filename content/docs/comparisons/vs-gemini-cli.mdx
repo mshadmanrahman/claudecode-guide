@@ -1,6 +1,6 @@
 ---
-title: Claude Code vs Gemini CLI
-description: "Gemini CLI is free. That's its strongest argument. Here's where Claude Code justifies the cost and where it honestly doesn't (2026 comparison)."
+title: "Claude Code vs Gemini CLI (and Antigravity CLI)"
+description: "Gemini CLI lost its free tier in June 2026, and individuals moved to Antigravity CLI. How both compare with Claude Code on price, setup and models."
 targetKeyword: "claude code vs gemini cli"
 comparisonEntities:
   - "Claude Code"
@@ -8,10 +8,10 @@ comparisonEntities:
 relatedLinks:
   - title: "Claude Code vs OpenAI Codex"
     href: "/docs/comparisons/vs-codex"
-    description: "Local terminal agent vs cloud-sandbox execution."
+    description: "Compare Claude Code with OpenAI's coding agent."
   - title: "Claude Code vs Cursor"
     href: "/docs/comparisons/vs-cursor"
-    description: "Terminal-native agent vs IDE-integrated autocomplete."
+    description: "Compare Claude Code with Grok Build, formerly Cursor."
   - title: "Claude Pro vs Max vs API"
     href: "/docs/comparisons/pro-vs-max"
     description: "Pick the right Claude plan for your workflow."
@@ -19,13 +19,15 @@ relatedLinks:
 
 import { FaqSchema } from '@/components/faq-schema';
 
-Use Gemini CLI for exploring a new repo, quick one-off tasks, learning to code, or when you don't want to pay for anything yet. Use Claude Code for daily professional work on a codebase you touch every day, where `CLAUDE.md`, memory and hooks carry your conventions forward. Trying both is the best move.
+Gemini CLI is no longer free. Since June 18, 2026, Google has moved people on its unpaid tier and Google One plans to Antigravity CLI (`agy`), which has a free quota, and Gemini CLI now needs a paid Gemini API key or Gemini Code Assist Standard or Enterprise. Use Claude Code if you want Claude's models and a setup built on `CLAUDE.md`, hooks and skills. Try Antigravity CLI if you want a free way into Google's agent.
 
-## Free is a real argument. It's just not the only one.
+## What changed in 2026
 
-Gemini CLI launched in mid-2025 and the headline was hard to ignore: Gemini 2.5 Pro in your terminal, open source, no credit card required. 60 requests per minute, 1,000 per day on the free tier. Google wasn't messing around.
+Gemini CLI launched in mid-2025 with a generous free tier, and for a year "it's free" was its strongest argument. That ended on June 18, 2026. Google's own Gemini CLI docs now say that unpaid tier and Google One users were moved to Antigravity CLI on that date. Gemini CLI is still there for people with a paid API key or Gemini Code Assist Standard or Enterprise. Google also notes that Gemini CLI has not been optimized for Gemini 4 Neon and points you to Antigravity for that model.
 
-I tested it. It's genuinely capable for one-off tasks. The model is good. But after a few days I understood why I still reach for Claude Code when the work is real.
+**Antigravity CLI** is part of Google Antigravity, next to an Antigravity app, IDE extensions and a Python SDK. The free individual plan includes a baseline agent quota refreshed weekly, the Gemini 4 Hydrogen model, parallel background agents, subagents, browser use and scheduled tasks. Google AI Pro and Ultra raise the quotas and add more models, including Claude Sonnet 5.5 and Claude Opus 5.5.
+
+**Gemini CLI** also caught up on setup. It has a `GEMINI.md` project context file, hooks, MCP servers, agent skills and subagents. Older comparisons (including an earlier version of this page) that say it has no project config, no hooks or no subagents are out of date.
 
 <ClaudeCodeMock steps={[
   { kind: 'prompt', text: 'add user authentication to this app' },
@@ -36,105 +38,115 @@ I tested it. It's genuinely capable for one-off tasks. The model is good. But af
   { kind: 'say', text: 'Added next-auth v5 with the GitHub OAuth provider, as your CLAUDE.md and memory ask.\n5 files created, 2 tests passing.' },
 ]} />
 
-Claude Code picked next-auth over passport because CLAUDE.md said so, and that context compounds over time.
+Claude Code picked next-auth over passport because CLAUDE.md said so, and that context compounds over time. Gemini CLI does the same kind of thing with `GEMINI.md`.
 
 ## Where Claude Code wins
 
-**Configuration depth.** CLAUDE.md is genuinely unmatched. You write your project rules once — stack preferences, coding style, file conventions — and every session respects them. Gemini CLI has no equivalent. Every session starts from zero context about your preferences. When you tell Claude Code "we use next-auth v5, not passport," it remembers that. Gemini starts fresh every time.
+**Claude's models, with usage included.** Claude Code runs Opus 5.5, Sonnet 5.5 and Haiku 5.5, and your work draws from the usage your Claude plan already includes. Antigravity offers Claude models too, but only on paid Google AI plans, not the free tier.
 
-**Persistent memory across sessions.** Your team's naming conventions, that weird deployment quirk, the API you said never to call directly. Claude Code carries that forward. I've had it remind me of a decision I made six weeks ago. Gemini CLI doesn't have this at all.
+**A setup you already built.** If you've invested in `CLAUDE.md` files, hooks, skills and memory, that work is Claude-shaped. Gemini CLI has similar building blocks under different names, so you'd be porting, not starting over, but porting still takes time.
 
-**Hooks and extensibility.** Pre-tool hooks, post-tool hooks, custom skills, MCP servers. Claude Code's extension surface is massive. You can make it format code before every commit, run linters after edits, or connect to any API through MCP. Gemini CLI is barebones here. It's a capable agent; it's not a platform.
+**Many places to run it.** Claude Code runs in the terminal, the desktop app, the web, IDE extensions and the Claude mobile app, all on one plan.
 
-**Sub-agents.** Claude Code can spin up parallel sub-agents to divide work. Research in one thread, implementation in another, tests in a third. Gemini CLI runs single-threaded.
+**This guide.** Everything on this site assumes Claude Code. That's a bias worth naming, and it's also practical: the patterns here transfer directly.
 
-**Tool use reliability.** Claude Code's file edits and terminal commands are battle-tested across millions of sessions. It rarely botches a file. Gemini CLI is newer and rougher around the edges. I've seen it write to the wrong path more than once.
+## Where Gemini CLI and Antigravity win
 
-## Where Gemini CLI wins
+**A free way in.** Antigravity CLI has a free individual plan with a weekly agent quota. Claude Code needs a paid Claude plan (from $20/month) or a paid API account.
 
-**Price: it's free.** 60 requests per minute, 1,000 per day. For hobby projects, learning, or exploration, that's a serious advantage. Claude Code costs $20/month minimum.
+**Model choice.** Paid Antigravity plans include Google's Gemini 4 models and Claude models in one place.
 
-**Context window.** Gemini 2.5 Pro handles up to 1M tokens. If you need to dump an entire large codebase into context and ask questions about it, Gemini has the capacity. Claude now matches it: Opus 4.7 and later and Sonnet 5.5 run with a 1M window in Claude Code.
+**Google ecosystem.** If you're deep in Google Cloud, Firebase, or Vertex AI, Google's tools fit those services more naturally. Simple as that.
 
-**Google ecosystem.** If you're deep in Google Cloud, Firebase, or Vertex AI, Gemini CLI integrates more naturally with those services. Simple as that.
-
-**Open source.** Gemini CLI is fully open source. Claude Code's CLI is source-available but not open source in the traditional sense. If that distinction matters to you, Gemini wins here.
+**Open source.** Gemini CLI is open source. Claude Code's CLI is source-available but not open source in the traditional sense. If that distinction matters to you, Gemini CLI wins here.
 
 | | Gemini CLI | Claude Code |
 |---|---|---|
-| Price | Free | $20/mo+ |
-| Project config | None | CLAUDE.md |
-| Memory | None | Cross-session |
-| Hooks/Skills | Basic | Deep |
-| MCP support | Limited | Full ecosystem |
-| Sub-agents | No | Yes |
-| Context window | 1M tokens | 1M (Opus, Sonnet) |
+| Who can use it | Paid Gemini API key, or Gemini Code Assist Standard or Enterprise | Any paid Claude plan, or a paid API account |
+| Free option | No (individuals use Antigravity CLI, which has a free quota) | No |
+| Project config | `GEMINI.md` | `CLAUDE.md` |
+| Hooks | Yes | Yes |
+| Skills | Yes | Yes |
+| MCP support | Yes | Yes |
+| Subagents | Yes | Yes |
 | Open source | Yes | Source-available |
 
-Free gets you started. Configuration depth keeps you productive.
+## Prices
+
+Plans for each tool (prices checked December 2026).
+
+| Plan | Cost | Notes |
+|---|---|---|
+| **Antigravity Individual** | $0 | Weekly agent quota, Gemini 4 Hydrogen |
+| **Google AI Pro / Ultra** | See Google's plans page | Higher Antigravity quotas, more models, including Claude |
+| **Gemini Team Standard** | From $20/seat/month billed annually ($25 monthly) | Antigravity for teams |
+| **Gemini CLI** | Paid API key or Gemini Code Assist Standard/Enterprise | No free tier since June 18, 2026 |
+| **Claude Pro** | $20/month | Includes Claude Code |
+| **Claude Max** | $100/month | 5x Pro usage |
+| **Claude Ultra** | $200/month | 10x Pro weekly usage, no 5-hour limit for verified accounts |
 
 ## My actual take
 
-Gemini CLI is great for exploration and one-off tasks. Exploring a new repo, doing a quick refactor, learning to code without paying for anything. For that use case, it's excellent and I'd genuinely recommend it.
+The old version of this page said "Gemini CLI is free, Claude Code has the deeper setup." Neither half holds anymore. Gemini CLI is now a paid tool with hooks, skills, MCP and subagents, and the free option moved to Antigravity CLI.
 
-But for daily professional use — working on the same codebase day after day, where conventions matter, where you want the AI to get smarter about your project over time — Claude Code's configuration system pulls away hard. The combination of CLAUDE.md, persistent memory, hooks, and MCP extensibility creates something Gemini CLI doesn't have: compounding context. The longer you use it on a project, the more effective it gets. That's worth $20/month to me.
-
-The best move is to try both. Gemini CLI costs nothing to test. But once you've built a solid CLAUDE.md with memory and hooks behind it, you'll understand the difference.
+So pick on the model and the plan. If you want Claude's models doing your hardest work, with usage included in one subscription, Claude Code is the direct route. If you want to try an agent for free, or you already pay for Google AI or Gemini Code Assist, Google's tools are worth a real test on your own project.
 
 ## When to use which
 
-**Use Gemini CLI** when you're exploring a new repo, doing quick one-off tasks, learning to code, or don't want to pay for anything yet. It's a solid free tool and I mean that sincerely.
+**Use Antigravity CLI** when you want to try an agent without paying, or you already have Google AI Pro or Ultra.
 
-**Use Claude Code** when you're working professionally on a codebase you'll touch every day. When conventions matter. When you want the AI to carry context forward instead of starting from scratch every session.
+**Use Gemini CLI** when your company pays for Gemini Code Assist Standard or Enterprise, or you already use a paid Gemini API key.
+
+**Use Claude Code** when you want Claude's models with usage included in your plan, and a `CLAUDE.md`, hooks and skills setup you build on over time.
 
 ## Claude Code vs Gemini CLI questions
 
 <FaqSchema
   items={[
     {
+      question: 'Is Gemini CLI still free?',
+      answer:
+        'No. Since June 18, 2026, unpaid tier and Google One users have been moved to Antigravity CLI, which has a free quota. Gemini CLI now needs a paid Gemini API key or Gemini Code Assist Standard or Enterprise.',
+    },
+    {
+      question: 'What is Antigravity CLI?',
+      answer:
+        'It is the command-line part of Google Antigravity, run with the agy command. It has a free individual plan with a weekly agent quota, and Google AI Pro and Ultra raise the quota and add more models.',
+    },
+    {
       question: 'Is Claude Code better than Gemini CLI?',
       answer:
-        'For daily professional work on the same codebase, I think so. For exploring a repo, quick one-off tasks or learning, Gemini CLI is a solid choice and I recommend it.',
-    },
-    {
-      question: 'What is the difference between Gemini CLI and Claude Code?',
-      answer:
-        'Both are AI coding agents that run in your terminal. Claude Code is built around project configuration: CLAUDE.md rules, persistent memory, hooks, skills, MCP servers and sub-agents that carry context from one session to the next.',
-    },
-    {
-      question: 'Should I try Gemini CLI before Claude Code?',
-      answer:
-        'Trying both is the best move. Gemini CLI is easy to test on a new repo, and once you have a solid CLAUDE.md with memory and hooks behind it, the difference with Claude Code shows.',
+        'Both now have a project file, hooks, skills, MCP and subagents, so the choice comes down to models and plans. Claude Code is the direct route to Claude models with usage included. Google\'s tools make sense if you want a free start through Antigravity or already pay for Gemini Code Assist.',
     },
     {
       question: 'Is Gemini CLI better for Google Cloud projects?',
       answer:
-        'If you work deep in Google Cloud, Firebase or Vertex AI, Gemini CLI fits those services more naturally.',
+        'If you work deep in Google Cloud, Firebase or Vertex AI, Google\'s tools fit those services more naturally.',
     },
     {
-      question: 'Why use Claude Code on a long-running project?',
+      question: 'Can I use Claude models in Antigravity?',
       answer:
-        'Its context compounds. CLAUDE.md, persistent memory, hooks and MCP mean the longer you use it on one project, the more it knows about your conventions and past decisions.',
+        'Yes, on paid Google AI plans. The free Antigravity plan uses Gemini 4 Hydrogen.',
     },
   ]}
 />
 
+### Is Gemini CLI still free?
+
+No. Since June 18, 2026, unpaid tier and Google One users have been moved to Antigravity CLI, which has a free quota. Gemini CLI now needs a paid Gemini API key or Gemini Code Assist Standard or Enterprise.
+
+### What is Antigravity CLI?
+
+It is the command-line part of Google Antigravity, run with the `agy` command. It has a free individual plan with a weekly agent quota, and Google AI Pro and Ultra raise the quota and add more models.
+
 ### Is Claude Code better than Gemini CLI?
 
-For daily professional work on the same codebase, I think so. For exploring a repo, quick one-off tasks or learning, Gemini CLI is a solid choice and I recommend it.
-
-### What is the difference between Gemini CLI and Claude Code?
-
-Both are AI coding agents that run in your terminal. Claude Code is built around project configuration: CLAUDE.md rules, persistent memory, hooks, skills, MCP servers and sub-agents that carry context from one session to the next.
-
-### Should I try Gemini CLI before Claude Code?
-
-Trying both is the best move. Gemini CLI is easy to test on a new repo, and once you have a solid CLAUDE.md with memory and hooks behind it, the difference with Claude Code shows.
+Both now have a project file, hooks, skills, MCP and subagents, so the choice comes down to models and plans. Claude Code is the direct route to Claude models with usage included. Google's tools make sense if you want a free start through Antigravity or already pay for Gemini Code Assist.
 
 ### Is Gemini CLI better for Google Cloud projects?
 
-If you work deep in Google Cloud, Firebase or Vertex AI, Gemini CLI fits those services more naturally.
+If you work deep in Google Cloud, Firebase or Vertex AI, Google's tools fit those services more naturally.
 
-### Why use Claude Code on a long-running project?
+### Can I use Claude models in Antigravity?
 
-Its context compounds. CLAUDE.md, persistent memory, hooks and MCP mean the longer you use it on one project, the more it knows about your conventions and past decisions.
+Yes, on paid Google AI plans. The free Antigravity plan uses Gemini 4 Hydrogen.

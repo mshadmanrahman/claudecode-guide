@@ -81,7 +81,7 @@ export function RegistrationPath() {
         <title id="cert-path-title">How registration for a Claude certification works</title>
         <desc id="cert-path-desc">
           You must work at a Claude Partner Network firm and register with a work email on its domain. If the domain is
-          on the partner record you pay and sit a 120-minute Pearson exam with a pass mark of 720. A personal email is
+          on the partner record you go straight to Pearson to schedule and pay in one step, then sit a 120-minute exam with a pass mark of 720. A personal email is
           rejected, and an unlinked domain takes 7 to 10 working days to add.
         </desc>
         <defs>
@@ -106,7 +106,7 @@ export function RegistrationPath() {
         <Step y={ROWS[0]} name="Work at a partner firm" sub="Claude Partner Network" />
         <Step y={ROWS[1]} name="Register with work email" sub="company domain only" />
         <Step y={ROWS[2]} name="Domain on partner record?" sub="checked at registration" focal />
-        <Step y={ROWS[3]} name="Pay for the exam" sub="$99 to $175, or 50% off" />
+        <Step y={ROWS[3]} name="Schedule and pay at Pearson" sub="one step, $99 to $175" />
         <Step y={ROWS[4]} name="Sit it with Pearson" sub="120 min, pass at 720" focal />
 
         <Detour y={ROWS[1]} name="Personal" sub="rejected" />

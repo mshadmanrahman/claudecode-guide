@@ -8,7 +8,7 @@ comparisonEntities:
 relatedLinks:
   - title: "Claude Code vs Gemini CLI"
     href: "/docs/comparisons/vs-gemini-cli"
-    description: "Another strong free-tier challenger. Different trade-offs."
+    description: "Google's terminal agent, now paid, and the free Antigravity CLI."
   - title: "Claude Code vs OpenAI Codex"
     href: "/docs/comparisons/vs-codex"
     description: "OpenAI's coding agent vs Claude Code."
@@ -19,7 +19,7 @@ relatedLinks:
 
 import { FaqSchema } from '@/components/faq-schema';
 
-GLM is a model from Zhipu AI (z.ai), and Claude Code is an agent, so the two sit in different categories. GLM is strong at creative and spatial code and carries an MIT license, but it has no terminal agent, no CLAUDE.md and no memory across sessions. For daily professional coding on a real project I stay on Claude Code, and I reach for GLM when the work is visual or spatial or when open weights are a requirement.
+GLM is a family of models from Zhipu AI (z.ai), and the current one is GLM-5.4. Z.ai now ships its own coding agent, ZCode, and its GLM Coding Plan also works inside Claude Code, so you can compare the two as agents or as models. For daily professional coding on a real project I stay on Claude Code with Claude's models, and I reach for GLM when cost per token matters most, when the work is visual or spatial, or when open weights are a requirement.
 
 ## The benchmark was real. The conclusion needs context.
 
@@ -38,16 +38,17 @@ Here is what we actually know, and what it means for the Claude Code vs GLM-5.2 
 | License | MIT open-source (weights releasing) |
 | Context | 1,000,000 tokens |
 | Benchmarks at launch | None published |
-| Terminal agent | No, model/API only |
+| Coding agent | ZCode (Z.ai's own coding agent); the Coding Plan also works in Claude Code, Codex, OpenCode and others |
 | API | Anthropic-compatible endpoint |
+| Current model | GLM-5.4 (December 2026) |
 
-It is a model. Claude Code is an agent. Different category.
+GLM-5.2 is the model that went viral. GLM-5.4 is the one Z.ai's plans and API lead with now.
 
-## This is not a direct comparison
+## Two ways to compare
 
-Claude Code is a terminal agent. It reads your codebase, runs commands, maintains memory across sessions, respects your CLAUDE.md configuration, and hooks into your dev toolchain. It is software that operates your project on your behalf.
+Claude Code is an agent. It reads your codebase, runs commands, maintains memory across sessions, respects your CLAUDE.md configuration, and hooks into your dev toolchain. It is software that operates your project on your behalf.
 
-GLM-5.2 is a model. You send it prompts, it returns outputs. Z.ai has no terminal agent, no CLAUDE.md equivalent, no hook system. The closest comparison is not Claude Code vs GLM-5.2. It is Claude Code vs using GLM-5.2 through an API wrapper, or Claude Code vs the Z.ai chat interface.
+GLM is a model family, and Z.ai now gives it two agent routes. The first is ZCode, Z.ai's own coding agent. The second is the GLM Coding Plan, which Z.ai says works with Claude Code, Codex, OpenCode and other agent tools. So the real comparisons are Claude Code with Claude vs ZCode with GLM, and Claude Code with Claude vs Claude Code pointed at GLM.
 
 That distinction matters because the benchmark that went viral was about one-shot generation quality. Claude Code's value is not one-shot generation. It is the compound effect of running inside your actual project, knowing your conventions, maintaining state, and operating tools. Those are different categories of capability.
 
@@ -59,54 +60,65 @@ That distinction matters because the benchmark that went viral was about one-sho
 
 **Open source.** MIT license means you can run it locally (once weights release), fine-tune it, audit it, and deploy it without vendor lock-in. That matters for certain use cases.
 
+**Price per token.** GLM-5.4 costs $1.40 input and $4.40 output per million tokens, well under Opus 5.5. The full math is in the API price section below.
+
 **Anthropic-compatible API.** You can point tools with an Anthropic endpoint setting at GLM-5.2 without rewriting integrations. That is a thoughtful technical choice.
 
 ## Where Claude Code wins
 
-**It actually operates your project.** This is not a small point. Claude Code reads your files, runs your tests, checks your git state, respects your CLAUDE.md, remembers decisions across sessions. GLM-5.2 does none of this. You are still the integration layer.
+**The setup around the agent.** Claude Code reads your files, runs your tests, checks your git state, respects your CLAUDE.md, and remembers decisions across sessions. ZCode is newer, so compare it on a real task from your own project before you switch.
 
-**CLAUDE.md and memory.** Your stack preferences, naming conventions, deployment rules, that weird API you said never to call directly: Claude Code carries all of it forward. Every session on GLM-5.2 starts from zero about your project.
+**CLAUDE.md and memory.** Your stack preferences, naming conventions, deployment rules, that weird API you said never to call directly: Claude Code carries all of it forward. If you point Claude Code at GLM, that setup still works, but some features are tuned for Claude's own tool-calling.
 
-**Hooks and extensibility.** Pre-tool hooks, post-tool hooks, custom skills, MCP servers. You can make Claude Code run your linter before every commit, format files after edits, or connect to any external service. GLM-5.2 has no equivalent extension surface.
+**Hooks and extensibility.** Pre-tool hooks, post-tool hooks, custom skills, MCP servers. You can make Claude Code run your linter before every commit, format files after edits, or connect to any external service.
 
-**Proven benchmarks.** GLM-5.1 (the predecessor) posted 58.4 on SWE-bench Pro. GLM-5.2 has no published numbers at launch. Claude Opus 4.8 has an extensive public track record on real-world software engineering tasks. The spatial benchmark was one dimension.
+**Proven benchmarks.** GLM-5.2 had no published numbers at launch. Claude's Opus models have a long public track record on real-world software engineering tasks. The spatial benchmark was one dimension.
 
-**Cost efficiency for daily work.** The benchmark poster burned 25% of their Pro weekly quota in roughly 10 prompts. That is approximately 500 prompts per week on Pro ($30/month). For sustained daily coding, the per-session cost of GLM-5.2 is higher than it looks.
+**Plan limits can run out fast.** The benchmark poster said they used about 25% of their weekly Pro quota in roughly 10 prompts. At that rate a week's quota is about 40 prompts (10 prompts / 25%). Z.ai's Coding Plans now count usage in credits with 5-hour and weekly limits, so check the current limits before you budget for heavy daily use.
 
-| | GLM-5.2 | Claude Code |
+| | GLM (Z.ai) | Claude Code |
 |---|---|---|
-| Terminal agent | No | Yes |
-| Project config | None | CLAUDE.md |
-| Cross-session memory | None | Full |
-| Hooks / skills | No | Deep |
-| MCP ecosystem | No | Full |
-| Context window | 1M tokens | 1M |
-| Open source | MIT | Source-available |
-| Vision | No (at launch) | Yes (Opus) |
-| Pricing | $10-$80/mo | $20-$200/mo |
-| SWE-bench (5.2) | Unpublished | Verified |
+| Coding agent | ZCode, or GLM inside Claude Code and other tools | Claude Code |
+| Project config | Depends on the agent you use | CLAUDE.md |
+| MCP servers | Coding Plans include web search, web reader, Zread and vision MCP servers | Full MCP support |
+| Context window | 1M tokens (GLM-5.2) | 1M |
+| Open source | MIT (GLM-5.2) | Source-available |
+| Vision | Through the vision MCP server on Coding Plans | Yes |
+| Subscription | GLM Coding Plans (Z.ai's docs say they start at $18/month; check current plans) | Pro $20, Max $100, Ultra $200 per month |
+| SWE-bench (5.2) | Unpublished at launch | Published |
 
-Pricing looks cheaper until you model prompts-per-week.
+## API price: GLM-5.4 vs Opus 5.5
+
+Per million tokens, from each company's price page (prices checked December 2026):
+
+| Model | Input | Cached input | Output |
+|---|---|---|---|
+| GLM-5.4 | $1.40 | $0.26 | $4.40 |
+| Claude Opus 5.5 | $4.00 | $0.20 (cache read) | $20.00 |
+
+Opus 5.5 input $4.00 / GLM-5.4 input $1.40 = about 2.9x. Opus 5.5 output $20.00 / GLM-5.4 output $4.40 = about 4.5x. Cached input is the exception: Opus 5.5 cache reads ($0.20) cost less than GLM-5.4 cached input ($0.26).
+
+For output-heavy work, GLM-5.4 is a lot cheaper per token. Whether it is cheaper per finished task depends on how many tokens and retries each model needs on your code.
 
 ## My actual take
 
-GLM-5.2 is real. The spatial coding benchmark was not cherry-picked — building a voxel castle siege from scratch with terrain math, limb anatomy, and causal staging in one pass is genuinely hard. Zhipu AI is a serious lab shipping fast (four flagship releases in four months).
+GLM-5.2 is real. The spatial coding benchmark was not cherry-picked: building a voxel castle siege from scratch with terrain math, limb anatomy, and causal staging in one pass is genuinely hard. Zhipu AI is a serious lab shipping fast.
 
-But I am not switching my daily workflow to it, for a concrete reason: there is no agent. Every time I use Claude Code on a real project, the value is not the single response quality. It is that Claude Code knows I use next-auth v5, that it will not touch the payment module without confirmation, that it runs my tests after every edit, that it remembers a decision I made three weeks ago. GLM-5.2 cannot do any of that. It is an impressive model accessed through a chat interface.
+But I am not switching my daily workflow to it. Every time I use Claude Code on a real project, the value is not the single response quality. It is that Claude Code knows I use next-auth v5, that it will not touch the payment module without confirmation, that it runs my tests after every edit, that it remembers a decision I made three weeks ago. Z.ai now has its own agent in ZCode, and its Coding Plan runs inside Claude Code, so GLM is no longer just a chat model. For me the open question is how well the model holds up over long agent sessions, not whether it has an agent.
 
 The 1M context used to be the headline. Claude now runs the same 1M window, so context size alone is no longer a reason to switch.
 
 The open-source angle matters for a specific audience: teams who need to self-host, fine-tune for proprietary codebases, or operate in environments where vendor-hosted AI is restricted.
 
-For everyone else, the choice is simpler than the benchmark made it look. You are not comparing a model to Claude Code. You are comparing a model to an agent. That is not a close race for daily professional coding work.
+For everyone else, the choice is simpler than the benchmark made it look. If cost per token is your main constraint, GLM-5.4 is worth a trial, either in ZCode or inside Claude Code. If you want the track record and the setup you already have, stay on Claude.
 
 ## When to use which
 
-**Try GLM-5.2** when you are building creative/visual/spatial code (3D, games, generative SVG), when open-source weights are a requirement, or when you want to experiment with a strong alternative model at lower entry cost.
+**Try GLM-5.2** when you are building creative/visual/spatial code (3D, games, generative SVG), when open-source weights are a requirement, or when you want a cheaper model per token (GLM-5.4 output costs $4.40 per million tokens against $20 for Opus 5.5).
 
 **Use Claude Code** when you are doing daily professional development on a real project. When you want the AI to know your codebase, respect your conventions, run your tools, and get smarter about your project over time. When you need a proven track record on real-world software engineering tasks, not one benchmark.
 
-The tweet was right that GLM-5.2 is impressive. It was overstating things to call it a Claude Code replacement.
+The tweet was right that GLM-5.2 is impressive. It was overstating things to call one benchmark a reason to replace Claude Code.
 
 ## Claude Code vs GLM questions
 
@@ -115,12 +127,12 @@ The tweet was right that GLM-5.2 is impressive. It was overstating things to cal
     {
       question: 'What is the difference between Claude Code and GLM?',
       answer:
-        'GLM is a model: you send it prompts and it returns outputs. Claude Code is an agent that reads your codebase, runs commands, follows your CLAUDE.md and keeps memory across sessions.',
+        'GLM is a family of models from Z.ai, and GLM-5.4 is the current one. Z.ai also ships its own coding agent, ZCode. Claude Code is the agent from Anthropic: it reads your codebase, runs commands, follows your CLAUDE.md and keeps memory across sessions.',
     },
     {
       question: 'Can I use GLM with tools built for the Anthropic API?',
       answer:
-        'Yes. Z.ai offers an Anthropic-compatible API, so tools with an Anthropic endpoint setting can point at GLM without rewriting integrations. GLM itself has no terminal agent.',
+        'Yes. Z.ai offers an Anthropic-compatible API, so tools with an Anthropic endpoint setting can point at GLM without rewriting integrations. Z.ai says its GLM Coding Plan works with Claude Code, Codex, OpenCode and other agent tools.',
     },
     {
       question: 'Is GLM better than Claude Code for coding?',
@@ -135,18 +147,18 @@ The tweet was right that GLM-5.2 is impressive. It was overstating things to cal
     {
       question: 'Should I switch from Claude Code to GLM?',
       answer:
-        'Not for daily work on a real project, because GLM has no agent to know your codebase, run your tools or remember your conventions. Try GLM for visual or spatial code, or when open weights are a hard requirement.',
+        'Not for daily work on a real project, in my view, because Claude has the longer track record and your CLAUDE.md setup is tuned for it. Try GLM-5.4 when cost per token matters most, for visual or spatial code, or when open weights are a hard requirement. You can try it in ZCode or inside Claude Code.',
     },
   ]}
 />
 
 ### What is the difference between Claude Code and GLM?
 
-GLM is a model: you send it prompts and it returns outputs. Claude Code is an agent that reads your codebase, runs commands, follows your CLAUDE.md and keeps memory across sessions.
+GLM is a family of models from Z.ai, and GLM-5.4 is the current one. Z.ai also ships its own coding agent, ZCode. Claude Code is the agent from Anthropic: it reads your codebase, runs commands, follows your CLAUDE.md and keeps memory across sessions.
 
 ### Can I use GLM with tools built for the Anthropic API?
 
-Yes. Z.ai offers an Anthropic-compatible API, so tools with an Anthropic endpoint setting can point at GLM without rewriting integrations. GLM itself has no terminal agent.
+Yes. Z.ai offers an Anthropic-compatible API, so tools with an Anthropic endpoint setting can point at GLM without rewriting integrations. Z.ai says its GLM Coding Plan works with Claude Code, Codex, OpenCode and other agent tools.
 
 ### Is GLM better than Claude Code for coding?
 
@@ -158,4 +170,4 @@ Yes, it uses the MIT license. Once the weights are out you can run it locally, f
 
 ### Should I switch from Claude Code to GLM?
 
-Not for daily work on a real project, because GLM has no agent to know your codebase, run your tools or remember your conventions. Try GLM for visual or spatial code, or when open weights are a hard requirement.
+Not for daily work on a real project, in my view, because Claude has the longer track record and your CLAUDE.md setup is tuned for it. Try GLM-5.4 when cost per token matters most, for visual or spatial code, or when open weights are a hard requirement. You can try it in ZCode or inside Claude Code.

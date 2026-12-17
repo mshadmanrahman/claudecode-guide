@@ -59,7 +59,7 @@ export function HrGettingStarted() {
             <div className="mt-6 glass rounded-xl p-4">
               <p className="text-xs text-fd-muted-foreground leading-relaxed">
                 {
-                  "Claude's free tier covers all guides here. If you use Claude daily across your HR work, Pro ($20/month) removes the rate limits."
+                  "Claude's free tier covers all guides here. If you use Claude daily across your HR work, Pro ($20/month) gives you more usage. It raises the limits but doesn't remove them."
                 }
               </p>
             </div>

@@ -28,7 +28,7 @@ These work in any terminal, including the one inside the Mac app (press Ctrl+` t
 claude --version
 ```
 
-Inside a terminal session, `/release-notes` opens a version picker. Choose a version to read its notes, or show them all. The notes appear in your transcript without being sent to Claude.
+Inside a terminal session, `/changelog` shows what's new since your last update, and you can search it. It was called `/release-notes` until 2.1.345, and the old name still works. The notes appear in your transcript without being sent to Claude.
 
 Updates download in the background and apply the next time you launch, never in the middle of a session. To update by hand, run `claude update`.
 
@@ -38,7 +38,19 @@ Every line in a release starts with a verb. **Added** is new capability. **Chang
 
 ## What changed recently, by what it affects
 
-The November items below were checked against the official changelog on November 16, 2026, versions 2.1.319 to 2.1.325. Everything under them was checked on October 28, up to version 2.1.312 (October 27).
+The current version is 2.1.351 (December 16, 2026). The December items below were checked against the official changelog on December 17, 2026, versions 2.1.330 to 2.1.351. The November items were checked on November 16, versions 2.1.319 to 2.1.325. Everything under them was checked on October 28, up to version 2.1.312 (October 27).
+
+### New in December
+
+- **Recurring scheduled tasks and `/loop` run up to 30 days**, up from 7, while their session keeps running. Tasks made before this release still end at 7 days (2.1.330).
+- **Remote Control asks in the terminal before it turns on.** Admins can still turn it on with `remoteControlAtStartup` in managed settings (2.1.339).
+- **Accept edits mode asks before every `mv`.** Headless, background and scheduled runs in that mode now need an allow rule such as `Bash(mv *)` (2.1.340).
+- **`/release-notes` is now `/changelog`.** It shows what's new since your last update and can be searched. The old name still works (2.1.345).
+- **Auto mode checks sandboxed Bash commands like any other.** `sandbox.autoAllowBashIfSandboxed` no longer approves them in auto mode (2.1.345). See [why unattended runs stop](/docs/patterns/unattended-runs).
+- **The `Interrupt` hook event** fires when a turn is interrupted and says who stopped it (2.1.335). See [hooks](/docs/patterns/hooks).
+- **`CLAUDE_CONFIG_DIR` no longer loads `~/.claude` instructions.** To keep them, add `@~/.claude/CLAUDE.md` to the `CLAUDE.md` in that folder (2.1.347). See [environment variables](/docs/foundations/environment-variables).
+- **Up to 64 subagents can run at once** in a session, up from 20, or 32 with 4 GB of memory or less. `CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS` sets another limit (2.1.349).
+- **Standalone Claude Design closed on December 14, 2026.** `/design-sync` publishes only to Design System artifacts, and `/design-login` was removed (2.1.349).
 
 ### New in November
 
@@ -47,7 +59,7 @@ The November items below were checked against the official changelog on November
 - **Running out of credits gives you a menu.** When a model needs usage credits that are off or used up, you can stop, switch to usage credits or upgrade (2.1.323). See [when you run out of usage](/docs/foundations/usage-limits).
 - **`permissions.denyInsteadOfPrompting`** denies any call that would wait on a prompt, and the turn carries on (2.1.319). Built for runs nobody is watching. See [why unattended runs stop](/docs/patterns/unattended-runs).
 - **Scheduled tasks and `/loop` ask before running a skill that declares `allowed-tools` or hooks.** Add `Skill(name)` to `permissions.allow` to keep them running on their own (2.1.325).
-- **Sandboxed Bash follows the normal permission flow by default.** Set `sandbox.autoAllowBashIfSandboxed: true` to get the old no-prompt behavior back (2.1.325).
+- **Sandboxed Bash follows the normal permission flow by default.** Set `sandbox.autoAllowBashIfSandboxed: true` to get the old no-prompt behavior back (2.1.325). Since 2.1.345 that setting no longer applies in auto mode.
 - **"Always allow" in the desktop app, IDE and SDK** offers a rule only when saving it would really allow that command next time (2.1.325).
 - **Self-paced `/loop` ends** when a turn finishes without scheduling the next one (2.1.319).
 - **`/security-review` and MCP sign-in now ask you first** before Claude runs them (2.1.323).
@@ -112,7 +124,7 @@ If you pin a model by its full ID, nothing changed for you. If you use the `haik
 - **`/usage` warns about max effort, workflows, always-on context and large tool results** (2.1.299).
 - **Unattended runs can stop waiting.** `CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS` caps how long retry mode waits out 429 and 529 errors (2.1.295), and `CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS` ends a request at a usage limit that resets too far away (2.1.301). See [headless mode](/docs/patterns/headless-mode).
 - **Vim mode has `%`** to jump to the matching bracket, alone or with `d`, `c` or `y` (2.1.301).
-- **Standalone Claude Design (claude.ai/design) closes by December 14, 2026.** `/design-sync` and `/design-login` now say so (2.1.302).
+- **Standalone Claude Design (claude.ai/design) closed on December 14, 2026.** `/design-sync` and `/design-login` warned about it from 2.1.302. `/design-login` was removed in 2.1.349.
 - **`/doctor prompt-audit`** checks your `CLAUDE.md` files, skills, agents and commands for prompting patterns written for older models (2.1.283). Worth one run if your setup predates the 5.5 models.
 - **`/mcp reconnect all`** retries every MCP server that failed to connect or needs sign-in, in one go (2.1.284).
 - **Cleared a long prompt with Ctrl+C by accident?** Press Up on the empty prompt to bring it back, pasted text and images included (2.1.288).
@@ -129,4 +141,4 @@ An upgrade usually changes the system prompt or tool list, so the first session 
 - [Troubleshooting](/docs/foundations/troubleshooting): when an update breaks something
 - [Environment variables](/docs/foundations/environment-variables): the update switches and more
 
-Source: Anthropic's [Claude Code changelog](https://code.claude.com/docs/en/changelog), versions 2.1.282 to 2.1.312 read October 28, 2026, and versions 2.1.319 to 2.1.325 read November 16, 2026.
+Source: Anthropic's [Claude Code changelog](https://code.claude.com/docs/en/changelog), versions 2.1.282 to 2.1.312 read October 28, 2026, versions 2.1.319 to 2.1.325 read November 16, 2026, and versions 2.1.330 to 2.1.351 read December 17, 2026.

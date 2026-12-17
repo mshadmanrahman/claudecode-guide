@@ -80,7 +80,7 @@ const builtInCapabilities: Capability[] = [
   {
     icon: Eye,
     title: 'Computer Use',
-    description: 'Sees your screen, clicks buttons, fills forms, and navigates apps. No setup needed.',
+    description: 'Sees your screen, clicks buttons, fills forms, and navigates apps. Off until you turn it on (Settings > Capabilities in the desktop app, or /mcp in the terminal). A Mac also asks for Accessibility and Screen Recording permission. Pro, Max and Ultra; beta on Team and Enterprise once an Owner turns it on.',
     badge: 'new',
   },
   {
@@ -637,7 +637,7 @@ export default function CapabilitiesPage() {
               Need Claude Pro to use all of this?
             </p>
             <p className="mt-1 text-xs text-fd-muted-foreground">
-              Computer use, extended thinking, and most MCP integrations need Pro ($20/mo) or Max ($100/mo). Worth it.
+              Claude Code and computer use need a paid plan, such as Pro ($20/mo) or Max ($100/mo). Connectors in the Claude app work on the Free plan too.
             </p>
             <a
               href="/docs/comparisons/pro-vs-max"

@@ -45,7 +45,7 @@ Fires **when a session begins**. This is your context loader.
 
 Remind Claude Code to read memory files. Check that env vars are set. Load the latest handoff so you never start a session cold. This one is criminally underused.
 
-Two more worth knowing early: **Stop** fires when Claude finishes responding, and **UserPromptSubmit** fires before Claude reads each prompt you send.
+Three more worth knowing early: **Stop** fires when Claude finishes responding, **UserPromptSubmit** fires before Claude reads each prompt you send, and **Interrupt** (added in v2.1.335) fires when a turn is interrupted. Stop hooks don't run when you press Esc to stop Claude. Use an Interrupt hook for that case. It also says whether a person, another session or the system stopped the turn.
 
 Since v2.1.299, UserPromptSubmit also fires before a skill or custom slash command expands. A hook that blocks the prompt now stops the command's embedded shell commands as well. One exception: a UserPromptSubmit hook defined in a skill's own frontmatter first runs on the prompt after the one that invoked the skill.
 

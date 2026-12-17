@@ -1,13 +1,13 @@
 ---
 title: Running Claude Code Without a Full Laptop
-description: "Claude Code runs anywhere Node runs: GitHub Codespaces, Raspberry Pi, Docker containers, your phone via DeX. Here's the setup for each."
+description: "Claude Code runs almost anywhere: GitHub Codespaces, Raspberry Pi, Docker containers, your phone via DeX. Here's the setup for each."
 ---
 
 ## The constraint most guides assume away
 
 Every Claude Code tutorial assumes you have a MacBook in front of you. A lot of people don't. You might be on a budget machine that can't run a local Node server smoothly. You might want to code from your phone on the go. You might want a persistent session that stays alive even when your laptop is closed.
 
-All of these are solved. Claude Code runs wherever Node runs, and the agent behavior is identical whether you're local or remote. The setup is different; the output is the same.
+All of these are solved. Claude Code runs on macOS, Linux, WSL and Windows, including cloud machines and containers, and the agent behavior is identical whether you're local or remote. The setup is different; the output is the same.
 
 ## GitHub Codespaces (most practical for most people)
 
@@ -17,7 +17,7 @@ Setting up Claude Code in Codespaces:
 
 ```bash
 # In your Codespaces terminal
-npm install -g @anthropic-ai/claude-code
+curl -fsSL https://claude.ai/install.sh | bash
 export ANTHROPIC_API_KEY=your-key
 
 # Persist across sessions by adding to .bashrc
@@ -37,7 +37,7 @@ This is the same session from a phone: open your repo on github.com, start a Cod
 
 The major advantage over running locally: the Codespace keeps running after you close your browser. You can start a long agent task on your lunch break and check the results hours later from a different device.
 
-**Cost:** Codespaces charges by compute-hours. The free tier (60 hours/month for GitHub Free accounts) covers moderate use. If you are running Claude Code agents for hours at a time, a 4-core instance costs roughly $0.18/hour — substantially cheaper than a new MacBook.
+**Cost:** Codespaces charges by compute-hours. The free tier (60 hours/month for GitHub Free accounts) covers moderate use. If you are running Claude Code agents for hours at a time, a 4-core instance costs roughly $0.18/hour, substantially cheaper than a new MacBook.
 
 **Pro tip:** Use the VS Code `claude-code` extension in the browser-based Codespace. It integrates the file tree and terminal so you're not tab-switching between browser windows.
 
@@ -45,13 +45,11 @@ The major advantage over running locally: the Codespace keeps running after you 
 
 The Pi is unusual as a dev machine, but it makes sense as a persistent Claude Code server: it runs 24/7 on your home network, draws ~5W of power, and costs nothing after the initial hardware purchase. You SSH in from anywhere.
 
-This has actually been tested and documented by the community. The minimum viable setup is a Raspberry Pi 4 (4GB RAM), Debian 13 (aarch64), Node v20.
+This has actually been tested and documented by the community. The community setup used a Raspberry Pi 4 (4GB RAM) with Debian 13 (aarch64) and Node v20. Today Claude Code's native installer supports ARM64 Linux and doesn't need Node.
 
 ```bash
 # On your Pi
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt-get install -y nodejs
-npm install -g @anthropic-ai/claude-code
+curl -fsSL https://claude.ai/install.sh | bash
 
 # Set your key and start a session
 export ANTHROPIC_API_KEY=your-key
@@ -66,11 +64,13 @@ claude
 
 What works well: code review, reading large codebases, writing documentation, analyzing git history. What to avoid: tasks that require many parallel file writes (Pi's SD card I/O is slow) and sub-agent heavy workloads (RAM gets tight).
 
-The install takes 15-30 minutes and you may hit a Node permissions issue that requires a manual npm prefix fix. The community guide (linked in the repo referenced at the end of this page) walks through it.
+If you install with npm instead, you may hit a permissions issue. Don't fix it with `sudo`; switch to the native installer. The community guide (linked in the repo referenced at the end of this page) walks through the full Pi setup.
 
 ## Docker container (cleanest isolation)
 
-If you want a repeatable, portable environment with no dependency bleed, Docker is the right answer. The `claude-in-box` project (MIT licensed) packages Claude Code into a Docker container with multi-session support, hook management, and a web UI for managing sessions — and it runs on a Raspberry Pi.
+If you want a repeatable, portable environment with no dependency bleed, Docker is the right answer. The `claude-in-box` project (MIT licensed) packages Claude Code into a Docker container with multi-session support, hook management, and a web UI for managing sessions, and it runs on a Raspberry Pi.
+
+npm still works well in containers and CI, as long as the image has Node.js 18 or later. The native installer works too if you'd rather skip Node.
 
 ```dockerfile
 # Minimal Dockerfile for Claude Code
@@ -89,13 +89,13 @@ docker run -it \
   claude-in-box
 ```
 
-The Docker approach is also the right choice for CI/CD integration. You can run Claude Code as a step in your GitHub Actions workflow — reviewing a PR, generating test cases for new code, or checking for security issues before merge.
+The Docker approach is also the right choice for CI/CD integration. You can run Claude Code as a step in your GitHub Actions workflow: reviewing a PR, generating test cases for new code, or checking for security issues before merge.
 
 ## Phone + DeX + Codespaces (no laptop at all)
 
 Samsung DeX turns a Galaxy phone into a desktop. Connect it to a monitor and keyboard, open the browser, and you have a full Codespace running Claude Code from your pocket.
 
-This is not a hack — people are doing it for full-time development. The constraint is that you're working in a browser-based VS Code, so anything that needs native OS access (like running a local dev server) needs to happen inside the Codespace itself. For Claude Code specifically, everything works: file reads, edits, terminal commands, sub-agents.
+This is not a hack. People are doing it for full-time development. The constraint is that you're working in a browser-based VS Code, so anything that needs native OS access (like running a local dev server) needs to happen inside the Codespace itself. For Claude Code specifically, everything works: file reads, edits, terminal commands, sub-agents.
 
 The session stays alive on the Codespace server. You can step away, switch to your phone's native apps, come back hours later, and the Claude Code session is exactly where you left it.
 
@@ -119,4 +119,4 @@ For Pi and Docker: use a `.env` file that is in your `.gitignore`, or inject fro
 
 **Phone + DeX:** best for travel or when you only have your phone. Not a compromise if your main dev work is through Codespaces anyway.
 
-The underlying point: Claude Code is a CLI tool that runs wherever Node runs. The environment does not change what it can do. It just changes how you get there.
+The underlying point: Claude Code is a CLI tool that runs on almost any Mac, Linux or Windows machine. The environment does not change what it can do. It just changes how you get there.

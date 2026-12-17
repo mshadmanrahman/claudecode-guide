@@ -74,8 +74,8 @@ export function MarketerGettingStarted() {
             </ol>
 
             <p className="mt-6 text-xs text-fd-muted-foreground leading-relaxed border-t border-fd-border pt-4">
-              The free tier is enough to follow all guides here. Pro ($20/month) removes the rate
-              limit if you&apos;re writing a lot.
+              The free tier is enough to follow all guides here. Pro ($20/month) raises the usage
+              limits (it doesn&apos;t remove them) if you&apos;re writing a lot.
             </p>
           </div>
         </div>

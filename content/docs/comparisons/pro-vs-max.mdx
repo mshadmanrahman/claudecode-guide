@@ -1,11 +1,11 @@
 ---
-title: Claude Pro vs Max vs API
-description: "Start with Pro. Upgrade to Max when rate limits start costing you time. The API is for building products, not personal use. The actual breakdown."
+title: Claude Pro vs Max vs Ultra
+description: "Start with Pro. Move to Max when the 5-hour limit keeps stopping you. Ultra is for all-day, long-running work. The API is for building products. The actual breakdown."
 targetKeyword: "claude pro vs max"
 comparisonEntities:
   - "Claude Pro"
   - "Claude Max"
-  - "Claude API"
+  - "Claude Ultra"
 relatedLinks:
   - title: "Claude Code vs Cursor"
     href: "/docs/comparisons/vs-cursor"
@@ -20,9 +20,9 @@ relatedLinks:
 
 import { FaqSchema } from '@/components/faq-schema';
 
-Start with Claude Pro, and move to Claude Max when rate limits start interrupting your working hours. If you upgrade, pick Max 5x before Max 20x. The API is for building products and pipelines; for personal coding sessions a plan is almost always simpler and cheaper.
+Start with Claude Pro ($20/month). Move to Max ($100/month) when usage limits keep stopping you during working hours. Pick Ultra ($200/month) only if you run Claude for most of the day and Max's limits still get in the way.
 
-Claude Code runs on your Anthropic plan. Picking the right one saves you money or frustration. Here's the honest breakdown.
+The API is a different thing: pay per token, for building products and pipelines. For personal coding sessions, a plan is almost always simpler and cheaper.
 
 <ClaudeCodeMock steps={[
   { kind: 'prompt', text: 'refactor the auth module' },
@@ -32,98 +32,129 @@ Claude Code runs on your Anthropic plan. Picking the right one saves you money o
   { kind: 'tool', name: 'Update', arg: 'src/auth/middleware.ts', result: 'Updated src/auth/middleware.ts with 22 additions and 47 removals' },
 ]} />
 
-On Pro, a session like this can stop partway with a usage limit and a reset time, and when that happens several times a week the $80/mo step up to Max pays for itself in one afternoon.
+On Pro, a session like this can stop partway with a usage limit and a reset time. When that happens several times a week, the $80/month step up to Max is worth a look.
 
 ## Plans at a glance
 
-| | Claude Pro | Claude Max 5x | Claude Max 20x | API (Pay-per-token) |
-|---|---|---|---|---|
-| **Cost** | $20/month | $100/month | $200/month | Opus 5.5: $4/$20, Sonnet 5.5: $2/$10 per 1M tokens |
-| **Usage level** | Moderate | Heavy | Very heavy | Pay for what you use |
-| **Rate limits** | Standard | 5x Pro limits | 20x Pro limits | Based on tier/spend |
-| **Best for** | Getting started, light-to-moderate daily use | Full-time coding with Claude Code | All-day heavy agentic workflows | Building apps, CI/CD pipelines, programmatic use |
-| **Access to** | Sonnet + Opus | Sonnet + Opus | Sonnet + Opus | All models via API |
+| | Pro | Max | Ultra |
+|---|---|---|---|
+| **Price** | $20/month, or $17/month billed annually | $100/month (monthly only) | $200/month (monthly only) |
+| **5-hour limit** | 1x (the baseline) | 5x Pro | None for verified accounts |
+| **Weekly limit** | 1x (the baseline) | 5x Pro | 10x Pro |
+| **Claude Code** | Included | Included | Included |
+| **Models** | Opus, Sonnet, Haiku | Opus, Sonnet, Haiku | Opus, Sonnet, Haiku |
+| **Fable** | Paid with usage credits | Included, up to half your weekly limit | Included, up to half your weekly limit |
+| **Monthly API credits** | None | $100 | $200 |
+| **Priority access at busy times** | No | Yes | Yes |
+| **Best for** | Getting started, a few focused sessions a day | Claude Code as your daily work partner | Long-running tasks and all-day agent work |
+
+Source: Anthropic's [pricing page](https://claude.com/pricing), checked December 2026. Prices exclude tax.
+
+A few things that apply to every paid plan:
+
+- **Limits are 5-hour and weekly, not daily.** Pro and Max have a limit that resets on a rolling 5-hour window, plus a weekly limit on top. Ultra keeps only the weekly one for verified accounts.
+- **One pool for everything.** Claude Code, Claude chat on web, desktop and mobile, and Claude Duet all draw from the same usage.
+- **Pro raises limits; it doesn't remove them.** Pro gives you at least 5x the Free plan's usage per 5-hour window. No plan is unlimited.
+- **The Free plan doesn't include Claude Code.** Free does include chat, web search, memory, connectors, Artifacts, Skills, Claude Design, Docs and Slides.
+- **When you hit a limit**, you can wait for the reset, move up a plan, or turn on usage credits to keep going at API rates. See [what to do when you run out](/docs/foundations/usage-limits).
 
 ## When Pro is enough
 
-Pro covers most people. If you're using Claude Code for a few focused tasks per day — write a feature in the morning, debug something after lunch, refactor a module before end of day — you're probably fine. The rate limits exist but they're not aggressive for normal usage.
+Pro covers most people. If you use Claude Code for a few focused tasks a day (a feature in the morning, a bug after lunch, a refactor before you log off), you're probably fine.
 
-Signs Pro is working for you: you rarely see "rate limit" messages, you use Claude Code for 1-3 focused sessions per day, and you're still figuring out your workflow. Don't pay more until you've hit the ceiling.
+Signs Pro is working for you: you rarely see a usage limit message, you run one to three focused sessions a day, and you're still figuring out your workflow. Don't pay more until you've hit the ceiling.
 
-## When to upgrade to Max
+## When to move to Max
 
-Long story short: you'll feel it. The signal is rate limits hitting during your actual working hours, not just when you're abusing it. If you're watching the clock waiting for limits to reset, or timing your prompts to avoid hitting the ceiling, the $80/month jump from Pro to Max 5x pays for itself fast.
+You'll feel it. The signal is limits hitting during your actual working hours. If you're watching the clock for the 5-hour reset, or timing prompts to avoid the ceiling, the $80/month jump to Max is likely to pay off.
 
-Signs you need Max: you hit rate limits multiple times per week, you run long agentic sessions (30+ minutes of continuous back-and-forth), you use sub-agents or parallel workflows that consume tokens quickly, or your work is sitting idle waiting for limits to clear.
+Signs you need Max: you hit limits several times a week, you run long agentic sessions, you use sub-agents or parallel workflows that use up tokens quickly, or your work sits idle waiting for a reset.
 
-**5x or 20x?** Start with 5x ($100/month). Most heavy users find it sufficient. 20x is for people running Claude Code continuously with complex multi-agent workflows, autonomous loops, or very large codebases that chew through context. I'm guessing fewer than 10% of users actually need it.
+Max also includes Fable for up to half your weekly limit. On Pro, Fable is paid with usage credits.
+
+## When Ultra makes sense
+
+Ultra is for people who run Claude for most of the day: multi-agent workflows, autonomous loops, or very large codebases. Its main difference is the missing 5-hour limit for verified accounts, so a long task doesn't stop partway for a reset. You still have a weekly limit, at 10x Pro.
+
+Start with Max. Move to Ultra only if you keep hitting Max's 5-hour limit, or you need long uninterrupted runs. If you aren't consistently using up Max, Ultra is money you don't need to spend.
 
 ## When the API makes sense
 
-The API isn't really a "plan" for personal coding. It's for building things.
+The API isn't a plan for personal coding. It's for building things.
 
-If you're integrating Claude into your own application, running it in CI/CD pipelines, or building tools that call Claude programmatically — that's API territory. The pricing model (per token, per request) makes sense when you need fine-grained cost control or automated access.
+If you're adding Claude to your own application, running it in CI/CD pipelines, or building tools that call Claude in code, that's API territory. You pay per token (for example, Opus 5.5 at $4 input and $20 output per million tokens, Sonnet 5.5 at $2 and $10). That makes sense when you need fine-grained cost control or automated access.
 
-Don't use the API just because it sounds more technical. For personal coding sessions, Pro or Max is almost always simpler and cheaper.
+Max and Ultra include monthly API credits ($100 and $200) for building on the Claude Platform, so heavy users can try the API without a separate bill.
+
+Don't use the API just because it sounds more technical. For personal coding sessions, a plan is almost always simpler and cheaper.
 
 ## The actual cost math
 
-Anthropic publishes its own number: across enterprise deployments, Claude Code averages about $13 per developer per active day at API rates, or $150 to $250 a month, and stays under $30 a day for 90% of users ([source](https://code.claude.com/docs/en/costs)). Against that, Pro at $20/month costs about one and a half average API days ($20 / $13), and Max 5x at $100 about eight ($100 / $13). If you code most days, a plan wins.
+Anthropic publishes its own number: across enterprise deployments, Claude Code averages about $13 per developer per active day at API rates, or $150 to $250 a month, and stays under $30 a day for 90% of users ([source](https://code.claude.com/docs/en/costs)). Against that, Pro at $20/month costs about one and a half average API days ($20 / $13), Max at $100 about eight ($100 / $13), and Ultra at $200 about fifteen ($200 / $13). If you code most days, a plan wins.
 
 The API gets more economical for targeted, low-token tasks at high volume, or when you need programmatic access the CLI doesn't offer.
 
 ## Recommendation
 
-Start with Pro. It's $20/month and covers most people while they learn what their actual usage looks like. Upgrade to Max 5x when you find yourself waiting for rate limits, not before. The API is for building products. Don't overthink it, you can switch plans anytime.
+Start with Pro. It's $20/month and covers most people while they learn what their usage looks like. Move to Max when you find yourself waiting for resets, not before. Consider Ultra only when Max's limits still slow you down. The API is for building products. You can switch plans anytime.
 
-## Claude Pro vs Max questions
+## Claude Pro vs Max vs Ultra questions
 
 <FaqSchema
   items={[
     {
-      question: 'What is the difference between Claude Pro and Claude Max?',
+      question: 'What is the difference between Claude Pro, Max and Ultra?',
       answer:
-        'Both plans run Claude Code with access to Sonnet and Opus. Max raises the usage limits well above Pro and costs more; the plan table on this page shows the exact gap.',
+        'All three include Claude Code and the Opus, Sonnet and Haiku models. Pro is $20 a month. Max is $100 a month with 5x Pro usage every 5 hours and every week. Ultra is $200 a month with 10x Pro weekly usage and no 5-hour limit for verified accounts. Max and Ultra also include Fable for up to half the weekly limit and monthly API credits.',
     },
     {
       question: 'Is Claude Max worth it over Pro?',
       answer:
-        'It is worth it once rate limits hit during your working hours several times a week, or when you run long agentic sessions, sub-agents or parallel workflows. If you rarely see a rate limit message, stay on Pro.',
+        'It is worth it once usage limits hit during your working hours several times a week, or when you run long agentic sessions, sub-agents or parallel workflows. If you rarely see a usage limit message, stay on Pro.',
     },
     {
       question: 'Is Claude Pro enough for Claude Code?',
       answer:
-        'For most people, yes. If you run one to three focused sessions a day and are still figuring out your workflow, Pro covers it.',
+        'For most people, yes. Pro raises the Free plan limits but does not remove them. If you run one to three focused sessions a day and are still figuring out your workflow, Pro covers it.',
     },
     {
-      question: 'Should I get Claude Max 5x or Max 20x?',
+      question: 'Should I get Claude Max or Claude Ultra?',
       answer:
-        'Start with Max 5x, since most heavy users find it enough. Max 20x is for people running Claude Code continuously with multi-agent workflows, autonomous loops or very large codebases.',
+        'Start with Max. Ultra is for people who run Claude most of the day and keep hitting the 5-hour limit, since Ultra removes it for verified accounts and raises the weekly limit to 10x Pro.',
+    },
+    {
+      question: 'Does Claude have a daily limit?',
+      answer:
+        'No. Paid plans use a rolling 5-hour limit and a weekly limit. Ultra has no 5-hour limit for verified accounts. Claude Code and Claude chat share the same pool.',
     },
     {
       question: 'Should I use the Claude API instead of a subscription for Claude Code?',
       answer:
-        'Usually not for personal coding. The API fits building apps, CI/CD pipelines and programmatic access, while a Pro or Max plan is simpler and cheaper if you code most days. You can switch plans anytime.',
+        'Usually not for personal coding. The API fits building apps, CI/CD pipelines and programmatic access, while a paid plan is simpler and cheaper if you code most days. You can switch plans anytime.',
     },
   ]}
 />
 
-### What is the difference between Claude Pro and Claude Max?
+### What is the difference between Claude Pro, Max and Ultra?
 
-Both plans run Claude Code with access to Sonnet and Opus. Max raises the usage limits well above Pro and costs more; the plan table above shows the exact gap.
+All three include Claude Code and the Opus, Sonnet and Haiku models. Pro is $20 a month. Max is $100 a month with 5x Pro usage every 5 hours and every week. Ultra is $200 a month with 10x Pro weekly usage and no 5-hour limit for verified accounts. Max and Ultra also include Fable for up to half the weekly limit and monthly API credits.
 
 ### Is Claude Max worth it over Pro?
 
-It's worth it once rate limits hit during your working hours several times a week, or when you run long agentic sessions, sub-agents or parallel workflows. If you rarely see a rate limit message, stay on Pro.
+It's worth it once usage limits hit during your working hours several times a week, or when you run long agentic sessions, sub-agents or parallel workflows. If you rarely see a usage limit message, stay on Pro.
 
 ### Is Claude Pro enough for Claude Code?
 
-For most people, yes. If you run one to three focused sessions a day and are still figuring out your workflow, Pro covers it.
+For most people, yes. Pro raises the Free plan's limits but doesn't remove them. If you run one to three focused sessions a day and are still figuring out your workflow, Pro covers it.
 
-### Should I get Claude Max 5x or Max 20x?
+### Should I get Claude Max or Claude Ultra?
 
-Start with Max 5x, since most heavy users find it enough. Max 20x is for people running Claude Code continuously with multi-agent workflows, autonomous loops or very large codebases.
+Start with Max. Ultra is for people who run Claude most of the day and keep hitting the 5-hour limit, since Ultra removes it for verified accounts and raises the weekly limit to 10x Pro.
+
+### Does Claude have a daily limit?
+
+No. Paid plans use a rolling 5-hour limit and a weekly limit. Ultra has no 5-hour limit for verified accounts. Claude Code and Claude chat share the same pool.
 
 ### Should I use the Claude API instead of a subscription for Claude Code?
 
-Usually not for personal coding. The API fits building apps, CI/CD pipelines and programmatic access, while a Pro or Max plan is simpler and cheaper if you code most days (see the cost math above). You can switch plans anytime.
+Usually not for personal coding. The API fits building apps, CI/CD pipelines and programmatic access, while a paid plan is simpler and cheaper if you code most days (see the cost math above). You can switch plans anytime.

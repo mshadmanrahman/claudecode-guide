@@ -160,7 +160,7 @@ export const blogPosts: BlogPost[] = [
 <p>Most tutorials show you the highlight reel. Here's what your first hour with Claude Code actually looks like.</p>
 
 <h2>Minutes 0-5: Installation</h2>
-<p>Run <code>npm install -g @anthropic-ai/claude-code</code>. Set your API key. Type <code>claude</code> in your terminal. You're in. This part is genuinely fast.</p>
+<p>Run the one-line installer (<code>curl -fsSL https://claude.ai/install.sh | bash</code> on Mac or Linux). Sign in. Type <code>claude</code> in your terminal. You're in. This part is genuinely fast.</p>
 <p>Full <a href="/docs/foundations/installation">installation guide here</a> if you hit snags.</p>
 
 <h2>Minutes 5-15: The "Whoa" Phase</h2>
@@ -373,7 +373,7 @@ export const blogPosts: BlogPost[] = [
 
 <h2>The Three Tiers</h2>
 <p><strong>Claude Pro ($20/mo):</strong> You get Claude Code included but with usage limits. Good for casual users (maybe 2-3 sessions a day). You'll hit the cap if you're doing heavy development.</p>
-<p><strong>Claude Max ($100-200/mo):</strong> Higher limits, priority access. For daily drivers who use Claude Code as their primary dev tool. The sweet spot for most professionals.</p>
+<p><strong>Claude Max ($100/mo) or Ultra ($200/mo):</strong> Higher limits, priority access. For daily drivers who use Claude Code as their primary dev tool. The sweet spot for most professionals.</p>
 <p><strong>API Direct:</strong> Pay per token. No monthly cap. Best for teams, CI/CD, and heavy automation. Can be cheaper OR more expensive depending on volume.</p>
 
 <h2>Real-World Cost Examples</h2>
@@ -1902,12 +1902,12 @@ export const register: Register = on =&gt; {
   {
     slug: "prompting-fable-5-2",
     title: "How Prompting Changed With Fable 5.2",
-    description: "Fable 5.2 is the new default in Claude Code. Some habits that worked on Fable 5.1 and Opus 5.5 now cost you time or tokens. What to change, from Anthropic's own prompting guide.",
+    description: "Fable 5.2 is now the default Fable model in Claude Code. Some habits that worked on Fable 5.1 and Opus 5.5 now cost you time or tokens. What to change, from Anthropic's own prompting guide.",
     seoTitle: "Prompting Claude Fable 5.2: What Changed and What to Remove",
     date: "2026-11-16",
     author: "Shadman Rahman",
     tags: ["claude-code", "fable-5", "prompting", "claude-md"],
-    content: `<p><em>Fable 5.2 became the default model in Claude Code 2.1.321. It listens more closely than the models before it, and that changes which prompts help and which ones get in the way. Everything below comes from Anthropic's <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2">Prompting Claude Fable 5.2</a> guide, which I read in full on 16 November 2026.</em></p>
+    content: `<p><em>Fable 5.2 became the default Fable model in Claude Code 2.1.321, the one the <code>fable</code> alias picks. No Fable model is an account default, so you still choose it with <code>/model fable</code>. Fable 5.2 listens more closely than the models before it, and that changes which prompts help and which ones get in the way. Everything below comes from Anthropic's <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2">Prompting Claude Fable 5.2</a> guide, which I read in full on 16 November 2026.</em></p>
 
 <h2>Effort is now the main dial</h2>
 <p>On Fable 5.1 you could write "answer directly without deliberating" and get a quick reply. On Fable 5.2 that line no longer stops the model from thinking at medium effort and above. At high effort it thinks before almost every reply, including a reply to "hi". So if simple turns feel slow or expensive, lower the effort instead of asking it to think less.</p>

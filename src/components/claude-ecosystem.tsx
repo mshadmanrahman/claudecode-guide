@@ -48,8 +48,8 @@ const TIER_1: SurfaceCardData[] = [
       'Draft an email, a report, a tricky Slack reply',
       'Read a long thing and ask questions about it',
     ],
-    pros: ['Free tier works fine to start', 'Remembers past chats on Pro'],
-    cons: ["Can't touch files on your computer", "Doesn't make images for you"],
+    pros: ['Free tier works fine to start', 'Remembers past chats, even on Free'],
+    cons: ['Files on your computer need the desktop app', "Doesn't make images for you"],
     flow: {
       steps: ['Prompt', 'Chat UI', 'Claude', 'Explore ideas', 'Response'],
       sideNode: { label: 'Memory', afterStep: 3 },
@@ -64,16 +64,16 @@ const TIER_1: SurfaceCardData[] = [
   {
     icon: Terminal,
     name: 'Claude Code',
-    job: 'Terminal',
+    job: 'Desktop, web, phone & terminal',
     whatItIs:
-      "You use this through your terminal, or inside Cursor or VS Code if you'd rather work in an editor. Tell it what to build, it reads the codebase, writes the code, runs tests, commits.",
+      "Use it in the Code tab of the Claude desktop app, on the web, from the Claude phone app, or in your terminal and editors like VS Code and Cursor. A terminal is optional. Tell it what to build, it reads the codebase, writes the code, runs tests, commits.",
     whereToUse: [
       'Build a feature that touches many files at once',
       'Get tests written and fixed for you',
-      'Hand off long jobs and check back later (Dispatch)',
+      'Hand off long jobs to the cloud and check back from your phone',
     ],
     pros: ['Holds a huge codebase in context (Max plan)', 'Goes from prompt to shipped commit'],
-    cons: ["You need to be OK with a terminal", "Bills climb if you're not watching"],
+    cons: ['Paid plan required, not on Free', "Bills climb if you're not watching"],
     flow: {
       steps: ['Prompt', 'CLI', 'Claude', 'Read & write code', 'Run & fix tests', 'Ship'],
       sideNode: { label: 'Files', afterStep: 4 },
@@ -87,17 +87,17 @@ const TIER_1: SurfaceCardData[] = [
   },
   {
     icon: Workflow,
-    name: 'Cowork',
-    job: 'Desktop, Pro+',
+    name: 'Claude tasks',
+    job: 'Formerly Cowork, Pro+',
     whatItIs:
-      "You need the Claude desktop app installed first. Cowork lives inside it as a mode that can use your computer, drive your apps, and connect to services like Gmail and Drive.",
+      "Cowork and chat are now one Claude, so there is no mode to pick. Give Claude a task in the normal app and it works through the steps in the cloud, even with your laptop closed. Tasks that use files or apps on your computer need Claude Desktop open. This is rolling out in stages, so some accounts still show separate Chat and Cowork options.",
     whereToUse: [
       'Cross-reference one export with another report',
       'Run a long task while you do something else',
-      'Drive apps the chat can\'t reach on its own',
+      'Pull from connected apps like Gmail and Drive as it works',
     ],
-    pros: ['No code, no terminal needed', 'Connects to Gmail, Drive, more'],
-    cons: ['Pro plan or higher required', 'Computer-use piece still in preview'],
+    pros: ['No code, no terminal needed', 'Keeps running in the cloud'],
+    cons: ['Pro plan or higher required', 'Local files and apps need the desktop app open'],
     flow: {
       steps: ['Prompt', 'Chat UI', 'Claude', 'Output'],
       branch: {
@@ -127,7 +127,7 @@ const TIER_2: SurfaceCardData[] = [
       'Get redlines you can accept or reject one by one',
     ],
     pros: ['You never leave Word', 'Edits show up as proper Word edits'],
-    cons: ['Newest of the Office add-ins', 'Expect a glitch here and there'],
+    cons: ['Needs a paid Claude plan', 'Edits still need your review'],
     flow: {
       steps: ['Open Word doc', 'Open sidebar', 'Ask a question', 'Inline edits surface', 'Accept or reject'],
     },
@@ -147,7 +147,7 @@ const TIER_2: SurfaceCardData[] = [
       'Turn a flat table into a pivot in one go',
     ],
     pros: ['Points at the cell, not just an answer', 'Does NOT need M365 Copilot'],
-    cons: ["Conversations don't stick around", 'Whatever you did is gone in 30 days'],
+    cons: ['Chat history stays in one browser', "Ignores your org's custom retention settings"],
     flow: {
       steps: ['Open spreadsheet', 'Open side pane', 'Ask about cells', 'Cited answer', 'Apply to sheet'],
       sideNode: { label: 'Cells', afterStep: 3 },
@@ -181,7 +181,7 @@ const TIER_2: SurfaceCardData[] = [
   },
   {
     icon: Globe,
-    name: 'Claude for Chrome',
+    name: 'Claude in Chrome',
     job: 'Browser extension',
     whatItIs:
       'A Chrome browser extension. Once you install it, it opens as a side panel next to whatever website you\'re on, and it can read across all your open tabs.',
@@ -191,7 +191,7 @@ const TIER_2: SurfaceCardData[] = [
       'Have it check the same site every day',
     ],
     pros: ["Reads exactly what's on your screen", 'Knows about your other tabs'],
-    cons: ['Beta, paid plans only', 'The panel is narrow'],
+    cons: ['Paid plans only', 'The panel is narrow'],
     flow: {
       steps: ['Open page', 'Open side panel', 'Ask about content', 'Summary or action', 'Continue browsing'],
       sideNode: { label: 'Tabs', afterStep: 3 },

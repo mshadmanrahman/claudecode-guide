@@ -394,7 +394,7 @@ export function EnvVarScopesDiagram() {
 
 export function ReleaseCheckDiagram() {
   return (
-    <Fig label="keeping up in one minute" caption="In the Mac app, check About Claude, open the weekly digest, and read the Added and Changed lines. From the terminal, claude --version and /release-notes do the same job.">
+    <Fig label="keeping up in one minute" caption="In the Mac app, check About Claude, open the weekly digest, and read the Added and Changed lines. From the terminal, claude --version and /changelog do the same job.">
       <div className="dv-row">
         <Node title="About Claude" sub="your app version" />
         <Arrow />

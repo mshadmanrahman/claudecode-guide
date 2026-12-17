@@ -30,7 +30,7 @@ export function MicrosoftGettingStarted() {
             What you need
           </h2>
           <p className="mt-4 max-w-lg text-fd-muted-foreground">
-            No plugins. No integrations. Just a tab and a copy-paste workflow.
+            On the Free plan, a browser tab and copy-paste is all you need. On a paid plan, the Claude add-ins work inside Word, Excel, PowerPoint and Outlook.
           </p>
         </div>
 

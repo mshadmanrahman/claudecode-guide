@@ -27,7 +27,7 @@ export async function generateMetadata({
   const canonicalUrl = `https://claudecodeguide.dev/for-chrome/${slug}`;
 
   return {
-    title: { absolute: seoTitle(guide.title, 'Claude for Chrome') },
+    title: { absolute: seoTitle(guide.title, 'Claude in Chrome') },
     description: guide.description,
     alternates: { canonical: canonicalUrl },
     openGraph: {
@@ -85,7 +85,7 @@ export default async function ChromeGuidePage({
         headline={guide.title}
         description={guide.description}
         url={`https://claudecodeguide.dev/for-chrome/${slug}`}
-        crumbs={[{ name: "Home", path: "/" }, { name: "Claude for Chrome", path: "/for-chrome" }, { name: guide.title, path: `/for-chrome/${slug}` }]}
+        crumbs={[{ name: "Home", path: "/" }, { name: "Claude in Chrome", path: "/for-chrome" }, { name: guide.title, path: `/for-chrome/${slug}` }]}
       />
       <PersonaGuideTracker slug={guide.slug} title={guide.title} section="for-chrome" />
       <article className="mx-auto w-full max-w-3xl px-6 pt-12 pb-24">

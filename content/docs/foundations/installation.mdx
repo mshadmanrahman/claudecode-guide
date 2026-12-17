@@ -25,24 +25,18 @@ Everything else, you can ask Claude to do for you once it's running.
 
 One more thing you'll see later: "environment variables." Think of those as settings stored on your computer that programs can read. Like a sticky note that says `API_KEY=abc123`. You won't need them during installation. Claude Code can set them up for you when the time comes.
 
+The short version (Mac, Linux, or WSL):
+
 ```bash
-npm install -g @anthropic-ai/claude-code
+curl -fsSL https://claude.ai/install.sh | bash
 claude
 ```
 
 The first time you run `claude`, it asks how you want to log in. Pick your Claude subscription.
 
-## Install Node.js First
+## You Don't Need Node.js
 
-Claude Code runs on Node.js, which is basically the engine that makes CLI tools like this work on your machine. You need version 18 or newer.
-
-Check if you already have it. Open your terminal and type:
-
-```bash
-node --version
-```
-
-If you see something like `v18.17.0` or higher, skip ahead. If you get an error, go to [nodejs.org](https://nodejs.org) and download the LTS version. Run the installer, follow the prompts. Two minutes.
+The recommended way to install is Anthropic's native installer. It doesn't need Node.js, and it updates itself in the background. Homebrew and WinGet also work. npm is still an option if you already use it (see [Install With npm](#install-with-npm) below).
 
 ## macOS
 
@@ -55,52 +49,58 @@ Press **Cmd + Space**, type **Terminal**, hit Enter. A window with a text prompt
 Paste this and press Enter:
 
 ```bash
-npm install -g @anthropic-ai/claude-code
+curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-<VocabBridge term="npm" explanation="Node Package Manager: a tool that downloads and installs programs for you, like an app store for developer tools.">npm</VocabBridge> downloads and installs Claude Code globally. You'll see progress text scroll by, then it stops.
+The command shows no progress while it downloads. Wait until your prompt comes back, then open a new Terminal window.
+
+If you use <VocabBridge term="Homebrew" explanation="A popular Mac tool that installs software from the command line: like an app store you type into.">Homebrew</VocabBridge>, this works too:
+
+```bash
+brew install --cask claude-code
+```
+
+Homebrew installs don't update themselves. Run `brew upgrade claude-code` now and then.
 
 ### Troubleshooting on Mac
 
-**"npm: command not found"** means Node.js isn't installed. Download from [nodejs.org](https://nodejs.org) or, if you use <VocabBridge term="Homebrew" explanation="A popular Mac tool that installs software from the command line: like an app store you type into.">Homebrew</VocabBridge>:
+**"command not found: claude"** right after installing usually means you need a new Terminal window. Still not found? The install folder isn't on your PATH yet. See the [troubleshooting page](/docs/foundations/troubleshooting).
 
-```bash
-brew install node
-```
-
-**"EACCES: permission denied"** is a permissions issue. Quick fix:
-
-```bash
-sudo npm install -g @anthropic-ai/claude-code
-```
-
-Type your Mac password when asked. Nothing will appear on screen while you type. That's normal.
-
-For a permanent fix that avoids `sudo` in the future, see the [troubleshooting page](/docs/foundations/troubleshooting).
+**Never use `sudo`** to install Claude Code. If you hit a permission error, check the [troubleshooting page](/docs/foundations/troubleshooting) instead.
 
 ## Windows
 
-Two options. Direct install is faster. WSL gives you a better experience long-term.
+Two options. Native Windows is faster to set up. WSL gives you a Linux environment, which some development tools prefer.
 
-### Option A: Direct Install (Fastest)
+You don't need to run anything as Administrator for either install command.
 
-Open **PowerShell**. Press Windows key, type PowerShell, click "Run as Administrator."
+### Option A: Native Windows (Fastest)
+
+Open **PowerShell**. Press the Windows key, type PowerShell, and open it normally.
 
 Paste this and press Enter:
 
-```bash
-npm install -g @anthropic-ai/claude-code
+```powershell
+irm https://claude.ai/install.ps1 | iex
 ```
 
-If you get a permission error, make sure you opened PowerShell as Administrator.
+Or use WinGet:
 
-### Option B: WSL (Better for Daily Use)
+```powershell
+winget install Anthropic.ClaudeCode
+```
 
-WSL (Windows Subsystem for Linux) gives you a Linux environment inside Windows. More development tools are designed for Linux and Mac, so things tend to work more smoothly here.
+WinGet installs don't update themselves. Run `winget upgrade Anthropic.ClaudeCode` now and then.
 
-**Step 1:** Open PowerShell as Administrator and run:
+[Git for Windows](https://git-scm.com/downloads/win) is optional but recommended. With it, Claude Code can run Bash commands. Without it, Claude Code uses PowerShell instead.
 
-```bash
+### Option B: WSL
+
+WSL (Windows Subsystem for Linux) gives you a Linux environment inside Windows. Pick it if your projects use Linux tools.
+
+**Step 1:** Turning on WSL itself is a Windows setting change, so this one step needs an Administrator PowerShell:
+
+```powershell
 wsl --install
 ```
 
@@ -108,13 +108,13 @@ Restart when prompted.
 
 **Step 2:** After restarting, open the Ubuntu app from your Start menu. It finishes setup and asks for a username and password.
 
-**Step 3:** Inside Ubuntu, install Node.js and Claude Code:
+**Step 3:** Inside Ubuntu, install Claude Code with the Linux command:
 
 ```bash
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt-get install -y nodejs
-npm install -g @anthropic-ai/claude-code
+curl -fsSL https://claude.ai/install.sh | bash
 ```
+
+You install and run `claude` inside the Ubuntu window, not from PowerShell.
 
 ## Linux
 
@@ -125,25 +125,23 @@ Most Linux distributions use **Ctrl + Alt + T**.
 ### Step 2: Install Claude Code
 
 ```bash
-npm install -g @anthropic-ai/claude-code
+curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-### Troubleshooting on Linux
+On Alpine Linux, install `bash` and `curl` first (`apk add bash curl`).
 
-**"EACCES: permission denied"** is common. Fix npm's default directory instead of using `sudo`:
+## Install With npm
+
+If you prefer npm, you need [Node.js](https://nodejs.org) 18 or later. Then run:
 
 ```bash
-mkdir -p ~/.npm-global
-npm config set prefix '~/.npm-global'
-echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
-source ~/.bashrc
+npm install -g @anthropic-ai/claude-code@latest
 ```
 
-Then run the install command again:
+<VocabBridge term="npm" explanation="Node Package Manager: a tool that downloads and installs programs for you, like an app store for developer tools.">npm</VocabBridge> installs the same Claude Code program as the native installer.
 
-```bash
-npm install -g @anthropic-ai/claude-code
-```
+- **Never use `sudo`** with this command. Claude Code updates itself without `sudo`, so a `sudo` install can't update. If you get "EACCES: permission denied," switch to the native installer above.
+- **On npm 12**, npm skips install scripts by default, so `claude` may print "claude native binary not installed." See the [troubleshooting page](/docs/foundations/troubleshooting) for the fix.
 
 ## Verify It Worked
 
@@ -169,10 +167,13 @@ First time, it walks you through logging in with your Anthropic account.
 
 ### Step 2: You Need a Paid Plan
 
-Claude Code requires an active subscription. Free tier doesn't include it.
+Claude Code requires a paid plan. The Free plan doesn't include it.
 
-- **Claude Pro** ($20/month): generous daily limit, good for most people
-- **Claude Max** ($100/month): significantly more capacity for heavy use
+- **Claude Pro** ($20/month, or $17/month billed annually): good for most people. Limits reset every 5 hours, with a weekly cap on top.
+- **Claude Max** ($100/month): 5x Pro's usage, for heavy daily use
+- **Claude Ultra** ($200/month): 10x Pro's weekly usage and no 5-hour limit for verified accounts
+
+Claude Code shares one usage pool with your Claude chats. See [Pro vs Max vs Ultra](/docs/comparisons/pro-vs-max) for details.
 
 Sign up at [claude.ai](https://claude.ai) if you haven't yet.
 

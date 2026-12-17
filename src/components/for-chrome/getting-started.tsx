@@ -5,14 +5,15 @@ import { useInView } from '@/hooks/use-in-view';
 import { trackEvent } from '@/lib/analytics';
 
 const PLAN_OPTIONS = [
-  { plan: 'Free', note: 'Enough to follow all guides here. Some rate limits on daily messages.' },
-  { plan: 'Pro ($20/mo)', note: 'More messages per day, priority access. Worth it if you use Claude daily.' },
-  { plan: 'Max ($100/mo)', note: 'For power users with much higher limits. Skip this for now.' },
+  { plan: 'Free', note: 'Enough for the browser basics guides. Usage limits reset every 5 hours and every week. It does not include the Claude in Chrome extension.' },
+  { plan: 'Pro ($20/mo)', note: 'The cheapest plan with Claude in Chrome. More usage than Free, with limits that reset every 5 hours and every week.' },
+  { plan: 'Max ($100/mo)', note: '5x Pro usage, for power users. Skip this for now.' },
 ];
 
 const REQUIREMENTS = [
   'Google Chrome (any recent version)',
-  'A free account at claude.ai',
+  'A claude.ai account (free works for the browser basics)',
+  'A paid plan (Pro or higher) for the Claude in Chrome extension',
   'No coding knowledge required',
 ];
 
@@ -29,7 +30,7 @@ export function ChromeGettingStarted() {
             What you need to start
           </h2>
           <p className="mt-4 max-w-lg text-fd-muted-foreground">
-            A Chrome browser and an email address. That is it.
+            A Chrome browser and a Claude account. The extension needs a paid plan.
           </p>
         </div>
 
@@ -38,7 +39,7 @@ export function ChromeGettingStarted() {
         >
           <div>
             <p className="text-sm text-fd-muted-foreground leading-relaxed mb-6">
-              Claude.ai has a free tier that is genuinely useful. No credit card, no trial period. You can start in the next 2 minutes.
+              Claude.ai has a free tier that is genuinely useful for the browser basics. No credit card, no trial period. The Claude in Chrome extension is available on all paid plans, starting with Pro.
             </p>
             <ul className="space-y-3">
               {REQUIREMENTS.map((item) => (

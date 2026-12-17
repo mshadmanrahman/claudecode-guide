@@ -33,7 +33,10 @@ interface OsConfig {
   openTerminal: string;
   terminalExplanation: string;
   installCommand: string;
-  nodeInstall: string;
+  /** Other ways to install, shown under the main command */
+  altInstall: string;
+  /** Help when `claude` isn't found after installing */
+  installTrouble: string;
 }
 
 export const OS_CONFIGS: Record<OsType, OsConfig> = {
@@ -42,24 +45,27 @@ export const OS_CONFIGS: Record<OsType, OsConfig> = {
     terminalName: 'Terminal',
     openTerminal: 'Press \u2318 + Space, type "Terminal", and hit Enter.',
     terminalExplanation: 'Terminal is like a chat window, but for your computer. You type commands, it does things.',
-    installCommand: 'npm install -g @anthropic-ai/claude-code',
-    nodeInstall: 'If you see "npm: command not found", install Node.js first:\n\nbrew install node\n\nDon\'t have brew? Visit https://brew.sh and paste the one-line install command first.',
+    installCommand: 'curl -fsSL https://claude.ai/install.sh | bash',
+    altInstall: 'Use Homebrew? brew install --cask claude-code works too (Homebrew installs don\u2019t update themselves).',
+    installTrouble: 'Open a new Terminal window, then type claude --version. A version number means it worked.\n\nStill not found? The install folder isn\u2019t on your PATH yet. See the troubleshooting guide below. Never fix install errors with sudo.',
   },
   windows: {
     name: 'Windows',
     terminalName: 'PowerShell',
-    openTerminal: 'Press Windows key, type "PowerShell", and click "Run as Administrator".',
+    openTerminal: 'Press the Windows key, type "PowerShell", and open it. You don\u2019t need "Run as Administrator".',
     terminalExplanation: 'PowerShell is like a chat window, but for your computer. You type commands, it does things.',
-    installCommand: 'npm install -g @anthropic-ai/claude-code',
-    nodeInstall: 'If you see "npm is not recognized", install Node.js first:\n\nVisit https://nodejs.org and download the LTS installer. Run it, then reopen PowerShell.',
+    installCommand: 'irm https://claude.ai/install.ps1 | iex',
+    altInstall: 'Prefer WinGet? winget install Anthropic.ClaudeCode works too (WinGet installs don\u2019t update themselves). Git for Windows is optional but recommended.',
+    installTrouble: 'Close PowerShell, open a new window, then type claude --version. A version number means it worked.\n\nIf you see "irm is not recognized", you\u2019re in CMD, not PowerShell. Open PowerShell and try again.',
   },
   linux: {
     name: 'Linux',
     terminalName: 'Terminal',
     openTerminal: 'Press Ctrl + Alt + T to open a terminal window.',
     terminalExplanation: 'Terminal is like a chat window, but for your computer. You type commands, it does things.',
-    installCommand: 'npm install -g @anthropic-ai/claude-code',
-    nodeInstall: 'If you see "npm: command not found", install Node.js first:\n\nsudo apt install nodejs npm\n\n(or your distro\'s equivalent)',
+    installCommand: 'curl -fsSL https://claude.ai/install.sh | bash',
+    altInstall: 'On Alpine Linux, install bash and curl first: apk add bash curl',
+    installTrouble: 'Open a new terminal window, then type claude --version. A version number means it worked.\n\nStill not found? The install folder (~/.local/bin) isn\u2019t on your PATH yet. See the troubleshooting guide below. Never fix install errors with sudo.',
   },
 };
 

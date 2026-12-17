@@ -27,7 +27,7 @@ const CARDS: ReadonlyArray<RouterCard> = [
     id: "compare",
     title: "Compare Claude Code to other tools",
     blurb:
-      "Honest takes on Cursor, Copilot, Aider, ChatGPT, and Gemini CLI. Pick what fits.",
+      "Honest takes on Grok Build (formerly Cursor), Copilot, Aider, ChatGPT, and Antigravity. Pick what fits.",
     href: "/docs/comparisons/vs-cursor",
     audience: "Evaluating",
   },
@@ -65,7 +65,7 @@ const CARDS: ReadonlyArray<RouterCard> = [
   },
   {
     id: "chrome",
-    title: "Claude for Chrome users",
+    title: "Claude in Chrome users",
     blurb:
       "6 guides: browser basics, Chrome extension setup, Gmail, and Google Docs. No installs needed to start.",
     href: "/for-chrome",

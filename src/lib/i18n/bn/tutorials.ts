@@ -46,7 +46,7 @@ export const BN_TUTORIALS: Partial<Record<string, Translation<Tutorial>>> = {
         {
           title: "সবচেয়ে বড় পার্থক্য: Claude কোথায় থাকে",
           description:
-            "ChatGPT থাকে একটা chat window-তে, আপনার browser-এ বা এর app-এ। এটি আপনার আগের conversation-গুলোর list রাখে এবং এক session থেকে আরেক session-এ সেগুলো কাজে লাগাতে পারে। Claude Code থাকে আপনার কম্পিউটারে। এটি চলে আপনার terminal-এ (বা Claude.ai web app-এ), কিন্তু এর এমন কোনো built-in memory নেই যা সব জায়গায় আপনার সঙ্গে থাকে। প্রতিটি নতুন session শুরু হয় একদম নতুন করে। এটা কোনো bug নয়। আসলে এ কারণেই real কাজে Claude এত useful: এটি সরাসরি আপনার file, folder আর কোডের ওপর কাজ করে। তবে এর মানে, আপনি কে, সেটা Claude-কে আপনাকেই জানাতে হবে। ভালো খবর হলো, কাজটা একবারই করতে হয়।",
+            "ChatGPT থাকে একটা chat window-তে, আপনার browser-এ বা এর app-এ। এটি আপনার আগের conversation-গুলোর list রাখে এবং এক session থেকে আরেক session-এ সেগুলো কাজে লাগাতে পারে। Claude Code থাকে আপনার কম্পিউটারে। এটি চলে আপনার terminal-এ (বা Claude.ai web app-এ)। প্রতিটি নতুন session শুরু হয় নতুন context দিয়ে। তবে Claude Code-এর memory আছে: auto memory আপনার correction থেকে note রেখে দেয়, আর পরের session-এ সেগুলো load করে। কিন্তু এই note জমে ধীরে ধীরে, একটা একটা correction করে। real কাজে Claude useful, কারণ এটি সরাসরি আপনার file, folder আর কোডের ওপর কাজ করে। তাই আপনি কে, সেটা শুরুতেই Claude-কে জানিয়ে দেওয়া ভালো। ভালো খবর হলো, কাজটা একবারই করতে হয়।",
           demo: {
             title: "নতুন Claude session দেখতে কেমন",
             steps: [
@@ -63,7 +63,7 @@ export const BN_TUTORIALS: Partial<Record<string, Translation<Tutorial>>> = {
               { kind: "thinking", ms: 1100 },
               {
                 kind: "say",
-                text: "আমি এক session থেকে আরেক session-এ কিছু মনে রাখি না। তবে প্রতিবার\nশুরুর সময় আমি একটা file পড়ি, যার নাম CLAUDE.md।\n\nএই folder-এ এখনও সেটা নেই, তাই আপনার সম্পর্কে আমি কিছুই জানি না।\n/init চালান, অথবা আমাকে বলুন, আমরা একসঙ্গে লিখে ফেলি।",
+                text: "প্রতিটা session শুরু হয় নতুন context দিয়ে। আপনার correction থেকে আমি auto memory-তে\nnote রাখি, আর প্রতিবার শুরুর সময় CLAUDE.md নামের একটা file পড়ি।\n\nএই folder-এ এখনও CLAUDE.md নেই, তাই আপনার সম্পর্কে আমি খুব কমই জানি।\n/init চালান, অথবা আমাকে বলুন, আমরা একসঙ্গে লিখে ফেলি।",
               },
             ],
           },
@@ -75,7 +75,7 @@ export const BN_TUTORIALS: Partial<Record<string, Translation<Tutorial>>> = {
               },
               {
                 role: "claude",
-                text: "শুরুতে অনেকেরই এমন মনে হয়, আর কথাটা ঠিক। Claude-এর এমন কোনো built-in memory নেই যা এক conversation থেকে পরেরটায় আপনার সঙ্গে যায়।\n\nসমাধান হলো CLAUDE.md নামের একটা file। আপনি একবার লিখবেন, আর প্রতিটি session-এর শুরুতে Claude সেটা পড়ে নেবে। অনেকটা নিজের জন্য একটা briefing note রেখে যাওয়ার মতো, যেটা Claude নিজে থেকেই তুলে নেয়।\n\nএকটা বানাতে সাহায্য করব? মোটামুটি পাঁচ মিনিট লাগবে।",
+                text: "শুরুতে অনেকেরই এমন মনে হয়। Claude-এর memory আছে, আর Claude Code-এ আছে auto memory: আপনি correction দিলে এটি একটা note রেখে দেয়, আর পরের session-এ সেটা load করে। কিন্তু এটা জমে ধীরে ধীরে, আর প্রতিটা session শুরু হয় নতুন context দিয়েই।\n\nসবচেয়ে দ্রুত সমাধান হলো CLAUDE.md নামের একটা file। আপনি একবার লিখবেন, আর প্রতিটি session-এর শুরুতে Claude সেটা পড়ে নেবে। অনেকটা নিজের জন্য একটা briefing note রেখে যাওয়ার মতো, যেটা Claude নিজে থেকেই তুলে নেয়।\n\nএকটা বানাতে সাহায্য করব? মোটামুটি পাঁচ মিনিট লাগবে।",
               },
             ],
           },

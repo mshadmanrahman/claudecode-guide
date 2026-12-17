@@ -8,10 +8,10 @@ comparisonEntities:
 relatedLinks:
   - title: "Claude Code vs Cursor"
     href: "/docs/comparisons/vs-cursor"
-    description: "Terminal-native agent vs IDE-integrated autocomplete."
+    description: "Compare Claude Code with Grok Build, formerly Cursor."
   - title: "Claude Code vs OpenAI Codex"
     href: "/docs/comparisons/vs-codex"
-    description: "Local terminal agent vs cloud-sandbox execution."
+    description: "Compare Claude Code with OpenAI's coding agent."
   - title: "Claude Code vs ChatGPT"
     href: "/docs/comparisons/vs-chatgpt"
     description: "For ChatGPT users wondering what's different."
@@ -45,7 +45,7 @@ In plan mode, Claude Code shows you the plan first and waits for your yes before
 
 | | Claude Code | Devin |
 |---|---|---|
-| **Runs on** | Your machine | Cloud sandbox |
+| **Runs on** | Your machine, or the cloud via Claude Code on the web | Cloud sandbox |
 | **Your codebase** | Direct access | Cloned copy |
 | **Human in the loop** | Yes (approve, redirect, intervene) | Mostly autonomous |
 | **Speed of feedback** | Real-time | Async (check back later) |
@@ -53,8 +53,10 @@ In plan mode, Claude Code shows you the plan first and waits for your yes before
 | **MCP integrations** | 20+ (GitHub, Slack, Jira, etc.) | Limited |
 | **Custom automation** | Skills, hooks, sub-agents | Task assignment |
 | **Memory** | Remembers you across sessions | Per-task context |
-| **Pricing** | $20/mo (Pro) or API | $500/mo (Teams) |
+| **Pricing** | Pro $20/mo, Max $100/mo, Ultra $200/mo, or API | Free $0, Pro $20/mo, Max $200/mo, Teams $80/mo |
 | **Open source** | CLI is open source | Proprietary |
+
+Devin's entry paid plan and Claude Pro now cost the same $20 a month (prices checked December 2026), so price alone won't decide this.
 
 ## Where Devin's approach actually makes sense
 
@@ -66,15 +68,13 @@ Here's the thing though: most real-world coding tasks are not that clean. The re
 
 ## Where Claude Code wins
 
-**The 25x price difference is hard to ignore.** Claude Code Pro is $20/month. Devin Teams is $500/month. For individuals and small teams, that gap closes the argument before it starts.
-
 **Your local environment is the actual environment.** Docker containers running locally, env vars that only exist on your machine, VPN access, custom tooling. Devin gets a cloned copy of your code in a sandbox. Claude Code uses your actual setup.
 
-**Complex, ambiguous tasks need a human in the loop.** "Improve the performance of this page" or "refactor the auth module to be cleaner" — these are tasks where the approach isn't obvious upfront. You need to steer. Claude Code's approval gates and real-time visibility exist exactly for this.
+**Complex, ambiguous tasks need a human in the loop.** "Improve the performance of this page" or "refactor the auth module to be cleaner": these are tasks where the approach isn't obvious upfront. You need to steer. Claude Code's approval gates and real-time visibility exist exactly for this.
 
 **The feedback loop is tighter.** With Claude Code, you see something going wrong and redirect immediately. With Devin, you wait for the PR, discover it went in the wrong direction, and iterate from there. That's not terrible, but it adds friction.
 
-**Extensibility.** Skills, hooks, MCP servers, sub-agents — Claude Code becomes something you build on top of. Devin is a task runner. These are different categories of tool.
+**Extensibility.** Skills, hooks, MCP servers, sub-agents. Claude Code becomes something you build on top of. Devin is a task runner. These are different categories of tool.
 
 ## The honest take
 
@@ -86,7 +86,7 @@ Claude Code's collaborative model fits that reality better. You're not doing the
 
 | You are... | Use |
 |---|---|
-| Individual developer or small team | **Claude Code** (cost, control, extensibility) |
+| Individual developer or small team | **Claude Code** (control, extensibility) |
 | Large team with well-defined task queue | Consider **Devin** for defined tasks + **Claude Code** for interactive work |
 | Non-coder who wants to build things | **Claude Code** (Devin requires engineering context) |
 | Someone who wants to watch the AI work | **Claude Code** (real-time visibility) |

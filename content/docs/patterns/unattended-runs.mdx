@@ -65,6 +65,8 @@ To get the old behavior back, keep the sandbox on and set:
 
 `deny` rules and scoped `ask` rules such as `Bash(git push *)` still apply with this on.
 
+This setting does nothing in auto mode. Since 2.1.345, auto mode checks sandboxed Bash commands like any other command, and an `ask` rule on all of `Bash` asks for them too.
+
 ## "Always allow" offers fewer rules
 
 In the desktop app, VS Code and the Agent SDK, "Always allow" now offers to save a rule only when that rule would really allow the same command next time (2.1.325). Before, it could save a rule that didn't match, and a scheduled task would hit the same prompt again. If you see no rule offered, write the allow rule by hand.

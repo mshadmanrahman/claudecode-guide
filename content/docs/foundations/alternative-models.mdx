@@ -9,7 +9,7 @@ The short answer: cost and control.
 
 Claude Code uses Anthropic's API by default. That pricing is fine for interactive development sessions. It gets expensive for automated, high-volume workflows — CI pipelines, background agents, test generation, documentation sweeps — where you might be burning through tens of thousands of tokens per run.
 
-Open-source models like DeepSeek V4 Pro ($0.44/M tokens), GLM-5.2, Kimi K2.7-Code, and Qwen 3.6 are now competitive on coding benchmarks at a fraction of the API cost. Some teams self-host on their own GPUs and pay only inference compute. For those cases, routing Claude Code at an alternative model backend makes economic sense.
+Open-source models like DeepSeek V4 Pro ($0.66 per million input tokens off-peak, checked December 2026), GLM-5.2, Kimi K2.7-Code, and Qwen 3.6 are now competitive on coding benchmarks at a fraction of the API cost. Some teams self-host on their own GPUs and pay only inference compute. For those cases, routing Claude Code at an alternative model backend makes economic sense.
 
 A second reason: data privacy. Running open weights on your own infrastructure means your code never leaves your network. For legal, regulated, or proprietary codebases, that matters.
 
@@ -60,10 +60,10 @@ export ANTHROPIC_API_KEY=your-zhipu-api-key
 These are the models getting serious traction for Claude Code usage, by use case:
 
 **For general coding (best overall replacement):**
-DeepSeek V4 Pro. Strong on SWE-bench and daily coding tasks. MIT open-weight. Dramatically cheaper API than Claude. Anthropic-compatible endpoint. The most commonly used alternative.
+DeepSeek V4 Pro. Strong on daily coding tasks. Open-weight. Much cheaper API than Claude (see [Claude Code vs DeepSeek](/docs/comparisons/vs-deepseek) for current prices). Anthropic-compatible endpoint. The most commonly used alternative.
 
 **For reasoning-heavy work:**
-DeepSeek R1. The dedicated reasoning variant. Competes with the best frontier reasoning models on math and logic chains. Use it when you're doing architecture decisions, complex debugging chains, or structured analysis rather than file editing.
+Stay on Claude. DeepSeek R1 is no longer on DeepSeek's price page, so do not plan around it.
 
 **For large codebase context:**
 Stay on Claude. Opus, Sonnet and Haiku 5.5 all run a 1M window, so you no longer switch models for size. GLM-5.2 and DeepSeek V4 match that 1M at a lower price per token, which only matters at high volume.
@@ -80,7 +80,7 @@ Qwen 3.6 27B and Devstral Small 2 run on a single consumer GPU. DeepSeek V4 Flas
 | Task | Model |
 |---|---|
 | Daily coding | DeepSeek V4 Pro (cheap, capable) |
-| Reasoning tasks | DeepSeek R1 (best open reasoning) |
+| Reasoning tasks | Claude |
 | Huge codebases | Claude (1M), GLM or DS V4 if cheaper |
 | Visual/3D/SVG code | GLM-5.2 (won the viral benchmark) |
 | Agentic workflows | Kimi K2.7-Code / MiniMax M3 |

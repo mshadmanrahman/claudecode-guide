@@ -16,7 +16,7 @@ relatedLinks:
   - title: "Which Claude Interface Should You Use?"
     href: "/docs/foundations/which-interface"
     description: "Terminal, desktop app, web app, or IDE extension."
-checkedOn: "2026-11-16"
+checkedOn: "2026-12-17"
 sources:
   - title: "Claude Code overview"
     url: "https://code.claude.com/docs/en/overview"
@@ -26,11 +26,17 @@ sources:
     url: "https://support.claude.com/en/articles/13345190-get-started-with-cowork"
   - title: "Claude Code on mobile"
     url: "https://code.claude.com/docs/en/mobile"
+  - title: "Claude Cowork and chat are one Claude"
+    url: "https://support.claude.com/en/articles/16761823-claude-cowork-and-chat-are-one-claude"
+  - title: "Claude Code in Slack (retired)"
+    url: "https://code.claude.com/docs/en/slack.md"
 ---
 
 import { FaqSchema } from '@/components/faq-schema';
 
-Claude.ai is Anthropic's chat app. You talk to Claude, upload files, search the web and keep work in Projects. Claude Code is Anthropic's agentic coding tool: it reads your codebase, edits files, runs commands and connects to your development tools. Same company, same models, but chat is built for conversation and Claude Code is built to do work inside a code project.
+Use Claude, the regular app, when you want text or finished files back: an answer, a draft, a report, a spreadsheet. Use Claude Code when you want changes made inside a code project: it edits the files, runs commands and commits the result. The Free plan includes the Claude app but not Claude Code. Paid plans include both.
+
+Claude.ai is Anthropic's chat app. You talk to Claude, upload files, search the web and keep work in Projects. On paid plans the same app also takes on longer tasks, like research or a report, and works through them on its own. That used to be a separate mode called Cowork; Cowork and chat are now one Claude, rolling out in stages. Claude Code is Anthropic's agentic coding tool: it reads your codebase, edits files, runs commands and connects to your development tools. Same company, same models, but chat is built for conversation and Claude Code is built to do work inside a code project.
 
 Both sit under one Claude account. A paid plan gets you both, and the Claude desktop app holds chat and Claude Code side by side.
 
@@ -45,14 +51,14 @@ Ask chat the same thing and you get a script to run yourself. Claude Code runs i
 
 ## Claude vs Claude Code at a glance
 
-| | Claude.ai (chat) | Claude Code |
+| | Claude (chat and tasks) | Claude Code |
 |---|---|---|
-| **What it is** | A chat app for questions, writing, research and analysis | An agentic coding tool that works inside your codebase |
+| **What it is** | An app for questions, writing, research and analysis, which can also take on longer tasks | An agentic coding tool that works inside your codebase |
 | **Where it runs** | Web, desktop app (macOS, Windows), iOS and Android | Terminal, VS Code, JetBrains, the desktop app's Code tab, and the web at claude.ai/code |
-| **What it can touch** | Files you upload, the web, and apps you connect | Your project folder, your terminal, git, and tools you connect through MCP |
+| **What it can touch** | Files you upload, the web, apps you connect, and (with Claude Desktop open) folders and apps on your computer | Your project folder, your terminal, git, and tools you connect through MCP |
 | **How you steer it** | Projects and their instructions | A `CLAUDE.md` file in your project, plus skills and hooks |
 | **Who it's for** | Anyone who writes, reads or thinks for a living | People building or changing software, from first-timers to full-time engineers |
-| **What plan you need** | Free works; paid plans add more | Pro, Max, Ultra, Team or Enterprise, or an Anthropic Console account |
+| **What plan you need** | Free works; paid plans add tasks and more | Pro, Max, Ultra, Team or Enterprise, or an Anthropic Console account |
 
 The last row trips people up most. Chat is on every plan, including Free. Claude Code is not on Free.
 
@@ -70,7 +76,7 @@ Pick by the task in front of you, not by the product name.
 | Fixing a bug in an existing codebase | Claude Code | It reads the code first, so it can trace a bug across files instead of guessing from a pasted snippet |
 | Committing changes and opening a pull request | Claude Code | It stages changes, writes commit messages, creates branches and opens pull requests |
 | A repeating job, like a morning PR review | Claude Code | Scheduled tasks run on your machine from the desktop app, or in the cloud with your laptop shut |
-| A long task that isn't code | Cowork | Covered below |
+| A long task that isn't code, like research or a report | Claude, given a task | It works through the steps in the cloud and hands back finished files. Covered below |
 
 My rule of thumb: if you expect text back, start in chat. If you expect a changed file, start in Claude Code.
 
@@ -91,7 +97,7 @@ This is where the names get confusing, because "Claude" shows up on almost every
 - JetBrains: a plugin for IntelliJ IDEA, PyCharm, WebStorm and the rest. It needs the CLI installed separately.
 - Desktop app: the Code tab in the Claude app. Claude Code is built in, so you don't install the CLI to use it.
 - Web: claude.ai/code runs Claude Code in the cloud, with no local setup. It works from desktop browsers and from the Code tab in the iOS and Android app.
-- Slack: mention `@Claude` with a bug report and get a pull request back.
+- Slack: the earlier Claude Code in Slack is retired. Its successor, Claude Tag, is for Team and Enterprise plans only. On Pro, Max and Ultra, start the task in a cloud session instead. See [Claude Code in Slack](https://code.claude.com/docs/en/slack.md).
 
 Each Claude Code surface runs the same engine, so your `CLAUDE.md`, settings and MCP servers carry across all of them. You can start a task on the web and pull it into your terminal with `claude --teleport`, or continue a terminal session in the desktop app with `/desktop`.
 
@@ -99,26 +105,25 @@ If you want the full map of every Claude surface, not just these two, read [Whic
 
 ## Where Cowork and the desktop app fit
 
-The desktop app is the reason so many people ask "is Claude Code the same as Claude?" Open it and you see chat, Cowork and Code in one window. Anthropic's download page calls it "All of Claude, in one app."
+The desktop app is the reason so many people ask "is Claude Code the same as Claude?" Open it and you see Claude and Code in one window. Anthropic's download page calls it "All of Claude, in one app."
 
-Here's how the three parts split:
+Here's how the two parts split:
 
 | Part of the app | What it does | Plan |
 |---|---|---|
-| Chat | Conversation, uploads, Projects, Artifacts | All plans, including Free |
-| Cowork | Longer multi-step tasks, no terminal required | Pro, Max, Ultra, Team, Enterprise |
+| Claude (chat and tasks) | Conversation, uploads, Projects, Artifacts, and longer multi-step tasks with no terminal required | Chat on all plans, including Free; tasks on Pro, Max, Ultra, Team and Enterprise |
 | Code | Claude Code on a folder on your computer, on a remote machine over SSH, or in the cloud | Pro, Max, Ultra, Team, Enterprise |
 
-Cowork uses the same agentic architecture as Claude Code, with no terminal required. It's aimed at work that isn't software: research, documents, files. Cowork runs your tasks in the cloud. It's available in the desktop app, and on web and mobile for Pro, Max and Ultra (in beta on Team, and on Enterprise when an owner turns it on).
+Cowork used to be a third part, a separate mode for long tasks. Cowork and chat are now one Claude: there's no mode to choose, you give Claude a task in the normal app, and it runs in the cloud, even with your laptop closed. Tasks that use files or apps on your computer need Claude Desktop open. The change is rolling out in stages, so some accounts still show separate "Chat" and "Cowork" options. The new experience is on Pro, Max and Ultra on web, desktop and mobile, and on Team and Enterprise where an admin has turned it on.
 
-So the short answer to "Claude Cowork vs Claude Code" is that they share an engine and split by job. Cowork is for knowledge work. Claude Code is for code. If you open a repository, you want Code.
+So the short answer to "Claude Cowork vs Claude Code" is that they split by job. Tasks in the Claude app are for knowledge work: research, documents, files. Claude Code is for code. If you open a repository, you want Code.
 
 ## What plan you need
 
 Anthropic's pricing page lists these plans for individuals and teams: Free, Pro, Max, Ultra, Team and Enterprise.
 
-- Free: chat only. The pricing page marks Claude Code as not included.
-- Pro: chat, Claude Code and Cowork. $20 a month billed monthly, or $17 a month on the annual plan.
+- Free: chat on web, desktop and mobile; web search, files and code; memory across conversations; connectors; Artifacts; Skills; and Claude Design, Docs and Slides. Claude Code is not included; it's on paid plans only.
+- Pro: everything in Free, plus Claude Code and handing off tasks (formerly Cowork). $20 a month billed monthly, or $17 a month on the annual plan.
 - Max and Ultra: everything in Pro, with more room to work.
 - Team and Enterprise: the same tools for an organization, with seats billed per person.
 
@@ -164,12 +169,12 @@ If you're coming over from ChatGPT, the [Coming from ChatGPT tutorial](/tutorial
     {
       question: 'Claude Cowork vs Claude Code: what is the difference?',
       answer:
-        'Cowork uses the same agentic architecture as Claude Code with no terminal required, and is aimed at research, documents and other knowledge work. Claude Code is for software development. Both need a paid plan.',
+        'Cowork is now part of the regular Claude app: you give Claude a task, with no mode to pick and no terminal required, and it handles research, documents and other knowledge work. The merge is rolling out in stages. Claude Code is for software development. Both need a paid plan.',
     },
     {
       question: 'Is Claude Code included in the free Claude plan?',
       answer:
-        'No. Claude Code is included in Pro, Max, Ultra, Team and Enterprise. The Free plan includes chat only. You can also use Claude Code with an Anthropic Console account billed for API usage.',
+        'No. Claude Code is included in Pro, Max, Ultra, Team and Enterprise. The Free plan includes the Claude app (chat, web search, files, memory, connectors, Artifacts, Skills, and Claude Design, Docs and Slides) but not Claude Code. You can also use Claude Code with an Anthropic Console account billed for API usage.',
     },
     {
       question: 'Can I use Claude Code on my phone?',
@@ -201,11 +206,11 @@ Chat can read code you paste or upload and suggest changes. Claude Code works in
 
 ### Claude Cowork vs Claude Code: what's the difference?
 
-Cowork uses the same agentic architecture as Claude Code with no terminal required, and is aimed at research, documents and other knowledge work. Claude Code is for software development. Both need a paid plan.
+Cowork is now part of the regular Claude app: you give Claude a task, with no mode to pick and no terminal required, and it handles research, documents and other knowledge work. The merge is rolling out in stages. Claude Code is for software development. Both need a paid plan.
 
 ### Is Claude Code included in the free Claude plan?
 
-No. Claude Code is included in Pro, Max, Ultra, Team and Enterprise. The Free plan includes chat only. You can also use Claude Code with an Anthropic Console account billed for API usage.
+No. Claude Code is included in Pro, Max, Ultra, Team and Enterprise. The Free plan includes the Claude app (chat, web search, files, memory, connectors, Artifacts, Skills, and Claude Design, Docs and Slides) but not Claude Code. You can also use Claude Code with an Anthropic Console account billed for API usage.
 
 ### Can I use Claude Code on my phone?
 

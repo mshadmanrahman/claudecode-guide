@@ -15,16 +15,16 @@ const FAQ_URL = 'https://anthropic-partners.skilljar.com/page/faq-certifications
 const POLICIES_URL = 'https://anthropic-partners.skilljar.com/page/policies-certifications';
 const PEARSON_URL = 'https://pearsonvue.com/us/en/anthropic';
 const PARTNERS_URL = 'https://claude.com/partners';
-const VERIFIED_DATE = '2 September 2026';
+const VERIFIED_DATE = '17 December 2026';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Claude Certification: 4 Credentials, Prices, and Eligibility' },
+  title: { absolute: 'Claude Certification: 5 Credentials, Prices, and Eligibility' },
   description:
-    'The four Claude certifications cost $99 to $175, run 120 minutes through Pearson, and need a score of 720. You register with a partner email.',
+    'The five Claude certifications cost $99 to $175 and run 120 minutes through Pearson. You register, pay and schedule in one step, with a partner email.',
   alternates: { canonical: 'https://claudecodeguide.dev/certification' },
   openGraph: {
     images: [ogImage('certification', 'Claude Certification')],
-    title: 'Claude Certification: Four Credentials, Prices, and Who Can Sit Them',
+    title: 'Claude Certification: Five Credentials, Prices, and Who Can Sit Them',
     description:
       'Prices, exam length, passing score, retake rules, and the partner email requirement that stops most people registering.',
     type: 'article',
@@ -79,6 +79,17 @@ const CREDENTIALS: Credential[] = [
     countsToward: true,
   },
   {
+    name: 'Claude Certified Developer: Professional',
+    price: '$175 USD',
+    level: 'Professional',
+    covers: 'The professional-level Developer exam. Its exam guide in the catalog lists the topics.',
+    who: 'Engineers building with Claude.',
+    registerUrl:
+      'https://anthropic-partners.skilljar.com/claude-certified-developer-professional-certification',
+    prepUrl: 'https://anthropic-partners.skilljar.com/path/claude-certified-developer-professional',
+    countsToward: true,
+  },
+  {
     name: 'Claude Certified Architect: Professional',
     price: '$175 USD',
     level: 'Professional',
@@ -92,15 +103,15 @@ const CREDENTIALS: Credential[] = [
 ];
 
 const EXAM_FACTS: { label: string; value: string }[] = [
-  { label: 'Format', value: 'Multiple choice and scenario-based multiple response' },
+  { label: 'Format', value: 'Scenario-based multiple choice only. 70 questions (60 scored), or 60 on Architect: Foundations' },
   { label: 'Time limit', value: '120 minutes, around 135 minutes of total seat time' },
   { label: 'Scoring', value: 'Scaled score from 100 to 1,000' },
-  { label: 'Passing score', value: '720, the same bar for all four exams' },
+  { label: 'Passing score', value: '720, per Anthropic\'s certification FAQ' },
   { label: 'Delivery', value: 'Pearson, online proctored or at a test center' },
   { label: 'Open book', value: 'No. Notes, documentation, translation tools and AI assistants are all barred' },
   { label: 'Minimum age', value: '18, verified against government-issued ID at check-in' },
   { label: 'Certification validity', value: '12 months from the date you earn it' },
-  { label: 'Registration validity', value: '5 years, so you can register now and sit it later' },
+  { label: 'Registration', value: 'Since 12 November 2026 you register, pay and schedule in one step at Pearson. Registrations made before then stay valid for 5 years' },
   { label: 'Retake waits', value: '14 days after a first fail, 30 after a second, 90 after a third' },
   { label: 'Retake limit', value: '4 attempts per exam per rolling 12 months' },
 ];
@@ -109,17 +120,17 @@ const FAQ = [
   {
     question: 'Is there an official Claude certification?',
     answer:
-      'Yes. Anthropic runs the Claude Certification Program with four role-based credentials: Claude Certified Associate: Foundations, Claude Certified Developer: Foundations, Claude Certified Architect: Foundations, and Claude Certified Architect: Professional. The program launched in March 2026 and expanded to four credentials on 23 July 2026.',
+      'Yes. Anthropic runs the Claude Certification Program with five role-based credentials: Claude Certified Associate: Foundations, Claude Certified Developer: Foundations, Claude Certified Developer: Professional, Claude Certified Architect: Foundations, and Claude Certified Architect: Professional. The program launched in March 2026, expanded to four credentials on 23 July 2026, and has since added Developer: Professional.',
   },
   {
     question: 'How much does the Claude certification exam cost?',
     answer:
-      'Claude Certified Associate: Foundations costs $99 USD. Developer: Foundations and Architect: Foundations cost $125 USD each. Architect: Professional costs $175 USD. Those are list prices before any partner-tier discount. Select, Preferred and Global Premier partners get 50% off automatically at checkout, and Global Premier partners pay nothing at all until 31 December 2026.',
+      'Claude Certified Associate: Foundations costs $99 USD. Developer: Foundations and Architect: Foundations cost $125 USD each. Developer: Professional and Architect: Professional cost $175 USD each. Those are list prices before any partner-tier discount. Select, Preferred and Global Premier partners get 50% off automatically at checkout, and Global Premier partners pay nothing at all until 31 December 2026.',
   },
   {
     question: 'How long is the Claude certification exam and what score do I need to pass?',
     answer:
-      'You get 120 minutes, and should plan for around 135 minutes of seat time including check-in and a post-exam survey. Results come back as a scaled score from 100 to 1,000. The minimum passing score is 720, and it is the same for all four certifications.',
+      'You get 120 minutes, and should plan for around 135 minutes of seat time including check-in and a post-exam survey. Results come back as a scaled score from 100 to 1,000. Anthropic\'s certification FAQ gives the minimum passing score as 720.',
   },
   {
     question: 'Can anyone take the Claude Certified Architect exam?',
@@ -168,7 +179,7 @@ export default function CertificationPage() {
             <KineticText>Claude certification, and who can actually sit one</KineticText>
           </h1>
           <p className="hm-rise mt-5 text-lead text-fd-muted-foreground leading-relaxed">
-            Four credentials, $99 to $175, 120 minutes each, pass at 720 out of 1,000. The catch
+            Five credentials, $99 to $175, 120 minutes each, scored out of 1,000. The catch
             sits in the registration form rather than the exam: you need a partner email address on
             a recognized company domain, and a personal address will not work.
           </p>
@@ -187,17 +198,17 @@ export default function CertificationPage() {
             <div className="flex h-10 w-10 items-center justify-center rounded-lg glass">
               <Award className="h-5 w-5 text-fd-foreground" />
             </div>
-            <h2 className="font-display text-2xl font-semibold text-fd-foreground tracking-[-0.035em]">The four credentials</h2>
+            <h2 className="font-display text-2xl font-semibold text-fd-foreground tracking-[-0.035em]">The five credentials</h2>
           </div>
           <p className="mb-6 text-fd-muted-foreground leading-relaxed">
-            Three roles, four exams. Each links straight to its own registration page and its free
+            Three roles, five exams. Each links straight to its own registration page and its free
             prep track on Anthropic Partner Academy.
           </p>
 
           <div className="mb-8 overflow-x-auto">
             <table className="w-full border-collapse text-sm">
               <caption className="mt-3 caption-bottom text-left text-fd-muted-foreground">
-                All four run 120 minutes through Pearson and pass at 720 out of 1,000. Prices are list, before
+                All five run 120 minutes through Pearson. Prices are list, before
                 partner-tier discounts.
               </caption>
               <thead>
@@ -529,9 +540,10 @@ export default function CertificationPage() {
             </li>
           </ul>
           <p>
-            Checked {VERIFIED_DATE}. Prices and rules have changed once already: Architect:
+            Checked {VERIFIED_DATE}. Prices and rules have changed before: Architect:
             Foundations went from $99 to $125 on 30 June 2026, the same day delivery moved to
-            Pearson. Confirm against the catalog before you pay.
+            Pearson, and payment moved to Pearson&rsquo;s checkout on 12 November 2026. Confirm
+            against the catalog before you pay.
           </p>
         </div>
       </section>

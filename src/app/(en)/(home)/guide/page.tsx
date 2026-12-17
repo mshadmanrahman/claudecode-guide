@@ -30,6 +30,19 @@ const GUIDE_STEP_DOCS: ReadonlyArray<readonly [string, string]> = [
   ['Connect an external tool', '/docs/patterns/mcp-servers'],
 ];
 
+/** Native installer commands for readers who also want the terminal version. */
+function NativeInstallCommands() {
+  return (
+    <div className="space-y-2">
+      <p>Mac, Linux or WSL:</p>
+      <CopyBlock code="curl -fsSL https://claude.ai/install.sh | bash" />
+      <p>Windows PowerShell:</p>
+      <CopyBlock code="irm https://claude.ai/install.ps1 | iex" language="powershell" />
+      <p>No Node.js needed.</p>
+    </div>
+  );
+}
+
 export default function GuidePage() {
   const progress = useGuideProgress();
   // Most readers never open a terminal, so the Claude app is the default path.
@@ -70,7 +83,7 @@ export default function GuidePage() {
           Progress saves automatically so you can come back anytime.
         </p>
         <p className="mt-3 text-sm text-fd-muted-foreground">
-          Works in the Claude app, VS Code, Cursor, JetBrains, or the terminal.
+          Works in the Claude app, VS Code, Grok Build (formerly Cursor), JetBrains, or the terminal.
           <br />
           Not ready for any of that?{' '}
           <a href="https://lovable.link/4IOZkKK" target="_blank" rel="noopener noreferrer" className="underline hover:text-fd-foreground transition-colors">
@@ -198,8 +211,7 @@ export default function GuidePage() {
                   </div>
                   <Collapsible title="Also want the terminal version?">
                     <p className="mb-2">The extension is enough to get started. But if you also want Claude Code in your terminal:</p>
-                    <CopyBlock code="npm install -g @anthropic-ai/claude-code" />
-                    <p className="mt-2">Need npm? Install Node.js from <a href="https://nodejs.org" target="_blank" rel="noopener noreferrer" className="underline hover:text-fd-foreground">nodejs.org</a> first.</p>
+                    <NativeInstallCommands />
                   </Collapsible>
                 </div>
               )}
@@ -209,21 +221,20 @@ export default function GuidePage() {
                 <div className="mt-6 space-y-4">
                   <div className="rounded-lg border-2 border-[var(--line)] bg-[var(--chip)] p-4">
                     <p className="text-sm font-medium text-fd-foreground">
-                      Cursor already has Claude baked in, but Claude Code adds real agent mode.
+                      Grok Build (formerly Cursor) has its own AI built in. Claude Code runs right in its terminal.
                     </p>
                     <p className="mt-1 text-xs text-fd-muted-foreground">
                       Install the CLI to unlock skills, memory, MCP, and everything else.
                     </p>
                   </div>
                   <p className="text-sm text-fd-muted-foreground">
-                    Open Cursor&apos;s integrated terminal (<kbd className="rounded border border-fd-border bg-[var(--code)] px-1.5 py-0.5 font-mono text-xs">Ctrl + `</kbd>) and run:
+                    Open the editor&apos;s integrated terminal (<kbd className="rounded border border-fd-border bg-[var(--code)] px-1.5 py-0.5 font-mono text-xs">Ctrl + `</kbd>) and run the command for your system:
                   </p>
-                  <CopyBlock code="npm install -g @anthropic-ai/claude-code" />
-                  <p className="text-sm text-fd-muted-foreground">
-                    If you don&apos;t have npm, install Node.js first from <a href="https://nodejs.org" target="_blank" rel="noopener noreferrer" className="underline hover:text-fd-foreground">nodejs.org</a>.
-                  </p>
-                  <Collapsible title="Stuck? npm not found in Cursor?">
-                    <p>Close and reopen Cursor after installing Node.js. The terminal needs to refresh its PATH.</p>
+                  <div className="text-sm text-fd-muted-foreground">
+                    <NativeInstallCommands />
+                  </div>
+                  <Collapsible title="Stuck? claude not found?">
+                    <p>Close and reopen the editor after installing. Its terminal needs to refresh its PATH.</p>
                   </Collapsible>
                 </div>
               )}
@@ -250,7 +261,7 @@ export default function GuidePage() {
                   </div>
                   <Collapsible title="Also want the terminal version?">
                     <p className="mb-2">The plugin is enough to get started. For the CLI version too:</p>
-                    <CopyBlock code="npm install -g @anthropic-ai/claude-code" />
+                    <NativeInstallCommands />
                   </Collapsible>
                 </div>
               )}
@@ -268,19 +279,12 @@ export default function GuidePage() {
                       <p className="text-sm text-fd-muted-foreground">
                         Open Terminal (press <kbd className="rounded border border-fd-border bg-[var(--code)] px-1.5 py-0.5 font-mono text-xs">Cmd + Space</kbd>, type &quot;Terminal&quot;, hit Enter).
                       </p>
-                      <CopyBlock code="npm install -g @anthropic-ai/claude-code" />
+                      <CopyBlock code="curl -fsSL https://claude.ai/install.sh | bash" />
                       <p className="text-sm text-fd-muted-foreground">
-                        If you don&apos;t have npm, install Node.js first from <a href="https://nodejs.org" target="_blank" rel="noopener noreferrer" className="underline hover:text-fd-foreground">nodejs.org</a>.
+                        No Node.js needed. Use Homebrew? <code>brew install --cask claude-code</code> works too, but it doesn&apos;t update itself.
                       </p>
-                      <Collapsible title="Stuck? npm not found?">
-                        <p>If you see &quot;npm: command not found&quot;, you need Node.js:</p>
-                        <div className="mt-2">
-                          <CopyBlock code="brew install node" />
-                        </div>
-                        <p className="mt-2">No Homebrew? Install it first:</p>
-                        <div className="mt-2">
-                          <CopyBlock code='/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"' />
-                        </div>
+                      <Collapsible title="Stuck? claude not found?">
+                        <p>Open a new Terminal window and run <code>claude --version</code>. Still not found? See the <Link href="/docs/foundations/troubleshooting" className="underline hover:text-fd-foreground">troubleshooting page</Link>. Don&apos;t use <code>sudo</code>.</p>
                       </Collapsible>
                     </div>
                   )}
@@ -290,12 +294,12 @@ export default function GuidePage() {
                       <p className="text-sm text-fd-muted-foreground">
                         Open PowerShell (press <kbd className="rounded border border-fd-border bg-[var(--code)] px-1.5 py-0.5 font-mono text-xs">Win + X</kbd>, select &quot;Terminal&quot;).
                       </p>
-                      <CopyBlock code="npm install -g @anthropic-ai/claude-code" language="powershell" />
+                      <CopyBlock code="irm https://claude.ai/install.ps1 | iex" language="powershell" />
                       <p className="text-sm text-fd-muted-foreground">
-                        If you don&apos;t have npm, install Node.js from <a href="https://nodejs.org" target="_blank" rel="noopener noreferrer" className="underline hover:text-fd-foreground">nodejs.org</a> (download the LTS version).
+                        No Node.js and no Administrator rights needed. Prefer WinGet? <code>winget install Anthropic.ClaudeCode</code> works too. Git for Windows is optional but recommended.
                       </p>
-                      <Collapsible title="Stuck? Permission errors?">
-                        <p>Run PowerShell as Administrator (right-click &gt; Run as Administrator), then try the install command again.</p>
+                      <Collapsible title="Stuck? irm not recognized?">
+                        <p>That means you&apos;re in Command Prompt, not PowerShell. Open PowerShell and try again. Still stuck? See the <Link href="/docs/foundations/troubleshooting" className="underline hover:text-fd-foreground">troubleshooting page</Link>.</p>
                       </Collapsible>
                     </div>
                   )}
@@ -303,13 +307,13 @@ export default function GuidePage() {
                   {progress.selectedOs === 'linux' && (
                     <div className="space-y-4">
                       <p className="text-sm text-fd-muted-foreground">Open your terminal and run:</p>
-                      <CopyBlock code="npm install -g @anthropic-ai/claude-code" />
-                      <Collapsible title="Stuck? Permission denied?">
-                        <p>If you get EACCES errors, fix npm permissions:</p>
+                      <CopyBlock code="curl -fsSL https://claude.ai/install.sh | bash" />
+                      <Collapsible title="Stuck? claude not found?">
+                        <p>Open a new terminal and run <code>claude --version</code>. If it&apos;s still not found, add <code>~/.local/bin</code> to your PATH:</p>
                         <div className="mt-2">
-                          <CopyBlock code={'mkdir -p ~/.npm-global\nnpm config set prefix \'~/.npm-global\'\nexport PATH=~/.npm-global/bin:$PATH'} />
+                          <CopyBlock code={'echo \'export PATH="$HOME/.local/bin:$PATH"\' >> ~/.bashrc\nsource ~/.bashrc'} />
                         </div>
-                        <p className="mt-2">Add the export line to your ~/.bashrc or ~/.zshrc to make it permanent.</p>
+                        <p className="mt-2">Use ~/.zshrc instead if you use zsh. Don&apos;t use <code>sudo</code> to install.</p>
                       </Collapsible>
                     </div>
                   )}
@@ -369,9 +373,13 @@ export default function GuidePage() {
                 >
                   <div className="font-medium text-fd-foreground">Max</div>
                   <div className="font-mono text-lead font-bold text-fd-foreground">$100/mo</div>
-                  <div className="mt-1 text-xs text-fd-muted-foreground">For heavy daily use</div>
+                  <div className="mt-1 text-xs text-fd-muted-foreground">5x Pro usage, for heavy daily use</div>
                 </button>
               </div>
+
+              <p className="mt-3 text-sm text-fd-muted-foreground">
+                There&apos;s also <strong>Ultra</strong> at $200/mo: 10x Pro&apos;s weekly usage and no 5-hour limit for verified accounts. Every plan has limits; Pro raises the Free plan&apos;s limits, it doesn&apos;t remove them.
+              </p>
 
               <p className="mt-4 text-sm text-fd-muted-foreground">
                 I started with Pro. Upgraded to Max after a few weeks when I kept hitting limits.{' '}
@@ -382,7 +390,7 @@ export default function GuidePage() {
                 href="/docs/comparisons/pro-vs-max"
                 className="btn-primary mt-4 inline-flex items-center gap-2 px-5 py-2.5 text-sm font-medium"
               >
-                Compare Pro vs Max
+                Compare Pro, Max and Ultra
                 <ArrowRight className="h-4 w-4" />
               </a>
             </GuideStep>
@@ -436,7 +444,7 @@ export default function GuidePage() {
                 {usesTerminal ? (
                   <p>Make sure you&apos;re logged in. Run <code className="rounded bg-[var(--code)] px-1.5 py-0.5 font-mono text-xs">claude auth login</code> and follow the prompts to connect your Anthropic account.</p>
                 ) : (
-                  <p>Make sure you&apos;re signed in with a Pro or Max account. The Code tab needs a paid plan (step 2), and it only works once you&apos;ve picked a folder.</p>
+                  <p>Make sure you&apos;re signed in with a Pro, Max or Ultra account. The Code tab needs a paid plan (step 2), and it only works once you&apos;ve picked a folder.</p>
                 )}
               </Collapsible>
 

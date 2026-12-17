@@ -55,7 +55,7 @@ export const MICROSOFT_GUIDES: Record<string, MicrosoftGuide> = {
       {
         title: 'Open Claude.ai alongside Word',
         description:
-          'Go to claude.ai in your browser. Keep Word open on the same screen or in a side-by-side window. You will be moving between the two. No plugins, no add-ins, no installation.',
+          'Go to claude.ai in your browser. Keep Word open on the same screen or in a side-by-side window. You will be moving between the two. This copy-paste way works on any plan. On a paid plan you can also install Claude for Word and work inside the document.',
       },
       {
         title: 'Write your brief before you write anything else',

@@ -54,7 +54,7 @@ export const CHROME_GUIDES: Record<string, ChromeGuide> = {
       {
         title: 'Go to claude.ai and create a free account',
         description:
-          'Open Chrome and navigate to claude.ai. Click "Sign up" and use your Google account or any email address. No credit card required. The free tier is genuinely useful and you can complete every guide on this page with it.',
+          'Open Chrome and navigate to claude.ai. Click "Sign up" and use your Google account or any email address. No credit card required. The free tier is genuinely useful and you can complete every guide on this page with it, except the Claude in Chrome extension, which needs a paid plan.',
         list: [
           'Open Chrome and go to claude.ai',
           'Click "Sign up" in the top right',
@@ -120,66 +120,64 @@ export const CHROME_GUIDES: Record<string, ChromeGuide> = {
     difficulty: 'beginner',
     availableRoutes: ['chrome-extension'],
     description:
-      'Install a Claude extension so you can open it on any webpage without switching tabs.',
+      "Install Claude in Chrome, Anthropic's official extension, so you can open Claude on any webpage without switching tabs. Needs a paid Claude plan.",
     intro:
-      'This guide covers installing a Chrome extension that puts Claude one click away on any webpage. Once installed, you can open Claude while staying on Gmail, a news article, a Google Doc, or any other page without any tab switching.',
+      "This guide covers installing Claude in Chrome, the one official Claude extension from Anthropic. It opens as a side panel next to the page you are on, so you can use Claude on Gmail, a news article, a Google Doc, or any other page without switching tabs. Claude in Chrome needs a paid Claude plan (Pro or higher). On the free plan, keep claude.ai open in a second tab; every other guide on this page works that way.",
     situation: {
       scene: 'You keep switching between Claude.ai and your work. There has to be a better way.',
       outcome:
         'After this guide, Claude is one click away on any page: Gmail, Google Docs, news articles, anything.',
     },
     outcomes: [
-      'Claude accessible from any webpage with one click',
-      'No more tab-switching interrupting your flow',
+      'Claude in Chrome installed from the official listing',
+      'Claude open in a side panel next to any webpage',
       'Set up to use Claude wherever you already work',
     ],
     steps: [
       {
-        title: 'Open the Chrome Web Store',
+        title: 'Check your plan',
         description:
-          'The Chrome Web Store is where all Chrome extensions live. You access it directly from Chrome.',
+          'Claude in Chrome is available on all paid Claude plans. It is not part of the free plan.',
         list: [
-          'Open Chrome and go to chromewebstore.google.com',
-          'Alternatively: click the three-dot menu (top right) then "Extensions" then "Visit Chrome Web Store"',
-          'You are now on the official store where extensions are reviewed by Google before listing',
+          'Go to claude.ai and sign in',
+          'Check your plan under Settings. Pro, Max and Ultra include Claude in Chrome. On Team and Enterprise, your admin controls access',
+          'On the free plan, skip this guide and use claude.ai in a tab instead. You lose nothing in the other guides on this page',
         ],
       },
       {
-        title: 'Search for Claude extensions and pick one with good reviews',
+        title: 'Install the official extension: Claude in Chrome',
         description:
-          'There are both official and well-reviewed third-party Claude extensions available. Look for extensions with 4+ star ratings, a meaningful number of reviews, and recent update dates. A stale extension that has not been updated in a year is a warning sign.',
+          'There is one official Claude extension, and it is called Claude in Chrome. It is made by Anthropic. Start from the official product page so you land on the right listing. Do not pick an extension by star rating: other extensions with Claude in the name are made by other companies, and they can read the pages you visit.',
         list: [
-          'Type "Claude" in the search bar at the top of the Chrome Web Store',
-          'Look for extensions specifically listed as Claude or Anthropic integrations',
-          'Check the star rating and number of reviews: more reviews from more recent users is a better signal than a perfect score with five reviews',
-          'Click on an extension to read its full description and permissions list before installing',
-          'A reputable Claude extension needs access to page content to work, but should not need access to passwords or payment info',
+          'Go to claude.com/claude-in-chrome',
+          'Click "Add to Chrome". This opens the official listing in the Chrome Web Store (chromewebstore.google.com)',
+          'Check that the listing is named Claude in Chrome',
+          'Read the permissions. Claude in Chrome needs to read and act on the pages you open, because that is how it works',
+          'Click "Add to Chrome", then "Add extension" to confirm',
         ],
       },
       {
-        title: 'Install the extension and pin it to your toolbar',
+        title: 'Sign in and pin it to your toolbar',
         description:
-          'Installing takes one click. Pinning it means it stays visible in your toolbar instead of being buried in a menu.',
+          'Sign in with the same Claude account you use on claude.ai. Pinning keeps the icon visible in your toolbar instead of buried in a menu.',
         list: [
-          'Click "Add to Chrome" on the extension page',
-          'A confirmation dialog shows you the permissions. Click "Add extension" to confirm',
-          "Once installed, click the puzzle piece icon in Chrome's toolbar (top right)",
-          'Find your new Claude extension in the list',
-          'Click the pin icon next to it. This moves it from the extensions menu to your toolbar permanently',
-          'The extension icon now appears next to your address bar on every Chrome page',
+          'Sign in with your Claude account when the extension asks',
+          "Click the puzzle piece icon in Chrome's toolbar (top right)",
+          'Find Claude in Chrome in the list',
+          'Click the pin icon next to it. This moves it from the extensions menu to your toolbar',
+          'The Claude icon now appears next to your address bar on every Chrome page',
         ],
       },
       {
         title: 'Test it on a real webpage',
         description:
-          'Open any webpage and try the extension. A good first test: open a news article or blog post and ask Claude to summarize it.',
+          'Open any webpage and try it. A good first test: open a news article or blog post and ask Claude to summarize it.',
         list: [
-          'Navigate to any webpage. A news article works well for a first test',
-          'Click your new Claude extension icon in the toolbar',
-          'A sidebar or popup should open alongside the page',
-          'Type a question or request related to the page you are on',
-          'If the extension can read the page content, it will have context about what you are looking at without you needing to paste it',
-          'If it does not auto-read the page, copy and paste the relevant text and ask your question',
+          'Go to any webpage. A news article works well for a first test',
+          'Click the Claude icon in the toolbar. Claude opens in a side panel next to the page',
+          'Type a question or request about the page you are on',
+          'Claude reads the page, so you do not need to paste the text',
+          'Claude in Chrome can also click, type and fill in forms. Choose whether it asks before each action, and avoid banking, health records and anything involving passwords',
         ],
       },
     ],
@@ -198,7 +196,7 @@ export const CHROME_GUIDES: Record<string, ChromeGuide> = {
     description:
       'Turn any article, report, or long web page into a concise summary in under a minute.',
     intro:
-      'This guide covers a fast, repeatable workflow for extracting what matters from any webpage without reading the whole thing. Works with claude.ai open in a tab or with a Chrome extension installed.',
+      'This guide covers a fast, repeatable workflow for extracting what matters from any webpage without reading the whole thing. Works with claude.ai open in a tab or with Claude in Chrome installed.',
     situation: {
       scene:
         'You opened a 4,000-word industry report and need the key points for a meeting in 20 minutes.',
@@ -235,7 +233,7 @@ export const CHROME_GUIDES: Record<string, ChromeGuide> = {
       {
         title: 'Open Claude.ai or your extension and paste the text',
         description:
-          'Open claude.ai in a new tab, or click your Chrome extension icon if you have one installed. Paste the copied text before writing your prompt.',
+          'Open claude.ai in a new tab, or click the Claude in Chrome icon if you have it installed. Paste the copied text before writing your prompt.',
         list: [
           'Open claude.ai in a new tab (or click your extension icon)',
           'Click in the text box and paste with Ctrl+V (Windows) or Cmd+V (Mac)',

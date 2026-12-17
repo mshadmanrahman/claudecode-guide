@@ -147,7 +147,7 @@ If your test suite takes four minutes, `BASH_DEFAULT_TIMEOUT_MS` is the one that
 
 | Variable | What it does |
 |---|---|
-| `CLAUDE_CONFIG_DIR` | Moves the config folder from `~/.claude`. Handy for two accounts side by side, for example `alias claude-work='CLAUDE_CONFIG_DIR=~/.claude-work claude'`. |
+| `CLAUDE_CONFIG_DIR` | Moves the config folder from `~/.claude`. Handy for two accounts side by side, for example `alias claude-work='CLAUDE_CONFIG_DIR=~/.claude-work claude'`. Since v2.1.347, instructions in `~/.claude` don't load when it's set. To keep them, add `@~/.claude/CLAUDE.md` to the `CLAUDE.md` in the new folder. |
 | `CLAUDE_CODE_SHELL` | The shell for the Bash tool. Must be a bash or zsh binary. fish isn't supported. |
 | `CLAUDE_CODE_PROMPT_CACHE_TTL` | `5m` or `1h` cache lifetime for your main conversation. See [prompt caching](/docs/foundations/prompt-caching). |
 | `CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS` | `1` lets `rm` and `rmdir` on critical paths run with no prompt in `bypassPermissions` mode. Set it in the shell that launches Claude Code: a settings `env` block is ignored. Only for environments you can afford to lose. See [permissions](/docs/foundations/permissions). Since v2.1.311. |

@@ -17,7 +17,7 @@ export default function ForChromePage() {
       </div>
       <HubGuideIndex
         hubPath="/for-chrome"
-        hubName="Claude for Chrome"
+        hubName="Claude in Chrome"
         hubDescription="Use Claude in Chrome: open claude.ai, install a Chrome extension, and run Claude alongside Gmail and Google Docs. Free, beginner-friendly guides."
         guides={Object.values(CHROME_GUIDES).map((g) => ({ slug: g.slug, title: g.title }))}
       />

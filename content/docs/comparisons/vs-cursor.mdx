@@ -1,17 +1,17 @@
 ---
-title: Claude Code vs Cursor
-description: "One helps you type faster. The other builds things while you watch. I used both for months before I understood the actual difference."
+title: "Claude Code vs Cursor (now Grok Build)"
+description: "Cursor is now Grok Build, with agents, a CLI and cloud agents. How it compares with Claude Code on workflow, models and price."
 targetKeyword: "claude code vs cursor"
 comparisonEntities:
   - "Claude Code"
-  - "Cursor"
+  - "Grok Build (formerly Cursor)"
 relatedLinks:
   - title: "Claude Code vs GitHub Copilot"
     href: "/docs/comparisons/vs-copilot"
-    description: "See how agentic workflows compare against autocomplete-first tooling."
+    description: "Compare Claude Code with Copilot's CLI and cloud agents."
   - title: "Claude Code vs OpenAI Codex"
     href: "/docs/comparisons/vs-codex"
-    description: "Review local terminal workflows versus cloud-sandbox execution."
+    description: "Compare Claude Code with OpenAI's coding agent."
   - title: "Claude Pro vs Max vs API"
     href: "/docs/comparisons/pro-vs-max"
     description: "Pick the right Claude plan before rolling the tool out across a team."
@@ -22,17 +22,17 @@ relatedLinks:
 
 import { FaqSchema } from '@/components/faq-schema';
 
-Use Cursor if you write code all day and want AI to help you type it faster: it lives in your editor and finishes the line you're on. Use Claude Code if you want an agent that plans, writes, tests and verifies changes across your whole project. Plenty of people run both, Cursor for autocomplete and Claude Code for the bigger requests.
+Cursor is now called Grok Build, and it is no longer just an editor that finishes your lines. It has agents, a CLI, projects, automations and cloud agents, so it now overlaps with Claude Code a lot. Pick Claude Code if you want Claude's models with `CLAUDE.md`, hooks, skills and MCP built around them. Pick Grok Build if you want its editor and a cheaper way in, and you don't need Claude's models.
 
-## They're Not Competing For the Same Job
+## What changed
 
-Asking "Claude Code or Cursor?" is like asking "should I get a sous chef or a better knife?" Both are useful. One makes you faster at a specific motion. The other does the cooking.
+Cursor started as an AI code editor, a fork of VS Code, known for tab completion and inline edits. It is now Grok Build (formerly Cursor). The product grew past the editor: it has agents that work across a project, a command-line tool, projects, automations, and cloud agents that keep running while you do something else. If you still pay for an old Cursor plan, it keeps working.
 
-**Cursor** lives inside your editor. You write code, it predicts the next line, you hit Tab. Highlight a function, ask it to refactor. Everything stays in VS Code (or their fork of it), line by line, with clean visual diffs showing exactly what changed. It's autocomplete, but genuinely smart.
+That changes the old question on this page. It used to be "autocomplete or agent?" Now both tools are agents. The real differences are the models, the setup around the agent, and the price.
 
-**Claude Code** runs on your computer via terminal, desktop app, web, or IDE extension. You describe what you want in plain English. It reads your codebase, plans the work, writes files, runs tests, checks the output, and tells you when it's done. The whole thing, not just the file you have open.
+**Grok Build** grew out of an editor, so editing and reviewing code by eye is still close to the center of it. The agents, CLI and cloud agents sit on top of that.
 
-That's the actual difference. Cursor helps you write code faster. Claude Code writes the code so you can focus on what it should do.
+**Claude Code** runs in your terminal, the desktop app, the web, IDE extensions and the Claude mobile app. You describe what you want in plain English. It reads your codebase, plans the work, writes files, runs tests, checks the output, and tells you when it's done. It runs Claude's models, and you shape it with `CLAUDE.md`, hooks, skills, subagents and MCP servers.
 
 <ClaudeCodeMock steps={[
   { kind: 'prompt', text: 'add email validation to the signup flow' },
@@ -47,115 +47,113 @@ That's the actual difference. Cursor helps you write code faster. Claude Code wr
 
 ## The Quick Breakdown
 
-| | Claude Code | Cursor |
+| | Claude Code | Grok Build (formerly Cursor) |
 |---|---|---|
-| **Lives in** | Your terminal | A forked VS Code editor |
-| **What it does** | Plans, builds, tests, verifies | Completes, suggests, refactors |
-| **Interaction** | Chat with an agent | Inline completion + sidebar |
-| **Editor lock-in** | Works with any editor | You must use Cursor |
-| **Configuration** | `CLAUDE.md` (powerful, file-based) | Settings UI (simpler, limited) |
-| **Extensibility** | Hooks, skills, MCP servers, agents | Rules, custom docs |
-| **Learning curve** | Steeper, but higher ceiling | Easier, but lower ceiling |
+| **Where it runs** | Terminal, desktop app, web, IDE extensions, phone | Its own editor, a CLI, cloud agents |
+| **What it does** | Plans, builds, tests, verifies | Agents, projects, automations, plus editor features |
+| **Models** | Claude only (Opus 5.5, Sonnet 5.5, Haiku 5.5) | Claude models need Premium or higher, billed at API price |
+| **Project setup** | `CLAUDE.md`, hooks, skills, subagents, MCP servers | Its own settings and automations |
+| **Lowest paid plan** | Pro, $20/month | Plus, $8/month (there is also a free plan) |
 
-## Where Cursor Genuinely Wins
+## Where Grok Build wins
 
-I want to be fair here because Cursor is really good at a few things.
+**An editor at the center.** It grew out of Cursor's editor, so you can read and approve changes line by line in the place you write code. Claude Code shows diffs in its desktop app and IDE extensions, but the editor is not the center of the product.
 
-**Inline autocomplete.** You're halfway through a function and Cursor just finishes it. Tab, done. It's weirdly addictive. Claude Code doesn't do this at all.
+**A cheaper way in.** There is a free plan, and Plus costs $8 a month. Claude Code needs Claude Pro at $20 a month or a paid API account.
 
-**Visual diffs.** You see exactly what changed before accepting anything. Green lines in, red lines out. You can approve changes surgically, one by one. Claude Code makes the changes and you review after. Not a dealbreaker, but a real difference in feel.
+**Nothing to relearn if you used Cursor.** Old Cursor plans keep working, and the editor is the one you already know.
 
-**Getting started.** If you're already in VS Code, Cursor feels like day zero. Install it, start coding. Claude Code has a real learning curve: terminal comfort, a CLAUDE.md to write, an agent loop to understand. That takes a week to click.
+## Where Claude Code wins
 
-**Single-file focus.** Working in one file and want AI help with that specific thing? Cursor is better for that tight, focused experience.
+**Claude's models without API billing.** On Grok Build, Claude models need Premium ($30/month) or higher and are billed at API price. On a Claude plan, your Claude Code work draws from the usage your subscription already includes.
 
-## Where Claude Code Wins (Not a Close Race)
+**Planning before building.** Claude Code has a plan mode. It outlines what it's going to do, you approve or redirect, then it executes.
 
-**Multi-file operations.** "Refactor the auth module across 12 files." Cursor works file by file. Claude Code reads all 12 at once, understands the dependencies between them, makes the changes, then runs the tests. One prompt.
+**Workflow automation.** Hooks, skills, slash commands, subagents. I built a setup where every commit triggers a security review and every morning produces a project briefing. Grok Build now has automations too, so compare the two on a real task from your own workflow.
 
-**Planning before building.** Claude Code has a plan mode. It outlines what it's going to do, you approve or redirect, then it executes. Cursor doesn't think about your problem. It just suggests the next token.
+**No editor lock-in.** Vim, Zed, Emacs, WebStorm, Sublime. Claude Code doesn't care. It runs in the terminal, the desktop app or the web, next to whatever editor you use.
 
-**Workflow automation.** Hooks, skills, slash commands, sub-agents. I built a setup where every commit triggers a security review and every morning produces a project briefing. Cursor has nothing like this. It's an editor tool, not a workflow platform.
-
-**No editor lock-in.** Vim, Zed, Emacs, WebStorm, Sublime. Claude Code doesn't care. It lives in the terminal, not inside any specific editor. Cursor requires you to live in Cursor.
-
-**CLAUDE.md as a control plane.** This file defines how Claude Code behaves, what rules it follows, what it knows about your project. It's not settings. It's closer to system design. Cursor has a settings page.
+**CLAUDE.md as a control plane.** This file defines how Claude Code behaves, what rules it follows, what it knows about your project. It's checked into your repo, so the whole team gets the same setup.
 
 ## The Price Comparison
 
-| Plan | Cost | What you get |
-|---|---|---|
-| **Cursor Pro** | $20/month | 500 fast requests, unlimited slow |
-| **Cursor Business** | $40/month/seat | Admin controls, team features |
-| **Claude Pro** | $20/month | Good for moderate daily use |
-| **Claude Max** | $100-200/month | Heavy usage, multiple projects |
+Grok Build plans next to Claude plans (prices checked December 2026).
 
-At $20/month, both are defensible choices. When you scale up, Claude Max is more expensive but you're buying a fundamentally different level of capability, not just more of the same thing.
+| Plan | Cost | Claude models? |
+|---|---|---|
+| **Grok Build Free** | $0 | No |
+| **Grok Build Plus** | $8/month | No |
+| **Grok Build Premium** | $30/month | Yes, billed at API price |
+| **Grok Build Super** | $100/month | Yes, billed at API price |
+| **Grok Build Ultra** | $200/month | Yes, billed at API price |
+| **Claude Pro** | $20/month | Yes, usage included |
+| **Claude Max** | $100/month | Yes, 5x Pro usage |
+| **Claude Ultra** | $200/month | Yes, 10x Pro weekly usage, no 5-hour limit for verified accounts |
+
+If you don't need Claude's models, Grok Build is cheaper to start. If you do, compare Grok Build Premium at $30 plus API-priced Claude usage with Claude Pro at $20 with usage included.
 
 ## Can You Use Both?
 
-Yes. Some of the best setups I've seen do exactly this.
-
-Cursor handles the inline autocomplete while you're actively writing. Claude Code handles the bigger requests: "add tests for this module," "refactor the API layer," "figure out why this endpoint is slow." They don't step on each other. Different tools, different jobs.
+Yes. Claude Code runs in any terminal, so it works next to Grok Build's editor without any conflict. Some people keep the editor for reading and tweaking code by hand, and hand bigger requests to Claude Code: "add tests for this module," "refactor the API layer," "figure out why this endpoint is slow."
 
 ## My Honest Take
 
-If you write code all day and want AI to help you write it faster, Cursor is genuinely great. It makes you faster at the thing you're already doing. That's not a small thing.
+The old split, Cursor for typing and Claude Code for agent work, no longer holds. Both are agent platforms now.
 
-If you want an agent that plans, executes, and verifies across your entire project (and you're willing to spend a week learning the workflow), Claude Code is in a different category. The ceiling is just higher.
+If you want an editor-first tool with a free plan and an $8 entry point, and Claude's models are not a must, Grok Build is a sensible pick.
 
-Brand new to AI coding tools? Start with Cursor. Less intimidating, immediately useful, helps you get comfortable with the idea of AI in the loop. When you're ready for more, Claude Code will be here.
+If you want Claude's models with usage included in your plan, and a setup (`CLAUDE.md`, hooks, skills, MCP) that you check into your repo and build on over time, Claude Code is the better fit. Give yourself about a week to learn the workflow.
 
-If you're a PM, manager, or non-developer: this isn't even a question. Claude Code. Cursor is a coding tool for developers who write code. Claude Code is a general-purpose agent for anyone who builds things.
+If you're a PM, manager, or non-developer, start with Claude Code. It runs in the desktop app and on the web, so you don't have to live in a code editor to use it.
 
 ## Claude Code vs Cursor questions
 
 <FaqSchema
   items={[
     {
-      question: 'Is Claude Code better than Cursor?',
+      question: 'Is Cursor still called Cursor?',
       answer:
-        'They do different jobs. Cursor is better for inline autocomplete, visual diffs and focused work in one file. Claude Code is better for changes that span many files, planning before it builds, and automating your workflow.',
+        'No. Cursor is now Grok Build. It has agents, a CLI, projects, automations and cloud agents, and old Cursor plans keep working.',
     },
     {
-      question: 'What is the difference between Claude Code and Cursor?',
+      question: 'Is Claude Code better than Cursor (Grok Build)?',
       answer:
-        'Cursor is an AI code editor, a fork of VS Code, that predicts your next line and refactors code you highlight. Claude Code is an agent you run from the terminal, desktop app, web or an IDE extension: you describe a task, and it reads your codebase, writes files, runs tests and tells you when it is done.',
+        'It depends on what you need. Grok Build is cheaper to start and keeps an editor at the center. Claude Code is the better fit if you want Claude models with usage included in your plan and a setup built on CLAUDE.md, hooks, skills and MCP.',
     },
     {
-      question: 'Can I use Cursor and Claude Code together?',
+      question: 'Can I use Claude models in Grok Build?',
       answer:
-        'Yes. Cursor handles inline autocomplete while you write, and Claude Code handles bigger requests like adding tests for a module or refactoring the API layer. The two do not conflict.',
+        'Yes, on Premium ($30/month) or higher. Claude usage there is billed at API price. On a Claude plan, Claude Code usage is included in your subscription.',
     },
     {
-      question: 'Should a beginner start with Cursor or Claude Code?',
+      question: 'Can I use Grok Build and Claude Code together?',
       answer:
-        'If you are new to AI coding tools, start with Cursor, since it is less intimidating and useful right away. Move to Claude Code when you want an agent that does more, and give yourself about a week to learn the workflow.',
+        'Yes. Claude Code runs in any terminal, so it works next to the Grok Build editor. The two do not conflict.',
     },
     {
       question: 'Do I have to switch editors to use Claude Code?',
       answer:
-        'No. Claude Code runs in the terminal, so it works next to Vim, Zed, Emacs, WebStorm, Sublime or any other editor. Cursor requires you to work inside Cursor.',
+        'No. Claude Code runs in the terminal, the desktop app and the web, so it works next to Vim, Zed, Emacs, WebStorm, Sublime or any other editor.',
     },
   ]}
 />
 
-### Is Claude Code better than Cursor?
+### Is Cursor still called Cursor?
 
-They do different jobs. Cursor is better for inline autocomplete, visual diffs and focused work in one file. Claude Code is better for changes that span many files, planning before it builds, and automating your workflow.
+No. Cursor is now Grok Build. It has agents, a CLI, projects, automations and cloud agents, and old Cursor plans keep working.
 
-### What is the difference between Claude Code and Cursor?
+### Is Claude Code better than Cursor (Grok Build)?
 
-Cursor is an AI code editor, a fork of VS Code, that predicts your next line and refactors code you highlight. Claude Code is an agent you run from the terminal, desktop app, web or an IDE extension: you describe a task, and it reads your codebase, writes files, runs tests and tells you when it is done.
+It depends on what you need. Grok Build is cheaper to start and keeps an editor at the center. Claude Code is the better fit if you want Claude models with usage included in your plan and a setup built on CLAUDE.md, hooks, skills and MCP.
 
-### Can I use Cursor and Claude Code together?
+### Can I use Claude models in Grok Build?
 
-Yes. Cursor handles inline autocomplete while you write, and Claude Code handles bigger requests like adding tests for a module or refactoring the API layer. The two do not conflict.
+Yes, on Premium ($30/month) or higher. Claude usage there is billed at API price. On a Claude plan, Claude Code usage is included in your subscription.
 
-### Should a beginner start with Cursor or Claude Code?
+### Can I use Grok Build and Claude Code together?
 
-If you are new to AI coding tools, start with Cursor, since it is less intimidating and useful right away. Move to Claude Code when you want an agent that does more, and give yourself about a week to learn the workflow.
+Yes. Claude Code runs in any terminal, so it works next to the Grok Build editor. The two do not conflict.
 
 ### Do I have to switch editors to use Claude Code?
 
-No. Claude Code runs in the terminal, so it works next to Vim, Zed, Emacs, WebStorm, Sublime or any other editor. Cursor requires you to work inside Cursor.
+No. Claude Code runs in the terminal, the desktop app and the web, so it works next to Vim, Zed, Emacs, WebStorm, Sublime or any other editor.

@@ -6,78 +6,74 @@ description: "The actual fixes for the most common Claude Code problems. Install
 Something's broken. Let's fix it. Here's what I've seen come up most often, and the shortest path to each solution.
 
 ```bash
-node --version
 claude --version
 claude doctor
 ```
 
-Run these three first. They catch most install problems.
+Run these two first. They catch most install problems. `claude doctor` checks your install and settings without starting a session.
 
 ## Installation Problems
 
 ### "npm: command not found"
 
-Node.js isn't installed. npm comes bundled with Node.js, so you need Node first.
+You don't need npm or Node.js to install Claude Code. Use the native installer instead.
 
-**Fix:** Download Node.js from [nodejs.org](https://nodejs.org). Pick the LTS version. After installing, close your terminal, open a new one, and try again.
-
-On Mac with Homebrew:
+**Fix (Mac, Linux, WSL):**
 
 ```bash
-brew install node
+curl -fsSL https://claude.ai/install.sh | bash
 ```
+
+**Fix (Windows PowerShell):**
+
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+
+If you really want npm, install Node.js 18 or later from [nodejs.org](https://nodejs.org) first.
 
 ### "EACCES: permission denied"
 
-npm is trying to write files somewhere your user account can't access. Very common on Mac and Linux, annoying but easy to fix.
+npm is trying to write files somewhere your user account can't access. Very common on Mac and Linux with npm installs.
 
-**Quick fix (Mac):** Add `sudo` before the command:
+**Don't use `sudo`.** Claude Code updates itself without `sudo`, so an install that needed `sudo` can't update later. It also creates new permission problems.
 
-```bash
-sudo npm install -g @anthropic-ai/claude-code
-```
-
-**Proper fix (Mac and Linux):** Change npm's default directory so you never need `sudo` again:
+**Fix:** Switch to the native installer, which installs into your home folder:
 
 ```bash
-mkdir -p ~/.npm-global
-npm config set prefix '~/.npm-global'
+curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-Then add the new directory to your PATH. For **bash**:
+Then remove the old npm copy with `npm uninstall -g @anthropic-ai/claude-code`.
+
+**Windows:** You don't need to run PowerShell as Administrator to install Claude Code. Open a normal PowerShell window and use `irm https://claude.ai/install.ps1 | iex`.
+
+### "claude native binary not installed"
+
+You installed with npm, and running `claude` prints `Error: claude native binary not installed.` On Windows, PowerShell may say it can't run the file instead.
+
+The most common cause is npm 12. It skips install scripts by default, and Claude Code needs one to put the program in place. Run `npm --version` to check.
+
+**Fix 1 (recommended):** Switch to the native installer (command above), then run `npm uninstall -g @anthropic-ai/claude-code`. Updates no longer go through npm, so the error doesn't come back.
+
+**Fix 2:** Stay on npm and reinstall with install scripts allowed for Claude Code:
 
 ```bash
-echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
-source ~/.bashrc
+npm i -g @anthropic-ai/claude-code --allow-scripts=@anthropic-ai/claude-code
 ```
 
-For **zsh** (default on newer Macs):
-
-```bash
-echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.zshrc
-source ~/.zshrc
-```
-
-Now reinstall without `sudo`.
-
-**Windows:** Open PowerShell as Administrator. Right-click PowerShell in the Start menu and choose "Run as Administrator."
+If your company restricts install scripts, ask before you run this. Anthropic's [install troubleshooting guide](https://code.claude.com/docs/en/troubleshoot-install#native-binary-not-found-after-npm-install) explains how to make the setting stick for future updates.
 
 ### "claude: command not found" After Installing
 
-The install succeeded but your terminal doesn't know where the `claude` binary lives. PATH issue.
+The install succeeded but your terminal doesn't know where the `claude` program lives. PATH issue.
 
 **Fix 1:** Close your terminal and open a new one. Sometimes the PATH just needs a refresh.
 
-**Fix 2:** Find where npm installed it and add that to your PATH:
+**Fix 2 (Mac, Linux, WSL):** The native installer puts `claude` in `~/.local/bin`. Add that folder to your PATH:
 
 ```bash
-npm config get prefix
-```
-
-This prints a path like `/usr/local` or `~/.npm-global`. The `claude` binary lives in the `bin` folder inside that path.
-
-```bash
-echo 'export PATH=$(npm config get prefix)/bin:$PATH' >> ~/.zshrc
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
 source ~/.zshrc
 ```
 
@@ -101,9 +97,9 @@ This opens a browser window where you sign in with your Anthropic account. Follo
 
 ### "You need a paid plan"
 
-Claude Code isn't included in the free Anthropic tier.
+Claude Code isn't included in the Free plan. It comes with every paid plan.
 
-**Fix:** Sign up at [claude.ai](https://claude.ai). Claude Pro ($20/month) works well for most people. Claude Max ($100/month) gives you much higher daily limits if you're hitting Pro's ceiling. After subscribing, run `claude auth login` to re-authenticate.
+**Fix:** Sign up at [claude.ai](https://claude.ai). Claude Pro ($20/month) works well for most people. Claude Max ($100/month) gives you 5x Pro's usage if you keep hitting Pro's limits, and Claude Ultra ($200/month) gives you 10x Pro's weekly usage. After subscribing, run `claude auth login` to re-authenticate.
 
 ### Session Expired Mid-Work
 
@@ -115,14 +111,14 @@ If Claude Code suddenly stops working with an authentication error during a sess
 
 ### "Rate limit reached"
 
-You've hit your plan's usage quota. More common on Pro during heavy-use days.
+You've hit your plan's usage limit. More common on Pro during heavy-use days. Pro and Max have a limit that resets every 5 hours, plus a weekly limit. Ultra has only the weekly limit for verified accounts. Claude Code and your Claude chats draw from the same pool.
 
-**Fix:** Wait for the limit to reset (usually daily). While you wait:
+**Fix:** Wait for the limit to reset. Check where you stand in Settings > Usage on claude.ai. While you wait:
 
 - Run `/compact` to compress your conversation history and reduce context per request
 - Start fresh sessions for new tasks instead of continuing a long running one
 - Write more specific prompts so Claude Code doesn't need multiple rounds to understand what you want
-- Upgrade to Max ($100/month) if you consistently hit limits. You'll know it's time when it starts frustrating you.
+- Upgrade to Max ($100/month, 5x Pro) or Ultra ($200/month, 10x Pro weekly) if you consistently hit limits. You'll know it's time when it starts frustrating you.
 
 ### "Claude Code is slow"
 

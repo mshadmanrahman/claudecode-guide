@@ -95,12 +95,12 @@ const stages: Stage[] = [
       {
         id: 'pick-a-plan',
         title: 'Pick a Plan',
-        description: "Free, Pro ($20/mo), or Max ($100/mo). Here's what you actually need.",
+        description: "Pro ($20/mo), Max ($100/mo), or Ultra ($200/mo). Claude Code isn't in the Free plan. Here's what you actually need.",
         href: '/docs/comparisons/pro-vs-max',
         duration: '4 min',
         icon: CreditCard,
         isDecisionPoint: true,
-        affiliateLabel: 'Compare Pro vs Max',
+        affiliateLabel: 'Compare Pro, Max and Ultra',
         affiliateHref: '/docs/comparisons/pro-vs-max',
       },
     ],
@@ -411,8 +411,8 @@ const installInstructions: Record<string, InstallBlock> = {
     heading: 'Terminal (CLI) on macOS',
     steps: [
       'Open Terminal (press Cmd+Space, type "Terminal", hit Enter).',
-      'If you don\'t have Node.js, install it first: brew install node',
-      'Install Claude Code: npm install -g @anthropic-ai/claude-code',
+      'Install Claude Code: curl -fsSL https://claude.ai/install.sh | bash (no Node.js needed).',
+      'When it finishes, open a new Terminal window.',
       'Type claude and press Enter. Follow the login prompt.',
     ],
     note: 'This is the power-user path. You\'ll be running Claude right alongside your files.',
@@ -420,12 +420,12 @@ const installInstructions: Record<string, InstallBlock> = {
   'mac-ide': {
     heading: 'IDE Extension on macOS',
     steps: [
-      'Open VS Code, Cursor, or your JetBrains IDE.',
+      'Open VS Code, Grok Build (formerly Cursor), or your JetBrains IDE.',
       'Go to the Extensions/Plugins marketplace.',
       'Search for "Claude Code" and click Install.',
       'Sign in when prompted. Claude appears in your sidebar.',
     ],
-    note: 'If you use Cursor, Claude is already built into the editor - you may not need a separate extension.',
+    note: 'Grok Build (formerly Cursor) has its own AI built in. You can still run Claude Code in its terminal.',
   },
   'windows-web': {
     heading: 'Web App on Windows',
@@ -447,8 +447,8 @@ const installInstructions: Record<string, InstallBlock> = {
     heading: 'Terminal (CLI) on Windows',
     steps: [
       'Open PowerShell (search "PowerShell" in Start menu).',
-      'If you don\'t have Node.js, download it from nodejs.org first.',
-      'Install Claude Code: npm install -g @anthropic-ai/claude-code',
+      'Install Claude Code: irm https://claude.ai/install.ps1 | iex (no Node.js or Administrator rights needed).',
+      'When it finishes, open a new PowerShell window.',
       'Type claude and press Enter. Follow the login prompt.',
     ],
     note: 'Windows Subsystem for Linux (WSL) also works great if you prefer a Linux-like terminal.',
@@ -456,7 +456,7 @@ const installInstructions: Record<string, InstallBlock> = {
   'windows-ide': {
     heading: 'IDE Extension on Windows',
     steps: [
-      'Open VS Code, Cursor, or your JetBrains IDE.',
+      'Open VS Code, Grok Build (formerly Cursor), or your JetBrains IDE.',
       'Go to Extensions/Plugins and search "Claude Code".',
       'Click Install. Sign in when prompted.',
     ],
@@ -472,17 +472,17 @@ const installInstructions: Record<string, InstallBlock> = {
   'linux-desktop': {
     heading: 'Desktop App on Linux',
     steps: [
-      'There is no official Claude desktop app for Linux yet.',
-      'Your best options: use the web app at claude.ai (works great in any browser) or install the CLI for the full power-user experience.',
+      'Claude Desktop for Linux is in beta and installs with apt. See Anthropic\'s Claude Desktop on Linux guide.',
+      'Other options: use the web app at claude.ai in any browser, or install the CLI.',
     ],
-    note: 'The CLI is actually the most popular choice on Linux - and it gives you more capabilities than the desktop app anyway.',
+    note: 'The CLI is a natural fit on Linux, since you probably already work in a terminal.',
   },
   'linux-cli': {
     heading: 'Terminal (CLI) on Linux',
     steps: [
       'Open your terminal.',
-      'Make sure Node.js 18+ is installed: node --version',
-      'Install Claude Code: npm install -g @anthropic-ai/claude-code',
+      'Install Claude Code: curl -fsSL https://claude.ai/install.sh | bash (no Node.js needed).',
+      'When it finishes, open a new terminal window.',
       'Type claude and press Enter. Follow the login prompt.',
     ],
     note: 'You probably already have a terminal open. This is the natural path for Linux users.',
@@ -501,7 +501,7 @@ const interfaceBlurbs: Record<JourneyInterface, string> = {
   web: 'claude.ai in a browser tab. Nothing to install, nothing to configure. Just open it and start. Good for writing, brainstorming, and getting a feel for what Claude can do before committing to anything.',
   desktop: 'A proper native window on your computer. Feels snappier than the browser, lives in your dock, works with keyboard shortcuts. Same capabilities as the web app but less context-switching.',
   cli: 'This is where Claude Code genuinely earns its name. It reads your files, runs commands, writes code, builds whole projects. The "AI pair programmer" thing people keep talking about. A bit of setup upfront, a lot of power after.',
-  ide: 'Claude lives right inside your editor. Ask questions, get completions, run commands without leaving VS Code or Cursor. No window switching. It\'s surprisingly good once you get used to it.',
+  ide: 'Claude lives right inside your editor. Ask questions, get completions, run commands without leaving VS Code or Grok Build (formerly Cursor). No window switching. It\'s surprisingly good once you get used to it.',
 };
 
 function getInstallBlock(os: JourneyOs | null, iface: JourneyInterface | null): InstallBlock | null {
@@ -768,13 +768,13 @@ export default function JourneyPage() {
               Need Claude Pro to follow along?
             </p>
             <p className="mt-1 text-xs text-fd-muted-foreground">
-              Most of these work best with Claude Pro ($20/mo) or Max ($100/mo). I use Max.
+              Most of these work best with Claude Pro ($20/mo), Max ($100/mo) or Ultra ($200/mo). I use Max.
             </p>
             <a
               href="/docs/comparisons/pro-vs-max"
               className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-[var(--acc)] hover:text-[var(--acc)] "
             >
-              Compare Pro vs Max
+              Compare Pro, Max and Ultra
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
           </div>
