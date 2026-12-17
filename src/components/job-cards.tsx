@@ -23,19 +23,21 @@ export function JobCards({ label = "Pick your job", className = "" }: JobCardsPr
               href={job.href}
               className={`glass hm-card flex h-full flex-col gap-1 rounded-xl px-3.5 py-3 sm:px-4 sm:py-3.5 ${focusRing}`}
             >
-              {src ? (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  src={src}
-                  alt=""
-                  aria-hidden="true"
-                  width={48}
-                  height={48}
-                  decoding="async"
-                  className="ccg-card-object ccg-card-object--job"
-                />
-              ) : null}
-              <span className="text-[15px] font-semibold leading-snug tracking-[-0.015em] sm:text-lead">{job.label}</span>
+              <span className="flex items-start justify-between gap-2">
+                <span className="text-[15px] font-semibold leading-snug tracking-[-0.015em] sm:text-lead">{job.label}</span>
+                {src ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={src}
+                    alt=""
+                    aria-hidden="true"
+                    width={44}
+                    height={44}
+                    decoding="async"
+                    className="ccg-card-object ccg-card-object--job"
+                  />
+                ) : null}
+              </span>
               <span className="text-[13px] leading-snug text-[var(--muted)] sm:text-sm">{job.blurb}</span>
             </Link>
           </li>

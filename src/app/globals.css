@@ -2602,9 +2602,16 @@ figure.ccg-code button:focus-visible {
   margin: 0 0 8px -8px;
 }
 .ccg-card-object--job {
-  width: 48px;
-  height: 48px;
-  margin: -4px 0 2px -4px;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  margin: -4px -4px -6px 0;
+}
+@media (min-width: 640px) {
+  .ccg-card-object--job {
+    width: 44px;
+    height: 44px;
+  }
 }
 .ccg-card-object--topic {
   width: 72px;

@@ -161,7 +161,7 @@ const FIRST_READS: ReadonlyArray<LinkCard & { object: string }> = [
 ];
 
 const JOURNEY_STEPS = [
-  { title: "Pick your job", text: "Open the page for the work you do. Each one starts in the normal Claude app at claude.ai." },
+  { title: "Pick your job", text: "Open the page for the work you do. Most start in the normal Claude app at claude.ai." },
   { title: "Copy a prompt", text: "Start with a prompt that already works, then change it to fit your own task." },
   { title: "Leave with finished work", text: "A lesson plan, a job post, a status report. Check it, fix what is off, and use it." },
 ] as const;
