@@ -50,27 +50,27 @@
 }
 
 .dark {
-  --bg: #0b0e17;
-  --ink: #eef0f5;
-  --muted: #aeb4c3;
-  --glass: rgba(10, 13, 22, 0.55);
-  --glass2: rgba(14, 17, 28, 0.78);
-  --line: rgba(255, 255, 255, 0.12);
+  --bg: #181818;
+  --ink: #ececec;
+  --muted: #b4b4b4;
+  --glass: rgba(34, 34, 34, 0.55);
+  --glass2: rgba(38, 38, 38, 0.78);
+  --line: rgba(255, 255, 255, 0.14);
   --hair: rgba(255, 255, 255, 0.05);
   --acc: #aea3ff;
-  --accInk: #0b0e17;
-  --chip: rgba(174, 163, 255, 0.14);
+  --accInk: #181818;
+  --chip: rgba(174, 163, 255, 0.12);
   --code: rgba(255, 255, 255, 0.04);
   --fade: 0.34;
   --fade-landing: 0.65;
-  --surface: #11141f;
-  --surface2: #171b28;
+  --surface: #222222;
+  --surface2: #2a2a2a;
   --btn-acc-top: color-mix(in oklch, var(--acc), white 14%);
   --btn-acc-edge: color-mix(in oklch, var(--acc), black 45%);
-  --ctl-bg: #181c29;
-  --ctl-hover: #1e2333;
-  --ctl-press: #141824;
-  --ctl-line: rgba(255, 255, 255, 0.12);
+  --ctl-bg: #282828;
+  --ctl-hover: #303030;
+  --ctl-press: #222222;
+  --ctl-line: rgba(255, 255, 255, 0.14);
   --ctl-edge: rgba(0, 0, 0, 0.7);
   --ctl-hi: rgba(255, 255, 255, 0.06);
   --ctl-drop: rgba(0, 0, 0, 0.55);
@@ -1532,6 +1532,12 @@ figure.ccg-code button:focus-visible {
   color: var(--bg);
   box-shadow: none;
   transform: translateY(1px);
+}
+/* Dark: the pressed chip is a raised gray, not a white box. */
+.dark .ccg-filter[aria-pressed="true"] {
+  background: #383838;
+  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--ink);
 }
 .ccg-filter:focus-visible,
 .ccg-back:focus-visible,

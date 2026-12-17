@@ -15,18 +15,18 @@ colors:
   code-wash: "rgba(15, 17, 21, 0.035)"
   surface: "#ffffff"
   surface-2: "#f1f1ee"
-  dark-paper: "#0b0e17"
-  dark-ink: "#eef0f5"
-  dark-muted: "#aeb4c3"
+  dark-paper: "#181818"
+  dark-ink: "#ececec"
+  dark-muted: "#b4b4b4"
   dark-accent: "#aea3ff"
-  dark-accent-ink: "#0b0e17"
-  dark-chip: "rgba(174, 163, 255, 0.14)"
-  dark-glass: "rgba(10, 13, 22, 0.55)"
-  dark-glass-strong: "rgba(14, 17, 28, 0.78)"
-  dark-line: "rgba(255, 255, 255, 0.12)"
+  dark-accent-ink: "#181818"
+  dark-chip: "rgba(174, 163, 255, 0.12)"
+  dark-glass: "rgba(34, 34, 34, 0.55)"
+  dark-glass-strong: "rgba(38, 38, 38, 0.78)"
+  dark-line: "rgba(255, 255, 255, 0.14)"
   dark-hair: "rgba(255, 255, 255, 0.05)"
-  dark-surface: "#11141f"
-  dark-surface-2: "#171b28"
+  dark-surface: "#222222"
+  dark-surface-2: "#2a2a2a"
   signal-info: "oklch(62.3% 0.214 259.815)"
   signal-warning: "oklch(76.9% 0.188 70.08)"
   signal-error: "oklch(63.7% 0.237 25.331)"
@@ -249,7 +249,7 @@ Plain, high-contrast type on frosted panels. The terminal cards stay literal, be
 ### Buttons
 - **Shape:** Gently rounded (lg, 10px). The radius scale is `--radius` (0.625rem) multiplied: xs 4px for tags inside diagrams, sm 6px for tags and small controls, md 8px for diagram nodes and sidebar links, lg 10px for buttons, nav items, section-head panels, code blocks, and callouts, xl 14px for every card (homepage, docs section cards, diagram figures), the header, and menus, 2xl 18px for the large feature panels, full for pills, filters, and the byline chip. Every radius comes from this scale; there is no separate 12px card radius.
 - **Primary (`.btn-primary`):** Violet with a soft vertical gradient (12% lighter at the top, `--btn-acc-top`), a 1px darker violet border and a 2px darker violet bottom edge (`--btn-acc-edge`), plus a 1px inner top highlight. Accent-ink text, 8px radius, 48px tall on the homepage (44px in panels), 24px horizontal padding, 15px medium label. One per view region. This is the only filled button style on the site.
-- **Secondary (`.btn-secondary`):** Opaque control surface (`--ctl-bg`: white in light, #181c29 in dark), a soft 1px border (`--ctl-line`) with a heavier bottom border (`--ctl-edge`) and a 1px drop edge (`--ctl-drop`). Ink text, 8px radius. Hover steps to `--ctl-hover`, press to `--ctl-press`. Selected tiles (OS, IDE, plan pickers) add a violet border on the chip tint.
+- **Secondary (`.btn-secondary`):** Opaque control surface (`--ctl-bg`: white in light, #282828 in dark), a soft 1px border (`--ctl-line`) with a heavier bottom border (`--ctl-edge`) and a 1px drop edge (`--ctl-drop`). Ink text, 8px radius. Hover steps to `--ctl-hover`, press to `--ctl-press`. Selected tiles (OS, IDE, plan pickers) add a violet border on the chip tint.
 - **Inputs (`.field`):** The secondary surface and borders without the drop edge; hover darkens the border to the edge tone, focus turns it violet with a 3px chip ring.
 - **Segmented tabs (`.seg`):** A recessed track on the code fill; the active option is a `.btn-secondary`, inactive options are flat text.
 - **Outline:** A 1px line border on transparent, used for the essay call to action; hover fills with the chip tint.
