@@ -15,20 +15,9 @@ import { BN_DESIGNERS_HUB } from '@/lib/i18n/bn/hubs/designers';
 import { BN_TEACHERS_HUB } from '@/lib/i18n/bn/hubs/teachers';
 import { CollectionSchema } from '@/components/breadcrumb-schema';
 import { GuideCard, cardImage } from './_components/guide-card';
-/**
- * Search sends this page 564 impressions a month at position 8.7, its best
- * position on the site, against 9 clicks. The queries arrive in both scripts:
- * `claude bangla` and `claude code` alongside `ক্লদ` and `claude কি`. The
- * title carried no Latin-script "Bangla", so half the demand saw nothing it
- * recognised. Canonical added at the same time; the page had none.
- *
- * 2026-11-16: the Bangla-script query `ক্লড` showed this page 161 times in 28
- * days for 0 clicks, because neither the title nor the description carried
- * the word. Both now open with it and answer "what is Claude" directly.
- */
 const tutorialCount = Object.values(BN_TUTORIALS).filter(Boolean).length.toLocaleString('bn-BD');
 const title = 'ক্লড (Claude) কী? Claude Code গাইড, বাংলায় | Claude in Bangla';
-const description = `ক্লড (Claude) হলো Anthropic-এর বানানো AI assistant। বাংলায় জানুন Claude আর Claude Code কী, কীভাবে install করবেন, আর ${tutorialCount}টা টিউটোরিয়ালে হাতে-কলমে প্রথম project বানান। Claude Code guide in Bangla.`;
+const description = `ক্লড (Claude) হলো Anthropic-এর বানানো AI assistant, ফ্রিতেও ব্যবহার করা যায়। বাংলায় জানুন Claude কী, দাম কত, আপনার কাজে কীভাবে লাগাবেন, আর ${tutorialCount}টা টিউটোরিয়ালে Claude Code দিয়ে প্রথম project। Claude guide in Bangla.`;
 
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -65,6 +54,16 @@ function AppDemo({ folder, steps }: { folder: string; steps: ChatStep[] }) {
   );
 }
 
+/** Job pages that exist only in English for now. */
+const BN_EN_JOBS: ReadonlyArray<{ href: string; label: string; note: string }> = [
+  { href: '/for-marketers', label: 'মার্কেটার', note: 'Post, email আর ad copy' },
+  { href: '/for-hr', label: 'HR', note: 'Job description, interview, onboarding' },
+  { href: '/for-microsoft', label: 'Word, Excel, PowerPoint', note: 'Office-এর ভেতরে Claude' },
+  { href: '/for-chrome', label: 'Browser', note: 'Chrome-এ Claude' },
+  { href: '/tutorials/job-application-assistant', label: 'চাকরি খুঁজছেন', note: 'CV, cover letter, interview' },
+  { href: '/tutorials/what-is-safe-to-paste', label: 'কী paste করা নিরাপদ', note: 'Privacy setting আর checklist' },
+];
+
 /** Number of translated guides, in Bangla digits. */
 function guideCount(guides: Record<string, unknown>): string {
   return `${Object.values(guides).filter(Boolean).length.toLocaleString('bn-BD')}টা গাইড`;
@@ -84,26 +83,94 @@ export default function BengaliGuidePage() {
           { name: 'শিক্ষকদের জন্য Claude', path: '/bn/for-teachers' },
         ]}
       />
-      {/* Hero */}
-      <section className="border-b border-fd-border px-6 py-16 text-center sm:py-24">
+      {/* Hero: what Claude is, the name, whether it is free */}
+      <section className="border-b border-fd-border px-6 pt-12 pb-12 sm:pt-16">
         <div className="mx-auto max-w-3xl">
           <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] px-4 py-2 text-base text-fd-muted-foreground">
             <Globe className="h-4 w-4" />
             বাংলায় পড়ুন
           </div>
           <h1 className="font-display text-display-article leading-[1.1] font-semibold tracking-[-0.035em] text-fd-foreground">
-            <KineticText>Claude Code কী এবং কীভাবে শুরু করবেন</KineticText>
+            <KineticText>ক্লড (Claude) কী?</KineticText>
           </h1>
-          <p className="hm-rise mt-4 text-lead text-fd-muted-foreground">
-            আপনি যদি ChatGPT ব্যবহার করে থাকেন, তাহলে Claude Code বুঝতে পারবেন।
-            এটি আপনার কম্পিউটারে বসে কাজ করে, ফাইল পড়ে, কোড লেখে, কমান্ড চালায়।
+          <p className="hm-rise mt-5 text-lead leading-relaxed text-fd-foreground">
+            ক্লড (Claude) হলো Anthropic নামের একটা AI কোম্পানির বানানো AI assistant। ChatGPT-এর মতো এর সঙ্গে বাংলা বা ইংরেজিতে কথা বলে লেখা, হিসাব, research আর file-এর কাজ করিয়ে নিতে পারেন। আর হ্যাঁ, ফ্রিতেও ব্যবহার করা যায়।
           </p>
-          <p className="mt-2 text-sm text-fd-muted-foreground">
+
+          <dl className="mt-8 grid gap-3 sm:grid-cols-2">
+            <div className="glass rounded-xl p-5">
+              <dt className="font-semibold text-fd-foreground">নামটা কীভাবে বলবেন</dt>
+              <dd className="mt-1.5 text-sm leading-relaxed text-fd-muted-foreground">
+                ইংরেজিতে Claude, বলা হয় &ldquo;ক্লড&rdquo;। বাংলায় অনেকে ক্লড, ক্লদ বা ক্লোড লেখেন, সবগুলো একই জিনিস। Claude একটা মানুষের নাম, কোনো শব্দের সংক্ষেপ নয়।
+              </dd>
+            </div>
+            <div className="glass rounded-xl p-5">
+              <dt className="font-semibold text-fd-foreground">ফ্রি কি?</dt>
+              <dd className="mt-1.5 text-sm leading-relaxed text-fd-muted-foreground">
+                হ্যাঁ। claude.ai-তে Free plan-এ chat, web search, file আর memory চলে, সীমিত usage-এ। বেশি ব্যবহারে Pro মাসে $20। Claude Code শুধু paid plan-এ।{' '}
+                <Link href="/bn/pricing" className="font-medium text-fd-foreground underline underline-offset-4">
+                  দাম আর pay করার নিয়ম
+                </Link>
+              </dd>
+            </div>
+            <div className="glass rounded-xl p-5 sm:col-span-2">
+              <dt className="font-semibold text-fd-foreground">Claude আর &ldquo;cloud&rdquo; কি এক?</dt>
+              <dd className="mt-1.5 text-sm leading-relaxed text-fd-muted-foreground">
+                না। Cloud (ক্লাউড) মানে internet-এর ওপারের server, যেখানে file আর app থাকে। Claude (ক্লড) একটা AI assistant-এর নাম। উচ্চারণ কাছাকাছি, কিন্তু দুটো আলাদা জিনিস।
+              </dd>
+            </div>
+          </dl>
+
+          <p className="mt-6 text-sm text-fd-muted-foreground">
+            শুরু করতে কিছু install লাগে না: browser-এ{' '}
+            <a href="https://claude.ai" className="underline hover:text-fd-foreground" target="_blank" rel="noopener noreferrer">
+              claude.ai
+            </a>{' '}
+            খুলে account বানান। এই site Anthropic-এর নয়, স্বাধীনভাবে লেখা।{' '}
             <Link href="/" className="underline hover:text-fd-foreground">
               English version
-            </Link>{' '}
-            | এই পৃষ্ঠাটি বাংলায় অনুবাদ করা হয়েছে
+            </Link>
           </p>
+        </div>
+      </section>
+
+      {/* Jobs first */}
+      <section className="border-b border-fd-border px-6 py-12">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="font-display text-2xl font-semibold text-fd-foreground tracking-[-0.035em]">
+            আপনার কাজের জন্য
+          </h2>
+          <p className="mt-3 text-fd-muted-foreground">
+            আগে আপনার কাজটা বেছে নিন। ডিজাইনার আর শিক্ষকদের গাইড বাংলায় আছে, বাকিগুলো এখনও English-এ।
+          </p>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            <GuideCard
+              href="/bn/for-teachers"
+              title="শিক্ষকদের জন্য Claude"
+              duration={guideCount(BN_TEACHER_GUIDES)}
+              description={BN_TEACHERS_HUB.content.hero.lead}
+            />
+            <GuideCard
+              href="/bn/for-designers"
+              title="ডিজাইনারদের জন্য Claude"
+              duration={guideCount(BN_DESIGNER_GUIDES)}
+              description={BN_DESIGNERS_HUB.content.hero.lead}
+            />
+          </ul>
+          <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+            {BN_EN_JOBS.map((job) => (
+              <li key={job.href}>
+                <Link
+                  href={job.href}
+                  hrefLang="en"
+                  className="flex h-full flex-col rounded-xl border border-fd-border p-4 transition-colors hover:border-[var(--acc)]"
+                >
+                  <span className="font-medium text-fd-foreground">{job.label}</span>
+                  <span className="mt-1 text-sm text-fd-muted-foreground">{job.note} (English)</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -115,7 +182,7 @@ export default function BengaliGuidePage() {
               <Terminal className="h-5 w-5 text-fd-foreground" />
             </div>
             <h2 className="font-display text-2xl font-semibold text-fd-foreground tracking-[-0.035em]">
-              Claude Code কী?
+              এরপর: Claude Code কী?
             </h2>
           </div>
 
@@ -343,27 +410,6 @@ export default function BengaliGuidePage() {
                 </Link>
               </li>
             ))}
-          </ul>
-
-          <h2 className="mt-12 font-display text-2xl font-semibold text-fd-foreground tracking-[-0.035em]">
-            আপনার কাজের জন্য
-          </h2>
-          <p className="mt-3 text-fd-muted-foreground">
-            ডিজাইনার আর শিক্ষকদের জন্য আলাদা হাব, প্রতিটায় সেই কাজের সব গাইড এক জায়গায়।
-          </p>
-          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
-            <GuideCard
-              href="/bn/for-designers"
-              title="ডিজাইনারদের জন্য Claude"
-              duration={guideCount(BN_DESIGNER_GUIDES)}
-              description={BN_DESIGNERS_HUB.content.hero.lead}
-            />
-            <GuideCard
-              href="/bn/for-teachers"
-              title="শিক্ষকদের জন্য Claude"
-              duration={guideCount(BN_TEACHER_GUIDES)}
-              description={BN_TEACHERS_HUB.content.hero.lead}
-            />
           </ul>
 
           <h2 className="mt-12 font-display text-2xl font-semibold text-fd-foreground tracking-[-0.035em]">

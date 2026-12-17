@@ -48,6 +48,7 @@ const DROPDOWNS: ReadonlyArray<Dropdown> = [
           { href: "/for-marketers", label: "Marketers", description: "Copy, campaigns, research" },
           { href: "/for-hr", label: "HR teams", description: "Job descriptions, interviews, onboarding" },
           { href: "/pm-pilot", label: "Product managers", description: "PM Pilot: AI-assisted product management" },
+          { href: "/tutorials/job-application-assistant", label: "Job seekers", description: "CV, cover letters, interview prep" },
         ],
       },
       {
@@ -74,7 +75,7 @@ const DROPDOWNS: ReadonlyArray<Dropdown> = [
           { href: "/tutorials", label: "Tutorials", description: "Step-by-step builds you can follow" },
           { href: "/docs/workflows/daily-practice", label: "Recipes", description: "Ready-made workflows for real tasks" },
           { href: "/primitives", label: "Primitives", description: "When to use a rule, hook, skill or agent" },
-          { href: "/certification", label: "Certification", description: "The 4 Claude credentials: prices, format, eligibility" },
+          { href: "/certification", label: "Certification", description: "The Claude exams: prices, format, booking" },
         ],
       },
     ],
@@ -82,6 +83,54 @@ const DROPDOWNS: ReadonlyArray<Dropdown> = [
 ];
 
 const BN_PREFIX = /^\/bn(?=\/|$)/;
+
+/** Menu text on Bangla pages. Anything missing here stays in English. */
+const BN_TEXT: Readonly<Record<string, string>> = {
+  Paths: "আপনার কাজ",
+  Learn: "শিখুন",
+  Blog: "ব্লগ",
+  About: "পরিচিতি",
+  Read: "পড়ুন",
+  "By role": "Role অনুযায়ী",
+  "By tool": "Tool অনুযায়ী",
+  Teachers: "শিক্ষক",
+  Designers: "ডিজাইনার",
+  Marketers: "মার্কেটার",
+  "HR teams": "HR টিম",
+  "Product managers": "প্রোডাক্ট ম্যানেজার",
+  "Job seekers": "চাকরি খুঁজছেন",
+  "A day with Claude": "Claude-এর সঙ্গে একটা দিন",
+  Docs: "ডক্স",
+  Tutorials: "টিউটোরিয়াল",
+  Recipes: "Recipe",
+  Primitives: "Primitive",
+  Certification: "সার্টিফিকেশন",
+  "Start here": "শুরু করুন",
+  "Read in English": "English-এ পড়ুন",
+  "Open menu": "মেনু খুলুন",
+  "Close menu": "মেনু বন্ধ করুন",
+  "Lesson plans, rubrics, parent emails": "Lesson plan, rubric, অভিভাবকদের email",
+  "Briefs, research, critique, handoff": "Brief, research, critique, handoff",
+  "Copy, campaigns, research": "Copy, campaign, research",
+  "Job descriptions, interviews, onboarding": "Job description, interview, onboarding",
+  "PM Pilot: AI-assisted product management": "PM Pilot: AI দিয়ে product management",
+  "CV, cover letters, interview prep": "CV, cover letter, interview-এর প্রস্তুতি",
+  "Browser, Gmail, Google Docs": "Browser, Gmail, Google Docs",
+  "Word, Excel, PowerPoint": "Word, Excel, PowerPoint",
+  "One prompt for each part of a working day": "কাজের দিনের প্রতিটা অংশের জন্য একটা prompt",
+  "Foundations, patterns, templates": "শুরুর গাইড, pattern, template",
+  "Step-by-step builds you can follow": "ধাপে ধাপে হাতে-কলমে কাজ",
+  "Ready-made workflows for real tasks": "আসল কাজের জন্য তৈরি workflow",
+  "When to use a rule, hook, skill or agent": "কখন rule, hook, skill বা agent লাগবে",
+  "The Claude exams: prices, format, booking": "Claude-এর exam: দাম, format, booking",
+};
+
+/** English pages that have a Bangla version; the menu links there on Bangla pages. */
+const BN_HREF: Readonly<Record<string, string>> = {
+  "/for-teachers": "/bn/for-teachers",
+  "/for-designers": "/bn/for-designers",
+  "/tutorials": "/bn/tutorials",
+};
 
 const focusRing =
   "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acc)]";
@@ -142,7 +191,10 @@ export function SiteHeader() {
   }
 
   /** On a Bangla page, the same page in English (every /bn route mirrors an English path). */
-  const englishHref = BN_PREFIX.test(pathname) ? pathname.replace(BN_PREFIX, "") || "/" : null;
+  const isBn = BN_PREFIX.test(pathname);
+  const englishHref = isBn ? pathname.replace(BN_PREFIX, "") || "/" : null;
+  const tr = (text: string): string => (isBn ? BN_TEXT[text] ?? text : text);
+  const hrefFor = (href: string): string => (isBn ? BN_HREF[href] ?? href : href);
 
   const navItem = (active: boolean) =>
     `rounded-lg px-2.5 py-2.5 text-sm font-medium transition-colors lg:px-3.5 ${focusRing} ${
@@ -156,7 +208,7 @@ export function SiteHeader() {
       <div ref={barRef} className="relative mx-auto max-w-[1312px]">
         <header className="glass flex h-14 items-center justify-between rounded-xl pl-4 pr-2 text-[var(--ink)] md:h-[60px] md:pl-5 md:pr-3">
           <Link
-            href="/"
+            href={isBn ? "/bn" : "/"}
             className={`flex items-center gap-2.5 whitespace-nowrap rounded-md text-body font-semibold tracking-[-0.01em] ${focusRing}`}
           >
             <Logo />
@@ -176,7 +228,7 @@ export function SiteHeader() {
                     aria-controls={menuId}
                     className={`flex cursor-pointer items-center gap-1 whitespace-nowrap ${navItem(menuActive(menu))}`}
                   >
-                    {menu.label}
+                    {tr(menu.label)}
                     <ChevronDown
                       aria-hidden="true"
                       className={`h-3.5 w-3.5 transition-transform duration-150 ${open ? "rotate-180" : ""}`}
@@ -192,11 +244,11 @@ export function SiteHeader() {
                           key={group.heading ?? gi}
                           className={gi > 0 ? "mt-1.5 border-t border-[var(--line)] pt-1.5" : ""}
                         >
-                          {group.heading && <p className={groupHeading}>{group.heading}</p>}
+                          {group.heading && <p className={groupHeading}>{tr(group.heading)}</p>}
                           {group.links.map((link) => (
                             <Link
                               key={link.href}
-                              href={link.href}
+                              href={hrefFor(link.href)}
                               className={`block rounded-lg px-3 py-2.5 transition-colors ${focusRing} ${
                                 isActive(link.href) ? "bg-[var(--chip)]" : "hover:bg-[var(--chip)]"
                               }`}
@@ -206,9 +258,9 @@ export function SiteHeader() {
                                   isActive(link.href) ? "text-[var(--acc)]" : "text-[var(--ink)]"
                                 }`}
                               >
-                                {link.label}
+                                {tr(link.label)}
                               </span>
-                              <span className="mt-0.5 block text-xs text-[var(--muted)]">{link.description}</span>
+                              <span className="mt-0.5 block text-xs text-[var(--muted)]">{tr(link.description)}</span>
                             </Link>
                           ))}
                         </div>
@@ -221,10 +273,10 @@ export function SiteHeader() {
             {PRIMARY_NAV.map((link) => (
               <Link
                 key={link.href}
-                href={link.href}
+                href={hrefFor(link.href)}
                 className={`${link.wideOnly ? "hidden lg:block" : ""} whitespace-nowrap ${navItem(isActive(link.href))}`}
               >
-                {link.label}
+                {tr(link.label)}
               </Link>
             ))}
           </nav>
@@ -250,13 +302,13 @@ export function SiteHeader() {
               href="/start"
               className={`btn-secondary hidden h-10 items-center whitespace-nowrap px-4 text-sm font-medium sm:flex ${focusRing}`}
             >
-              Start here
+              {tr("Start here")}
             </Link>
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
               className={`flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-[var(--line)] text-[var(--ink)] md:hidden ${focusRing}`}
-              aria-label={mobileOpen ? "Close menu" : "Open menu"}
+              aria-label={tr(mobileOpen ? "Close menu" : "Open menu")}
               aria-expanded={mobileOpen}
               aria-controls="mobile-menu"
             >
@@ -279,30 +331,30 @@ export function SiteHeader() {
                   className={`flex items-center gap-1.5 ${navItem(false)}`}
                 >
                   <Languages className="h-4 w-4" aria-hidden="true" />
-                  Read in English
+                  {tr("Read in English")}
                 </Link>
               )}
               {DROPDOWNS.map((menu) => (
                 <div key={menu.id} className="flex flex-col gap-0.5">
-                  <p className="px-2.5 pb-1 pt-3 font-mono text-label uppercase text-[var(--muted)]">{menu.label}</p>
+                  <p className="px-2.5 pb-1 pt-3 font-mono text-label uppercase text-[var(--muted)]">{tr(menu.label)}</p>
                   {menu.groups.flatMap((group) => group.links).map((link) => (
-                    <Link key={link.href} href={link.href} className={navItem(isActive(link.href))}>
-                      {link.label}
+                    <Link key={link.href} href={hrefFor(link.href)} className={navItem(isActive(link.href))}>
+                      {tr(link.label)}
                     </Link>
                   ))}
                 </div>
               ))}
-              <p className="px-2.5 pb-1 pt-3 font-mono text-label uppercase text-[var(--muted)]">Read</p>
+              <p className="px-2.5 pb-1 pt-3 font-mono text-label uppercase text-[var(--muted)]">{tr("Read")}</p>
               {PRIMARY_NAV.map((link) => (
-                <Link key={link.href} href={link.href} className={navItem(isActive(link.href))}>
-                  {link.label}
+                <Link key={link.href} href={hrefFor(link.href)} className={navItem(isActive(link.href))}>
+                  {tr(link.label)}
                 </Link>
               ))}
               <Link
                 href="/start"
                 className={`mt-2 flex h-11 items-center justify-center rounded-lg border border-[var(--line)] text-sm font-medium transition-colors hover:bg-[var(--chip)] ${focusRing}`}
               >
-                Start here
+                {tr("Start here")}
               </Link>
             </nav>
           </div>

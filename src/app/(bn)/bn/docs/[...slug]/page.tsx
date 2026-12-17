@@ -32,6 +32,15 @@ interface PageProps {
 }
 
 const BN_DIGITS = "০১২৩৪৫৬৭৮৯";
+
+/** Bangla names for the docs sections, so the breadcrumb never shows a raw folder name. */
+const SECTION_BN: Readonly<Record<string, string>> = {
+  foundations: "শুরুর গাইড",
+  comparisons: "তুলনা",
+  patterns: "Pattern",
+  workflows: "Recipe",
+  templates: "Template",
+};
 const toBn = (n: number) => String(n).replace(/\d/g, (d) => BN_DIGITS[Number(d)]);
 
 export default async function BnDocPage(props: PageProps) {
@@ -96,7 +105,7 @@ export default async function BnDocPage(props: PageProps) {
         </div>
 
         <ArticleHeader
-          crumbs={["bn", "docs", slug[0]]}
+          crumbs={["বাংলা", "গাইড", SECTION_BN[slug[0]] ?? slug[0]]}
           meta={`${toBn(readMinutes)} মিনিটের পড়া`}
           title={data.title}
           lead={data.description}
@@ -143,7 +152,7 @@ export default async function BnDocPage(props: PageProps) {
         )}
 
         <div className="mt-16 border-t border-fd-border pt-8">
-          <EmailCapture placement="bn-docs-page" />
+          <EmailCapture placement="bn-docs-page" locale="bn" />
         </div>
       </article>
     </div>
