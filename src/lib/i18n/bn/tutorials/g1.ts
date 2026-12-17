@@ -829,8 +829,8 @@ EOF`,
   },
 
   "computer-use": {
-    sourceHash: "3c0f957d6ad2c50f",
-    translatedAt: "2026-10-06",
+    sourceHash: "8b2270fd85e14fef",
+    translatedAt: "2026-12-17",
     content: {
       title: "৫ মিনিটে Claude-কে আপনার screen দেখতে দিন",
       slug: "computer-use",
@@ -838,14 +838,14 @@ EOF`,
       difficulty: "beginner",
       availableRoutes: ["app", "terminal", "ide"],
       description:
-        'Claude Code এখন আপনার screen দেখতে পারে, button-এ click করতে পারে, app-এর ভেতরে navigate করতে পারে। কোনো setup লাগে না।',
+        'Claude Code আপনার screen দেখতে পারে, button-এ click করতে পারে, app-এর ভেতরে navigate করতে পারে। একবার চালু করে নিন, তারপর শুধু বলুন। এই feature দেখেই non-coder-রা বলে ওঠেন "এটা কী হলো!"',
       intro:
-        'মার্চ ২০২৬-এ Anthropic Claude Code-এর জন্য Computer Use ship করেছে। মানে Claude সত্যি সত্যি আপনার screen-এ কী আছে দেখতে পারে, mouse নাড়াতে পারে, click করতে পারে, form-এ type করতে পারে, আর app-এর মধ্যে navigate করতে পারে। বাড়তি কিছু install করতে হয় না। শুধু বলবেন "আমার screen-টা দেখুন", আর Claude দেখবে। non-technical user-দের জন্য এটা অনেক কিছু বদলে দেয়, কারণ আপনি কোনো কিছু দেখিয়ে বলতে পারেন "এটা ঠিক করে দিন।"',
+        'মার্চ ২০২৬-এ Anthropic Claude Code-এর জন্য Computer Use ship করেছে। মানে Claude আপনার screen-এ কী আছে দেখতে পারে, mouse নাড়াতে পারে, click করতে পারে, form-এ type করতে পারে, আর app-এর মধ্যে navigate করতে পারে। বাড়তি কিছু install করতে হয় না, তবে শুরুতে এটা বন্ধ থাকে, তাই একবার চালু করে নিতে হয়। তারপর শুধু বলবেন "আমার screen-টা দেখুন", আর Claude দেখবে। non-technical user-দের সবচেয়ে বেশি কাজে লাগে, কারণ আপনি কোনো কিছু দেখিয়ে বলতে পারেন "এটা ঠিক করে দিন।"',
       steps: [
         {
           title: "Computer Use চালু আছে কি না দেখে নিন",
           description:
-            "Computer Use পাওয়া যায় Claude Pro আর Max plan-এ। এটা desktop app, terminal আর IDE extension-এ কাজ করে। বাড়তি কিছু install করতে হয় না।",
+            "আপনি চালু না করা পর্যন্ত computer use বন্ধ থাকে। desktop app-এ Settings > Capabilities খুলে Enable computer use চালু করুন। terminal-এ /mcp চালান, computer-use বেছে নিন, তারপর Enable বেছে নিন। Mac-এ প্রথমবার Claude আপনার screen ব্যবহার করার সময় দুটো permission চাইবে, Accessibility আর Screen Recording। দুটোই দিয়ে দিন। Computer use পাওয়া যায় Pro, Max আর Ultra plan-এ, আর Team ও Enterprise-এ beta হিসেবে (সেখানে organization-এর জন্য একজন Owner এটা চালু করেন)।",
           demo: {
             title: "আপনার setup check করুন",
             steps: [
@@ -863,7 +863,7 @@ EOF`,
               },
               {
                 type: "warn",
-                text: "→ ব্যস। কোনো setup নেই, কোনো config নেই। এমনিই কাজ করে।",
+                text: "→ একবার চালু করলে শুধু বলে দিলেই হয়। প্রতিটা কাজের জন্য আলাদা setup লাগে না।",
               },
             ],
           },

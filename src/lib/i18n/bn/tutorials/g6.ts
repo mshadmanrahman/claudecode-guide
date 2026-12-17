@@ -1313,4 +1313,224 @@ File path সহ top 3 দেখান।"`,
       },
     },
   },
+  "give-claude-a-whole-task": {
+    sourceHash: "b9428e854f51755d",
+    translatedAt: "2026-12-17",
+    content: {
+      title: "Claude-কে শুধু একটা প্রশ্ন নয়, পুরো একটা কাজ দিন",
+      slug: "give-claude-a-whole-task",
+      duration: "১০ মিনিট",
+      difficulty: "beginner",
+      availableRoutes: ["app"],
+      description:
+        "Goal, material, limit আর একটা check সহ Claude-কে পুরো একটা কাজ বুঝিয়ে দিন, আর হাতে পান শেষ করা কাজ। সাধারণ Claude app-এই কাজ করে, কিছু install করতে হয় না।",
+      intro:
+        "Claude-কে পুরো একটা কাজ দিতে একটা message-এ চারটা জিনিস রাখুন: goal, কোন material থেকে কাজ করবে, limit, আর result আপনি কীভাবে check করবেন। তারপর Claude-কে কাজ করতে দিন, আর যা ফেরত আসে সেটা আপনার check দিয়ে মিলিয়ে দেখুন। এটা claude.ai-এর সাধারণ Claude app-এই কাজ করে, web, desktop বা phone যেখানেই হোক, কিছু install করতে হয় না।\n\nPro, Max আর Ultra account-এ যেখানে নতুন single Claude app এসে গেছে (chat আর task এক জায়গায়), সেখানে laptop বন্ধ করার পরেও লম্বা task cloud-এ চলতে থাকে। Rollout ধাপে ধাপে হচ্ছে, তাই কিছু account-এ এখনও আলাদা Chat আর Cowork option দেখা যায়। এই পদ্ধতি দুটোতেই কাজ করে।",
+      steps: [
+        {
+          title: "Goal লিখুন: কাজ শেষে ঠিক কী হাতে চান",
+          description:
+            "Topic নয়, কাজ শেষ হলে জিনিসটা দেখতে কেমন হবে সেটা বলুন। Format কী, কার জন্য, আর মোটামুটি কত লম্বা, সেটা বলে দিন। \"আমার manager দুই মিনিটে পড়ে ফেলতে পারবে এমন এক page-এর একটা summary\" শুনলে Claude একটা target পায়। \"Q3 survey নিয়ে কিছু একটা\" শুনলে পায় না।",
+          appDemo: {
+            steps: [
+              {
+                role: "user",
+                text: "Goal: attach করা staff survey-র এক page-এর একটা summary, আমার manager-এর জন্য। সহজ ভাষায়, বড়জোর পাঁচটা bullet point, আর শেষে একটা recommendation।",
+              },
+              {
+                role: "claude",
+                text: "বুঝেছি। আপনার manager-এর জন্য এক page-এর summary, বড়জোর পাঁচটা bullet, আর একটা recommendation। শুরু করার আগে একটা প্রশ্ন: recommendation কি সবচেয়ে কম score পাওয়া area নিয়ে হবে, নাকি এই quarter-এ যেটা ঠিক করা সবচেয়ে সহজ, সেটা নিয়ে?",
+                delay: 900,
+              },
+            ],
+          },
+        },
+        {
+          title: "Material হাতে দিন",
+          description:
+            "File attach করুন, text paste করুন, অথবা আপনার connect করা কোনো app দেখিয়ে দিন, যেমন Google Drive বা Microsoft 365। কোন অংশটা সবচেয়ে জরুরি, সেটা বলুন। আপনি যা দেন Claude সেটা থেকেই কাজ করে, তাই result কতটা ভালো হবে তার বেশিরভাগটাই আসে material থেকে। নাম বা private তথ্য আছে এমন কিছু attach করার আগে safe-to-paste guide-টা পড়ে নিন।",
+          link: { label: "Claude-এ কী paste করা safe", href: "/tutorials/what-is-safe-to-paste" },
+          appDemo: {
+            steps: [
+              {
+                role: "user",
+                text: "Material: survey-র result attach করা spreadsheet-এ আছে। গত বছরের summary নিচে paste করে দিলাম, যাতে format মিলিয়ে নিতে পারেন। Comments column-টাই সবচেয়ে জরুরি।",
+              },
+              {
+                role: "claude",
+                text: "Spreadsheet (212 rows) আর গত বছরের summary, দুটোই পেয়েছি। আগে comments column পড়ব, আর গত বছরের layout-টাই ব্যবহার করব।",
+                delay: 900,
+              },
+            ],
+          },
+        },
+        {
+          title: "Limit ঠিক করে দিন",
+          description:
+            "Limit দিলে সবচেয়ে common সমস্যাগুলো শুরুতেই আটকে যায়। কত লম্বা হতে পারে, কোন tone-এ লিখবে, কী বদলানো যাবে না, আর Claude যেন কোনো fact, নাম বা number বানিয়ে না বসায়, সেটা বলে দিন। কোনো date বা figure জরুরি হলে সেটা কোথা থেকে আসবে, তা-ও বলুন।",
+          appDemo: {
+            steps: [
+              {
+                role: "user",
+                text: "Limits: 250 word-এর বেশি না। কোনো team বা মানুষের নাম দেবেন না। শুধু spreadsheet-এ থাকা number ব্যবহার করবেন। কিছু পরিষ্কার না হলে আন্দাজ না করে আমাকে জিজ্ঞেস করবেন।",
+              },
+              {
+                role: "claude",
+                text: "বুঝেছি: বড়জোর 250 word, কোনো team বা মানুষের নাম না, number শুধু spreadsheet থেকে, আর আন্দাজ না করে আপনাকে জিজ্ঞেস করব।",
+                delay: 800,
+              },
+            ],
+          },
+        },
+        {
+          title: "একটা check চেয়ে নিন",
+          description:
+            "Result আপনি কীভাবে বিচার করবেন, সেটা Claude-কে বলুন, আর হাতে দেওয়ার আগে সেই অনুযায়ী নিজের কাজ নিজেই check করতে বলুন। কোন কোন জায়গায় Claude নিশ্চিত না, তার একটা list চেয়ে নিন। Fact-গুলো আপনাকে নিজেকেই check করতে হবে, তবে এতে বোঝা যায় আগে কোথায় তাকাবেন।",
+          appDemo: {
+            steps: [
+              {
+                role: "user",
+                text: "Check: আমাকে দেওয়ার আগে প্রতিটা number spreadsheet-এর সাথে মিলিয়ে নিন, আর শেষে যেসব জিনিস নিয়ে নিশ্চিত ছিলেন না তার একটা list দিন।",
+              },
+              {
+                role: "claude",
+                text: "হয়ে গেছে। এই নিন summary।\n\n(summary)\n\nযা নিয়ে নিশ্চিত না: একটা comment-এ \"নতুন duty roster\"-এর কথা আছে, কিন্তু কোন team-এর, সেটা বলা নেই। ওটা বাদ রেখেছি। যোগ করে দেব?",
+                delay: 1200,
+              },
+            ],
+          },
+        },
+        {
+          title: "সব একসাথে এক message-এ দিন",
+          description:
+            "চারটা অংশ লেখা অভ্যাস হয়ে গেলে সবগুলো একসাথে পাঠান। এই template-টা copy করুন, bracket-গুলো পূরণ করুন, আর আপনার file attach করে দিন। পাঁচটা ছোট message-এর চেয়ে একটা পুরো message সাধারণত ভালো কাজ দেয়, কারণ Claude তখন পুরো কাজটা একবারে plan করে নিতে পারে।",
+          code: {
+            language: "text",
+            snippet: `Goal: [কাজ শেষে কী হাতে চান, কার জন্য, কত লম্বা]
+Material: [কী attach বা paste করেছেন, আর কোন অংশটা সবচেয়ে জরুরি]
+Limits: [length, tone, কী বদলানো যাবে না, কোনো fact বানানো যাবে না]
+Check: [আমি কীভাবে বিচার করব; যা নিয়ে নিশ্চিত না তার list দিন]`,
+          },
+        },
+        {
+          title: "একটু সরে যান, তারপর review করুন",
+          description:
+            "লম্বা task-এ কয়েক মিনিট লাগে। এর মধ্যে অন্য কাজ সেরে ফিরে আসতে পারেন। Result ready হলে আপনার check দিয়ে মিলিয়ে পড়ুন, তারপর একবারে একটা করে change চান। একই correction যদি বারবার দিতে হয়, পরের বার সেটা limit-এর মধ্যেই লিখে দিন।",
+          appDemo: {
+            steps: [
+              {
+                role: "user",
+                text: "ভালো হয়েছে। Recommendation-টা এক sentence ছোট করুন, আর comments-এর theme-টা একদম ওপরে নিয়ে যান।",
+              },
+              {
+                role: "claude",
+                text: "Update করেছি। Comments-এর theme এখন সবার আগে, আর recommendation এখন এক sentence-এর।",
+                delay: 800,
+              },
+            ],
+          },
+        },
+      ],
+      nextLink: { label: "Claude-এ কী paste করা safe", href: "/tutorials/what-is-safe-to-paste" },
+    },
+  },
+  "what-is-safe-to-paste": {
+    sourceHash: "71c13e57b14ec79d",
+    translatedAt: "2026-12-17",
+    content: {
+      title: "Claude-এ কী paste করা safe?",
+      slug: "what-is-safe-to-paste",
+      duration: "৮ মিনিট",
+      difficulty: "beginner",
+      availableRoutes: ["app"],
+      description:
+        "Claude-এ কী কখনও paste করবেন না, আগে কী সরিয়ে নেবেন, আর privacy setting কোথায় আছে। Anthropic-এর নিজের privacy page অনুযায়ী, December 2026-এ check করা।",
+      intro:
+        "এমন কাজ paste করুন, যেটা আপনার employer আগে থেকেই approve করেছে এমন কোনো বাইরের service-এ পাঠাতে আপনার আপত্তি নেই। Password, card বা bank number, কিংবা অন্য মানুষের private তথ্য কখনও paste করবেন না। বাকি যা-ই paste করুন, তার আগে নাম আর চেনা যায় এমন তথ্য সরিয়ে ফেলুন, আর দুটো setting check করে নিন: আপনার chat দিয়ে model train করা যাবে কি না, আর কোনো chat share করা আছে কি না।\n\nPersonal plan-এর (Free, Pro, Max আর Ultra) জন্য Anthropic-এর privacy page-এ কী বলা আছে, এই page-এ সেটাই বুঝিয়ে বলা হয়েছে, check করা হয়েছে December 17, 2026-এ। এটা legal advice নয়। আপনার স্কুল, কোম্পানি বা client-এর নিজস্ব নিয়ম থাকলে সেটাই আগে মানতে হবে।",
+      steps: [
+        {
+          title: "এগুলো কখনও paste করবেন না",
+          description:
+            "কিছু জিনিস কোনো chat tool-এই দেওয়া উচিত না: password, API key আর login code; card, bank আর account number; NID-এর মতো সরকারি ID number; অন্য কারও health, বেতন বা disciplinary তথ্য; আর contract বা আপনার employer যা ভেতরে রাখতে বলেছে এমন যেকোনো কিছু। একটা password যে আছে, শুধু সেটুকু Claude-কে জানাতে চাইলে তার জায়গায় \"[password]\" লিখুন।",
+          appDemo: {
+            steps: [
+              {
+                role: "user",
+                text: "এই email thread-টা paste করার আগে মনে করিয়ে দিন, আগে কী কী সরাতে হবে।",
+              },
+              {
+                role: "claude",
+                text: "Password, account বা card number, ID number, আর অন্য মানুষের private তথ্য, যেমন health বা বেতন, সরিয়ে ফেলুন। নামের জায়গায় role লিখুন, যেমন \"Manager A\" আর \"Parent B\"। তারপর বাকিটা paste করুন।",
+                delay: 1000,
+              },
+            ],
+          },
+        },
+        {
+          title: "আগে নাম আর ব্যক্তিগত তথ্য সরিয়ে নিন",
+          description:
+            "বেশিরভাগ কাজে আসল নাম লাগে না। নামের জায়গায় role দিন (Student 1, Candidate B, Client X), আর পরে মিলিয়ে নিতে হলে একটা key নিজের কম্পিউটারে রেখে দিন। Email signature, phone number আর ঠিকানা মুছে দিন। HR note, ছাত্রছাত্রীদের কাজ আর client file-এর ক্ষেত্রে প্রতিবার এটা করুন।",
+          appDemo: {
+            steps: [
+              {
+                role: "user",
+                text: "এখানে পাঁচটা exit interview note আছে। সব নামের জায়গায় Employee 1 থেকে 5 দিয়েছি, আর date সরিয়ে দিয়েছি। সবচেয়ে common তিনটা theme বের করুন, প্রতিটার সাথে একটা ছোট quote দিন।",
+              },
+              {
+                role: "claude",
+                text: "তিনটা theme: workload (Employee 1, 3, 4), promotion-এর ধাপ পরিষ্কার না (2, 5), আর hybrid work-এ যাওয়া (1, 2)। Quote নিচে দিলাম, শুধু employee number সহ।",
+                delay: 1100,
+              },
+            ],
+          },
+        },
+        {
+          title: "Model training setting check করুন",
+          description:
+            "Personal plan-এ আপনিই ঠিক করেন, আপনার chat আর coding session দিয়ে Claude-কে improve করা যাবে কি না। Settings খুলুন, তারপর Privacy, আর সেখানে model improvement toggle খুঁজুন (Anthropic-এর help page-এ এটার নাম \"Help improve our AI models\")। এটা off থাকলে নতুন chat ভবিষ্যতের training-এ ব্যবহার হয় না। তবে safety system যেসব chat flag করে, সেগুলো তখনও review হতে পারে। Setting on থাকলেও Incognito chat training-এ ব্যবহার হয় না।",
+          link: {
+            label: "Anthropic: model improvement setting কীভাবে বদলাবেন",
+            href: "https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings",
+          },
+        },
+        {
+          title: "Chat কতদিন রাখা হয়, জেনে নিন",
+          description:
+            "কোনো chat delete করলে সেটা সঙ্গে সঙ্গে আপনার history থেকে চলে যায়, আর ৩০ দিনের মধ্যে Anthropic-এর system থেকে delete হয়ে যায়। Training-এর অনুমতি দিলে de-identified data training pipeline-এ ৫ বছর পর্যন্ত রাখা হতে পারে। Usage policy ভাঙার জন্য flag হওয়া chat আরও বেশি দিন রাখা হতে পারে। Thumbs up আর down feedback conversation-এর সাথে ৫ বছর store থাকে, তাই sensitive জিনিস আছে এমন chat-এ rating দেবেন না।",
+          link: {
+            label: "Anthropic: আমার data কতদিন store করা হয়?",
+            href: "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data",
+          },
+        },
+        {
+          title: "Share করা chat নিয়ে সাবধান থাকুন",
+          description:
+            "Share না করা পর্যন্ত chat private থাকে। Public share link থাকলে link-টা যার কাছে আছে, সে-ই share করার আগে পাঠানো message-গুলো দেখতে পারে, artifact সহ। Attach করা file shared snapshot-এ থাকে না। Settings, তারপর Privacy-তে গিয়ে Shared chats-এর নিচে আপনার share করা সব chat দেখতে আর বন্ধ করতে পারবেন।",
+          link: {
+            label: "Anthropic: chat share আর unshare করা",
+            href: "https://privacy.claude.com/en/articles/10593882-share-and-unshare-chats",
+          },
+        },
+        {
+          title: "Work account চলে আপনার organization-এর নিয়মে",
+          description:
+            "Team আর Enterprise plan হলো commercial product, এগুলোর terms আলাদা, আর sharing বা data retention-এর মতো setting আপনার admin control করেন। অফিসের কাজে Claude ব্যবহার করলে কী কী করা যাবে, সেটা আপনার IT বা data protection-এর দায়িত্বে থাকা মানুষকে জিজ্ঞেস করুন।",
+          appDemo: {
+            steps: [
+              {
+                role: "user",
+                text: "আমি একটা client proposal paste করতে যাচ্ছি। আগে মিলিয়ে নেওয়ার জন্য তিন লাইনের একটা checklist লিখে দিন।",
+              },
+              {
+                role: "claude",
+                text: "1. এটা কি company-র বাইরে share করার অনুমতি আছে? নিশ্চিত না হলে manager-কে জিজ্ঞেস করুন।\n2. Client-এর নাম, দাম আর contact detail-এর মধ্যে যেগুলো দরকার নেই, সেগুলো সরিয়ে দিন।\n3. এটা কি work account? হলে আপনার organization-এর নিয়ম মানতে হবে।",
+                delay: 1000,
+              },
+            ],
+          },
+        },
+      ],
+      nextLink: { label: "Claude-কে পুরো একটা কাজ দিন", href: "/tutorials/give-claude-a-whole-task" },
+    },
+  },
 };

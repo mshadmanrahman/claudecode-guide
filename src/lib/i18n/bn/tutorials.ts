@@ -30,8 +30,8 @@ export interface Translation<T> {
 
 export const BN_TUTORIALS: Partial<Record<string, Translation<Tutorial>>> = {
   "coming-from-chatgpt": {
-    sourceHash: "e02d4e60aa453362",
-    translatedAt: "2026-11-16",
+    sourceHash: "e8c7dc506250c2dd",
+    translatedAt: "2026-12-17",
     content: {
       title: "ChatGPT থেকে আসছেন? যা যা আলাদা",
       slug: "coming-from-chatgpt",
@@ -275,8 +275,7 @@ EOF`,
               { type: "out", text: "ChatGPT ব্যবহার করুন যখন:", delay: 200 },
               { type: "out", text: "  - দ্রুত, chat-এর মতো back-and-forth চান" },
               { type: "out", text: "  - ব্রাউজারে বা ফোনে আছেন" },
-              { type: "out", text: "  - কোনো setup ছাড়াই এক session থেকে আরেক session-এ memory চান" },
-              { type: "out", text: "  - GPT plugin বা DALL-E দিয়ে ছবি বানাচ্ছেন" },
+              { type: "out", text: "  - ChatGPT-এ ছবি বানাতে চান" },
               { type: "out", text: "" },
               { type: "out", text: "Claude Code ব্যবহার করুন যখন:", delay: 300 },
               { type: "out", text: "  - real কোনো project বা folder-এর ভেতরে কাজ করছেন" },
@@ -292,7 +291,7 @@ EOF`,
               { kind: "thinking", ms: 1100 },
               {
                 kind: "say",
-                text: "ফোনে দ্রুত chat করতে, বা কোনো setup ছাড়া memory চাইলে ChatGPT নিন।\nকাজ যখন কোনো folder-এ থাকে, তখন Claude Code নিন:\nপড়ার আর edit করার মতো আসল file, আর CLAUDE.md থেকে load হওয়া context।\n\nবেশিরভাগ মানুষ দুটোই ব্যবহার করেন।",
+                text: "আপনার team আগে থেকেই ChatGPT-এ কাজ করলে ChatGPT নিন।\nকাজ যখন কোনো folder-এ থাকে, তখন Claude Code নিন:\nপড়ার আর edit করার মতো আসল file, আর CLAUDE.md থেকে load হওয়া context।\n\nবেশিরভাগ মানুষ দুটোই ব্যবহার করেন।",
               },
             ],
           },
@@ -304,7 +303,7 @@ EOF`,
               },
               {
                 role: "claude",
-                text: "প্রশ্নটা fair। Honestly ভাগ করলে এমন দাঁড়ায়:\n\nChatGPT নিন যখন:\n- কোনো setup ছাড়াই memory কাজ করুক, এমন চান\n- ডেস্কে নয়, phone-এ বা browser-এ আছেন\n- ছবি বানানো বা browsing-এর জন্য GPT-4o ব্যবহার করেন\n- project context ছাড়াই দ্রুত chat-এ help চান\n\nClaude নিন যখন:\n- আসল file সহ কোনো project folder-এর ভেতরে কাজ করছেন\n- চান Claude শুধু লেখা তৈরি না করে file পড়ুক আর লিখুক\n- চান CLAUDE.md দিয়ে আপনার preference আর project context নিজে থেকেই load হোক\n- repeatable workflow বানাচ্ছেন (skill, automation, structured output)\n\nসংক্ষেপে: chat-এর জন্য ChatGPT ভালো। আপনার কম্পিউটারে থাকা কাজের জন্য Claude Code ভালো। অনেকেই দুটোই ব্যবহার করেন।",
+                text: "প্রশ্নটা fair। Honestly ভাগ করলে এমন দাঁড়ায়:\n\nChatGPT নিন যখন:\n- আপনার chat, memory আর project আগে থেকেই সেখানে রাখা আছে\n- ChatGPT-এ ছবি বানাতে চান\n- project context ছাড়াই দ্রুত chat-এ help চান\n\nClaude নিন যখন:\n- আসল file সহ কোনো project folder-এর ভেতরে কাজ করছেন\n- চান Claude শুধু লেখা তৈরি না করে file পড়ুক আর লিখুক\n- চান CLAUDE.md দিয়ে আপনার preference আর project context নিজে থেকেই load হোক\n- repeatable workflow বানাচ্ছেন (skill, automation, structured output)\n\nসংক্ষেপে: chat-এর জন্য ChatGPT ভালো। আপনার কম্পিউটারে থাকা কাজের জন্য Claude Code ভালো। অনেকেই দুটোই ব্যবহার করেন।",
               },
             ],
           },

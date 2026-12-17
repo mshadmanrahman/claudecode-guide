@@ -3,13 +3,13 @@ import type { Translation } from "@/lib/i18n/bn/tutorials";
 
 /** Bangla copy for /bn/for-teachers. Mirrors `TEACHERS_HUB` key for key. */
 export const BN_TEACHERS_HUB: Translation<TeachersHubCopy> = {
-  sourceHash: "51368e665c107e7a",
-  translatedAt: "2026-10-30",
+  sourceHash: "49bdd3e9755a059e",
+  translatedAt: "2026-12-17",
   content: {
     hero: {
       headline: "আপনি plan করেন, পড়ান, যাচাই করেন।",
       headlineMuted: "কাগজের কাজটা Claude সামলাবে।",
-      lead: "প্রতি সপ্তাহে শিক্ষকদের অনেক ঘণ্টা যায় এমন কাজে যেটা পড়ানো না: lesson plan লেখা, quiz-এর প্রশ্ন বানানো, অভিভাবককে email লেখা, খাতা দেখে feedback দেওয়া। এই guide-গুলো দেখায় এসব কাজে Claude কীভাবে ব্যবহার করবেন, যাতে আপনার সময়টা আবার ক্লাসরুমে ফেরে।",
+      lead: "হ্যাঁ, Claude আপনার lesson plan, quiz-এর প্রশ্ন, rubric আর অভিভাবকদের email-এর draft করে দিতে পারে। claude.ai খুলুন, নিচের কোনো guide থেকে একটা prompt paste করুন, আপনার ক্লাসের details যোগ করুন, আর যা আসে সেটা check করে নিন। Free plan-এই চলে, কিছু install করতে হয় না।",
       journeys: [
         {
           id: "lesson-planning",
@@ -86,7 +86,7 @@ export const BN_TEACHERS_HUB: Translation<TeachersHubCopy> = {
       needHeading: "যা লাগবে",
       need: ["claude.ai-তে একটা free Claude account", "একটা browser", "কোনো technical setup লাগবে না: যেকোনো browser-এ চলে"],
       tierNote:
-        "এখানকার সব guide শেষ করতে Claude-এর free plan-ই যথেষ্ট। প্রতিদিন Claude ব্যবহার করলে Pro ($20/month) নিলে ব্যবহারের সীমা উঠে যায়।",
+        "এখানকার সব guide শেষ করতে Claude-এর free plan-ই যথেষ্ট। প্রতিদিন Claude ব্যবহার করলে Pro ($20/month) নিলে ব্যবহারের সীমা বাড়ে। তবে সীমা পুরোপুরি উঠে যায় না।",
       howHeading: "কীভাবে কাজ করে",
       how: [
         "আপনার কাজের পাশে Claude.ai খুলুন।",

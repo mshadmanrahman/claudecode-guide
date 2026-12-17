@@ -4504,7 +4504,7 @@ When asked for "email format":
             },
             {
               type: "warn",
-              text: "→ That's it. No setup, no config. It just works.",
+              text: "→ Once it is turned on, you just ask. No extra setup per task.",
             },
           ],
         },

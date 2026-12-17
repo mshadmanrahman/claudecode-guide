@@ -479,8 +479,8 @@ onboarding flow update করতে হবে - user-রা step 3-এ drop ক�
     },
   },
   "weekly-status": {
-    sourceHash: "3fd349c688826ca6",
-    translatedAt: "2026-10-06",
+    sourceHash: "68d3f4f2dd94d0b6",
+    translatedAt: "2026-12-17",
     content: {
       title: "Weekly status report generator বানান",
       slug: "weekly-status",
@@ -490,7 +490,7 @@ onboarding flow update করতে হবে - user-রা step 3-এ drop ক�
       description:
         "আপনার project-গুলো থেকে তথ্য নিয়ে কয়েক second-এ stakeholder-দের পাঠানোর মতো status report বানান।",
       intro:
-        "Status report লিখতে কারোরই ভালো লাগে না, কিন্তু সবারই এটা লাগে। চলুন এমন একটা skill বানাই, যেটা আপনার project-গুলো থেকে context জোগাড় করে কয়েক second-এ একটা পরিষ্কার, stakeholder-ready report বানিয়ে দেবে। \"আমাকে weekly update লিখতে হবে\" ভাবার কয়েক মিনিটের মধ্যেই দেখবেন কাজটা শেষ।",
+        "আপনার নিজের note থেকেই Claude আপনার weekly status report লিখে দিতে পারে: সপ্তাহের note-গুলো paste করুন আর stakeholder-দের জন্য একটা short report চান। এই tutorial আরেক ধাপ এগিয়ে আপনার project context একবার save করে রাখে, যাতে পরের সপ্তাহে একটা prompt-এই কাজ হয়ে যায়।\n\nStatus report লিখতে কারোরই ভালো লাগে না, কিন্তু সবারই এটা লাগে। চলুন এমন একটা skill বানাই, যেটা আপনার project-গুলো থেকে context জোগাড় করে কয়েক second-এ একটা পরিষ্কার, stakeholder-ready report বানিয়ে দেবে। \"আমাকে weekly update লিখতে হবে\" ভাবার কয়েক মিনিটের মধ্যেই দেখবেন কাজটা শেষ।",
       steps: [
         {
           title: "Project context দিয়ে memory setup করুন",

@@ -692,8 +692,8 @@ npx serve .`,
   },
 
   "decision-memo": {
-    sourceHash: "266699d70ee4f719",
-    translatedAt: "2026-10-06",
+    sourceHash: "99473e0513876f8f",
+    translatedAt: "2026-12-17",
     content: {
       title: "১৫ মিনিটে যেকোনো decision থেকে একটা পরিষ্কার memo",
       slug: "decision-memo",
@@ -703,7 +703,7 @@ npx serve .`,
       description:
         "একটা এলোমেলো decision নিয়ে মাথায় যা আছে সব লিখে ফেলুন। শেষে হাতে পাবেন একটা structured memo: problem, option, recommendation, risk আর next step।",
       intro:
-        "বেশিরভাগ decision আটকে যায় চিন্তা ভুল ছিল বলে নয়, চিন্তাটা কখনো পরিষ্কার করে লেখা হয়নি বলে। একটা decision memo আপনার মাথার logic বাইরে এনে এমন একটা রূপ দেয়, যেটা অন্যরা challenge করতে পারে, approve করতে পারে, আর সেই অনুযায়ী কাজ করতে পারে। Structure-এর দায়িত্ব Claude-এর। আপনি শুধু যা জানেন, সেটা brain dump করে ফেলুন।",
+        "একটা decision-কে পরিষ্কার memo বানাতে, যা জানেন সব Claude-এ paste করুন আর এক পাতার একটা memo চান: decision, option, trade-off আর একটা recommendation। Structure Claude সামলাবে, আর fact check করা ও শেষ সিদ্ধান্ত নেওয়া আপনার কাজ।\n\nবেশিরভাগ decision আটকে যায় চিন্তা ভুল ছিল বলে নয়, চিন্তাটা কখনো পরিষ্কার করে লেখা হয়নি বলে। একটা decision memo আপনার মাথার logic বাইরে এনে এমন একটা রূপ দেয়, যেটা অন্যরা challenge করতে পারে, approve করতে পারে, আর সেই অনুযায়ী কাজ করতে পারে। Structure-এর দায়িত্ব Claude-এর। আপনি শুধু যা জানেন, সেটা brain dump করে ফেলুন।",
       steps: [
         {
           title: "Decision নিয়ে brain dump করুন",

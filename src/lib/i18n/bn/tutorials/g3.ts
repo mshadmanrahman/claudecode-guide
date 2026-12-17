@@ -3,8 +3,8 @@ import type { Translation } from "@/lib/i18n/bn/tutorials";
 
 export const BN_TUTORIALS_G3: Partial<Record<string, Translation<Tutorial>>> = {
   "job-application-assistant": {
-    sourceHash: "941a1cf9479669d8",
-    translatedAt: "2026-10-06",
+    sourceHash: "65ecf97e9346db99",
+    translatedAt: "2026-12-17",
     content: {
       title: "Claude দিয়ে একটা Job Application System বানান",
       slug: "job-application-assistant",
@@ -22,7 +22,7 @@ export const BN_TUTORIALS_G3: Partial<Record<string, Translation<Tutorial>>> = {
       description:
         "এক সন্ধ্যায় Claude আপনার interview নিয়ে একটা master file আর master CV বানাবে। এরপর প্রতিটা application কয়েক মিনিটেই tailored হবে।",
       intro:
-        "বেশিরভাগ মানুষ প্রতিটা application একদম শুরু থেকে tailor করেন। তাই প্রতিটায় এক ঘণ্টা লাগে, আর প্রতিবার CV সত্যি থেকে একটু একটু করে সরে যায়। উল্টোভাবে করুন। Claude-কে এক সন্ধ্যা দিন: সে আপনার interview নেবে আর আপনার করা সবকিছু লিখে রাখবে। তারপর এমন একটা master CV বানান যেটা নিয়ে আপনি খুশি। এরপর প্রতিটা job-এ একই কাজ: post-টা paste করুন, আর শুধু আপনার নিজের record থেকে বানানো একটা pack নিন।\n\nশুরু করার আগে: এই tutorial Claude desktop app-এর Code tab use করে (claude.ai/download থেকে download করুন), আর এর জন্য মাসে $20 থেকে শুরু হওয়া একটা paid plan লাগবে। Step 1-এ সেই folder-টা setup করবেন, যেখানে Claude এই tutorial-এর প্রতিটা file save করবে।\n\nChatGPT-তে paste করার সঙ্গে পার্থক্য ঠিক এই folder-টাই। আপনার record থাকে আপনার computer-এর file-এ, তাই সাত নম্বর application-ও এক নম্বরের মতো একই master file পড়ে, আর আপনাকে আর কখনো CV paste করতে বা career বোঝাতে হয় না। নিচে আপনার role বেছে নিন, আপনার field-এর উদাহরণ দেখতে পাবেন।",
+        "হ্যাঁ, Claude আপনার CV, cover letter আর interview prep বানিয়ে দিতে পারে, যদি প্রতিটা তথ্য আপনার কাছ থেকে আসে। এক সন্ধ্যা Claude-কে দিয়ে আপনার interview নেওয়ান, সেই record save করে রাখুন, আর প্রতিটা application-এ সেটাই আবার ব্যবহার করুন।\n\nবেশিরভাগ মানুষ প্রতিটা application একদম শুরু থেকে tailor করেন। তাই প্রতিটায় এক ঘণ্টা লাগে, আর প্রতিবার CV সত্যি থেকে একটু একটু করে সরে যায়। উল্টোভাবে করুন। Claude-কে এক সন্ধ্যা দিন: সে আপনার interview নেবে আর আপনার করা সবকিছু লিখে রাখবে। তারপর এমন একটা master CV বানান যেটা নিয়ে আপনি খুশি। এরপর প্রতিটা job-এ একই কাজ: post-টা paste করুন, আর শুধু আপনার নিজের record থেকে বানানো একটা pack নিন।\n\nশুরু করার আগে: এই tutorial Claude desktop app-এর Code tab use করে (claude.ai/download থেকে download করুন), আর এর জন্য মাসে $20 থেকে শুরু হওয়া একটা paid plan লাগবে। Step 1-এ সেই folder-টা setup করবেন, যেখানে Claude এই tutorial-এর প্রতিটা file save করবে।\n\nChatGPT-তে paste করার সঙ্গে পার্থক্য ঠিক এই folder-টাই। আপনার record থাকে আপনার computer-এর file-এ, তাই সাত নম্বর application-ও এক নম্বরের মতো একই master file পড়ে, আর আপনাকে আর কখনো CV paste করতে বা career বোঝাতে হয় না। নিচে আপনার role বেছে নিন, আপনার field-এর উদাহরণ দেখতে পাবেন।",
       steps: [
         {
           title: "আপনার folder setup করুন",

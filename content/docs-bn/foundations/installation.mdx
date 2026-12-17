@@ -1,11 +1,11 @@
 ---
 title: Claude Code কীভাবে install করবেন
 description: "শূন্য থেকে আপনার প্রথম আসল prompt পর্যন্ত, ১০ মিনিটে। Mac, Windows, Linux। আগে কোনো অভিজ্ঞতা লাগবে না।"
-sourceHash: "85520cbbcc3a9c4b"
-translatedAt: "2026-11-16"
+sourceHash: "780e29bad5404e44"
+translatedAt: "2026-12-17"
 ---
 
-Claude Code থাকে আপনার কম্পিউটারে, আর সরাসরি আপনার file নিয়ে কাজ করে। একবার install করবেন, তারপর সাধারণ ভাষায় ওর সঙ্গে কথা বলবেন। এই page আপনাকে সেখানে পৌঁছে দেবে।
+Claude Code থাকে আপনার কম্পিউটারে, আর সরাসরি আপনার file নিয়ে কাজ করে। একবার install করবেন, তারপর সাধারণ ইংরেজিতে বা বাংলায় লিখে ওর সঙ্গে কথা বলবেন। এই page আপনাকে সেখানে পৌঁছে দেবে।
 
 **যা লাগবে:** একটা কম্পিউটার (Mac, Windows, বা Linux), internet, আর একটা paid Anthropic account।
 
@@ -27,24 +27,18 @@ Claude Code থাকে আপনার কম্পিউটারে, আর 
 
 পরে আরেকটা জিনিস চোখে পড়বে: "environment variables"। এগুলোকে আপনার কম্পিউটারে রাখা কিছু setting হিসেবে ভাবুন, যা program-গুলো পড়তে পারে। অনেকটা একটা sticky note-এর মতো, যাতে লেখা থাকে `API_KEY=abc123`। install করার সময় এগুলো লাগবে না। দরকার হলে Claude Code নিজেই এগুলো আপনার জন্য set up করে দিতে পারবে।
 
+Short version (Mac, Linux, বা WSL):
+
 ```bash
-npm install -g @anthropic-ai/claude-code
+curl -fsSL https://claude.ai/install.sh | bash
 claude
 ```
 
 প্রথমবার `claude` চালালে এটা জিজ্ঞেস করবে আপনি কীভাবে log in করতে চান। আপনার Claude subscription বেছে নিন।
 
-## আগে Node.js install করুন
+## Node.js লাগবে না
 
-Claude Code চলে Node.js-এর ওপর। সহজ কথায়, এটা সেই engine যেটা দিয়ে এ ধরনের CLI tool আপনার কম্পিউটারে চলে। version 18 বা তার নতুন লাগবে।
-
-আগে থেকেই আছে কি না দেখে নিন। terminal খুলে type করুন:
-
-```bash
-node --version
-```
-
-`v18.17.0` বা তার বেশি কিছু দেখলে পরের অংশে চলে যান। error এলে [nodejs.org](https://nodejs.org)-এ গিয়ে LTS version download করুন। installer চালান, screen-এ যা বলে সেভাবে এগোন। ২ মিনিটের কাজ।
+Install করার recommended উপায় হলো Anthropic-এর native installer। এর জন্য Node.js লাগে না, আর এটা background-এ নিজে নিজেই update হয়। Homebrew আর WinGet দিয়েও হয়। আপনি যদি আগে থেকেই npm ব্যবহার করেন, npm-ও একটা option (নিচে [npm দিয়ে install](#install-with-npm) দেখুন)।
 
 ## macOS
 
@@ -57,52 +51,58 @@ node --version
 এটা paste করে Enter চাপুন:
 
 ```bash
-npm install -g @anthropic-ai/claude-code
+curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-<VocabBridge term="npm" explanation="Node Package Manager: এমন একটা tool যা আপনার হয়ে program download আর install করে দেয়, developer tool-এর একটা app store-এর মতো।">npm</VocabBridge> Claude Code download করে globally install করে। screen-এ কিছু progress text চলতে থাকবে, তারপর থেমে যাবে।
+Download চলার সময় command-টা কোনো progress দেখায় না। আপনার prompt আবার ফিরে আসা পর্যন্ত অপেক্ষা করুন, তারপর একটা নতুন Terminal window খুলুন।
+
+আপনি যদি <VocabBridge term="Homebrew" explanation="Mac-এর একটা জনপ্রিয় tool, যা command line থেকে software install করে: এমন একটা app store, যেখানে আপনি type করে কাজ করেন।">Homebrew</VocabBridge> ব্যবহার করেন, এটাও চলবে:
+
+```bash
+brew install --cask claude-code
+```
+
+Homebrew দিয়ে install করলে নিজে নিজে update হয় না। মাঝে মাঝে `brew upgrade claude-code` চালিয়ে নিন।
 
 ### Mac-এ সমস্যা হলে
 
-**"npm: command not found"** মানে Node.js install করা নেই। [nodejs.org](https://nodejs.org) থেকে download করুন, অথবা আপনি যদি <VocabBridge term="Homebrew" explanation="Mac-এর একটা জনপ্রিয় tool, যা command line থেকে software install করে: এমন একটা app store, যেখানে আপনি type করে কাজ করেন।">Homebrew</VocabBridge> ব্যবহার করেন:
+Install-এর ঠিক পরে **"command not found: claude"** এলে সাধারণত একটা নতুন Terminal window খুলতে হয়। তারপরও না পেলে বুঝবেন install folder-টা এখনো আপনার PATH-এ নেই। [troubleshooting page](/docs/foundations/troubleshooting) দেখুন।
 
-```bash
-brew install node
-```
-
-**"EACCES: permission denied"** হলো permission-এর সমস্যা। দ্রুত সমাধান:
-
-```bash
-sudo npm install -g @anthropic-ai/claude-code
-```
-
-password চাইলে আপনার Mac-এর password type করুন। type করার সময় screen-এ কিছুই দেখা যাবে না। এটাই স্বাভাবিক।
-
-ভবিষ্যতে `sudo` ছাড়াই চলবে এমন স্থায়ী সমাধানের জন্য [troubleshooting page](/docs/foundations/troubleshooting) দেখুন।
+Claude Code install করতে **কখনো `sudo` ব্যবহার করবেন না**। Permission error এলে বরং [troubleshooting page](/docs/foundations/troubleshooting) দেখুন।
 
 ## Windows
 
-দুটো option আছে। Direct install দ্রুত। লম্বা সময়ের জন্য WSL-এ অভিজ্ঞতা ভালো হয়।
+দুটো option আছে। Native Windows-এ setup দ্রুত হয়। WSL আপনাকে একটা Linux environment দেয়, যেটা কিছু development tool বেশি পছন্দ করে।
 
-### Option A: Direct install (সবচেয়ে দ্রুত)
+দুটোর কোনো install command-এর জন্যই কিছু Administrator হিসেবে চালাতে হয় না।
 
-**PowerShell** খুলুন। Windows key চাপুন, PowerShell type করুন, "Run as Administrator"-এ click করুন।
+### Option A: Native Windows (সবচেয়ে দ্রুত)
+
+**PowerShell** খুলুন। Windows key চাপুন, PowerShell type করুন, আর সাধারণভাবেই খুলুন।
 
 এটা paste করে Enter চাপুন:
 
-```bash
-npm install -g @anthropic-ai/claude-code
+```powershell
+irm https://claude.ai/install.ps1 | iex
 ```
 
-permission error এলে নিশ্চিত হয়ে নিন যে PowerShell Administrator হিসেবে খুলেছেন।
+অথবা WinGet দিয়ে:
 
-### Option B: WSL (রোজকার কাজের জন্য ভালো)
+```powershell
+winget install Anthropic.ClaudeCode
+```
 
-WSL (Windows Subsystem for Linux) Windows-এর ভেতরেই আপনাকে একটা Linux environment দেয়। বেশিরভাগ development tool Linux আর Mac-এর জন্য বানানো, তাই এখানে সবকিছু সাধারণত আরও ঝামেলা ছাড়া চলে।
+WinGet দিয়ে install করলে নিজে নিজে update হয় না। মাঝে মাঝে `winget upgrade Anthropic.ClaudeCode` চালিয়ে নিন।
 
-**Step 1:** Administrator হিসেবে PowerShell খুলে চালান:
+[Git for Windows](https://git-scm.com/downloads/win) না হলেও চলে, তবে রাখা ভালো। এটা থাকলে Claude Code Bash command চালাতে পারে। না থাকলে Claude Code তার বদলে PowerShell ব্যবহার করে।
 
-```bash
+### Option B: WSL
+
+WSL (Windows Subsystem for Linux) Windows-এর ভেতরেই আপনাকে একটা Linux environment দেয়। আপনার project-এ Linux tool লাগলে এটা বেছে নিন।
+
+**Step 1:** WSL চালু করা মানে Windows-এর একটা setting বদলানো, তাই শুধু এই একটা step-এর জন্য Administrator হিসেবে PowerShell খুলতে হবে:
+
+```powershell
 wsl --install
 ```
 
@@ -110,13 +110,13 @@ wsl --install
 
 **Step 2:** restart-এর পর Start menu থেকে Ubuntu app খুলুন। এটা setup শেষ করবে আর একটা username ও password চাইবে।
 
-**Step 3:** Ubuntu-র ভেতরে Node.js আর Claude Code install করুন:
+**Step 3:** Ubuntu-র ভেতরে Linux-এর command দিয়ে Claude Code install করুন:
 
 ```bash
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt-get install -y nodejs
-npm install -g @anthropic-ai/claude-code
+curl -fsSL https://claude.ai/install.sh | bash
 ```
+
+`claude` install আর চালানো, দুটোই করবেন Ubuntu window-এর ভেতরে, PowerShell থেকে নয়।
 
 ## Linux
 
@@ -127,25 +127,23 @@ npm install -g @anthropic-ai/claude-code
 ### Step 2: Claude Code install করুন
 
 ```bash
-npm install -g @anthropic-ai/claude-code
+curl -fsSL https://claude.ai/install.sh | bash
 ```
 
-### Linux-এ সমস্যা হলে
+Alpine Linux-এ আগে `bash` আর `curl` install করে নিন (`apk add bash curl`)।
 
-**"EACCES: permission denied"** খুব common। `sudo` ব্যবহার না করে npm-এর default directory ঠিক করে নিন:
+## npm দিয়ে install [#install-with-npm]
+
+npm পছন্দ হলে আপনার [Node.js](https://nodejs.org) 18 বা তার নতুন version লাগবে। তারপর চালান:
 
 ```bash
-mkdir -p ~/.npm-global
-npm config set prefix '~/.npm-global'
-echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
-source ~/.bashrc
+npm install -g @anthropic-ai/claude-code@latest
 ```
 
-তারপর install command আবার চালান:
+<VocabBridge term="npm" explanation="Node Package Manager: এমন একটা tool যা আপনার হয়ে program download আর install করে দেয়, developer tool-এর একটা app store-এর মতো।">npm</VocabBridge> native installer-এর মতো একই Claude Code program install করে।
 
-```bash
-npm install -g @anthropic-ai/claude-code
-```
+- এই command-এর সঙ্গে **কখনো `sudo` ব্যবহার করবেন না**। Claude Code `sudo` ছাড়াই নিজেকে update করে, তাই `sudo` দিয়ে install করলে আর update হতে পারে না। "EACCES: permission denied" এলে ওপরের native installer-এ চলে যান।
+- **npm 12-এ** npm default-ভাবে install script চালায় না, তাই `claude` লিখলে "claude native binary not installed" দেখাতে পারে। সমাধানের জন্য [troubleshooting page](/docs/foundations/troubleshooting) দেখুন।
 
 ## ঠিকমতো হয়েছে কি না দেখুন
 
@@ -171,10 +169,13 @@ claude
 
 ### Step 2: একটা paid plan লাগবে
 
-Claude Code-এর জন্য একটা চালু subscription লাগে। Free tier-এ এটা নেই।
+Claude Code-এর জন্য একটা paid plan লাগে। Free plan-এ এটা নেই।
 
-- **Claude Pro** ($20/month): দিনে যথেষ্ট limit, বেশিরভাগ মানুষের জন্য ভালো
-- **Claude Max** ($100/month): ভারী ব্যবহারের জন্য অনেক বেশি capacity
+- **Claude Pro** ($20/month, অথবা বছরে একবারে bill করলে $17/month): বেশিরভাগ মানুষের জন্য ভালো। Limit প্রতি ৫ ঘণ্টায় reset হয়, তার ওপরে একটা weekly limit-ও আছে।
+- **Claude Max** ($100/month): Pro-এর 5x usage, প্রতিদিন ভারী ব্যবহারের জন্য
+- **Claude Ultra** ($200/month): Pro-এর 10x weekly usage, আর verified account-এ ৫ ঘণ্টার কোনো limit নেই
+
+Claude Code আপনার Claude chat-এর সঙ্গে একই usage pool share করে। বিস্তারিত দেখুন [Pro vs Max vs Ultra](/docs/comparisons/pro-vs-max)-এ।
 
 এখনও না করে থাকলে [claude.ai](https://claude.ai)-এ sign up করুন।
 
