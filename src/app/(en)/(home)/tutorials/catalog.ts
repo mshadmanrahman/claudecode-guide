@@ -76,6 +76,21 @@ export const TRACKS: ReadonlyArray<Track> = [
       "Do these first. Each takes ten minutes or less, and most of them set Claude up to know who you are before you type.",
     entries: [
       {
+        slug: "give-claude-a-whole-task",
+        title: "Give Claude a Whole Task, Not Just a Question",
+        description:
+          "Goal, material, limits and a check, in one message. Works in the normal Claude app with nothing to install.",
+        outcome: "A finished piece of work from one complete message, and a template you can reuse for the next task.",
+        personas: EVERYONE,
+      },
+      {
+        slug: "what-is-safe-to-paste",
+        title: "What Is Safe to Paste into Claude?",
+        description: "What never to paste, what to remove first, and where the privacy settings are.",
+        outcome: "A short checklist you run before pasting work, and your privacy settings set the way you want.",
+        personas: EVERYONE,
+      },
+      {
         slug: "coming-from-chatgpt",
         title: "Coming from ChatGPT? Here's What's Different",
         description:

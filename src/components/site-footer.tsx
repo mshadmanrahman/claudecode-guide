@@ -97,7 +97,7 @@ export function SiteFooter({ scene }: SiteFooterProps) {
               Claude Code Guide
             </Link>
             <p className="mt-2 mb-0 max-w-[280px] text-[14px] leading-[1.6] text-[var(--muted)]">
-              A field guide for people who build with Claude Code. Kept by{" "}
+              Claude for the job you already do. Independent, checked against official sources. Kept by{" "}
               <Link href="/about" className="text-[var(--muted)] underline underline-offset-2 hover:text-[var(--acc)]">
                 Shadman Rahman
               </Link>

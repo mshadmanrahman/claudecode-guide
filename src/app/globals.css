@@ -2601,6 +2601,16 @@ figure.ccg-code button:focus-visible {
   height: 112px;
   margin: 0 0 8px -8px;
 }
+.ccg-card-object--job {
+  width: 48px;
+  height: 48px;
+  margin: -4px 0 2px -4px;
+}
+.ccg-card-object--topic {
+  width: 72px;
+  height: 72px;
+  margin: -4px 0 4px -4px;
+}
 .dark .ccg-card-object {
   filter: invert(1) brightness(0.8);
 }

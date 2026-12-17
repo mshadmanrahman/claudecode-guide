@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { SafeToPasteNote } from "@/components/safe-to-paste-note";
 import { Users, FileText, MessageSquare } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
@@ -43,11 +44,12 @@ export function HrHero() {
       </h1>
 
       <p className="hm-rise mt-8 max-w-lg text-lg text-fd-muted-foreground leading-relaxed">
-        HR professionals spend hours every week writing things that are not the
-        job: job descriptions, onboarding plans, performance review templates,
-        policy documents, all-staff emails. These guides show you how to use
-        Claude for all of it, so your time goes back to the people.
+        Yes, Claude can draft job descriptions, interview questions, onboarding
+        plans, review templates and all-staff emails. Open claude.ai, paste a
+        prompt from a guide below, add your own notes, and edit what comes back.
+        It works on the Free plan with nothing to install.
       </p>
+      <SafeToPasteNote className="mt-4" />
 
       <AudienceDemoPanel
         audience="hr"

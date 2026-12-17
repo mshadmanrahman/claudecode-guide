@@ -1,5 +1,6 @@
 'use client';
 
+import { SafeToPasteNote } from "@/components/safe-to-paste-note";
 import Link from 'next/link';
 import { FileText, BarChart2, Monitor } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
@@ -34,20 +35,21 @@ export function MicrosoftHero() {
   return (
     <section className="mx-auto max-w-5xl px-6 pt-32 pb-20">
       <h1 className="font-display text-[clamp(38px,9vw,48px)] font-semibold tracking-[-0.035em] text-fd-foreground sm:text-6xl lg:text-[5.5rem] leading-[1.05]">
-        <KineticText>Claude doesn&apos;t have a Word add-in.<br />
-        <span className="text-[var(--muted)]">It doesn&apos;t need one.</span><br />
+        <KineticText>Claude in Word, Excel,<br />
+        <span className="text-[var(--muted)]">PowerPoint and Outlook.</span><br />
         Here&apos;s the workflow.</KineticText>
       </h1>
 
       <p className="hm-rise mt-6 max-w-lg text-sm font-medium text-fd-muted-foreground">
-        Copy. Paste. Claude.
+        Add-in on a paid plan, or copy and paste on Free.
       </p>
 
       <p className="mt-4 max-w-lg text-lg text-fd-muted-foreground leading-relaxed">
-        Microsoft 365 doesn&apos;t integrate with Claude natively. That&apos;s fine: the copy-paste
-        workflow is faster than you&apos;d think, and it works for Word, Excel, PowerPoint, and
-        Outlook. These guides walk you through it.
+        Yes, Claude works with Office. Claude for Word, Excel, PowerPoint and Outlook are generally
+        available on all paid plans (checked December 2026). On the Free plan, copy your text into
+        claude.ai and paste the answer back. These guides cover both.
       </p>
+      <SafeToPasteNote className="mt-4" />
 
       <AudienceDemoPanel
         audience="microsoft"

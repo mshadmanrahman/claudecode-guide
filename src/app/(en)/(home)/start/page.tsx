@@ -6,8 +6,8 @@ import type { Metadata } from 'next';
 import { ogImage } from '@/lib/og/image';
 
 export const metadata: Metadata = {
-  title: 'Start Here: First Claude Code Project',
-  description: 'Pick your first project, get set up with Claude Code in under 10 minutes. No coding experience needed.',
+  title: 'Start Here: Claude for Your Job, Then Your First Project',
+  description: 'Pick your job first. Teachers, marketers, HR, designers and office workers start in the normal Claude app with nothing to install. Developers set up Claude Code next.',
   alternates: { canonical: 'https://claudecodeguide.dev/start' },
   openGraph: { images: [ogImage('start', 'Start here')] },
 };
@@ -37,7 +37,8 @@ function StartPath() {
         How this page works
       </h2>
       <p className="mt-3 text-sm text-fd-muted-foreground">
-        Pick one of three first projects: build a quiz game your friends can play (about 10 minutes), turn
+        Pick your job first. Teachers, marketers, HR, designers, office workers and job seekers start in the
+        normal Claude app at claude.ai, with nothing to install. If you would rather start with a project, pick one of three: build a quiz game your friends can play (about 10 minutes), turn
         messy notes into an action plan (about 5 minutes), or give Claude a spreadsheet and get insights and
         charts (about 8 minutes). Then choose where you want to use Claude: the web at claude.ai, the desktop
         app, the terminal or VS Code. The web needs no install. The terminal path adds steps for your

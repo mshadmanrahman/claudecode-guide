@@ -2779,7 +2779,7 @@ forget it exists.'"`,
     description:
       "Pull from your projects and generate a stakeholder-ready status report in seconds.",
     intro:
-      "Nobody likes writing status reports. But everyone needs them. Let's build a skill that gathers context from your projects and generates a clean, stakeholder-ready report in seconds. You'll go from \"I need to write my weekly update\" to having it done before your coffee gets cold.",
+      "Claude can write your weekly status report from your own notes: paste the week's notes and ask for a short report for your stakeholders. This tutorial goes one step further and saves your project context once, so next week takes one prompt.\n\nNobody likes writing status reports. But everyone needs them. Let's build a skill that gathers context from your projects and generates a clean, stakeholder-ready report in seconds. You'll go from \"I need to write my weekly update\" to having it done before your coffee gets cold.",
     steps: [
       {
         title: "Set up memory with your project context",
@@ -3264,7 +3264,7 @@ When asked for "email format":
     description:
       "Brain dump a messy decision. Walk away with a structured memo: problem, options, recommendation, risks, and next steps.",
     intro:
-      "Most decisions fail to land not because the thinking was wrong, but because it was never written down clearly. A decision memo forces the logic out of your head and into a form other people can challenge, approve, and act on. Claude handles the structure. You just need to brain dump what you actually know.",
+      "To turn a decision into a clear memo, paste everything you know into Claude and ask for a one-page memo: the decision, the options, the trade-offs and a recommendation. Claude handles the structure, and you check the facts and make the call.\n\nMost decisions fail to land not because the thinking was wrong, but because it was never written down clearly. A decision memo forces the logic out of your head and into a form other people can challenge, approve, and act on. Claude handles the structure. You just need to brain dump what you actually know.",
     steps: [
       {
         title: "Brain dump the decision",
@@ -3900,7 +3900,7 @@ When asked for "email format":
     description:
       "Spend one evening letting Claude interview you into a master file and CV. After that, each application is a tailored pack built in minutes.",
     intro:
-      "Most people tailor each application from scratch, so each one takes an hour and the CV drifts a little further from the truth every time. Turn it around. Give Claude one evening to interview you and write down everything you've done, then build one master CV you're happy with. Every job after that is the same move: paste the post, get a pack built only from your own record.\n\nBefore you start: this uses the Code tab in the Claude desktop app (download it at claude.ai/download), which needs a paid plan from $20 a month. Step 1 sets up the folder where Claude saves every file in this tutorial.\n\nThat folder is the difference from pasting into ChatGPT. Your record lives in files on your computer, so application number seven reads the same master file as number one, and you never paste your CV or explain your career again. Pick your role below to see the examples in your field.",
+      "Yes, Claude can build your CV, cover letters and interview prep, as long as every fact comes from you. Spend one evening letting Claude interview you, save that record, and reuse it for every application.\n\nMost people tailor each application from scratch, so each one takes an hour and the CV drifts a little further from the truth every time. Turn it around. Give Claude one evening to interview you and write down everything you've done, then build one master CV you're happy with. Every job after that is the same move: paste the post, get a pack built only from your own record.\n\nBefore you start: this uses the Code tab in the Claude desktop app (download it at claude.ai/download), which needs a paid plan from $20 a month. Step 1 sets up the folder where Claude saves every file in this tutorial.\n\nThat folder is the difference from pasting into ChatGPT. Your record lives in files on your computer, so application number seven reads the same master file as number one, and you never paste your CV or explain your career again. Pick your role below to see the examples in your field.",
     steps: [
       {
         title: "Set up your folder",
@@ -4479,14 +4479,14 @@ When asked for "email format":
     difficulty: "beginner",
     availableRoutes: ["app", "terminal", "ide"],
     description:
-      'Claude Code can now see your screen, click buttons, and navigate apps. No setup needed. This is the feature that makes non-coders say "wait, WHAT?"',
+      'Claude Code can see your screen, click buttons, and navigate apps. You turn it on once, then just ask. This is the feature that makes non-coders say "wait, WHAT?"',
     intro:
-      'In March 2026, Anthropic shipped Computer Use for Claude Code. It means Claude can literally see what\'s on your screen, move the mouse, click things, type into forms, and navigate apps. You don\'t install anything extra. You just say "look at my screen" and it does. This changes everything for non-technical users because you can point at something and say "fix that."',
+      'In March 2026, Anthropic shipped Computer Use for Claude Code. It means Claude can see what\'s on your screen, move the mouse, click things, type into forms, and navigate apps. You don\'t install anything extra, but it starts switched off, so you turn it on once. After that you say "look at my screen" and it does. This helps non-technical users most, because you can point at something and say "fix that."',
     steps: [
       {
         title: "Make sure Computer Use is enabled",
         description:
-          "Computer Use is available on Claude Pro and Max plans. It works in the desktop app, terminal, and IDE extensions. No extra installation needed.",
+          "Computer use is off until you turn it on. In the desktop app, open Settings > Capabilities and switch on Enable computer use. In the terminal, run /mcp, pick computer-use and choose Enable. On a Mac, the first time Claude uses your screen it asks for two permissions, Accessibility and Screen Recording. Grant both. Computer use is on Pro, Max and Ultra plans, and in beta on Team and Enterprise (an Owner turns it on for the organization).",
         demo: {
           title: "Check your setup",
           steps: [
@@ -4727,6 +4727,218 @@ When asked for "email format":
     },
   },
 
+  "give-claude-a-whole-task": {
+    title: "Give Claude a Whole Task, Not Just a Question",
+    slug: "give-claude-a-whole-task",
+    duration: "10 min",
+    difficulty: "beginner",
+    availableRoutes: ["app"],
+    description:
+      "Hand Claude a complete task with a goal, the material, the limits and a check, and get finished work back. Works in the normal Claude app, with nothing to install.",
+    intro:
+      "To give Claude a whole task, put four things in one message: the goal, the material to work from, the limits, and how you will check the result. Then let it work, and review what comes back against your check. This works in the normal Claude app at claude.ai, on the web, desktop or phone, with nothing to install.\n\nOn Pro, Max and Ultra accounts that have the new single Claude app (chat and tasks in one place), longer tasks keep running in the cloud after you close your laptop. The rollout is staged, so some accounts still show separate Chat and Cowork options; this method works in both.",
+    steps: [
+      {
+        title: "Write the goal as a finished thing",
+        description:
+          "Describe what done looks like, not the topic. Name the format, who it is for and roughly how long it is. \"A one-page summary my manager can read in two minutes\" gives Claude a target. \"Something about the Q3 survey\" does not.",
+        appDemo: {
+          steps: [
+            {
+              role: "user",
+              text: "Goal: a one-page summary of the attached staff survey for my manager. Plain language, five bullet points at most, and one recommendation at the end.",
+            },
+            {
+              role: "claude",
+              text: "Got it. A one-page summary for your manager, five bullets at most, one recommendation. Before I start: should the recommendation be about the lowest-scoring area, or the one that is easiest to fix this quarter?",
+              delay: 900,
+            },
+          ],
+        },
+      },
+      {
+        title: "Hand over the material",
+        description:
+          "Attach the files, paste the text, or point Claude at an app you have connected, such as Google Drive or Microsoft 365. Say which piece matters most. Claude works from what you give it, so the material is where most of the quality comes from. Read the safe-to-paste guide before you attach anything with names or private details in it.",
+        link: { label: "What is safe to paste into Claude", href: "/tutorials/what-is-safe-to-paste" },
+        appDemo: {
+          steps: [
+            {
+              role: "user",
+              text: "Material: the survey results are in the attached spreadsheet. Last year's summary is pasted below so you can match its format. The comments column matters most.",
+            },
+            {
+              role: "claude",
+              text: "I have the spreadsheet (212 rows) and last year's summary. I will read the comments column first and use last year's layout.",
+              delay: 900,
+            },
+          ],
+        },
+      },
+      {
+        title: "Set the limits",
+        description:
+          "Limits stop the most common problems before they happen. Say how long it can be, what tone to use, what must not change, and that Claude must not invent facts, names or numbers. If a date or figure matters, say where it comes from.",
+        appDemo: {
+          steps: [
+            {
+              role: "user",
+              text: "Limits: no more than 250 words. Do not name any team or person. Only use numbers that are in the spreadsheet. If something is unclear, ask me instead of guessing.",
+            },
+            {
+              role: "claude",
+              text: "Understood: 250 words at most, no team or person names, numbers only from the spreadsheet, and I will ask rather than guess.",
+              delay: 800,
+            },
+          ],
+        },
+      },
+      {
+        title: "Ask for a check",
+        description:
+          "Tell Claude how you will judge the result, and ask it to check its own work against that before it hands it over. Ask it to list anything it is unsure about. You still check the facts yourself, but this shows you where to look first.",
+        appDemo: {
+          steps: [
+            {
+              role: "user",
+              text: "Check: before you give it to me, compare every number with the spreadsheet and list anything you were unsure about at the end.",
+            },
+            {
+              role: "claude",
+              text: "Done. Here is the summary.\n\n(summary)\n\nUnsure about: one comment mentions \"the new rota\" without saying which team. I left it out. Want me to include it?",
+              delay: 1200,
+            },
+          ],
+        },
+      },
+      {
+        title: "Put it together in one message",
+        description:
+          "Once the four parts feel natural, send them together. Copy this template, fill in the brackets, and attach your files. One complete message usually beats five short ones, because Claude can plan the whole job at once.",
+        code: {
+          language: "text",
+          snippet: `Goal: [the finished thing, who it is for, how long]
+Material: [what is attached or pasted, and which part matters most]
+Limits: [length, tone, what must not change, do not invent facts]
+Check: [how I will judge it; list anything you are unsure about]`,
+        },
+      },
+      {
+        title: "Step away, then review",
+        description:
+          "Longer tasks take a few minutes. You can do something else and come back. When the result is ready, read it against your check, then ask for one change at a time. If the same correction keeps coming up, add it to your limits for next time.",
+        appDemo: {
+          steps: [
+            {
+              role: "user",
+              text: "Good. Make the recommendation one sentence shorter and move the comments theme to the top.",
+            },
+            {
+              role: "claude",
+              text: "Updated. The comments theme is now first, and the recommendation is one sentence.",
+              delay: 800,
+            },
+          ],
+        },
+      },
+    ],
+    nextLink: { label: "What is safe to paste into Claude", href: "/tutorials/what-is-safe-to-paste" },
+  },
+  "what-is-safe-to-paste": {
+    title: "What Is Safe to Paste into Claude?",
+    slug: "what-is-safe-to-paste",
+    duration: "8 min",
+    difficulty: "beginner",
+    availableRoutes: ["app"],
+    description:
+      "What never to paste into Claude, what to remove first, and where the privacy settings are. Based on Anthropic's own privacy pages, checked December 2026.",
+    intro:
+      "Paste work you would be comfortable sending to an outside service your employer already approved. Never paste passwords, card or bank numbers, or private details about other people. Before you paste anything else, remove names and identifying details, and check two settings: whether your chats can be used to train models, and whether a chat is shared.\n\nThis page explains what Anthropic's privacy pages say for personal plans (Free, Pro, Max and Ultra), checked on December 17, 2026. It is not legal advice. If your school, company or clients have their own rules, those come first.",
+    steps: [
+      {
+        title: "Never paste these",
+        description:
+          "Some things should never go into any chat tool: passwords, API keys and login codes; card, bank and account numbers; government ID numbers; health, salary or disciplinary details about another person; and anything a contract or your employer says must stay inside. If Claude needs to know a password exists, say \"[password]\" instead.",
+        appDemo: {
+          steps: [
+            {
+              role: "user",
+              text: "Before I paste this email thread, remind me what I should remove first.",
+            },
+            {
+              role: "claude",
+              text: "Remove passwords, account or card numbers, ID numbers, and private details about other people, such as health or pay. Replace names with roles, for example \"Manager A\" and \"Parent B\". Then paste the rest.",
+              delay: 1000,
+            },
+          ],
+        },
+      },
+      {
+        title: "Remove names and details first",
+        description:
+          "Most work tasks do not need real names. Replace them with roles (Student 1, Candidate B, Client X) and keep a key on your own computer if you need to map them back. Strip email signatures, phone numbers and addresses. For HR notes, student work and client files, do this every time.",
+        appDemo: {
+          steps: [
+            {
+              role: "user",
+              text: "Here are five exit interview notes. I replaced every name with Employee 1 to 5 and removed dates. Pull out the three most common themes, with one short quote for each.",
+            },
+            {
+              role: "claude",
+              text: "Three themes: workload (Employees 1, 3, 4), unclear promotion steps (2, 5), and the move to hybrid work (1, 2). Quotes below, with the employee number only.",
+              delay: 1100,
+            },
+          ],
+        },
+      },
+      {
+        title: "Check the model training setting",
+        description:
+          "On personal plans you choose whether your chats and coding sessions can be used to improve Claude. Open Settings, then Privacy, and find the model improvement toggle (Anthropic's help page calls it \"Help improve our AI models\"). If it is off, new chats are not used for future training. Chats that safety systems flag can still be reviewed. Incognito chats are not used for training even when the setting is on.",
+        link: {
+          label: "Anthropic: how to change your model improvement setting",
+          href: "https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings",
+        },
+      },
+      {
+        title: "Know how long chats are kept",
+        description:
+          "When you delete a chat, it leaves your history right away and is deleted from Anthropic's systems within 30 days. If you allow training, de-identified data can be kept for up to 5 years in training pipelines. Chats flagged for breaking the usage policy can be kept longer. Thumbs up and down feedback is stored with the conversation for 5 years, so avoid rating chats that hold sensitive material.",
+        link: {
+          label: "Anthropic: how long do you store my data?",
+          href: "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data",
+        },
+      },
+      {
+        title: "Be careful with shared chats",
+        description:
+          "Chats are private until you share them. A public share link lets anyone with the link see the messages sent before you shared, including artifacts. Attached files are not included in the shared snapshot. You can see and turn off every shared chat in Settings, then Privacy, under Shared chats.",
+        link: {
+          label: "Anthropic: share and unshare chats",
+          href: "https://privacy.claude.com/en/articles/10593882-share-and-unshare-chats",
+        },
+      },
+      {
+        title: "Work accounts follow your organization's rules",
+        description:
+          "Team and Enterprise plans are commercial products with their own terms, and your admin controls settings such as sharing and data retention. If you use Claude through work, ask your IT or data protection contact what is allowed.",
+        appDemo: {
+          steps: [
+            {
+              role: "user",
+              text: "I am about to paste a client proposal. Write me a three-line checklist to run through first.",
+            },
+            {
+              role: "claude",
+              text: "1. Am I allowed to share this outside the company? Check with your manager if unsure.\n2. Remove client names, prices and contact details you do not need.\n3. Is this a work account? If so, your organization's rules apply.",
+              delay: 1000,
+            },
+          ],
+        },
+      },
+    ],
+    nextLink: { label: "Give Claude a whole task", href: "/tutorials/give-claude-a-whole-task" },
+  },
   "coming-from-chatgpt": {
     title: "Coming from ChatGPT? Here's What's Different",
     slug: "coming-from-chatgpt",
@@ -4741,7 +4953,7 @@ When asked for "email format":
       {
         title: "The biggest difference: where Claude lives",
         description:
-          "ChatGPT lives in a chat window, in your browser or its app. It keeps a list of your past conversations and can build on them across sessions. Claude Code lives on your machine. It runs in your terminal (or the Claude.ai web app), but it does not have a built-in memory system that follows you around. Every new session starts fresh. This is not a bug. It is actually what makes Claude powerful for real work: it operates directly on your files, your folders, and your code. But it does mean you need to tell it who you are. The good news: you only do this once.",
+          "ChatGPT lives in a chat window, in your browser or its app. It keeps a list of your past conversations and can build on them across sessions. Claude Code lives on your machine. It runs in your terminal (or the Claude.ai web app). Each new session starts with a fresh context. Claude Code does have memory: auto memory saves notes when you correct it and loads them in your next session. But those notes build up slowly, one correction at a time. What makes Claude useful for real work is that it operates directly on your files, your folders, and your code. So it pays to tell it who you are up front. The good news: you only do this once.",
         demo: {
           title: "What a fresh Claude session looks like",
           steps: [
@@ -4761,7 +4973,7 @@ When asked for "email format":
             { kind: "thinking", ms: 1100 },
             {
               kind: "say",
-              text: "I don't carry memory between sessions. What I do read, every time\nI start, is a file called CLAUDE.md.\n\nThis folder doesn't have one yet, so I know nothing about you.\nRun /init, or ask me to write one with you.",
+              text: "Each session starts with a fresh context. I keep auto memory notes\nfrom your corrections, and every time I start I read a file called CLAUDE.md.\n\nThis folder doesn't have a CLAUDE.md yet, so I know very little about you.\nRun /init, or ask me to write one with you.",
             },
           ],
         },
@@ -4773,7 +4985,7 @@ When asked for "email format":
             },
             {
               role: "claude",
-              text: "That is a really common first impression, and it is accurate. Claude does not have a built-in memory that follows you from one conversation to the next.\n\nThe fix is a file called CLAUDE.md. You write it once, and Claude reads it at the start of every session. It is like leaving yourself a briefing doc that Claude picks up automatically.\n\nWant me to help you build one? It takes about five minutes.",
+              text: "That is a really common first impression. Claude does have memory, and Claude Code has auto memory: when you correct it, it saves a note and loads it next session. But that builds up slowly, and each session still starts with a fresh context.\n\nThe fastest fix is a file called CLAUDE.md. You write it once, and Claude reads it at the start of every session. It is like leaving yourself a briefing doc that Claude picks up automatically.\n\nWant me to help you build one? It takes about five minutes.",
             },
           ],
         },
@@ -5016,11 +5228,7 @@ EOF`,
             { type: "out", text: "  - You are browsing or on a phone" },
             {
               type: "out",
-              text: "  - You want cross-session memory without setup",
-            },
-            {
-              type: "out",
-              text: "  - You are using GPT plugins or DALL-E image generation",
+              text: "  - You want image creation in ChatGPT",
             },
             { type: "out", text: "" },
             { type: "out", text: "Use Claude Code when:", delay: 300 },
@@ -5052,7 +5260,7 @@ EOF`,
             { kind: "thinking", ms: 1100 },
             {
               kind: "say",
-              text: "Reach for ChatGPT for quick chat on your phone, or memory with no setup.\nReach for Claude Code when the work lives in a folder:\nreal files to read and edit, and context that loads from CLAUDE.md.\n\nMost people use both.",
+              text: "Reach for ChatGPT if your team already lives there.\nReach for Claude Code when the work lives in a folder:\nreal files to read and edit, and context that loads from CLAUDE.md.\n\nMost people use both.",
             },
           ],
         },
@@ -5064,7 +5272,7 @@ EOF`,
             },
             {
               role: "claude",
-              text: "Fair question. Here is the honest breakdown:\n\nReach for ChatGPT when:\n- You want memory that just works, without any setup\n- You are on your phone or in a browser, not at a desk\n- You use GPT-4o for image generation or browsing\n- You want quick conversational help with no project context needed\n\nReach for Claude when:\n- You are working inside a project folder with real files\n- You want Claude to read and write files, not just generate text\n- You want preferences and project context to load automatically via CLAUDE.md\n- You are building repeatable workflows (skills, automations, structured outputs)\n\nThe short version: ChatGPT is great for chat. Claude Code is great for work that lives on your machine. Many people use both.",
+              text: "Fair question. Here is the honest breakdown:\n\nReach for ChatGPT when:\n- You already keep your chats, memory and projects there\n- You want image creation in ChatGPT\n- You want quick conversational help with no project context needed\n\nReach for Claude when:\n- You are working inside a project folder with real files\n- You want Claude to read and write files, not just generate text\n- You want preferences and project context to load automatically via CLAUDE.md\n- You are building repeatable workflows (skills, automations, structured outputs)\n\nThe short version: ChatGPT is great for chat. Claude Code is great for work that lives on your machine. Many people use both.",
             },
           ],
         },

@@ -19,7 +19,7 @@ import { OS_CONFIGS, TRACK_CONFIGS, INTERFACE_CONFIGS } from '@/data/start-track
 import type { OsType } from '@/hooks/use-os-detect';
 import type { TrackId, InterfaceId } from '@/data/start-tracks';
 
-import { KineticText } from '@/components/kinetic-text';
+import { StartJobPicker } from '@/components/start/start-job-picker';
 const STORAGE_KEY = 'claudecodeguide-start-progress';
 
 const TRACK_OPTIONS = [
@@ -181,12 +181,13 @@ export function StartFlow() {
   if (!track || step === 0) {
     return (
       <main className="flex flex-col">
-        <section className="mx-auto flex w-full max-w-2xl flex-col items-center px-6 pt-28 pb-8 text-center">
-          <h1 className="font-display tracking-[-0.035em] text-display-article font-semibold text-fd-foreground leading-[1.08]">
-            <KineticText>What do you want to make?</KineticText>
-          </h1>
-          <p className="hm-rise mt-6 max-w-lg text-lead text-fd-muted-foreground leading-relaxed">
-            Pick one. I&apos;ll walk you through everything from there.
+        <StartJobPicker />
+        <section className="mx-auto flex w-full max-w-2xl flex-col items-center px-6 pt-20 pb-4 text-center">
+          <h2 className="font-display tracking-[-0.035em] text-headline font-semibold text-fd-foreground leading-[1.1]">
+            Or try a first project
+          </h2>
+          <p className="mt-4 max-w-lg text-lead text-fd-muted-foreground leading-relaxed">
+            Pick one, then choose where to run it: the Claude app, the desktop app, the terminal or VS Code.
           </p>
         </section>
 
@@ -382,7 +383,7 @@ export function StartFlow() {
                 <p>Try looking for Terminal in Applications &gt; Utilities. Or install <a href="https://iterm2.com" target="_blank" rel="noopener noreferrer" className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acc)] underline hover:text-fd-foreground">iTerm2</a> as an alternative.</p>
               )}
               {os === 'windows' && (
-                <p>If PowerShell won&apos;t open, try searching for &quot;Command Prompt&quot; instead. Both will work.</p>
+                <p>If PowerShell won&apos;t open, try searching for &quot;Command Prompt&quot; instead. It needs a different install command: <code>curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd</code></p>
               )}
               {os === 'linux' && (
                 <p>If Ctrl+Alt+T doesn&apos;t work, look for &quot;Terminal&quot; in your application menu. Most Linux distributions include one by default.</p>
@@ -407,32 +408,35 @@ export function StartFlow() {
           nextLabel="Done, what's next"
         >
           <p className="text-fd-muted-foreground leading-relaxed">
-            Copy this, paste it into {osConfig.terminalName}, press Enter. Takes about 30 seconds.
+            Copy this, paste it into {osConfig.terminalName}, press Enter. You don&apos;t need Node.js or anything else first.
           </p>
 
           <CopyBlock code={osConfig.installCommand} />
 
+          <p className="text-sm text-fd-muted-foreground leading-relaxed">{osConfig.altInstall}</p>
+
           <div className="glass rounded-xl p-6">
             <h3 className="text-sm font-medium text-fd-foreground mb-2">
-              What &quot;<VocabBridge term="npm install" explanation="npm is like an app store for coding tools. This command downloads Claude Code and sets it up on your computer.">npm install</VocabBridge>&quot; means
+              What this <VocabBridge term="install command" explanation="A one-line command that downloads Anthropic's official installer and runs it. You don't need Node.js or anything else first.">install command</VocabBridge> means
             </h3>
             <p className="text-sm text-fd-muted-foreground leading-relaxed">
               It&apos;s like downloading an app, except instead of clicking a button in the App Store,
-              you&apos;re typing the download command. Same idea, different interface.
+              you&apos;re typing the download command. Same idea, different interface. It shows no
+              progress while it downloads, so wait for the prompt to come back.
             </p>
           </div>
 
           <button
             type="button"
-            onClick={() => setTroubleOpen(troubleOpen === 'npm' ? null : 'npm')}
+            onClick={() => setTroubleOpen(troubleOpen === 'notfound' ? null : 'notfound')}
             className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acc)] flex cursor-pointer items-center gap-2 text-sm text-fd-muted-foreground hover:text-fd-foreground transition-colors"
           >
-            {troubleOpen === 'npm' ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
-            &quot;npm: command not found&quot;?
+            {troubleOpen === 'notfound' ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
+            &quot;claude: command not found&quot;?
           </button>
-          {troubleOpen === 'npm' && (
+          {troubleOpen === 'notfound' && (
             <div className="animate-fade-in rounded-xl border border-[var(--line)] bg-[var(--chip)] p-4 text-sm text-fd-muted-foreground leading-relaxed">
-              <p className="whitespace-pre-line">{osConfig.nodeInstall}</p>
+              <p className="whitespace-pre-line">{osConfig.installTrouble}</p>
             </div>
           )}
 
@@ -496,7 +500,7 @@ export function StartFlow() {
               <a href="https://claude.ai/upgrade" target="_blank" rel="noopener noreferrer" className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acc)] underline hover:text-fd-foreground">
                 Claude Pro ($20/month)
               </a>
-              {' '}or Max to use Claude Code.
+              {' '}or higher (Max at $100/month, Ultra at $200/month) to use Claude Code. The Free plan doesn&apos;t include it.
             </p>
           </div>
 

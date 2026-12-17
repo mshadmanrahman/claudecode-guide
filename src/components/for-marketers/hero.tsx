@@ -1,5 +1,6 @@
 'use client';
 
+import { SafeToPasteNote } from "@/components/safe-to-paste-note";
 import Link from 'next/link';
 import { PenLine, Megaphone, BarChart2 } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
@@ -41,8 +42,9 @@ export function MarketerHero() {
       </h1>
 
       <p className="hm-rise mt-8 max-w-lg text-lg text-fd-muted-foreground leading-relaxed">
-        Social posts, blog drafts, email campaigns, ad copy, market research. Claude handles the drafting. You handle the strategy and the final call. These guides show you the workflow for each.
+        Yes, Claude can draft social posts, blogs, email campaigns and ad copy in your brand voice. Open claude.ai, paste five of your own posts and a prompt from a guide below, then edit what comes back. It works on the Free plan with nothing to install; you keep the strategy and the final call.
       </p>
+      <SafeToPasteNote className="mt-4" />
 
       <AudienceDemoPanel
         audience="marketers"

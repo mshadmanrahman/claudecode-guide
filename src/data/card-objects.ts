@@ -53,6 +53,12 @@ const BLOG_OBJECT_SLUGS = new Set<string>([
 
 const SKILL_OBJECT_NAMES = new Set<string>(['grill-me', 'crucible']);
 
+/** Job cards on the homepage and /start. Add a name here only once its file exists. */
+const JOB_OBJECT_NAMES = new Set<string>([]);
+
+/** Links to topic pages (whole task, safe to paste, Bangla prices). Same rule as jobs. */
+const TOPIC_OBJECT_NAMES = new Set<string>([]);
+
 export function blogObjectSrc(slug: string): string | null {
   return BLOG_OBJECT_SLUGS.has(slug) ? `/engraving/cards/blog-${slug}.webp` : null;
 }
@@ -61,4 +67,12 @@ export function skillObjectSrc(name: string): string | null {
   return SKILL_OBJECT_NAMES.has(name) ? `/engraving/cards/skill-${name}.webp` : null;
 }
 
-export { BLOG_OBJECT_SLUGS, SKILL_OBJECT_NAMES };
+export function jobObjectSrc(name: string): string | null {
+  return JOB_OBJECT_NAMES.has(name) ? `/engraving/cards/job-${name}.webp` : null;
+}
+
+export function topicObjectSrc(name: string): string | null {
+  return TOPIC_OBJECT_NAMES.has(name) ? `/engraving/cards/topic-${name}.webp` : null;
+}
+
+export { BLOG_OBJECT_SLUGS, SKILL_OBJECT_NAMES, JOB_OBJECT_NAMES, TOPIC_OBJECT_NAMES };

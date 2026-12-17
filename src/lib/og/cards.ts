@@ -39,7 +39,7 @@ const VERTICALS: ReadonlyArray<{
     scene: "signposts",
     guides: CHROME_GUIDES,
     hub: {
-      title: "Claude for Chrome",
+      title: "Claude in Chrome",
       description: "Browser basics, Chrome extension setup, and Google Workspace workflows.",
     },
   },
@@ -98,16 +98,16 @@ const VERTICALS: ReadonlyArray<{
 /** Standalone routes, keyed by path ("" is the homepage). */
 const STANDALONE: Record<string, OgCard> = {
   "": {
-    title: "The Claude Code setup I actually run.",
+    title: "Claude for the job you already do.",
     section: ["Free guide"],
     description:
-      "CLAUDE.md patterns, a 966-file memory system, hooks, skills and workflows. Written so non-engineers can follow too.",
+      "Pick your job, copy a prompt, leave with finished work. No install. Independent, checked against official sources.",
     scene: "portrait",
   },
   start: {
     title: "Start here",
     section: ["Brand new"],
-    description: "Pick your first project and get set up with Claude Code in under 10 minutes. No coding experience needed.",
+    description: "Pick your job first. Most jobs start in the normal Claude app, with nothing to install.",
     scene: "trailhead",
   },
   guide: {

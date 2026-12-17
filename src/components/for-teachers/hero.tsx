@@ -1,5 +1,6 @@
 'use client';
 
+import { SafeToPasteNote } from "@/components/safe-to-paste-note";
 import Link from 'next/link';
 import { BookOpen, CheckSquare, MessageCircle, type LucideIcon } from 'lucide-react';
 import { trackEvent } from '@/lib/analytics';
@@ -40,6 +41,21 @@ export function TeacherHero({ locale = 'en', copy = TEACHERS_HUB }: TeacherHeroP
       <p className="hm-rise mt-8 max-w-lg text-lg text-fd-muted-foreground leading-relaxed">
         {hero.lead}
       </p>
+      {locale === 'en' ? (
+        <SafeToPasteNote className="mt-4" />
+      ) : (
+        <p className="mt-4 max-w-lg text-sm leading-relaxed text-fd-muted-foreground">
+          ছাত্রছাত্রীদের নাম বা লেখা paste করার আগে পড়ে নিন:{' '}
+          <Link
+            href="/tutorials/what-is-safe-to-paste"
+            hrefLang="en"
+            className="font-medium text-fd-foreground underline underline-offset-4 hover:text-[var(--acc)]"
+          >
+            Claude-এ কী paste করা নিরাপদ (English)
+          </Link>
+          ।
+        </p>
+      )}
 
       <AudienceDemoPanel
         audience="teachers"

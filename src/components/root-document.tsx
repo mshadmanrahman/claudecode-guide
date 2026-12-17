@@ -20,18 +20,18 @@ export const rootMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     template: "%s | Claude Code Guide",
-    default: "Claude Code Guide : Your Step-by-Step AI Coding Companion",
+    default: "Claude Code Guide: Claude for the job you already do",
   },
   description:
-    "Learn Claude Code from zero. Step-by-step guide covering setup, daily workflows, CLAUDE.md templates, memory systems, and more. No jargon, no gatekeeping.",
+    "Claude for the job you already do. Pick your job, copy a prompt, leave with finished work. Plain guides for teachers, marketers, HR, designers and office work, plus Claude Code for developers.",
   icons: {
     icon: "/favicon.svg",
     shortcut: "/favicon.svg",
   },
   openGraph: {
-    title: "Claude Code Guide : Your Step-by-Step AI Coding Companion",
+    title: "Claude Code Guide: Claude for the job you already do",
     description:
-      "Learn Claude Code from zero. Setup guides, daily workflows, templates, and honest comparisons. Built by a PM who taught hundreds of people to use AI tools.",
+      "Pick your job, copy a prompt, leave with finished work. No install. Independent, checked against official sources.",
     type: "website",
     siteName: "Claude Code Guide",
     url: siteUrl,
@@ -43,7 +43,7 @@ export const rootMetadata: Metadata = {
     creator: X_HANDLE,
     title: "Claude Code Guide",
     description:
-      "Claude Code is Anthropic's AI coding assistant. This guide is the calm on-ramp for everyone learning it from scratch.",
+      "Claude for the job you already do. Pick your job, copy a prompt, leave with finished work. No install.",
   },
   keywords: [
     "claude code",
@@ -88,7 +88,7 @@ const jsonLd = {
   "@type": "WebSite",
   name: "Claude Code Guide",
   description:
-    "The practitioner's guide to Claude Code CLI: CLAUDE.md configuration, persistent memory systems, agentic workflows, hooks, MCP servers, and real-world use cases across engineering, PM, and operations.",
+    "Claude for the job you already do: plain guides to Claude for teachers, marketers, HR, designers, office work and job seekers, plus Claude Code for developers. Independent, checked against official sources.",
   url: siteUrl,
   author: {
     "@type": "Person",

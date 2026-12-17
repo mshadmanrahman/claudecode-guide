@@ -7,7 +7,7 @@ export const TEACHERS_HUB = {
   hero: {
     headline: "You plan. You teach. You assess.",
     headlineMuted: "Claude handles the paperwork.",
-    lead: "Teachers spend hours every week on tasks that are not teaching: writing lesson plans, generating quiz questions, drafting parent emails, marking feedback. These guides show you how to use Claude for all of it, so your time goes back to the room.",
+    lead: "Yes, Claude can draft lesson plans, quiz questions, rubrics and parent emails. Open claude.ai, paste a prompt from a guide below, add your class details, and check what comes back. It works on the Free plan with nothing to install.",
     journeys: [
       {
         id: "lesson-planning",
@@ -84,7 +84,7 @@ export const TEACHERS_HUB = {
     needHeading: "What you need",
     need: ["A free Claude account at claude.ai", "A browser", "No technical setup: it works in any browser"],
     tierNote:
-      "Claude's free tier is enough to follow all guides here. If you use Claude daily, Pro ($20/month) removes the rate limits.",
+      "Claude's free tier is enough to follow all guides here. If you use Claude daily, Pro ($20/month) raises the usage limits. It doesn't remove them.",
     howHeading: "How it works",
     how: [
       "Open Claude.ai alongside your work.",
