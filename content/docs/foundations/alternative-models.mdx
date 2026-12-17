@@ -9,7 +9,7 @@ The short answer: cost and control.
 
 Claude Code uses Anthropic's API by default. That pricing is fine for interactive development sessions. It gets expensive for automated, high-volume workflows — CI pipelines, background agents, test generation, documentation sweeps — where you might be burning through tens of thousands of tokens per run.
 
-Open-source models like DeepSeek V4 Pro ($0.66 per million input tokens off-peak, checked December 2026), GLM-5.2, Kimi K2.7-Code, and Qwen 3.6 are now competitive on coding benchmarks at a fraction of the API cost. Some teams self-host on their own GPUs and pay only inference compute. For those cases, routing Claude Code at an alternative model backend makes economic sense.
+Open-source models like DeepSeek V4 Pro ($0.66 per million input tokens off-peak, checked December 2026), GLM-5.3, Kimi K2.7-Code, and Qwen 3.6 are now competitive on coding benchmarks at a fraction of the API cost. Some teams self-host on their own GPUs and pay only inference compute. For those cases, routing Claude Code at an alternative model backend makes economic sense.
 
 A second reason: data privacy. Running open weights on your own infrastructure means your code never leaves your network. For legal, regulated, or proprietary codebases, that matters.
 
@@ -43,16 +43,18 @@ claude "explain this function"
 
 **Bifrost** is a Go-based gateway built specifically for the Claude Code use case. Lighter weight than LiteLLM, purpose-built for Anthropic-compatible translation, supports 20+ providers. Good if you want a production-grade single-binary solution.
 
-**Direct endpoints.** Some models provide an Anthropic-compatible endpoint without a proxy layer. DeepSeek V4 and GLM-5.2 both support the Anthropic API format natively — you can set `ANTHROPIC_BASE_URL` to point directly at their API and skip the local proxy entirely.
+**Direct endpoints.** Some models provide an Anthropic-compatible endpoint without a proxy layer. DeepSeek V4 and GLM both support the Anthropic API format natively, so you can point `ANTHROPIC_BASE_URL` at their API and skip the local proxy.
 
 ```bash
 # DeepSeek direct (Anthropic-compatible)
-export ANTHROPIC_BASE_URL=https://api.deepseek.com
+export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
 export ANTHROPIC_API_KEY=your-deepseek-api-key
 
-# GLM-5.2 direct (Anthropic-compatible)
-export ANTHROPIC_BASE_URL=https://open.bigmodel.cn/api/paas/v4
-export ANTHROPIC_API_KEY=your-zhipu-api-key
+# GLM-5.4 direct (Anthropic-compatible)
+export ANTHROPIC_DEFAULT_OPUS_MODEL="glm-5.4[1m]"
+export ANTHROPIC_DEFAULT_SONNET_MODEL="glm-5.4[1m]"
+export ANTHROPIC_BASE_URL=https://api.z.ai/api/anthropic
+export ANTHROPIC_AUTH_TOKEN=your-zhipu-api-key
 ```
 
 ## The open-source model landscape (June 2026)
@@ -66,10 +68,10 @@ DeepSeek V4 Pro. Strong on daily coding tasks. Open-weight. Much cheaper API tha
 Stay on Claude. DeepSeek R1 is no longer on DeepSeek's price page, so do not plan around it.
 
 **For large codebase context:**
-Stay on Claude. Opus, Sonnet and Haiku 5.5 all run a 1M window, so you no longer switch models for size. GLM-5.2 and DeepSeek V4 match that 1M at a lower price per token, which only matters at high volume.
+Stay on Claude. Opus, Sonnet and Haiku 5.5 all run a 1M window, so you no longer switch models for size. GLM-5.4 and DeepSeek V4 match that 1M at a lower price per token, which only matters at high volume.
 
 **For visual and spatial code:**
-GLM-5.2 from Zhipu AI. Benchmarks showed it outperforming GPT-5.5 on 3D/voxel scene generation, physics simulations, and complex SVG work. If you write a lot of creative/generative code, it's worth testing.
+GLM-5.4 from Z.ai (Zhipu AI). Its earlier version, GLM-5.2, went viral in June 2026 for beating GPT-5.5 on a 3D voxel scene, and Z.ai pitches GLM-5.4 for 3D modeling and games. If you write a lot of creative/generative code, it's worth testing. The GLM-5.4 weights are not out yet, so use GLM-5.3 or GLM-5.2 if you self-host. See [Claude Code vs GLM-5.4](/docs/comparisons/vs-glm).
 
 **For agentic coding specifically:**
 Kimi K2.7-Code (Moonshot AI). A 1T/32B-active MoE with 256K context, specifically optimized for agentic tasks. MiniMax M3 was topping SWE-bench Pro as of June 2026 (59.0%). Qwen 3.6 27B runs well locally on consumer hardware.
@@ -82,7 +84,7 @@ Qwen 3.6 27B and Devstral Small 2 run on a single consumer GPU. DeepSeek V4 Flas
 | Daily coding | DeepSeek V4 Pro (cheap, capable) |
 | Reasoning tasks | Claude |
 | Huge codebases | Claude (1M), GLM or DS V4 if cheaper |
-| Visual/3D/SVG code | GLM-5.2 (won the viral benchmark) |
+| Visual/3D/SVG code | GLM-5.4 |
 | Agentic workflows | Kimi K2.7-Code / MiniMax M3 |
 | Local / no egress | Qwen 3.6 27B / Devstral Small 2 |
 

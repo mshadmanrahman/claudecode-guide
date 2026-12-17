@@ -2,25 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-const BN_PREFIX = /^\/bn(?=\/|$)/;
+import { englishPathFor } from "@/lib/i18n/english-path";
 
 interface FooterLanguageLinkProps {
   className?: string;
 }
 
 /**
- * On a Bangla page this links to the same page in English; everywhere else it
- * links to the Bangla hub. Every /bn route is a translation of an English route
- * with the same path, so stripping the prefix is the English counterpart.
+ * On a Bangla page this links to the English page for it; everywhere else it
+ * links to the Bangla hub.
  */
 export function FooterLanguageLink({ className }: FooterLanguageLinkProps) {
   const pathname = usePathname() ?? "/";
-  const onBangla = BN_PREFIX.test(pathname);
+  const englishHref = englishPathFor(pathname);
 
-  if (onBangla) {
+  if (englishHref) {
     return (
-      <Link href={pathname.replace(BN_PREFIX, "") || "/"} hrefLang="en" lang="en" className={className}>
+      <Link href={englishHref} hrefLang="en" lang="en" className={className}>
         Read in English
       </Link>
     );

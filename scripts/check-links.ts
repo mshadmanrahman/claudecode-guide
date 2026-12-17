@@ -1,5 +1,5 @@
 /**
- * Checks every internal link in content/docs.
+ * Checks every internal link in content/docs, and the English link on each static Bangla page.
  *   missing page:   the path is not a docs page, app route, guide, blog post or file in public/
  *   missing anchor: the #fragment matches no heading or id on the target docs page
  *   redirect:       the link works but goes through a redirect in next.config.ts (warning only)
@@ -13,6 +13,7 @@ import { HR_GUIDES } from "../src/lib/hr-guides.ts";
 import { MARKETER_GUIDES } from "../src/lib/marketer-guides.ts";
 import { MICROSOFT_GUIDES } from "../src/lib/microsoft-guides.ts";
 import { blogPosts } from "../src/data/blog-posts.ts";
+import { englishPathFor } from "../src/lib/i18n/english-path.ts";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join, posix } from "node:path";
 
@@ -171,6 +172,14 @@ for (const file of walk(DOCS_DIR, ".mdx").sort()) {
       }
     }
   }
+}
+
+/** "Read in English" on every static Bangla page must open a real page. */
+for (const route of routes) {
+  const english = englishPathFor(route);
+  if (english === null) continue;
+  checked++;
+  if (!routes.has(english)) errors.push({ file: "src/lib/i18n/english-path.ts", line: 1, link: english, reason: `no English page for ${route}` });
 }
 
 if (process.argv.includes("--json")) {

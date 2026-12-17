@@ -1,10 +1,10 @@
 ---
-title: Claude Code vs GLM-5.2
-description: "GLM-5.2 has MIT open weights, a 1M-token context window, and a viral benchmark that beat GPT-5.5. Here's what it actually means for your coding workflow."
-targetKeyword: "claude code vs glm 5.2"
+title: Claude Code vs GLM-5.4
+description: "GLM-5.4 costs less than a quarter of Opus 5.5 per output token and has a 1M-token context window. Here's when to pick it, and when to stay on Claude."
+targetKeyword: "claude code vs glm"
 comparisonEntities:
   - "Claude Code"
-  - "GLM-5.2"
+  - "GLM-5.4"
 relatedLinks:
   - title: "Claude Code vs Gemini CLI"
     href: "/docs/comparisons/vs-gemini-cli"
@@ -19,7 +19,7 @@ relatedLinks:
 
 import { FaqSchema } from '@/components/faq-schema';
 
-GLM is a family of models from Zhipu AI (z.ai), and the current one is GLM-5.4. Z.ai now ships its own coding agent, ZCode, and its GLM Coding Plan also works inside Claude Code, so you can compare the two as agents or as models. For daily professional coding on a real project I stay on Claude Code with Claude's models, and I reach for GLM when cost per token matters most, when the work is visual or spatial, or when open weights are a requirement.
+GLM is a family of models from Zhipu AI (z.ai), and the current one is GLM-5.4. Z.ai now ships its own coding agent, ZCode, and its GLM Coding Plan also works inside Claude Code, so you can compare the two as agents or as models. For daily professional coding on a real project I stay on Claude Code with Claude's models, and I reach for GLM when cost per token matters most, when the work is visual or spatial, or when open weights are a requirement (for that, use GLM-5.3 or GLM-5.2, because the GLM-5.4 weights are not out yet).
 
 ## The benchmark was real. The conclusion needs context.
 
@@ -27,22 +27,23 @@ In June 2026, a viral tweet showed GLM-5.2 outperforming GPT-5.5 xHigh and match
 
 The benchmark was genuine. The task was building a castle siege scene in a voxel engine from scratch, testing terrain math, limb anatomy, causal staging, frozen-pose motion, and spatial reasoning in a single prompt. GLM-5.2 nailed it. That is not a fluke.
 
-But the benchmark was also one specific thing. The original poster said the same day: "I have to check on backend tasks, can't say for now if it outclasses Opus 4.8 in all areas." Zhipu AI shipped GLM-5.2 with no published SWE-bench numbers, no HumanEval, no LiveCodeBench. The spatial benchmark was compelling. The general coding story is still being written.
+But the benchmark was also one specific thing. The original poster said the same day: "I have to check on backend tasks, can't say for now if it outclasses Opus 4.8 in all areas." Zhipu AI shipped GLM-5.2 with no published SWE-bench numbers, no HumanEval, no LiveCodeBench. Z.ai has since published its own numbers, including 62.1 on SWE-bench Pro. The spatial benchmark was compelling, but it was still one task.
 
-Here is what we actually know, and what it means for the Claude Code vs GLM-5.2 decision.
+Here is what we actually know, and what it means for choosing between Claude Code and GLM.
 
-| | GLM-5.2 |
+| | GLM-5.4 (current) | GLM-5.2 (the viral one) |
+|---|---|---|
+| Released | November 23, 2026 | June 13, 2026 |
+| Weights | Not out yet. Z.ai says it plans to release them after safety work | Open, MIT license |
+| Context | 1M tokens | 1M tokens |
+| API price per million tokens | $1.40 in, $4.40 out | $1.40 in, $4.40 out |
+
+Both come from Z.ai (Zhipu AI, Beijing, spun from Tsinghua 2019), and both work the same way around your tools:
+
+| | GLM |
 |---|---|
-| Developer | z.ai (Zhipu AI, Beijing, spun from Tsinghua 2019) |
-| Released | June 13, 2026 |
-| License | MIT open-source (weights releasing) |
-| Context | 1,000,000 tokens |
-| Benchmarks at launch | None published |
 | Coding agent | ZCode (Z.ai's own coding agent); the Coding Plan also works in Claude Code, Codex, OpenCode and others |
 | API | Anthropic-compatible endpoint |
-| Current model | GLM-5.4 (December 2026) |
-
-GLM-5.2 is the model that went viral. GLM-5.4 is the one Z.ai's plans and API lead with now.
 
 ## Two ways to compare
 
@@ -52,17 +53,17 @@ GLM is a model family, and Z.ai now gives it two agent routes. The first is ZCod
 
 That distinction matters because the benchmark that went viral was about one-shot generation quality. Claude Code's value is not one-shot generation. It is the compound effect of running inside your actual project, knowing your conventions, maintaining state, and operating tools. Those are different categories of capability.
 
-## Where GLM-5.2 genuinely wins
+## Where GLM wins
 
 **Context window.** 1M tokens is not a marketing number here; Z.ai says it is "usable" 1M context, not just theoretical. Claude Opus 4.7 and later and Sonnet 5.5 also run with a 1M window in Claude Code, so on raw size the two are even.
 
 **Creative and spatial code generation.** The viral benchmark was fair. GLM-5.2 is exceptionally strong at tasks that combine spatial math with code: 3D scenes, SVG diagrams, physics simulations, game mechanics written from scratch. It built a functional penalty kick game in Three.js and Cannon.js in one pass. For visual/creative coding, it is legitimately impressive.
 
-**Open source.** MIT license means you can run it locally (once weights release), fine-tune it, audit it, and deploy it without vendor lock-in. That matters for certain use cases.
+**Open source.** GLM-5.2 is MIT-licensed, so you can run it locally, fine-tune it, audit it, and deploy it without vendor lock-in. GLM-5.3 weights are open too, under Z.ai's own license, which adds a security review for very large companies that resell model access. GLM-5.4 weights are not out yet.
 
 **Price per token.** GLM-5.4 costs $1.40 input and $4.40 output per million tokens, well under Opus 5.5. The full math is in the API price section below.
 
-**Anthropic-compatible API.** You can point tools with an Anthropic endpoint setting at GLM-5.2 without rewriting integrations. That is a thoughtful technical choice.
+**Anthropic-compatible API.** You can point tools with an Anthropic endpoint setting at GLM without rewriting integrations. That is a thoughtful technical choice.
 
 ## Where Claude Code wins
 
@@ -81,11 +82,11 @@ That distinction matters because the benchmark that went viral was about one-sho
 | Coding agent | ZCode, or GLM inside Claude Code and other tools | Claude Code |
 | Project config | Depends on the agent you use | CLAUDE.md |
 | MCP servers | Coding Plans include web search, web reader, Zread and vision MCP servers | Full MCP support |
-| Context window | 1M tokens (GLM-5.2) | 1M |
-| Open source | MIT (GLM-5.2) | Source-available |
-| Vision | Through the vision MCP server on Coding Plans | Yes |
+| Context window | 1M tokens | 1M |
+| Open weights | GLM-5.2 (MIT) and GLM-5.3 (Z.ai license); GLM-5.4 not yet | No |
+| Vision | Yes, GLM-5.4 reads images and video | Yes |
 | Subscription | GLM Coding Plans (Z.ai's docs say they start at $18/month; check current plans) | Pro $20, Max $100, Ultra $200 per month |
-| SWE-bench (5.2) | Unpublished at launch | Published |
+| SWE-bench | GLM-5.2: 62.1 on SWE-bench Pro, published by Z.ai after launch | Published |
 
 ## API price: GLM-5.4 vs Opus 5.5
 
@@ -114,7 +115,7 @@ For everyone else, the choice is simpler than the benchmark made it look. If cos
 
 ## When to use which
 
-**Try GLM-5.2** when you are building creative/visual/spatial code (3D, games, generative SVG), when open-source weights are a requirement, or when you want a cheaper model per token (GLM-5.4 output costs $4.40 per million tokens against $20 for Opus 5.5).
+**Try GLM-5.4** when you are building creative/visual/spatial code (3D, games, generative SVG), or when you want a cheaper model per token (output costs $4.40 per million tokens against $20 for Opus 5.5). When open weights are a requirement, use GLM-5.3 or GLM-5.2 instead.
 
 **Use Claude Code** when you are doing daily professional development on a real project. When you want the AI to know your codebase, respect your conventions, run your tools, and get smarter about your project over time. When you need a proven track record on real-world software engineering tasks, not one benchmark.
 
@@ -142,12 +143,12 @@ The tweet was right that GLM-5.2 is impressive. It was overstating things to cal
     {
       question: 'Is GLM open source?',
       answer:
-        'Yes, it uses the MIT license. Once the weights are out you can run it locally, fine-tune it, audit it and deploy it without vendor lock-in, which matters for teams that must self-host.',
+        'Partly. GLM-5.2 weights are open under the MIT license, and GLM-5.3 weights are open under a license from Z.ai. GLM-5.4 weights are not out yet, though Z.ai says it plans to release them. If you must self-host, use GLM-5.3 or GLM-5.2.',
     },
     {
       question: 'Should I switch from Claude Code to GLM?',
       answer:
-        'Not for daily work on a real project, in my view, because Claude has the longer track record and your CLAUDE.md setup is tuned for it. Try GLM-5.4 when cost per token matters most, for visual or spatial code, or when open weights are a hard requirement. You can try it in ZCode or inside Claude Code.',
+        'Not for daily work on a real project, in my view, because Claude has the longer track record and your CLAUDE.md setup is tuned for it. Try GLM-5.4 when cost per token matters most, or for visual or spatial code. You can try it in ZCode or inside Claude Code. If open weights are a hard requirement, use GLM-5.3 or GLM-5.2.',
     },
   ]}
 />
@@ -166,8 +167,8 @@ GLM is very strong at creative and spatial code such as 3D scenes, games and gen
 
 ### Is GLM open source?
 
-Yes, it uses the MIT license. Once the weights are out you can run it locally, fine-tune it, audit it and deploy it without vendor lock-in, which matters for teams that must self-host.
+Partly. GLM-5.2 weights are open under the MIT license, and GLM-5.3 weights are open under a license from Z.ai. GLM-5.4 weights are not out yet, though Z.ai says it plans to release them. If you must self-host, use GLM-5.3 or GLM-5.2.
 
 ### Should I switch from Claude Code to GLM?
 
-Not for daily work on a real project, in my view, because Claude has the longer track record and your CLAUDE.md setup is tuned for it. Try GLM-5.4 when cost per token matters most, for visual or spatial code, or when open weights are a hard requirement. You can try it in ZCode or inside Claude Code.
+Not for daily work on a real project, in my view, because Claude has the longer track record and your CLAUDE.md setup is tuned for it. Try GLM-5.4 when cost per token matters most, or for visual or spatial code. You can try it in ZCode or inside Claude Code. If open weights are a hard requirement, use GLM-5.3 or GLM-5.2.

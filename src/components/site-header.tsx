@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { Menu, X, ChevronDown, Languages } from "lucide-react";
 import { ThemeToggle } from "./theme-toggle";
+import { englishPathFor } from "@/lib/i18n/english-path";
 
 interface NavLink {
   href: string;
@@ -81,8 +82,6 @@ const DROPDOWNS: ReadonlyArray<Dropdown> = [
     ],
   },
 ];
-
-const BN_PREFIX = /^\/bn(?=\/|$)/;
 
 /** Menu text on Bangla pages. Anything missing here stays in English. */
 const BN_TEXT: Readonly<Record<string, string>> = {
@@ -190,9 +189,8 @@ export function SiteHeader() {
     return menu.groups.some((group) => group.links.some((link) => isActive(link.href)));
   }
 
-  /** On a Bangla page, the same page in English (every /bn route mirrors an English path). */
-  const isBn = BN_PREFIX.test(pathname);
-  const englishHref = isBn ? pathname.replace(BN_PREFIX, "") || "/" : null;
+  const englishHref = englishPathFor(pathname);
+  const isBn = englishHref !== null;
   const tr = (text: string): string => (isBn ? BN_TEXT[text] ?? text : text);
   const hrefFor = (href: string): string => (isBn ? BN_HREF[href] ?? href : href);
 
