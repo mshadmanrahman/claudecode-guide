@@ -3736,7 +3736,7 @@ When asked for "email format":
     difficulty: "beginner",
     availableRoutes: ["app", "ide"],
     description:
-      "Tell Claude your goal, audience, and content. Get a narrative arc, a slide-by-slide outline, and speaker notes before you open PowerPoint.",
+      "Tell Claude your goal, audience, and content. Get a narrative arc, a slide-by-slide outline, and speaker notes before you open PowerPoint. You can finish it in one sitting.",
     intro:
       "The hardest part of any presentation isn't the design, it's the structure. Most people open PowerPoint or Keynote and start filling slides with bullets, only to realise halfway through that the story doesn't land. Claude helps you build the narrative first, so by the time you open your design tool, you know exactly what goes where.",
     steps: [
