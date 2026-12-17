@@ -47,7 +47,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          # main in normal use; a branch run needs this exact file, so keep it branch-neutral
+          ref: ${{ github.ref_name }}
 
       - uses: actions/setup-node@v4
         with:
@@ -120,6 +121,6 @@ jobs:
           git diff --cached --quiet && exit 0
           git commit -m "chore(i18n): sync Bangla with English" -m "Drift: ${{ steps.drift.outputs.report }}"
           # claude-code-action rewrites the git credentials, so push with the job token
-          git -c http.https://github.com/.extraheader= push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          git -c http.https://github.com/.extraheader= push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
         env:
           GH_TOKEN: ${{ github.token }}
