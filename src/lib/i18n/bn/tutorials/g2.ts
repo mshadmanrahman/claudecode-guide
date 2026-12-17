@@ -3,8 +3,8 @@ import type { Translation } from "@/lib/i18n/bn/tutorials";
 
 export const BN_TUTORIALS_G2: Partial<Record<string, Translation<Tutorial>>> = {
   "slide-deck-outline": {
-    sourceHash: "1a8353a4dca98a9b",
-    translatedAt: "2026-10-06",
+    sourceHash: "6142637aa51d8298",
+    translatedAt: "2026-12-17",
     content: {
       title: "১৫ মিনিটে একটা Slide Deck Outline বানান",
       slug: "slide-deck-outline",
@@ -12,7 +12,7 @@ export const BN_TUTORIALS_G2: Partial<Record<string, Translation<Tutorial>>> = {
       difficulty: "beginner",
       availableRoutes: ["app", "ide"],
       description:
-        "Claude-কে আপনার goal, audience আর content জানান। PowerPoint খোলার আগেই হাতে পাবেন একটা narrative arc, slide ধরে ধরে outline, আর speaker notes।",
+        "Claude-কে আপনার goal, audience আর content জানান। PowerPoint খোলার আগেই হাতে পাবেন একটা narrative arc, slide ধরে ধরে outline, আর speaker notes। এক বসাতেই পুরোটা শেষ করতে পারবেন।",
       intro:
         "যেকোনো presentation-এর সবচেয়ে কঠিন অংশ design নয়, structure। বেশিরভাগ মানুষ PowerPoint বা Keynote খুলে slide-এ bullet বসাতে শুরু করেন, তারপর মাঝপথে গিয়ে বোঝেন গল্পটা কাজ করছে না। Claude আপনাকে আগে narrative দাঁড় করাতে সাহায্য করে। ফলে design tool খোলার সময় আপনি ঠিক জানেন কোন জিনিস কোথায় যাবে।",
       steps: [
