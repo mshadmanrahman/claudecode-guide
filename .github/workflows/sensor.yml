@@ -1,0 +1,33 @@
+name: Factory sensor
+
+# Nightly: crawl the live site and open one issue per broken internal link or failing sitemap page.
+# Agents fix only labeled issues; the PR gate judges the fix; Shadman merges. No auto-merge, ever.
+# The sensor closes an issue itself once a later run no longer sees the problem.
+on:
+  schedule:
+    - cron: "37 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: factory-sensor
+  cancel-in-progress: false
+
+jobs:
+  broken-link:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Crawl the live site
+        run: node factory/sensor-links.mjs --target https://claudecodeguide.dev
+      - name: Sync issues
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node factory/sensor-sync.mjs --apply

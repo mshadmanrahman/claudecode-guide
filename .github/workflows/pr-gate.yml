@@ -1,0 +1,52 @@
+# Factory gate for every pull request into main.
+# Builds the site (prebuild runs check:bn and check:links on the source), serves the build,
+# then factory/link-gate.mjs follows every internal link on every sitemap page.
+# This site stays lit: the gate only reports. Nothing here merges, and nothing ever should.
+name: pr-gate
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build (prebuild runs check:bn and check:links)
+        run: npm run build || npm run build
+
+      - name: Serve the build
+        run: |
+          npx next start -p 3000 &
+          for i in $(seq 1 60); do
+            curl -sf -o /dev/null http://localhost:3000/sitemap.xml && exit 0
+            sleep 1
+          done
+          echo "server did not come up" && exit 2
+
+      - name: Link gate
+        run: node factory/link-gate.mjs --target http://localhost:3000
+
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: link-report
+          path: factory/out/
+          if-no-files-found: ignore

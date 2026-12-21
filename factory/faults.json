@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "type": "link",
+    "what": "Docs page links to a page that does not exist",
+    "edits": [
+      {
+        "file": "content/docs/comparisons/pro-vs-max.mdx",
+        "find": "(/docs/foundations/usage-limits)",
+        "replace": "(/docs/foundations/usage-limitz)"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "type": "link",
+    "what": "Footer links to a missing About page",
+    "edits": [
+      {
+        "file": "src/components/site-footer.tsx",
+        "find": "<Link href=\"/about\" className=\"text-[var(--muted)] underline",
+        "replace": "<Link href=\"/aboutt\" className=\"text-[var(--muted)] underline"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "type": "link",
+    "what": "Blog post links to a misspelled docs page",
+    "edits": [
+      {
+        "file": "src/data/blog-posts.ts",
+        "find": "<p>Read the full <a href=\"/docs/foundations/claude-md\">CLAUDE.md Guide</a>",
+        "replace": "<p>Read the full <a href=\"/docs/foundations/claude-mdx\">CLAUDE.md Guide</a>"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "type": "link",
+    "what": "Sitemap lists a page that does not exist",
+    "edits": [
+      {
+        "file": "src/app/sitemap.ts",
+        "find": "  { path: \"start\", priority: 0.95 },",
+        "replace": "  { path: \"start\", priority: 0.95 },\n  { path: \"no-such-page\", priority: 0.5 },"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "type": "build",
+    "what": "Type error that breaks the build",
+    "edits": [
+      {
+        "file": "src/app/sitemap.ts",
+        "find": "const baseUrl = \"https://claudecodeguide.dev\";",
+        "replace": "const baseUrl: number = \"https://claudecodeguide.dev\";"
+      }
+    ]
+  }
+]

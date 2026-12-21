@@ -1,0 +1,46 @@
+---
+created: 2026-12-21
+type: reference
+status: in-progress
+tags: [factory, pr-gate, links]
+---
+
+# Factory gate
+
+This site stays lit: agents may open pull requests, a check judges them, and Shadman merges every one by hand. There is no auto-merge here, now or later.
+
+## The loop
+
+1. Every night at 04:37 UTC, `sensor.yml` crawls https://claudecodeguide.dev and opens one issue per broken internal link or failing sitemap page, labeled `factory:sensor` and `factory:broken-link`.
+2. An agent opens one PR that says `Fixes #N`.
+3. `pr-gate.yml` builds the PR and runs the link gate against it. Shadman merges or closes it.
+4. The next night the sensor checks again and closes the issue once the link works.
+
+A link that never answered (timeout, reset) is unsure: it neither opens nor closes an issue.
+
+## Files
+
+| File | What it does |
+|---|---|
+| `.github/workflows/pr-gate.yml` | On every PR into main: `npm ci`, build (the prebuild runs `check:links` and `check:bn`), serve, then the link gate |
+| `link-gate.mjs` | Fetches every sitemap page from a running site, follows every internal link once, fails on any 4xx, 5xx or no answer |
+| `faults.json` | 5 known-bad changes the gate must catch |
+| `drill.mjs` | Plants each fault in a scratch worktree, builds, serves, runs the gate, writes `DRILL.md` |
+| `sensor-links.mjs` | Nightly sensor: runs the link gate against the live site and writes findings |
+| `sensor-sync.mjs` | Turns findings into GitHub issues and closes them when the sensor stops seeing the problem |
+
+## Run it
+
+```bash
+node factory/link-gate.mjs --target http://localhost:3000
+```
+
+```bash
+node factory/drill.mjs --workdir /tmp/drill-ccg
+```
+
+```bash
+node factory/sensor-links.mjs && node factory/sensor-sync.mjs
+```
+
+External links are not checked. The gate exits 0 green, 1 red, 2 when it could not run.
