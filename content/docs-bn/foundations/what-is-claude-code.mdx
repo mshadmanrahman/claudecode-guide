@@ -1,8 +1,8 @@
 ---
 title: "Claude Code কী?"
 description: "ChatGPT আপনাকে বলে দেয় কী করতে হবে। Claude Code কাজটা নিজেই করে দেয়। এটা কী, কোন কাজে সত্যিই ভালো, আর আপনার সময় দেওয়ার মতো কি না, এখানে দেখুন।"
-sourceHash: "f1d859facda12bef"
-translatedAt: "2026-12-17"
+sourceHash: "7a987132af7cb56e"
+translatedAt: "2026-12-21"
 ---
 
 ## ৩০ সেকেন্ডে মূল কথা
@@ -87,10 +87,10 @@ Anthropic-এর [pricing page](https://claude.com/pricing) থেকে নে�
 
 ## এর পেছনের model-গুলো
 
-Claude Code চলে তিনটা AI model-এ। আপনাকে হাতে বেছে নিতে হবে না: প্রতিটা paid plan-এ এটা Opus 5.5 দিয়ে `medium` effort-এ শুরু হয়, আর `/model` দিয়ে বদলাতে পারেন। তবে কী নিয়ে কাজ করছেন তা জানা থাকলে সুবিধা হয়:
+Claude Code চলে তিনটা AI model-এ। আপনাকে হাতে বেছে নিতে হবে না: Pro, Max আর Team-এ এটা Opus 5.6 দিয়ে `medium` effort-এ শুরু হয় (Enterprise-এ admin 5.6 চালু না করা পর্যন্ত Opus 5.5-ই থাকে), আর `/model` দিয়ে বদলাতে পারেন। {/* factory:allow-5.5 */} তবে কী নিয়ে কাজ করছেন তা জানা থাকলে সুবিধা হয়:
 
-- **Claude Opus 5.5**: সবচেয়ে গভীরভাবে চিন্তা করে, আর এটাই default। 1M <VocabBridge term="token" explanation="text-এর ছোট একটা টুকরো (মোটামুটি একটা শব্দ), যা দিয়ে AI model মাপে সে কতটা পড়ল আর লিখল।">token</VocabBridge> <VocabBridge term="context window" explanation="AI একবারে কতটা text 'দেখতে' পায়: অনেকটা যেন একসঙ্গে মাথায় কত পাতা ধরে রাখতে পারে।">context window</VocabBridge>। সমস্যা সত্যিই কঠিন হলে আর প্রথমবারেই ঠিক উত্তর লাগলে এটা ব্যবহার করুন।
-- **Claude Sonnet 5.5**: দ্রুত আর দক্ষ। Opus-এর অর্ধেক দামে প্রতিদিনের বেশিরভাগ কাজ সামলায়।
+- **Claude Opus 5.6**: সবচেয়ে গভীরভাবে চিন্তা করে, আর এটাই default। 1M <VocabBridge term="token" explanation="text-এর ছোট একটা টুকরো (মোটামুটি একটা শব্দ), যা দিয়ে AI model মাপে সে কতটা পড়ল আর লিখল।">token</VocabBridge> <VocabBridge term="context window" explanation="AI একবারে কতটা text 'দেখতে' পায়: অনেকটা যেন একসঙ্গে মাথায় কত পাতা ধরে রাখতে পারে।">context window</VocabBridge>। সমস্যা সত্যিই কঠিন হলে আর প্রথমবারেই ঠিক উত্তর লাগলে এটা ব্যবহার করুন।
+- **Claude Sonnet 5.6**: দ্রুত আর দক্ষ। Opus-এর অর্ধেক দামে প্রতিদিনের বেশিরভাগ কাজ সামলায়।
 - **Claude Haiku 5.5**: সবচেয়ে দ্রুত আর সবচেয়ে সস্তা; 100K token পর্যন্ত prompt-এ Sonnet-এর দামের বিশ ভাগের এক ভাগ ($2 / $0.10 = 20)। ছোটখাটো edit, summary আর সহজ lookup-এর জন্য দারুণ।
 
 ## 2026-এ নতুন কী?
