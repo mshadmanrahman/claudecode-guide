@@ -5,9 +5,9 @@ import { CHAR_MS, stepDuration } from '@/components/claude-code-mock';
 import { ClaudeDesktopCodeMock, type DesktopClock, type PickerState } from '@/components/claude-desktop-code-mock';
 
 /**
- * The model-selection page's session: a search on Opus 5.5 at medium, then the
+ * The model-selection page's session: a search on Opus 5.6 at medium, then the
  * picker beside the send button turns effort down to low and switches to
- * Sonnet 5.5 before the bulk rename gets typed.
+ * Sonnet 5.6 before the bulk rename gets typed.
  */
 
 const steps: CliStep[] = [
@@ -38,28 +38,28 @@ function endOfSteps(starts: number[]) {
 
 function picker({ t, starts }: DesktopClock): PickerState {
   const d = t - endOfSteps(starts);
-  if (d < AT.pressEffort) return { model: 'Opus 5.5', effort: 'medium' };
+  if (d < AT.pressEffort) return { model: 'Opus 5.6', effort: 'medium' };
   if (d < AT.closeEffort) {
     const p = Math.min(1, Math.max(0, (d - AT.slideFrom) / (AT.slideTo - AT.slideFrom)));
     return {
-      model: 'Opus 5.5',
+      model: 'Opus 5.6',
       effort: p < 0.5 ? 'medium' : 'low',
       menu: d < AT.pressEffort + 150 ? null : 'effort',
       press: d < AT.pressEffort + 150 ? 'effort' : null,
       slider: 1 - p,
     };
   }
-  if (d < AT.pressModel) return { model: 'Opus 5.5', effort: 'low' };
+  if (d < AT.pressModel) return { model: 'Opus 5.6', effort: 'low' };
   if (d < AT.pickSonnet + 200) {
     return {
-      model: 'Opus 5.5',
+      model: 'Opus 5.6',
       effort: 'low',
       menu: d < AT.pressModel + 150 ? null : 'model',
       press: d < AT.pressModel + 150 ? 'model' : null,
-      hover: d < AT.hoverSonnet ? 'Opus 5.5' : 'Sonnet 5.5',
+      hover: d < AT.hoverSonnet ? 'Opus 5.6' : 'Sonnet 5.6',
     };
   }
-  return { model: 'Sonnet 5.5', effort: 'low' };
+  return { model: 'Sonnet 5.6', effort: 'low' };
 }
 
 export function ModelPickerMock() {

@@ -38,7 +38,15 @@ Every line in a release starts with a verb. **Added** is new capability. **Chang
 
 ## What changed recently, by what it affects
 
-The current version is 2.1.351 (December 16, 2026). The December items below were checked against the official changelog on December 17, 2026, versions 2.1.330 to 2.1.351. The November items were checked on November 16, versions 2.1.319 to 2.1.325. Everything under them was checked on October 28, up to version 2.1.312 (October 27).
+The current version is 2.1.354 (December 21, 2026). The December items below were checked against the official changelog on December 22, 2026, versions 2.1.330 to 2.1.354. The November items were checked on November 16, versions 2.1.319 to 2.1.325. Everything under them was checked on October 28, up to version 2.1.312 (October 27).
+
+### New on December 21: Opus 5.6 and Sonnet 5.6
+
+- **Opus 5.6 and Sonnet 5.6 are the default Opus and Sonnet** on most plans and providers (2.1.354). Saved 5.5 picks move to 5.6; full model IDs in settings stay as written. Go back with `/model claude-opus-5-5`. {/* factory:allow-5.5 */}
+- **Effort starts at `medium` on both.** A saved effort or auto-compact window for 5.5 does not carry over; set them again with `/effort` and `/autocompact` (2.1.354). {/* factory:allow-5.5 */}
+- **Enterprise: 5.6 is off until an admin enables it**, and the default stays Opus 5.5 (2.1.354). {/* factory:allow-5.5 */}
+- **Fast mode sessions stay on Opus 5.5** where Opus 5.6 can't run fast (2.1.354). {/* factory:allow-5.5 */}
+- **Providers:** not on Bedrock Mantle yet; Foundry defaults to Sonnet 5.6; the Claude apps gateway stays on 5.5 until an admin lists 5.6 (2.1.354). {/* factory:allow-5.5 */}
 
 ### New in December
 
@@ -69,8 +77,9 @@ The current version is 2.1.351 (December 16, 2026). The December items below wer
 
 ### Models
 
+- **Opus 5.6 and Sonnet 5.6 are the default Opus and Sonnet** (2.1.354, December 21).
 - **Haiku 5.5 is the default Haiku** on the Anthropic API, with a 1M context window (2.1.293, October 7).
-- **Sonnet 5.5 is the default Sonnet** on the Anthropic API, also with 1M context (2.1.284, September 28).
+- **Sonnet 5.5 is the default Sonnet** on the Anthropic API, also with 1M context (2.1.284, September 28). {/* factory:allow-5.5 */}
 
 If you pin a model by its full ID, nothing changed for you. If you use the `haiku` or `sonnet` alias, you're on the new model now. See [model selection](/docs/foundations/model-selection).
 
@@ -141,4 +150,4 @@ An upgrade usually changes the system prompt or tool list, so the first session 
 - [Troubleshooting](/docs/foundations/troubleshooting): when an update breaks something
 - [Environment variables](/docs/foundations/environment-variables): the update switches and more
 
-Source: Anthropic's [Claude Code changelog](https://code.claude.com/docs/en/changelog), versions 2.1.282 to 2.1.312 read October 28, 2026, versions 2.1.319 to 2.1.325 read November 16, 2026, and versions 2.1.330 to 2.1.351 read December 17, 2026.
+Source: Anthropic's [Claude Code changelog](https://code.claude.com/docs/en/changelog), versions 2.1.282 to 2.1.312 read October 28, 2026, versions 2.1.319 to 2.1.325 read November 16, 2026, and versions 2.1.330 to 2.1.354 read December 22, 2026.

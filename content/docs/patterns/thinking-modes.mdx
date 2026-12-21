@@ -16,7 +16,7 @@ sources:
 
 ## Default mode is fast. Sometimes you need deep.
 
-By default, the model decides for itself how much to think on each step, and the effort level sets how far it goes. On Opus 5.5 that default is `medium`, which is fine for most coding. But for complex problems: architecture decisions, tricky bugs, multi-step plans: you want it to think harder first, not just react.
+By default, the model decides for itself how much to think on each step, and the effort level sets how far it goes. On Opus 5.6 that default is `medium`, which is fine for most coding. But for complex problems: architecture decisions, tricky bugs, multi-step plans: you want it to think harder first, not just react.
 
 Claude Code has three ways to control how deeply it thinks before doing anything.
 
@@ -34,7 +34,7 @@ That run was in plan mode, turned on with Shift+Tab: the same prompt gets a read
 
 You don't need a terminal for any of this. In the Claude app (browser, desktop or mobile), the controls sit in the model menu next to the send button. Click the model name, hover over **Effort**, and pick Low, Medium, High, Extra high or Max. The **Thinking** toggle (called **Extended** on some models) sits in the same menu.
 
-On Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 and Opus 5, thinking can't be turned off in the app, so effort is the dial that matters. A change applies from Claude's next reply, which means you can raise effort for one hard question and drop it again after. Source: Anthropic's [model, effort and thinking settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings) article.
+On Opus 5.6, Sonnet 5.6, Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 and Opus 5, thinking can't be turned off in the app, so effort is the dial that matters. A change applies from Claude's next reply, which means you can raise effort for one hard question and drop it again after. Source: Anthropic's [model, effort and thinking settings](https://support.claude.com/en/articles/8664678-change-the-model-effort-and-thinking-settings) article. {/* factory:allow-5.5 */}
 
 The rest of this page covers the same ideas in Claude Code.
 
@@ -52,7 +52,7 @@ Thinking means Claude reasons internally before giving you an answer. It works t
 
 **What it costs:** Thinking is billed as output tokens, even when Claude Code collapses or redacts it on screen. You pay for the thinking. For complex tasks, the quality improvement is usually worth it. For a simple bug fix, it's overkill.
 
-On Opus 5.5 and the Fable models thinking is always on: `Option+T` (`Alt+T` on Windows and Linux) and `MAX_THINKING_TOKENS=0` have no effect there, so effort is your only dial. Sonnet 5 always uses adaptive thinking too. Haiku 5.5 uses adaptive thinking with effort levels, the first Haiku to have them. Haiku 4.5 used the older extended thinking mode and had none.
+On Opus 5.6, Sonnet 5.6, Opus 5.5 and the Fable models thinking is always on: `Option+T` (`Alt+T` on Windows and Linux) and `MAX_THINKING_TOKENS=0` have no effect there, so effort is your only dial. Sonnet 5 always uses adaptive thinking too. Haiku 5.5 uses adaptive thinking with effort levels, the first Haiku to have them. Haiku 4.5 used the older extended thinking mode and had none. {/* factory:allow-5.5 */}
 
 ## Plan mode
 
@@ -95,7 +95,7 @@ Some tasks need deep thinking. Others just need a quick answer. Effort levels le
 | Level | What it means | Example |
 |---|---|---|
 | **low** | Short, scoped, latency-sensitive work | "What does this function do?" |
-| **medium** | Balanced. The default on Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5 | "Fix this bug" |
+| **medium** | Balanced. The default on Opus 5.6, Sonnet 5.6 and Haiku 5.5 | "Fix this bug" |
 | **high** | More reasoning at more tokens. The default on older models, except Opus 4.7, which defaults to xhigh | "Design the auth system" |
 | **xhigh** | Deeper reasoning for long agentic and coding runs | "Migrate this service end to end" |
 | **max** | Deepest. Diminishing returns, prone to overthinking | A problem `xhigh` already failed |
@@ -113,9 +113,9 @@ claude --effort low  # Launch one session at a level
 
 You can also move the effort slider with the arrow keys inside `/model`, set `CLAUDE_CODE_EFFORT_LEVEL`, or put `effort:` in a skill's or subagent's frontmatter. `max` only lasts for the current session unless you set it through the environment variable. The session header shows the active level, for example "with low effort".
 
-**Moving from Opus 5?** Opus 5.5 defaults one level lower than Opus 5 did, and Anthropic's testing puts Opus 5.5 at `medium` level with or ahead of Opus 5 at `high` on coding. At the same level name it also thinks more per turn. So start at `medium` instead of carrying your old setting over, and save `xhigh` and `max` for work where you've seen them help.
+**Moving from Opus 5?** Opus 5.5 defaults one level lower than Opus 5 did, and Anthropic's testing puts Opus 5.5 at `medium` level with or ahead of Opus 5 at `high` on coding. At the same level name it also thinks more per turn. So start at `medium` instead of carrying your old setting over, and save `xhigh` and `max` for work where you've seen them help. {/* factory:allow-5.5 */}
 
-**On older models, change it at the start, not mid-session.** On most models each effort level has its own prompt cache, so changing effort mid-conversation recomputes the whole request, and Claude Code may show a cache warning first. On Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5, changing effort keeps the cache when you're signed in with a Claude subscription or an API key.
+**On older models, change it at the start, not mid-session.** On most models each effort level has its own prompt cache, so changing effort mid-conversation recomputes the whole request, and Claude Code may show a cache warning first. On Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5, changing effort keeps the cache when you're signed in with a Claude subscription or an API key. {/* factory:allow-5.5 */}
 
 The `/effort` menu also lists `ultracode`. That is a Claude Code setting rather than a model level: with it on, Claude orchestrates a multi-agent workflow for each substantive task. Turning it on from `/effort` leaves your effort level where it was; the `--effort ultracode` flag also sets the level to `xhigh`. Expect it to spend far more tokens.
 

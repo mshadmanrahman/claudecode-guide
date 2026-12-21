@@ -1,14 +1,14 @@
 ---
 title: "Working With the Claude 5 Models"
-description: "How your Claude Code workflow changes on Opus 5.5 and Sonnet 5.5: effort as the main dial, fewer subagents, and unattended runs that don't stop early."
-checkedOn: "2026-11-16"
+description: "How your Claude Code workflow changes on Opus 5.6 and Sonnet 5.6: effort as the main dial, fewer subagents, and unattended runs that don't stop early."
+checkedOn: "2026-12-22"
 sources:
-  - title: "Prompting Claude Opus 5.5"
-    url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5"
+  - title: "Prompting Claude Opus 5.5"  # factory:allow-5.5
+    url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5"  # factory:allow-5.5
   - title: "Prompting Claude Opus 5"
     url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5"
-  - title: "Prompting Claude Sonnet 5.5"
-    url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5"
+  - title: "Prompting Claude Sonnet 5.5"  # factory:allow-5.5
+    url: "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5"  # factory:allow-5.5
   - title: "Models overview"
     url: "https://platform.claude.com/docs/en/models/overview"
   - title: "Introducing Claude Haiku 5.5"
@@ -27,18 +27,18 @@ Every claim on this page comes from Anthropic's model guides. The sources, and t
 
 ## Effort is the first dial
 
-Thinking is always on in Opus 5.5 and the Fable models, so `/effort` decides how much Claude thinks before it acts. Anthropic's Opus 5.5 guide calls effort "the main control" for trading off intelligence, speed and cost.
+Thinking is always on in Opus 5.6, Sonnet 5.6 and the Fable models, so `/effort` decides how much Claude thinks before it acts. Anthropic's Opus 5.5 guide calls effort "the main control" for trading off intelligence, speed and cost. {/* factory:allow-5.5 */}
 
 | Effort | Use it for |
 |---|---|
 | `low` | Short, mechanical jobs and background subagents |
-| `medium` | Most work, including most coding. The Opus 5.5 default |
+| `medium` | Most work, including most coding. The Opus 5.6 and Sonnet 5.6 default |
 | `high` | Hard reasoning, or a task where `medium` fell short |
 | `xhigh` / `max` | Only where you've seen them do better on your own tasks |
 
-The names don't mean the same thing across models. Anthropic says Opus 5.5 at `medium` matches or beats Opus 5 at `high` on coding, so if you carried `high` over from Opus 5, you're probably paying for thinking you don't need.
+The names don't mean the same thing across models. Anthropic says Opus 5.5 at `medium` matches or beats Opus 5 at `high` on coding, so if you carried `high` over from Opus 5, you're probably paying for thinking you don't need. {/* factory:allow-5.5 */}
 
-Set effort when the session starts. On the API, Anthropic's guide says changing the effort level between requests invalidates the prompt cache, and on a long session the cache is most of what you pay for; a per-message effort change keeps it. Claude Code handles this for you on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5, where changing effort keeps the cache. To push one turn harder without touching the setting, put `ultrathink` in the prompt.
+Set effort when the session starts. On the API, Anthropic's guide says changing the effort level between requests invalidates the prompt cache, and on a long session the cache is most of what you pay for; a per-message effort change keeps it. Claude Code handles this for you on Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5, where changing effort keeps the cache. To push one turn harder without touching the setting, put `ultrathink` in the prompt. {/* factory:allow-5.5 */}
 
 More on the levels in [thinking modes](/docs/patterns/thinking-modes), and on picking a model in [model selection](/docs/foundations/model-selection).
 
@@ -55,13 +55,13 @@ export CLAUDE_CODE_MAX_CONCURRENT_SUBAGENTS=3
 
 They need Claude Code 2.1.217 or later. The values above are examples; pick your own.
 
-When a subagent's job is scoped and mechanical, such as reading logs or summarizing test output, run it on Haiku 5.5. Anthropic's launch post says it "pairs well with Opus 5.5 and Sonnet 5.5 as a subagent on coding work," and it costs $0.10 / $0.50 per million tokens for prompts up to 100K. Set `model: haiku` in the subagent's frontmatter, on Claude Code v2.1.293 or later; older versions still map `haiku` to Haiku 4.5. On Amazon Bedrock, Google Cloud and Claude Platform on AWS, `haiku` still points to Haiku 4.5. Background on why subagents cost what they do: [subagent context isolation](/docs/foundations/subagent-context-isolation).
+When a subagent's job is scoped and mechanical, such as reading logs or summarizing test output, run it on Haiku 5.5. Anthropic's launch post says it "pairs well with Opus 5.5 and Sonnet 5.5 as a subagent on coding work," and it costs $0.10 / $0.50 per million tokens for prompts up to 100K. Set `model: haiku` in the subagent's frontmatter, on Claude Code v2.1.293 or later; older versions still map `haiku` to Haiku 4.5. On Amazon Bedrock, Google Cloud and Claude Platform on AWS, `haiku` still points to Haiku 4.5. Background on why subagents cost what they do: [subagent context isolation](/docs/foundations/subagent-context-isolation). {/* factory:allow-5.5 */}
 
 ## Don't add verification steps
 
 Opus 5 checks its own work without being asked. Anthropic's guide says instructions like "include a final verification step" or "use a subagent to verify" cause over-verification, and that removing them saves tokens "with no loss in quality." If your CLAUDE.md or a skill still says "double-check your answer," delete the line.
 
-Sonnet 5.5 is the exception. Its guide says that at `low` effort it can skip checking a change, so on Sonnet, ask for the test run in your prompt or raise effort.
+Sonnet 5.5 is the exception. Its guide says that at `low` effort it can skip checking a change, so on Sonnet, ask for the test run in your prompt or raise effort. {/* factory:allow-5.5 */}
 
 ## Compact at the joints
 
@@ -69,7 +69,7 @@ The 1M context window means you hit the limit late. You still pay for every toke
 
 ## Unattended runs stop early
 
-This one bites if you run Claude through the SDK or in CI with nobody watching. Opus 5.5 sends progress updates on long tasks, and some of them end the turn with plain text instead of a tool call. A loop that reads that as "done" stops halfway.
+This one bites if you run Claude through the SDK or in CI with nobody watching. Opus 5.5 sends progress updates on long tasks, and some of them end the turn with plain text instead of a tool call. A loop that reads that as "done" stops halfway. {/* factory:allow-5.5 */}
 
 Anthropic's guide gives the fix in four parts:
 
@@ -84,6 +84,15 @@ If something the model started is still running, such as a background command or
 
 On the API, thinking counts toward `max_tokens` even when you don't see the thinking. A limit sized for an older model with thinking off can cut replies short. Anthropic says a `max_tokens` of 128,000, the model's maximum, has worked well for long agentic coding turns. Inside Claude Code you don't set this yourself; it matters for headless and SDK runs ([headless mode](/docs/patterns/headless-mode)).
 
+## Moving to 5.6
+
+This section is for the API and SDK. If you use Claude Code, the upgrade steps are in [model selection](/docs/foundations/model-selection).
+
+- **Sonnet 5.6 always thinks.** Code that turns thinking off breaks on it.
+- **Opus 5.6 can break code written for 5.5.** It happens when that code edits the system prompt, the tools or earlier messages.
+- **Thinking summaries arrive after the reasoning ends.**
+- **Opus 5.6 needs 30-day retention.** The exception is an organization that is eligible for zero data retention (ZDR).
+
 ## Old setups still work
 
-Anthropic says prompts written for Opus 5 "should perform well without changes" on Opus 5.5. None of this is urgent. Lower effort first, since that saves money today, then clean out the verification lines and subagent habits when you next touch the file. The prompt-level changes are in [prompting](/docs/foundations/prompting).
+Anthropic says prompts written for Opus 5 "should perform well without changes" on Opus 5.5. None of this is urgent. Lower effort first, since that saves money today, then clean out the verification lines and subagent habits when you next touch the file. The prompt-level changes are in [prompting](/docs/foundations/prompting). {/* factory:allow-5.5 */}

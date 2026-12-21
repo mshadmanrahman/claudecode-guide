@@ -1,6 +1,6 @@
 ---
 title: Claude Code vs DeepSeek
-description: "DeepSeek V4 Pro costs about 6x to 10x less than Claude Opus 5.5 via API at off-peak rates, and ships open weights. What you trade away, and when the trade is worth it."
+description: "DeepSeek V4 Pro costs about 6x to 10x less than Claude Opus 5.6 via API at off-peak rates, and ships open weights. What you trade away, and when the trade is worth it."
 targetKeyword: "claude code vs deepseek"
 comparisonEntities:
   - "Claude Code"
@@ -42,7 +42,7 @@ You can run it inside Claude Code via `ANTHROPIC_BASE_URL`.
 
 ## The price gap is real and large
 
-Prices below are per million tokens (prices checked December 2026). Claude Opus 5.5 via API costs $4 input and $20 output. DeepSeek V4 Pro costs $0.66 input and $1.98 output at off-peak rates. Off-peak, Opus costs about 6.1x more on input (Opus input $4 / V4 Pro input $0.66) and about 10.1x more on output (Opus output $20 / V4 Pro output $1.98). At peak, V4 Pro costs $1.32 input and $3.96 output, and the gap shrinks to about 3.0x on input ($4 / $1.32) and 5.1x on output ($20 / $3.96).
+Prices below are per million tokens (prices checked December 2026). Claude Opus 5.6 via API costs $4 input and $20 output. DeepSeek V4 Pro costs $0.66 input and $1.98 output at off-peak rates. Off-peak, Opus costs about 6.1x more on input (Opus input $4 / V4 Pro input $0.66) and about 10.1x more on output (Opus output $20 / V4 Pro output $1.98). At peak, V4 Pro costs $1.32 input and $3.96 output, and the gap shrinks to about 3.0x on input ($4 / $1.32) and 5.1x on output ($20 / $3.96).
 
 DeepSeek V4.1 Flash costs $0.15 input and $0.60 output off-peak ($0.30 and $1.20 at peak). Claude's own budget model now undercuts it: Haiku 5.5 costs $0.10 input and $0.50 output for prompts up to 100K tokens, below V4.1 Flash's off-peak rates on both.
 
@@ -70,8 +70,8 @@ If you are building on top of Claude Code's API surface and your primary bottlen
 
 | Model (API) | Cost per day, 100K tokens in + 100K out |
 |---|---|
-| Claude Opus 5.5 | ~$2.40 |
-| Claude Sonnet 5.5 | ~$1.20 |
+| Claude Opus 5.6 | ~$2.40 |
+| Claude Sonnet 5.6 | ~$1.20 |
 | DeepSeek V4 Pro | ~$0.26 off-peak, ~$0.53 peak |
 | DeepSeek V4.1 Flash | ~$0.08 off-peak, ~$0.15 peak |
 
@@ -118,7 +118,7 @@ For daily interactive coding (the sessions where Claude Code reads your codebase
     {
       question: 'Is DeepSeek cheaper than Claude?',
       answer:
-        'Yes, by a wide margin per token through the API: off-peak, Opus 5.5 costs about 6x more on input and 10x more on output than DeepSeek V4 Pro. The gap matters most for high-volume automated work such as CI code review, test generation and documentation.',
+        'Yes, by a wide margin per token through the API: off-peak, Opus 5.6 costs about 6x more on input and 10x more on output than DeepSeek V4 Pro. The gap matters most for high-volume automated work such as CI code review, test generation and documentation.',
     },
     {
       question: 'Can I self-host DeepSeek?',
@@ -143,7 +143,7 @@ In preview. DeepSeek Harness edits files and runs commands, but it is early. Mos
 
 ### Is DeepSeek cheaper than Claude?
 
-Yes, by a wide margin per token through the API: off-peak, Opus 5.5 costs about 6x more on input and 10x more on output than DeepSeek V4 Pro (see the cost table above). The gap matters most for high-volume automated work such as CI code review, test generation and documentation.
+Yes, by a wide margin per token through the API: off-peak, Opus 5.6 costs about 6x more on input and 10x more on output than DeepSeek V4 Pro (see the cost table above). The gap matters most for high-volume automated work such as CI code review, test generation and documentation.
 
 ### Can I self-host DeepSeek?
 
