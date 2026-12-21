@@ -1,22 +1,22 @@
 ---
 title: "Which Claude Model Should I Use?"
-description: "Start on Opus 5.5 at medium effort, lower effort before you switch models, and drop to Sonnet 5.5 for speed. When Haiku and Fable earn a slot."
+description: "Start on Opus 5.6 at medium effort, lower effort before you switch models, and drop to Sonnet 5.6 for speed. When Haiku and Fable earn a slot."
 ---
 
-## Start on Opus 5.5. Turn effort down before you switch.
+## Start on Opus 5.6. Turn effort down before you switch.
 
-This page used to say "Sonnet for doing, Opus for deciding." The Claude 5.5 models changed the math. Anthropic's models page now says to "start with Claude Opus 5.5 for most workloads," and its Opus 5.5 guide reports that at the default `medium` effort it matched or beat Opus 5 at `high` on coding tasks, in fewer steps and fewer tokens.
+This page used to say "Sonnet for doing, Opus for deciding." The Claude 5.5 models changed the math. Anthropic's models page now says to start with Claude Opus 5.6 for most workloads, and its Opus 5.5 guide reported that at the default `medium` effort it matched or beat Opus 5 at `high` on coding tasks, in fewer steps and fewer tokens. {/* factory:allow-5.5 */}
 
-So the dial you reach for first is effort, not the model. If a task is simple, `/effort low` on Opus 5.5 thinks less and costs less, and Anthropic says `low` comes close to Opus 5 at `high` on several coding evaluations. Switch to Sonnet 5.5 when you need speed or you're running a lot of the same small job, since it costs half as much per token.
+So the dial you reach for first is effort, not the model. If a task is simple, `/effort low` on Opus 5.6 thinks less and costs less; Anthropic's Opus 5.5 guide found `low` close to Opus 5 at `high` on several coding evaluations. Switch to Sonnet 5.6 when you need speed or you're running a lot of the same small job, since it costs half as much per token. {/* factory:allow-5.5 */}
 
-| | Fable 5.2 | Opus 5.5 | Sonnet 5.5 | Haiku 5.5 |
+| | Fable 5.2 | Opus 5.6 | Sonnet 5.6 | Haiku 5.5 |
 |---|---|---|---|---|
 | Price per million tokens (input / output) | $8 / $40 | $4 / $20 | $2 / $10 | $0.10 / $0.50 (prompts up to 100K) |
-| Default effort | `high` | `medium` | `high` | `medium` |
+| Default effort | `high` | `medium` | `medium` | `medium` |
 | Context window | 1M | 1M | 1M | 1M |
 | Speed | Moderate | Moderate | Fast | Fastest |
 
-From Anthropic's [models overview](https://platform.claude.com/docs/en/about-claude/models/overview), checked 16 November 2026. Opus costs 2x Sonnet ($4 / $2 = 2), Fable costs 2x Opus ($8 / $4 = 2), and on prompts up to 100K tokens Haiku costs a twentieth of Sonnet ($2 / $0.10 = 20).
+From Anthropic's [models overview](https://platform.claude.com/docs/en/about-claude/models/overview), checked 22 December 2026. Opus costs 2x Sonnet ($4 / $2 = 2), Fable costs 2x Opus ($8 / $4 = 2), and on prompts up to 100K tokens Haiku costs a twentieth of Sonnet ($2 / $0.10 = 20).
 
 <ModelPickerMock />
 
@@ -26,7 +26,7 @@ In the terminal, `/model` and `/effort` do the same job.
 
 ## When to Use the Fable Class
 
-Fable 5.2 is Anthropic's top model, released 9 November 2026. Its models page says to use it "for demanding reasoning and long-horizon agentic work, or when your evals on Claude Opus 5.5 at higher effort still fall short." In plain terms: try Opus 5.5 at `high` first, and move to Fable only when that still fails. It runs extra safety classifiers, so a small share of edge-case requests come back refused. Anthropic's own page: [anthropic.com/claude/fable](https://www.anthropic.com/claude/fable).
+Fable 5.2 is Anthropic's top model, released 9 November 2026. Its models page says to use it for demanding reasoning and long-horizon agentic work, or when Opus 5.6 at higher effort still falls short. In plain terms: try Opus 5.6 at `high` first, and move to Fable only when that still fails. It runs extra safety classifiers, so a small share of edge-case requests come back refused. Anthropic's own page: [anthropic.com/claude/fable](https://www.anthropic.com/claude/fable).
 
 **Pricing:** $8 / $40 per million tokens, still the most expensive of the four, but cheaper than Fable 5.1 was ($10 / $50). Cache reads cost $0.20 per million, 2.5% of the input price.
 
@@ -49,7 +49,7 @@ Prefer to watch? This video walks through Fable 5.2 and the 5.5 models and when 
 
 ## When to Use the Opus Class
 
-Opus 5.5 is the default, and for most work it should stay that way.
+Opus 5.6 is the default, and for most work it should stay that way.
 
 - Most coding, including multi-file changes and refactors
 - Debugging where your first approach already failed
@@ -63,20 +63,20 @@ It also writes output more than 30% faster than Opus 5, per Anthropic's guide, s
 
 ## When to Use the Sonnet Class
 
-Use Sonnet 5.5 when speed matters or the job repeats many times.
+Use Sonnet 5.6 when speed matters or the job repeats many times.
 
 - Quick edits where you'll read the result straight away
 - Bulk work: renaming across files, formatting, generating many similar things
 - Background agents doing mechanical work
 - Chat-style back and forth, where a fast first word matters
 
-Two things to know. Sonnet 5.5's guide says it tends to add tests and docs nobody asked for, and that at `low` and `medium` effort it's more likely to stop and check in before a long task is finished. If either bothers you, raise effort or add a scope line (see [prompting](/docs/foundations/prompting)). For the hardest long-horizon work, Anthropic itself says an Opus model is the better choice.
+Two things to know. Sonnet 5.5's guide says it tends to add tests and docs nobody asked for, and that at `low` and `medium` effort it's more likely to stop and check in before a long task is finished. If either bothers you, raise effort or add a scope line (see [prompting](/docs/foundations/prompting)). For the hardest long-horizon work, Anthropic itself says an Opus model is the better choice. {/* factory:allow-5.5 */}
 
 **Pricing:** $2 / $10 per million tokens, half of Opus.
 
 ## When to Use the Haiku Class
 
-Haiku 5.5 is the cheap default for scoped, mechanical work where you don't need deep reasoning. Think of it like the intern who types really fast. Anthropic's launch post names compaction, summarization and subagent work, and says Sonnet 5.5 and Opus 5.5 "remain better choices for complex agentic coding tasks." On Terminal-Bench 4.0, Haiku 5.5 scored 39.2% against 70.6% for Sonnet 5.5.
+Haiku 5.5 is the cheap default for scoped, mechanical work where you don't need deep reasoning. Think of it like the intern who types really fast. Anthropic's launch post names compaction, summarization and subagent work, and says Sonnet 5.5 and Opus 5.5 "remain better choices for complex agentic coding tasks." On Terminal-Bench 4.0, Haiku 5.5 scored 39.2% against 70.6% for Sonnet 5.5. {/* factory:allow-5.5 */}
 
 - Quick code formatting
 - Simple lookups ("what does this function do?")
@@ -96,7 +96,19 @@ Haiku 5.5 is also the first Haiku with an effort setting (default `medium`), and
 
 ## How Claude Code Picks For You
 
-On **Claude Pro** ($20/month), **Max**, **Team** and **Enterprise**, Claude Code now defaults to Opus 5.5 at `medium` effort. Before v2.1.280, Pro started on Sonnet. `/model sonnet` now picks Sonnet 5.5, the default Sonnet since Claude Code v2.1.284.
+On **Claude Pro** ($20/month), **Max** and **Team**, Claude Code 2.1.354 and later defaults to Opus 5.6 at `medium` effort. On **Enterprise**, 5.6 stays off until an admin turns it on, and the default stays Opus 5.5. Before v2.1.280, Pro started on Sonnet. `/model sonnet` now picks Sonnet 5.6. {/* factory:allow-5.5 */}
+
+### Upgrading from 5.5
+
+Claude Code 2.1.354 moves saved Opus and Sonnet 5.5 picks to 5.6. Model IDs written in your settings stay as written. What changes: {/* factory:allow-5.5 */}
+
+- Effort resets to `medium` on both models. Sonnet 5.5 defaulted to `high`. {/* factory:allow-5.5 */}
+- A saved effort level or auto-compact window for 5.5 does not carry over. Set them again with `/effort` and `/autocompact`.
+- Sonnet 5.6 always thinks. Thinking can't be turned off.
+- On Enterprise, 5.6 is off until an admin enables it.
+- A session in fast mode stays on Opus 5.5 where Opus 5.6 can't run fast. {/* factory:allow-5.5 */}
+- To go back, run `/model claude-opus-5-5`. {/* factory:allow-5.5 */}
+- To pin the new models, use their IDs: `claude-opus-5-6` and `claude-sonnet-5-6`.
 
 On **Claude Max** ($100/month) you get 5x the usage of Pro, and on **Claude Ultra** ($200/month) 10x Pro's weekly usage. Get there when you keep hitting Pro's 5-hour or weekly limits, not before.
 
@@ -104,7 +116,7 @@ On the **API** (pay per use) you pick the model per request. Full control, full 
 
 ### Model allowlists aren't version pins
 
-If your organization restricts models with `availableModels`, prefix matching lets an entry like `claude-sonnet-5` match newer IDs that extend it. That lets an unpinned `sonnet` run Sonnet 5.5, including from v2.1.332 on Google Cloud's Agent Platform and Microsoft Foundry.
+If your organization restricts models with `availableModels`, prefix matching lets an entry like `claude-sonnet-5` match newer IDs that extend it. That lets an unpinned `sonnet` run Sonnet 5.6, including from v2.1.332 on Google Cloud's Agent Platform and Microsoft Foundry.
 
 To block a release that `availableModels` would permit, add it to `deniedModels`. To restrict each ID in `availableModels` to its exact version, set `availableModelsMatch: "exact"`. Both keys work only in managed settings, require v2.1.283 or later, and are ignored with a warning in user, project, or local settings, or with `--settings`. Pair them with `requiredMinimumVersion` so older clients can't bypass them. See Anthropic's [Restrict model selection](https://code.claude.com/docs/en/model-config#restrict-model-selection) and [Block specific models or versions](https://code.claude.com/docs/en/model-config#block-specific-models-or-versions) before changing organization policy.
 
@@ -133,13 +145,13 @@ If you're building apps that call Claude: API, pay per token, pick your model pe
 
 ## The Decision in One Line
 
-Opus 5.5 by default, effort as the cost dial, Sonnet 5.5 for speed and volume, Fable when Opus at `high` still falls short.
+Opus 5.6 by default, effort as the cost dial, Sonnet 5.6 for speed and volume, Fable when Opus at `high` still falls short.
 
 Start there and adjust based on what you actually see, not what you imagine might be better.
 
 ## Pro Tips
 
-1. **Lower effort before you lower the model.** `/effort low` on Opus 5.5 keeps the stronger model and cuts thinking. Drop to Sonnet when you need speed.
+1. **Lower effort before you lower the model.** `/effort low` on Opus 5.6 keeps the stronger model and cuts thinking. Drop to Sonnet when you need speed.
 2. **Use Sonnet or Haiku for mechanical sub-agents.** Test runs and lookups in the background don't need Opus-level reasoning. Keep code review on Opus.
 3. **Watch your context window.** The 1M token limit sounds massive, but loading whole codebases repeatedly adds up. Use `/compact` to trim. By default, Claude Code auto-compacts near 400K tokens on 1M-context models, not at 1M, so long sessions cost less. To keep the full 1M window, run `/autocompact 1m`, and run `/autocompact auto` to go back. Source: Anthropic's [model configuration docs](https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model), read 2 December 2026.
-4. **You pay for thinking.** Thinking tokens bill as output, even when Claude Code collapses them on screen. Effort is the dial: `/effort low` on Opus 5.5 thinks less and costs less. See [thinking modes](/docs/patterns/thinking-modes).
+4. **You pay for thinking.** Thinking tokens bill as output, even when Claude Code collapses them on screen. Effort is the dial: `/effort low` on Opus 5.6 thinks less and costs less. See [thinking modes](/docs/patterns/thinking-modes).

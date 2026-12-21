@@ -13,10 +13,11 @@ That second part catches people out. You can have most of your weekly allowance 
 | Model | Standard price (input / output) | Fast mode price |
 |---|---|---|
 | Fable 5.2 | $8 / $40 | $16 / $80 |
-| Opus 5.5 | $4 / $20 | $8 / $40 |
+| Opus 5.6 | $4 / $20 | $8 / $40 |
+| Opus 5.5 | $4 / $20 | $8 / $40 | {/* factory:allow-5.5 */}
 | Opus 5 (research preview) | see the models page | $10 / $50 |
 
-Prices are per million tokens, from Anthropic's [fast mode page](https://code.claude.com/docs/en/fast-mode) and [models overview](https://platform.claude.com/docs/en/about-claude/models/overview), checked December 17, 2026. Fast mode works on Fable 5.2, Opus 5.5 and Opus 5 (Opus 5 is a research preview). On Fable 5.2 and Opus 5.5 fast mode doubles the price ($8 x 2 = $16 on Fable input, $4 x 2 = $8 on Opus 5.5). Sonnet and Haiku have no fast mode.
+Prices are per million tokens, from Anthropic's [fast mode page](https://code.claude.com/docs/en/fast-mode) and [models overview](https://platform.claude.com/docs/en/about-claude/models/overview), checked December 22, 2026. Fast mode works on Fable 5.2, Opus 5.6, Opus 5.5 and Opus 5 (Opus 5 is a research preview). On Fable 5.2, Opus 5.6 and Opus 5.5 fast mode doubles the price ($8 x 2 = $16 on Fable input, $4 x 2 = $8 on Opus). In Claude Code 2.1.354, a session in fast mode stays on Opus 5.5 where Opus 5.6 can't run fast. Sonnet and Haiku have no fast mode. {/* factory:allow-5.5 */}
 
 ## When it pays off
 
@@ -40,7 +41,7 @@ If your credits run out mid-session, Claude Code shows "Fast mode disabled · Ou
 
 ## Opus 4.8 fast mode was removed November 30
 
-Anthropic deprecated fast mode on Opus 4.8 on October 30, 2026, and removed it on November 30, 2026. The API now rejects those requests. If Opus 4.8 is still your model with fast mode on, switch to Opus 5.5 to keep fast mode, or run `/fast off` to stay on Opus 4.8 at standard speed.
+Anthropic deprecated fast mode on Opus 4.8 on October 30, 2026, and removed it on November 30, 2026. The API now rejects those requests. If Opus 4.8 is still your model with fast mode on, switch to Opus 5.5 to keep fast mode, or run `/fast off` to stay on Opus 4.8 at standard speed. {/* factory:allow-5.5 */}
 
 ## Keep it from switching on by itself
 

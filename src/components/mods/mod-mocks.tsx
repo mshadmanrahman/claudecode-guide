@@ -131,14 +131,14 @@ export function ModsAgentPanelMock() {
         if (t < open) return null;
         const done = endOf(agentSteps, starts, 4);
         const agents: Agent[] = [
-          { key: 'ex', description: 'Find Sonnet 5 mentions', role: 'explore', model: 'Opus 5.5', effort: ['light', '#3BB8A0'], start: open + 200, end: open + 4300, tokens: 48_200, ctx: 31_000, steps: 14, cost: 0.21 },
+          { key: 'ex', description: 'Find Sonnet 5 mentions', role: 'explore', model: 'Opus 5.6', effort: ['light', '#3BB8A0'], start: open + 200, end: open + 4300, tokens: 48_200, ctx: 31_000, steps: 14, cost: 0.21 },
           { key: 'sc', description: 'Check each match', role: 'scout', model: 'Haiku 5.5', effort: ['light', '#3BB8A0'], start: open + 700, end: open + 5400, tokens: 31_500, ctx: 22_400, steps: 9, cost: 0.01 },
         ];
         const live = agents.filter((a) => t >= a.start);
         const running = live.filter((a) => t < a.end);
         const finished = live.filter((a) => t >= a.end);
         const mainP = (t - starts[0]) / (done - starts[0]);
-        const main: Agent = { key: 'main', description: 'Main agent', role: 'main', model: 'Opus 5.5', effort: ['medium', '#4A9FD9'], start: starts[0], end: done, tokens: 61_000, ctx: 58_000, steps: 6, cost: 0.31 };
+        const main: Agent = { key: 'main', description: 'Main agent', role: 'main', model: 'Opus 5.6', effort: ['medium', '#4A9FD9'], start: starts[0], end: done, tokens: 61_000, ctx: 58_000, steps: 6, cost: 0.31 };
         const cost = lerp(0, main.cost, mainP) + live.reduce((s, a) => s + lerp(0, a.cost, (t - a.start) / (a.end - a.start)), 0);
         const tokens = lerp(0, main.tokens, mainP) + live.reduce((s, a) => s + lerp(0, a.tokens, (t - a.start) / (a.end - a.start)), 0);
         return {

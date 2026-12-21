@@ -103,7 +103,7 @@ claude -p "generate tests for uncovered functions"
 Running Claude Code in CI uses API tokens. Be intentional about it.
 
 - **Run on PR events only**, not every push to every branch
-- **Use Haiku for simple tasks** (PR descriptions, changelog): Haiku 5.5 ($0.10/$0.50 per million tokens for prompts up to 100K) costs a twentieth of Sonnet 5.5 ($2/$10), since $2 / $0.10 = 20
+- **Use Haiku for simple tasks** (PR descriptions, changelog): Haiku 5.5 ($0.10/$0.50 per million tokens for prompts up to 100K) costs a twentieth of Sonnet 5.6 ($2/$10), since $2 / $0.10 = 20
 - **Use Sonnet for code review**: worth the cost for actual bug detection
 - **Set the effort level**: `claude -p --effort low` for routine jobs; thinking bills as output tokens
 - **Cache aggressively**: don't re-review unchanged files

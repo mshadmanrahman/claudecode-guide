@@ -169,12 +169,12 @@ Current models support up to 1 million tokens (roughly 750,000 words). That soun
 
 <ClaudeCodeMock steps={[
   { kind: 'prompt', text: '/context' },
-  { kind: 'output', text: 'claude-opus-5-5 · 710k/1000k tokens (71%)' },
+  { kind: 'output', text: 'claude-opus-5-6 · 710k/1000k tokens (71%)' },
   { kind: 'prompt', text: '/compact' },
   { kind: 'thinking', verb: 'Compacting conversation', ms: 1400 },
   { kind: 'output', text: 'Compacted (ctrl+o to see full summary)' },
   { kind: 'prompt', text: '/context' },
-  { kind: 'output', text: 'claude-opus-5-5 · 64k/1000k tokens (6%)' },
+  { kind: 'output', text: 'claude-opus-5-6 · 64k/1000k tokens (6%)' },
 ]} />
 
 When context fills, Claude Code compresses the conversation automatically. Or you can do it manually with `/compact`. It keeps the important parts and summarizes the rest. Use `/context` to check where you are.
@@ -189,11 +189,11 @@ Learn more: [Context Window Deep Dive](/docs/foundations/context-window)
 
 | Model | Speed | Best for |
 |---|---|---|
-| **Opus 5.5** | Moderate | Complex decisions, architecture, cross-file refactors. The default. |
-| **Sonnet 5.5** | Fast | Most daily work at half the Opus price |
+| **Opus 5.6** | Moderate | Complex decisions, architecture, cross-file refactors. The default. |
+| **Sonnet 5.6** | Fast | Most daily work at half the Opus price |
 | **Haiku 5.5** | Fastest | Quick edits, simple questions, linting |
 
-Claude Code starts on Opus 5.5 at `medium` effort. Drop to Sonnet for routine work if you want it cheaper, and raise the effort with `/effort` when the problem is genuinely hard. Switch to Haiku when the task is trivial and speed matters more than depth.
+Claude Code starts on Opus 5.6 at `medium` effort. Drop to Sonnet for routine work if you want it cheaper, and raise the effort with `/effort` when the problem is genuinely hard. Switch to Haiku when the task is trivial and speed matters more than depth.
 
 ```
 /model opus     # Big task? Bring in the senior model.

@@ -1,6 +1,6 @@
 ---
 title: Claude Code vs GLM-5.4
-description: "GLM-5.4 costs less than a quarter of Opus 5.5 per output token and has a 1M-token context window. Here's when to pick it, and when to stay on Claude."
+description: "GLM-5.4 costs less than a quarter of Opus 5.6 per output token and has a 1M-token context window. Here's when to pick it, and when to stay on Claude."
 targetKeyword: "claude code vs glm"
 comparisonEntities:
   - "Claude Code"
@@ -55,13 +55,13 @@ That distinction matters because the benchmark that went viral was about one-sho
 
 ## Where GLM wins
 
-**Context window.** 1M tokens is not a marketing number here; Z.ai says it is "usable" 1M context, not just theoretical. Claude Opus 4.7 and later and Sonnet 5.5 also run with a 1M window in Claude Code, so on raw size the two are even.
+**Context window.** 1M tokens is not a marketing number here; Z.ai says it is "usable" 1M context, not just theoretical. Claude Opus 4.7 and later and Sonnet 5.6 also run with a 1M window in Claude Code, so on raw size the two are even.
 
 **Creative and spatial code generation.** The viral benchmark was fair. GLM-5.2 is exceptionally strong at tasks that combine spatial math with code: 3D scenes, SVG diagrams, physics simulations, game mechanics written from scratch. It built a functional penalty kick game in Three.js and Cannon.js in one pass. For visual/creative coding, it is legitimately impressive.
 
 **Open source.** GLM-5.2 is MIT-licensed, so you can run it locally, fine-tune it, audit it, and deploy it without vendor lock-in. GLM-5.3 weights are open too, under Z.ai's own license, which adds a security review for very large companies that resell model access. GLM-5.4 weights are not out yet.
 
-**Price per token.** GLM-5.4 costs $1.40 input and $4.40 output per million tokens, well under Opus 5.5. The full math is in the API price section below.
+**Price per token.** GLM-5.4 costs $1.40 input and $4.40 output per million tokens, well under Opus 5.6. The full math is in the API price section below.
 
 **Anthropic-compatible API.** You can point tools with an Anthropic endpoint setting at GLM without rewriting integrations. That is a thoughtful technical choice.
 
@@ -88,16 +88,16 @@ That distinction matters because the benchmark that went viral was about one-sho
 | Subscription | GLM Coding Plans (Z.ai's docs say they start at $18/month; check current plans) | Pro $20, Max $100, Ultra $200 per month |
 | SWE-bench | GLM-5.2: 62.1 on SWE-bench Pro, published by Z.ai after launch | Published |
 
-## API price: GLM-5.4 vs Opus 5.5
+## API price: GLM-5.4 vs Opus 5.6
 
 Per million tokens, from each company's price page (prices checked December 2026):
 
 | Model | Input | Cached input | Output |
 |---|---|---|---|
 | GLM-5.4 | $1.40 | $0.26 | $4.40 |
-| Claude Opus 5.5 | $4.00 | $0.20 (cache read) | $20.00 |
+| Claude Opus 5.6 | $4.00 | $0.20 (cache read) | $20.00 |
 
-Opus 5.5 input $4.00 / GLM-5.4 input $1.40 = about 2.9x. Opus 5.5 output $20.00 / GLM-5.4 output $4.40 = about 4.5x. Cached input is the exception: Opus 5.5 cache reads ($0.20) cost less than GLM-5.4 cached input ($0.26).
+Opus 5.6 input $4.00 / GLM-5.4 input $1.40 = about 2.9x. Opus 5.6 output $20.00 / GLM-5.4 output $4.40 = about 4.5x. Cached input is the exception: Opus 5.6 cache reads ($0.20) cost less than GLM-5.4 cached input ($0.26).
 
 For output-heavy work, GLM-5.4 is a lot cheaper per token. Whether it is cheaper per finished task depends on how many tokens and retries each model needs on your code.
 
@@ -115,7 +115,7 @@ For everyone else, the choice is simpler than the benchmark made it look. If cos
 
 ## When to use which
 
-**Try GLM-5.4** when you are building creative/visual/spatial code (3D, games, generative SVG), or when you want a cheaper model per token (output costs $4.40 per million tokens against $20 for Opus 5.5). When open weights are a requirement, use GLM-5.3 or GLM-5.2 instead.
+**Try GLM-5.4** when you are building creative/visual/spatial code (3D, games, generative SVG), or when you want a cheaper model per token (output costs $4.40 per million tokens against $20 for Opus 5.6). When open weights are a requirement, use GLM-5.3 or GLM-5.2 instead.
 
 **Use Claude Code** when you are doing daily professional development on a real project. When you want the AI to know your codebase, respect your conventions, run your tools, and get smarter about your project over time. When you need a proven track record on real-world software engineering tasks, not one benchmark.
 

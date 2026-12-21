@@ -38,7 +38,7 @@ export interface PickerState {
   slider?: number;
 }
 
-const MODELS = ['Fable 5.2', 'Opus 5.5', 'Sonnet 5.5', 'Haiku 5.5'];
+const MODELS = ['Fable 5.2', 'Opus 5.6', 'Sonnet 5.6', 'Haiku 5.5'];
 const EFFORTS = ['low', 'medium', 'high', 'xhigh', 'max'];
 
 function Picker({ p }: { p: PickerState }) {
@@ -385,7 +385,7 @@ export function ClaudeDesktopCodeMock({
               <div className="mt-2 flex items-center gap-2 text-[11.5px] text-[var(--cm-muted)]">
                 <span className="text-[16px] leading-none">+</span>
                 <span className="rounded-md bg-[var(--cm-bubble)] px-1.5 py-0.5">Accept edits</span>
-                {picker ? <Picker p={picker(clock)} /> : <span className="ml-auto hidden sm:inline">Opus 5.5</span>}
+                {picker ? <Picker p={picker(clock)} /> : <span className="ml-auto hidden sm:inline">Opus 5.6</span>}
                 <span
                   className="flex h-6 w-6 items-center justify-center rounded-[6px] transition-transform duration-200"
                   style={{ background: ORANGE, transform: sending ? 'scale(0.88)' : 'none' }}

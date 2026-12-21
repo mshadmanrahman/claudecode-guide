@@ -77,7 +77,7 @@ function CurrentBanner({ cwd }: { cwd: string }) {
         <div>
           <span className="font-bold">Claude Code</span> <span style={{ color: DIM }}>v2.1.28</span>
         </div>
-        <div style={{ color: DIM }}>Opus 5.5 · Claude Pro</div>
+        <div style={{ color: DIM }}>Opus 5.6 · Claude Pro</div>
         <div className="truncate" style={{ color: DIM }}>{cwd}</div>
       </div>
     </div>
