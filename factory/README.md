@@ -16,6 +16,19 @@ This site stays lit: agents may open pull requests, a check judges them, and Sha
 3. `pr-gate.yml` builds the PR and runs the link gate against it. Shadman merges or closes it.
 4. The next night the sensor checks again and closes the issue once the link works.
 
+## Growth issues
+
+Grok watches the search numbers. When a page needs work it opens an issue labeled `factory:growth`, with two lines the picker reads:
+
+```text
+Page: /docs/comparisons/vs-claude-web
+Change: search-title
+```
+
+`Change` is `search-title` or `page-content`. One change per issue. This repo is public, so traffic numbers stay out of issues and pull requests.
+
+A daily Claude job runs `node factory/pickup.mjs --apply` and works on the one issue it returns, or stops. The picker ignores issues from any account but the owner's (and GitHub Actions for sensor issues). It holds a `search-title` change until 28 days after the last one on that page. If the advice is wrong, Claude comments why, adds `factory:needs-shadman` and opens no PR. Remove that label to have it tried again.
+
 A link that never answered (timeout, reset) is unsure: it neither opens nor closes an issue.
 
 ## Files
@@ -27,6 +40,7 @@ A link that never answered (timeout, reset) is unsure: it neither opens nor clos
 | `faults.json` | 5 known-bad changes the gate must catch |
 | `drill.mjs` | Plants each fault in a scratch worktree, builds, serves, runs the gate, writes `DRILL.md` |
 | `sensor-links.mjs` | Nightly sensor: runs the link gate against the live site and writes findings |
+| `pickup.mjs` | Decides which issue the daily Claude job may work on; tests in `pickup.test.mjs` |
 | `sensor-sync.mjs` | Turns findings into GitHub issues and closes them when the sensor stops seeing the problem |
 
 ## Run it
