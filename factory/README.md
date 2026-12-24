@@ -7,13 +7,13 @@ tags: [factory, pr-gate, links]
 
 # Factory gate
 
-This site stays lit: agents may open pull requests, a check judges them, and Shadman merges every one by hand. There is no auto-merge here, now or later.
+Since 2026-12-24 the daily Claude job merges its own pull request when every check is green, confirms the change on the live site and closes the issue. It pings Shadman only when something needs him. A red or missing check is never merged. Pull requests from anyone else still wait for Shadman.
 
 ## The loop
 
 1. Every night at 04:37 UTC, `sensor.yml` crawls https://claudecodeguide.dev and opens one issue per broken internal link or failing sitemap page, labeled `factory:sensor` and `factory:broken-link`.
 2. An agent opens one PR that says `Fixes #N`.
-3. `pr-gate.yml` builds the PR and runs the link gate against it. Shadman merges or closes it.
+3. `pr-gate.yml` builds the PR and runs the link gate against it. If it is green, the job merges it.
 4. The next night the sensor checks again and closes the issue once the link works.
 
 ## Growth issues
