@@ -4,7 +4,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 
 /** A card gets the painted scene only when public/<dir>/<slug>.jpg exists, same rule as /tutorials. */
-export function cardImage(dir: 'tutorials' | 'for-designers' | 'for-teachers', slug: string): string | undefined {
+export function cardImage(dir: 'tutorials' | 'for-designers' | 'for-teachers' | 'for-marketers', slug: string): string | undefined {
   const file = path.join(process.cwd(), 'public', dir, `${slug}.jpg`);
   return existsSync(file) ? `/${dir}/${slug}.jpg` : undefined;
 }

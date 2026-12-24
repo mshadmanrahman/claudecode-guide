@@ -1,22 +1,13 @@
 'use client';
 
 import { useInView } from '@/hooks/use-in-view';
+import { MARKETERS_HUB, type MarketersHubCopy } from '@/lib/hubs/marketers';
 
-const WHAT_YOU_NEED = [
-  'A Claude account (free tier works)',
-  'A browser',
-  'Your brand voice examples: 3 to 5 pieces of existing content that sound most like you',
-];
+interface MarketerGettingStartedProps {
+  copy?: MarketersHubCopy['gettingStarted'];
+}
 
-const WORKFLOW_STEPS = [
-  { num: '01', step: 'Open Claude.ai in your browser.' },
-  { num: '02', step: 'Paste your brand voice prompt (Guide 1 shows you how).' },
-  { num: '03', step: 'Brief Claude with your task.' },
-  { num: '04', step: 'Edit the draft.' },
-  { num: '05', step: 'Publish.' },
-];
-
-export function MarketerGettingStarted() {
+export function MarketerGettingStarted({ copy = MARKETERS_HUB.gettingStarted }: MarketerGettingStartedProps) {
   const [ref, inView] = useInView(0.1);
 
   return (
@@ -28,10 +19,10 @@ export function MarketerGettingStarted() {
           }`}
         >
           <h2 className="font-display text-4xl font-semibold tracking-[-0.035em] text-fd-foreground sm:text-5xl">
-            Getting started
+            {copy.heading}
           </h2>
           <p className="mt-4 max-w-lg text-fd-muted-foreground">
-            No setup required. You need a browser, a Claude account, and your existing content.
+            {copy.lead}
           </p>
         </div>
 
@@ -43,10 +34,10 @@ export function MarketerGettingStarted() {
           {/* What you need */}
           <div>
             <p className="mb-5 text-xs font-semibold text-[var(--muted)]">
-              What you need
+              {copy.needHeading}
             </p>
             <ul className="space-y-3">
-              {WHAT_YOU_NEED.map((item, i) => (
+              {copy.need.map((item, i) => (
                 <li key={i} className="flex items-start gap-3">
                   <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-fd-border bg-[var(--glass2)] font-mono text-xs text-fd-muted-foreground">
                     {i + 1}
@@ -60,22 +51,21 @@ export function MarketerGettingStarted() {
           {/* The basic workflow */}
           <div className="glass rounded-xl p-6">
             <p className="mb-5 text-xs font-semibold text-[var(--muted)]">
-              The basic workflow
+              {copy.howHeading}
             </p>
             <ol className="space-y-4">
-              {WORKFLOW_STEPS.map((item) => (
-                <li key={item.num} className="flex items-start gap-3">
+              {copy.how.map((step, i) => (
+                <li key={i} className="flex items-start gap-3">
                   <span className="font-mono text-xs text-[var(--muted)] mt-0.5 w-5 shrink-0">
-                    {item.num}
+                    {String(i + 1).padStart(2, '0')}
                   </span>
-                  <span className="text-sm text-fd-foreground leading-relaxed">{item.step}</span>
+                  <span className="text-sm text-fd-foreground leading-relaxed">{step}</span>
                 </li>
               ))}
             </ol>
 
             <p className="mt-6 text-xs text-fd-muted-foreground leading-relaxed border-t border-fd-border pt-4">
-              The free tier is enough to follow all guides here. Pro ($20/month) raises the usage
-              limits (it doesn&apos;t remove them) if you&apos;re writing a lot.
+              {copy.tierNote}
             </p>
           </div>
         </div>

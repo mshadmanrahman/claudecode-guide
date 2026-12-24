@@ -4,6 +4,19 @@
 
 brand
 
+## Outcome
+
+A working person who searches for help with Claude, in English or Bangla, lands here and leaves with finished work. Set on 2026-12-25, to be read on 2027-03-25.
+
+1. **Current:** a big release from Anthropic, OpenAI (Codex) or Google (Gemini, Antigravity) is covered in plain words within 48 hours.
+2. **Checked:** every page that states a plan, price or feature is checked against its official source every 14 days. The date on the page moves only when someone really checked it.
+3. **Found:** search clicks to the job pages and the Bangla pages go up 30% in 90 days.
+4. **Bangla first class:** each job page has a Bangla version that reads the way a professional in Dhaka talks.
+
+**Never:** jargon on a beginner page, a clickbait title, or a date nobody earned.
+
+Read clicks weekly. When two pieces of work compete, pick the one that moves a number above.
+
 ## Who the site is for
 
 Claude Code Guide is written for people who use Claude at work and do not write code: teachers, marketers, HR teams, designers, product managers, operations staff, office workers in Word, Excel and PowerPoint, people working in a browser, and job seekers. Developers who use Claude Code are still served, lower down the site and in the docs.

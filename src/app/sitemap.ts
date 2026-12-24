@@ -12,6 +12,7 @@ import { TUTORIALS } from "@/lib/tutorials";
 import { BN_TUTORIALS } from "@/lib/i18n/bn/tutorials";
 import { BN_DESIGNER_GUIDES } from "@/lib/i18n/bn/designer-guides";
 import { BN_TEACHER_GUIDES } from "@/lib/i18n/bn/teacher-guides";
+import { BN_MARKETER_GUIDES } from "@/lib/i18n/bn/marketer-guides";
 
 const baseUrl = "https://claudecodeguide.dev";
 
@@ -127,12 +128,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
+    ...Object.keys(BN_MARKETER_GUIDES).map((slug) => ({
+      url: `${baseUrl}/bn/for-marketers/${slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.6,
+    })),
     ...sourceBn.getPages().map((page) => ({
       url: `${baseUrl}${page.url}`,
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    ...["tutorials", "for-designers", "for-teachers"].map((hub) => ({
+    ...["tutorials", "for-designers", "for-teachers", "for-marketers"].map((hub) => ({
       url: `${baseUrl}/bn/${hub}`,
       changeFrequency: "weekly" as const,
       priority: 0.6,

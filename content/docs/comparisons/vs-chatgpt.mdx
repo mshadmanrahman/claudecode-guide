@@ -1,11 +1,14 @@
 ---
 title: Claude Code vs ChatGPT
-description: "ChatGPT gives you text. Claude Code gives you results. Same price, completely different experience. Here's the actual difference."
+description: "ChatGPT is a chat app that also makes files and pictures. Claude Code works inside your project folder. Prices, limits and which one to pick."
 targetKeyword: "claude code vs chatgpt"
 comparisonEntities:
   - "Claude Code"
   - "ChatGPT"
 relatedLinks:
+  - title: "Claude vs ChatGPT vs Gemini"
+    href: "/docs/comparisons/claude-vs-chatgpt-vs-gemini"
+    description: "The plain guide for people who don't write code."
   - title: "Claude Code vs Claude.ai"
     href: "/docs/comparisons/vs-claude-web"
     description: "The difference between Claude the chatbot and Claude Code the agent."
@@ -28,11 +31,11 @@ ChatGPT is a chat app: you ask, it answers in text, and it's good at writing, br
 
 You've used ChatGPT. Maybe you pay for Plus. You've seen people on Twitter shipping entire apps with "Claude Code" and you're wondering whether this is just another chatbot with a different name.
 
-It's not. It's a fundamentally different kind of tool.
+The difference is where the work happens.
 
-**ChatGPT** is a chatbot you talk to in a browser or in its desktop and mobile apps. Ask questions, get answers. Copy-paste code snippets. Great for writing, brainstorming, quick explanations.
+**ChatGPT** is a chatbot you talk to in a browser or in its desktop and mobile apps. Ask questions, get answers, make a picture. It's great for writing, brainstorming and quick explanations. For code, OpenAI has its own agent, Codex.
 
-**Claude Code** is an AI agent that runs on your computer. It reads your files, writes code, runs commands, creates projects from scratch, runs tests, and deploys things. You describe what you want. It does the work. Not the text of the work. The actual work.
+**Claude Code** is an AI agent that runs on your computer. It reads your files, writes code, runs commands, creates projects from scratch, runs tests, and deploys things. You describe what you want. It does the work.
 
 <ClaudeCodeMock steps={[
   { kind: 'prompt', text: 'build me a personal portfolio website' },
@@ -44,22 +47,22 @@ It's not. It's a fundamentally different kind of tool.
   { kind: 'say', text: 'Your portfolio is live at https://your-site.vercel.app.\nIt is responsive and has a dark mode.' },
 ]} />
 
-Ask ChatGPT the same thing and you get code to copy into files yourself; Claude Code writes the files and puts the site online.
+Ask in a ChatGPT chat and you usually get code to copy into files yourself. Its paid plans can also publish a simple site through ChatGPT Sites. Claude Code writes the files in your own folder and puts the site online where you choose.
 
 ## The Real Difference
 
 | | ChatGPT | Claude Code |
 |---|---|---|
 | **What it is** | Chatbot on the web, desktop and mobile | AI agent on your computer |
-| **Where it runs** | OpenAI's servers | Your machine, or the web and your phone (claude.ai/code and the Claude app) |
+| **Where it runs** | OpenAI's servers, plus files on your computer through the desktop app | Your machine, or the web and your phone (claude.ai/code and the Claude app) |
 | **What it sees** | What you paste or upload, plus apps you connect (like Gmail) | Your entire project, files, and terminal |
-| **Output** | Text you copy-paste | Real files, real commands, real results |
+| **Output** | Text and pictures, plus documents and spreadsheets in the desktop app | Real files, real commands, real results |
 | **Memory** | Remembers past chats (ChatGPT memory) | Persistent (remembers you across sessions) |
 | **Can it run code?** | In a sandbox, or on your machine through Codex | Yes, directly on your machine |
 | **Can it edit files?** | Through Codex, included in every ChatGPT plan | Yes, any file in your project |
-| **Can it deploy?** | No | Yes, to Vercel, Railway, etc. |
+| **Can it deploy?** | Yes, simple sites through ChatGPT Sites | Yes, to Vercel, Railway, etc. |
 | **Can it use your tools?** | Plugins, plus agentic actions across apps and files (Plus and up) | MCP: GitHub, Slack, Jira, databases, 20+ tools |
-| **Can it see your screen?** | On macOS, through Computer History | Yes (Computer Use, since March 2026) |
+| **Can it see your screen?** | Yes, through Computer Use on macOS and Windows in supported regions | Yes (Computer Use, since March 2026) |
 | **Price** | $20/mo (Plus) | $20/mo (Pro): same price, different product |
 
 One thing changed in 2026: every ChatGPT plan now includes Codex, OpenAI's coding agent, which does run on your machine and edit files. This page compares ChatGPT the chat app. For the agent-to-agent comparison, see [Claude Code vs Codex](/docs/comparisons/vs-codex).
@@ -80,7 +83,7 @@ Frankly speaking, there are real scenarios where ChatGPT wins.
 
 ## When Claude Code Is Better (Different League, Not Just Better)
 
-**Building anything.** Websites, apps, automations, scripts. Claude Code creates actual files on your computer and can deploy them. ChatGPT gives you text to copy-paste. I've built full landing pages in 20 minutes with Claude Code. With ChatGPT, that same task would take an hour of copy-paste and debugging.
+**Building anything.** Websites, apps, automations, scripts. Claude Code creates actual files on your computer and can deploy them. A ChatGPT chat gives you code to copy and paste, unless you switch to Codex. I've built full landing pages in 20 minutes with Claude Code. With ChatGPT, that same task would take an hour of copy-paste and debugging.
 
 **Working with existing projects.** Claude Code reads your codebase, understands your tech stack, and remembers your preferences across sessions through CLAUDE.md and auto memory. ChatGPT has memory and projects too. The difference is that Claude Code works inside the project folder itself, with every file and your terminal in reach.
 
@@ -124,7 +127,7 @@ If you want answers, use ChatGPT. If you want results, use Claude Code. Simple a
     {
       question: 'What is the difference between ChatGPT and Claude Code?',
       answer:
-        'ChatGPT is a chatbot: it sees what you paste and answers with text you copy into files yourself. Claude Code is an agent on your computer that sees your whole project and terminal and does the work itself.',
+        'ChatGPT is a chat app: it answers from what you paste, upload or connect, and its desktop app can also create documents. Claude Code is an agent on your computer that sees your whole project and terminal and does the work itself.',
     },
     {
       question: 'Can I use ChatGPT and Claude Code together?',
@@ -139,7 +142,7 @@ If you want answers, use ChatGPT. If you want results, use Claude Code. Simple a
     {
       question: 'Can ChatGPT edit files on my computer like Claude Code?',
       answer:
-        'The ChatGPT chat app works with what you paste and gives you text back. OpenAI has a separate coding agent, Codex, that does edit files on your machine, and the Claude Code vs Codex page compares the two agents.',
+        'For code, use Codex, OpenAI\'s coding agent. It is included in every ChatGPT plan and edits files on your machine. The Claude Code vs Codex page compares the two agents.',
     },
   ]}
 />
@@ -150,7 +153,7 @@ For building things, yes: Claude Code writes real files, runs commands and works
 
 ### What is the difference between ChatGPT and Claude Code?
 
-ChatGPT is a chatbot: it sees what you paste and answers with text you copy into files yourself. Claude Code is an agent on your computer that sees your whole project and terminal and does the work itself.
+ChatGPT is a chat app: it answers from what you paste, upload or connect, and its desktop app can also create documents. Claude Code is an agent on your computer that sees your whole project and terminal and does the work itself.
 
 ### Can I use ChatGPT and Claude Code together?
 
@@ -162,4 +165,4 @@ No. Keep ChatGPT for quick questions and writing while you try Claude Code on on
 
 ### Can ChatGPT edit files on my computer like Claude Code?
 
-The ChatGPT chat app works with what you paste and gives you text back. OpenAI has a separate coding agent, Codex, that does edit files on your machine, and the Claude Code vs Codex page compares the two agents.
+For code, use Codex, OpenAI's coding agent. It is included in every ChatGPT plan and edits files on your machine. The Claude Code vs Codex page compares the two agents.

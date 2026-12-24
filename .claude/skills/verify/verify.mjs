@@ -1,0 +1,68 @@
+/**
+ * Uses the guide the way a marketer, a teacher and a Bangla reader would.
+ * Usage (from the repo root): node .claude/skills/verify/verify.mjs
+ */
+import { must, verify } from "./lib.mjs";
+
+const JOBS = ["for-marketers", "for-teachers", "for-designers"];
+
+await verify(3491, async ({ base, check, visitor, fits }) => {
+  const desk = await visitor(false), phone = await visitor(true);
+
+  /** Fills every blank in the first prompt that has one, copies it, and checks what lands on the clipboard. */
+  const copies = async (p) => {
+    const card = p.locator("main div:has(> * button, > button)").filter({ has: p.getByLabel(/^Fill in /) }).last();
+    const blanks = await card.getByLabel(/^Fill in /).count();
+    if (blanks) await card.getByLabel(/^Fill in /).first().fill("verify bakery");
+    await (blanks ? card : p.locator("main")).getByRole("button", { name: /copy prompt/i }).first().click();
+    const text = await p.evaluate(() => navigator.clipboard.readText());
+    must(text.length > 40, `the copied prompt is only ${text.length} letters long`);
+    if (blanks) must(text.includes("verify bakery"), "the copied prompt lost what the reader typed");
+  };
+
+  for (const [who, v] of [["Computer", desk], ["Phone", phone]]) {
+    for (const job of JOBS) {
+      await check(`${who}: home page to ${job}, open a guide, copy a prompt`, async () => {
+        const p = v.page;
+        await p.goto(base);
+        await p.locator(`main a[href="/${job}"]:visible`).first().click();
+        await p.waitForURL(`**/${job}`);
+        const guide = await p.locator(`main a[href^="/${job}/"]`).first().getAttribute("href");
+        await p.goto(base + guide);
+        must((await p.locator("h1").count()) === 1, `${guide} needs exactly one h1`);
+        await copies(p);
+      });
+    }
+  }
+
+  const bn = async (p, hub) => {
+    await p.goto(`${base}/bn`);
+    await p.locator(`main a[href="/bn/${hub}"]:visible`).first().click();
+    await p.waitForURL(`**/bn/${hub}`);
+    const guide = await p.locator(`main a[href^="/bn/${hub}/"]`).first().getAttribute("href");
+    await p.goto(base + guide);
+    must(await p.locator('[lang="bn"]').count(), `${guide} is not marked as Bangla`);
+    must(/[\u0980-\u09FF]{3}/.test(await p.locator("h1").innerText()) || /[\u0980-\u09FF]{3}/.test(await p.locator("main, article").first().innerText()), `${guide} has no Bangla on it`);
+  };
+  const hubs = [];
+  for (const job of JOBS) if ((await fetch(`${base}/bn/${job}`)).status === 200) hubs.push(job);
+  must(hubs.length, "no Bangla job pages answered");
+  for (const hub of hubs) await check(`Phone: Bangla home page to ${hub}, open a guide`, () => bn(phone.page, hub));
+
+  await check("Every page in the sitemap answers", async () => {
+    const urls = [...(await (await fetch(`${base}/sitemap.xml`)).text()).matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
+    must(urls.length > 100, `the sitemap lists only ${urls.length} pages`);
+    const bad = [];
+    for (let i = 0; i < urls.length; i += 10) {
+      await Promise.all(urls.slice(i, i + 10).map(async (u) => { const { status } = await fetch(base + u, { redirect: "manual" }); if (status !== 200) bad.push(`${u} answered ${status}`); }));
+    }
+    must(!bad.length, bad.slice(0, 5).join(", "));
+  });
+  await check("A made-up guide is refused", async () => {
+    for (const u of ["/for-marketers/not-a-guide", "/bn/for-teachers/not-a-guide"]) must((await fetch(base + u)).status === 404, `${u} should be a 404`);
+  });
+  await check("Phone pages fit the screen", async () => {
+    for (const u of ["/", "/start", "/docs/comparisons/vs-chatgpt", ...JOBS.map((j) => `/${j}`), "/bn", ...hubs.map((h) => `/bn/${h}`)]) { await phone.page.goto(base + u); await fits(phone.page); }
+  });
+  await check("No page errors", async () => { const e = [...desk.errors, ...phone.errors]; must(!e.length, e[0]); });
+});

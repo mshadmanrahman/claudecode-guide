@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 import { DESIGNERS_HUB } from "@/lib/hubs/designers";
 import { TEACHERS_HUB } from "@/lib/hubs/teachers";
+import { MARKETERS_HUB } from "@/lib/hubs/marketers";
 import { ui, type Locale } from "@/lib/i18n/locale";
 
 type PersonaKey =
@@ -88,36 +89,7 @@ const PERSONA_STRIPS: Record<
     ],
   },
   teachers: TEACHERS_HUB.strip,
-  marketers: {
-    heading: "A marketer's day with Claude",
-    slots: [
-      {
-        time: "08:00",
-        label: "Strategy",
-        title: "Decide what content is worth making this week",
-      },
-      {
-        time: "10:00",
-        label: "Creation",
-        title: "Generate 3 content angles and pick the best one",
-      },
-      {
-        time: "12:00",
-        label: "Analysis",
-        title: "Make last week's data tell a clear story",
-      },
-      {
-        time: "14:00",
-        label: "Copy",
-        title: "Sharpen headlines, subject lines, and CTAs",
-      },
-      {
-        time: "17:00",
-        label: "Planning",
-        title: "Build next week's content calendar in 5 minutes",
-      },
-    ],
-  },
+  marketers: MARKETERS_HUB.strip,
   hr: {
     heading: "An HR professional's day with Claude",
     slots: [

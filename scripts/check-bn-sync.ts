@@ -9,13 +9,17 @@
 import { TUTORIALS } from "../src/lib/tutorials.ts";
 import { DESIGNER_GUIDES } from "../src/lib/designer-guides.ts";
 import { TEACHER_GUIDES } from "../src/lib/teacher-guides.ts";
+import { MARKETER_GUIDES } from "../src/lib/marketer-guides.ts";
 import { TEACHERS_HUB } from "../src/lib/hubs/teachers.ts";
 import { DESIGNERS_HUB } from "../src/lib/hubs/designers.ts";
+import { MARKETERS_HUB } from "../src/lib/hubs/marketers.ts";
 import { BN_TUTORIALS } from "../src/lib/i18n/bn/tutorials.ts";
 import { BN_DESIGNER_GUIDES } from "../src/lib/i18n/bn/designer-guides.ts";
 import { BN_TEACHER_GUIDES } from "../src/lib/i18n/bn/teacher-guides.ts";
+import { BN_MARKETER_GUIDES } from "../src/lib/i18n/bn/marketer-guides.ts";
 import { BN_TEACHERS_HUB } from "../src/lib/i18n/bn/hubs/teachers.ts";
 import { BN_DESIGNERS_HUB } from "../src/lib/i18n/bn/hubs/designers.ts";
+import { BN_MARKETERS_HUB } from "../src/lib/i18n/bn/hubs/marketers.ts";
 import { sourceHash } from "../src/lib/i18n/source-hash.ts";
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -66,9 +70,10 @@ const sources: Record<string, [Record<string, unknown>, Record<string, { sourceH
   tutorials: [TUTORIALS, BN_TUTORIALS],
   designerGuides: [DESIGNER_GUIDES, BN_DESIGNER_GUIDES],
   teacherGuides: [TEACHER_GUIDES, BN_TEACHER_GUIDES],
+  marketerGuides: [MARKETER_GUIDES, BN_MARKETER_GUIDES],
   hubs: [
-    { teachers: TEACHERS_HUB, designers: DESIGNERS_HUB },
-    { teachers: BN_TEACHERS_HUB, designers: BN_DESIGNERS_HUB },
+    { teachers: TEACHERS_HUB, designers: DESIGNERS_HUB, marketers: MARKETERS_HUB },
+    { teachers: BN_TEACHERS_HUB, designers: BN_DESIGNERS_HUB, marketers: BN_MARKETERS_HUB },
   ],
   docs: [EN_DOCS_TRANSLATED, BN_DOCS],
 };

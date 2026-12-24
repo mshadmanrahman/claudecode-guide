@@ -32,6 +32,8 @@
 
 ## Comparisons
 
+- [Claude vs ChatGPT vs Gemini](https://claudecodeguide.dev/docs/comparisons/claude-vs-chatgpt-vs-gemini): A plain guide for teachers, marketers, designers and office workers, with Codex and Antigravity explained.
+- [Claude Code vs Google Antigravity](https://claudecodeguide.dev/docs/comparisons/vs-antigravity): Free plan, models and prices, side by side.
 - [Claude Code vs Cursor](https://claudecodeguide.dev/docs/comparisons/vs-cursor): Terminal-native vs IDE-integrated. Honest comparison.
 - [Claude Code vs Copilot](https://claudecodeguide.dev/docs/comparisons/vs-copilot): Autocomplete vs agentic coding. Different tools, different jobs.
 - [Claude Code vs Codex](https://claudecodeguide.dev/docs/comparisons/vs-codex): Anthropic vs OpenAI agentic coding tools compared.
@@ -67,6 +69,13 @@
 - [Give Claude Your Brand Voice](https://claudecodeguide.dev/for-marketers/give-claude-your-brand-voice): Train Claude to write in your tone.
 - [Write Blog Posts](https://claudecodeguide.dev/for-marketers/write-blog-posts-with-claude): Research-backed posts, faster.
 - [Write Social Media Posts](https://claudecodeguide.dev/for-marketers/write-social-media-posts-with-claude): On-brand content for every channel.
+
+## Claude in Bangla
+
+- [Claude in Bangla](https://claudecodeguide.dev/bn): What Claude is, what it costs and where to start, in Bangla.
+- [For teachers, in Bangla](https://claudecodeguide.dev/bn/for-teachers)
+- [For marketers, in Bangla](https://claudecodeguide.dev/bn/for-marketers)
+- [For designers, in Bangla](https://claudecodeguide.dev/bn/for-designers)
 
 ## Claude for Microsoft 365
 

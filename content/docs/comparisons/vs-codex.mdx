@@ -6,6 +6,9 @@ comparisonEntities:
   - "Claude Code"
   - "OpenAI Codex"
 relatedLinks:
+  - title: "Claude Code vs Google Antigravity"
+    href: "/docs/comparisons/vs-antigravity"
+    description: "How Google's agent compares, including its free plan."
   - title: "Claude Code vs Cursor"
     href: "/docs/comparisons/vs-cursor"
     description: "Compare Claude Code with Grok Build, formerly Cursor."
@@ -39,9 +42,9 @@ Codex runs the same request (`codex "run the test suite"`) on the same machine w
 | | Claude Code | OpenAI Codex |
 |---|---|---|
 | **Where it runs** | Terminal, IDE, desktop app (local), plus the web, the Claude mobile app and cloud sessions | CLI, IDE extension, desktop app (local), plus Codex on the web, on iOS and Codex Cloud |
-| **Models** | Opus 5.6 (default), Sonnet 5.6, Haiku 5.5 | GPT-6.3 Astra, GPT-6.2 Sol, GPT-6 Luna |
-| **File access** | Local filesystem, with permission prompts | Local filesystem inside an OS-level sandbox, with approval to go beyond it |
-| **Repo instructions** | `CLAUDE.md` (checked into repo) | `AGENTS.md` (checked into repo) |
+| **Models** | Opus 5.6 (default), Sonnet 5.6, Haiku 5.5 | GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Luna |
+| **File access** | Local filesystem. Auto mode reviews each action, or you approve them yourself | Local filesystem inside an OS-level sandbox, with approval to go beyond it |
+| **Repo instructions** | `CLAUDE.md`, or `AGENTS.md` when there is no `CLAUDE.md` | `AGENTS.md` (checked into repo) |
 | **Extensibility** | Hooks, skills, MCP, subagents | Hooks, skills, MCP, subagents |
 | **Memory** | Persistent across sessions | Local memories in `~/.codex/memories` |
 | **Pricing** | Pro $20/mo, Max $100/mo, Ultra $200/mo, or API | Free and Go ($8/mo) with limits, Plus $20/mo, Pro at $100, $200 or $500/mo, or API key |
@@ -65,7 +68,7 @@ Look at the middle rows. On configuration, extensibility and memory, the two too
 
 **Code review and Slack on the $20 plan.** Plus includes Codex on the web and on iOS, plus automatic code review and a Slack integration. You can hand off tasks to Codex Cloud and run several in parallel while your laptop does something else. Claude Code now runs cloud sessions from the web, the desktop app and your phone too, so this gap is smaller than it was.
 
-**Sandbox by default.** When Codex runs commands locally, OpenAI's docs say they run "inside a constrained environment instead of running with full access by default." The sandbox covers spawned commands like git and test runners, not only file edits. Claude Code leans on permission prompts instead. If you want the boundary enforced by the OS rather than by your attention, Codex's default is stricter.
+**Sandbox by default.** When Codex runs commands locally, OpenAI's docs say they run "inside a constrained environment instead of running with full access by default." The sandbox covers spawned commands like git and test runners, not only file edits. Claude Code leans on its permission modes instead: in auto mode a second model checks each action, and in the stricter modes you approve them yourself. If you want the boundary enforced by the OS rather than by your attention, Codex's default is stricter.
 
 **One subscription.** ChatGPT and Codex share one plan and one usage pool. If your team already pays for ChatGPT, you already have Codex.
 
@@ -75,11 +78,11 @@ Look at the middle rows. On configuration, extensibility and memory, the two too
 
 It used to be local against cloud. Now both run locally and in the cloud, and the difference is defaults.
 
-Codex draws a sandbox around your machine and asks when it needs to cross it. Claude Code asks you action by action, through its permission modes. Codex bundles cloud tasks, code review and Slack into the ChatGPT plan. Claude Code's cloud sessions, on the web and on your phone, draw from the same Claude plan as your terminal work. And each one delivers its own lab's models, which is the part neither can copy.
+Codex draws a sandbox around your machine and asks when it needs to cross it. Claude Code checks each action through its permission modes, either with a second model in auto mode or by asking you. Codex bundles cloud tasks, code review and Slack into the ChatGPT plan. Claude Code's cloud sessions, on the web and on your phone, draw from the same Claude plan as your terminal work. And each one delivers its own lab's models, which is the part neither can copy.
 
 ## Can you use both?
 
-More easily than a year ago. Both read a checked-in instruction file (`CLAUDE.md` and `AGENTS.md`), both support skills, hooks, MCP and subagents, so a team can keep both files in the repo and let each developer choose. If you already pay for ChatGPT Plus, you already have Codex: try it on a real project for a week before buying a second subscription.
+More easily than a year ago. Claude Code reads `AGENTS.md` when a repo has no `CLAUDE.md`, so one file can serve both tools. Both also support skills, hooks, MCP and subagents. If you already pay for ChatGPT Plus, you already have Codex: try it on a real project for a week before buying a second subscription.
 
 ## Recommendation
 
@@ -99,12 +102,12 @@ Choose Claude Code if Claude's models are the ones you want deciding your archit
     {
       question: 'What is the difference between Claude Code and Codex?',
       answer:
-        'The difference is mostly the models and the defaults. Codex runs commands inside an OS-level sandbox and asks before going beyond it, while Claude Code asks you action by action through its permission modes. Each tool runs the models from its own lab.',
+        'The difference is mostly the models and the defaults. Codex runs commands inside an OS-level sandbox and asks before going beyond it, while Claude Code checks each action through its permission modes, either with a second model in auto mode or by asking you. Each tool runs the models from its own lab.',
     },
     {
       question: 'Can I use Claude Code and Codex together?',
       answer:
-        'Yes. Claude Code reads CLAUDE.md and Codex reads AGENTS.md, so a team can keep both files in the repo and let each developer choose.',
+        'Yes. Codex reads AGENTS.md, and Claude Code reads it too when the repo has no CLAUDE.md, so one instruction file can serve both.',
     },
     {
       question: 'Does Codex run locally or in the cloud?',
@@ -125,11 +128,11 @@ Neither one wins on features anymore, because both run locally and share the sam
 
 ### What is the difference between Claude Code and Codex?
 
-The difference is mostly the models and the defaults. Codex runs commands inside an OS-level sandbox and asks before going beyond it, while Claude Code asks you action by action through its permission modes. Each tool runs the models from its own lab.
+The difference is mostly the models and the defaults. Codex runs commands inside an OS-level sandbox and asks before going beyond it, while Claude Code checks each action through its permission modes, either with a second model in auto mode or by asking you. Each tool runs the models from its own lab.
 
 ### Can I use Claude Code and Codex together?
 
-Yes. Claude Code reads CLAUDE.md and Codex reads AGENTS.md, so a team can keep both files in the repo and let each developer choose.
+Yes. Codex reads AGENTS.md, and Claude Code reads it too when the repo has no CLAUDE.md, so one instruction file can serve both.
 
 ### Does Codex run locally or in the cloud?
 

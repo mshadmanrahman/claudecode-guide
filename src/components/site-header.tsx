@@ -128,6 +128,7 @@ const BN_TEXT: Readonly<Record<string, string>> = {
 const BN_HREF: Readonly<Record<string, string>> = {
   "/for-teachers": "/bn/for-teachers",
   "/for-designers": "/bn/for-designers",
+  "/for-marketers": "/bn/for-marketers",
   "/tutorials": "/bn/tutorials",
 };
 

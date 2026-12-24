@@ -67,7 +67,7 @@ const comparisonDefaultDrafts: Record<AffiliateCTAPlacement, CTAConfigDraft> = {
   inline: {
     title: 'Compare options, then choose the right plan',
     description:
-      'If Claude Code is your pick, validate plan limits and pricing before rollout so you do not hit avoidable bottlenecks later.',
+      'If you pick Claude, check what each plan includes and what it costs before you pay.',
     ctaLabel: 'View Claude plan breakdown',
     destination: AFFILIATE_LINKS.proVsMax,
   },

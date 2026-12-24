@@ -2,6 +2,7 @@
   "title": "Comparisons",
   "defaultOpen": true,
   "pages": [
+    "claude-vs-chatgpt-vs-gemini",
     "vs-chatgpt",
     "vs-claude-web",
     "vs-cursor",
@@ -10,6 +11,7 @@
     "vs-devin",
     "vs-aider",
     "vs-windsurf",
+    "vs-antigravity",
     "vs-gemini-cli",
     "vs-glm",
     "vs-deepseek",

@@ -11,7 +11,10 @@ export const metadata: Metadata = {
   title: 'Claude for Marketers: Practical Guides',
   description:
     'Practical Claude guides for marketers: social media posts, blog posts, email campaigns and ad copy, written faster. Brand voice setup included.',
-  alternates: { canonical: 'https://claudecodeguide.dev/for-marketers' },
+  alternates: {
+    canonical: 'https://claudecodeguide.dev/for-marketers',
+    languages: { 'x-default': 'https://claudecodeguide.dev/for-marketers', en: 'https://claudecodeguide.dev/for-marketers', bn: 'https://claudecodeguide.dev/bn/for-marketers' },
+  },
   openGraph: {
     title: ogTitle,
     description: ogDescription,

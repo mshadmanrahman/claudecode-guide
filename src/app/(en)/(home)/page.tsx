@@ -234,6 +234,12 @@ export default async function HomePage() {
           <p className="hm-rise [--d:0.2s] m-0 font-mono text-caption leading-normal text-[var(--muted)]">{trustLine}</p>
         </div>
         <JobCards className="hm-rise [--d:0.3s]" />
+        <p className="m-0 text-body text-[var(--muted)]">
+          Not sure which AI app to use?{" "}
+          <Link href="/docs/comparisons/claude-vs-chatgpt-vs-gemini" className="font-medium text-[var(--ink)] underline underline-offset-4">
+            Claude vs ChatGPT vs Gemini, in plain words
+          </Link>
+        </p>
       </section>
 
       {/* 2. How it works, next to the live demo */}

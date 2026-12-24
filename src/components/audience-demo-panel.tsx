@@ -8,6 +8,7 @@ import { EngravingPanel } from '@/components/engraving';
 import { chatToSession } from '@/lib/chat-session';
 import type { SceneName } from '@/lib/scenes';
 import { DESIGNERS_HUB } from '@/lib/hubs/designers';
+import { MARKETERS_HUB } from '@/lib/hubs/marketers';
 import { TEACHERS_HUB } from '@/lib/hubs/teachers';
 
 export type Audience = 'home' | 'teachers' | 'designers' | 'marketers' | 'hr' | 'chrome' | 'microsoft' | 'pm-pilot';
@@ -67,11 +68,8 @@ const DEMOS: Record<Audience, AudienceDemo> = {
   },
   marketers: {
     scene: 'room-marketers',
-    folder: 'Autumn launch',
-    chat: exchange(
-      'Turn this product update into a LinkedIn post and a newsletter blurb',
-      '**LinkedIn:** 120 words, opens on the customer problem, one link.\n**Newsletter:** 60 words, same claim, softer close.\nBoth saved to launch-copy.md, in your brand voice from voice.md.',
-    ),
+    folder: MARKETERS_HUB.demo.folder,
+    chat: exchange(MARKETERS_HUB.demo.prompt, MARKETERS_HUB.demo.reply),
   },
   hr: {
     scene: 'room-hr',

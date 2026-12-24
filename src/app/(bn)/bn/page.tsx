@@ -11,8 +11,10 @@ import { BN_TUTORIALS } from '@/lib/i18n/bn/tutorials';
 import { sourceBn } from '@/lib/source';
 import { BN_DESIGNER_GUIDES } from '@/lib/i18n/bn/designer-guides';
 import { BN_TEACHER_GUIDES } from '@/lib/i18n/bn/teacher-guides';
+import { BN_MARKETER_GUIDES } from '@/lib/i18n/bn/marketer-guides';
 import { BN_DESIGNERS_HUB } from '@/lib/i18n/bn/hubs/designers';
 import { BN_TEACHERS_HUB } from '@/lib/i18n/bn/hubs/teachers';
+import { BN_MARKETERS_HUB } from '@/lib/i18n/bn/hubs/marketers';
 import { CollectionSchema } from '@/components/breadcrumb-schema';
 import { GuideCard, cardImage } from './_components/guide-card';
 const tutorialCount = Object.values(BN_TUTORIALS).filter(Boolean).length.toLocaleString('bn-BD');
@@ -56,7 +58,6 @@ function AppDemo({ folder, steps }: { folder: string; steps: ChatStep[] }) {
 
 /** Job pages that exist only in English for now. */
 const BN_EN_JOBS: ReadonlyArray<{ href: string; label: string; note: string }> = [
-  { href: '/for-marketers', label: 'মার্কেটার', note: 'Post, email আর ad copy' },
   { href: '/for-hr', label: 'HR', note: 'Job description, interview, onboarding' },
   { href: '/for-microsoft', label: 'Word, Excel, PowerPoint', note: 'Office-এর ভেতরে Claude' },
   { href: '/for-chrome', label: 'Browser', note: 'Chrome-এ Claude' },
@@ -74,13 +75,15 @@ export default function BengaliGuidePage() {
     <main lang="bn" className="min-h-screen">
       <CollectionSchema
         name="Claude Code গাইড : বাংলায়"
-        description="Claude Code শিখুন বাংলায়। ইনস্টলেশন, সেটআপ, এবং প্রথম প্রজেক্ট তৈরি করুন।"
+        description="শিক্ষক, marketer আর designer-দের জন্য বাংলায় Claude গাইড, সঙ্গে Claude Code দিয়ে প্রথম project।"
         path="/bn"
         items={[
           { name: 'বাংলায় Claude Code টিউটোরিয়াল', path: '/bn/tutorials' },
           ...Object.entries(BN_TUTORIALS).flatMap(([slug, t]) => (t ? [{ name: t.content.title, path: `/bn/tutorials/${slug}` }] : [])),
           { name: 'ডিজাইনারদের জন্য Claude', path: '/bn/for-designers' },
           { name: 'শিক্ষকদের জন্য Claude', path: '/bn/for-teachers' },
+          { name: 'Marketer-দের জন্য Claude', path: '/bn/for-marketers' },
+          { name: 'Claude, ChatGPT নাকি Gemini', path: '/bn/docs/comparisons/claude-vs-chatgpt-vs-gemini' },
         ]}
       />
       {/* Hero: what Claude is, the name, whether it is free */}
@@ -141,7 +144,7 @@ export default function BengaliGuidePage() {
             আপনার কাজের জন্য
           </h2>
           <p className="mt-3 text-fd-muted-foreground">
-            আগে আপনার কাজটা বেছে নিন। ডিজাইনার আর শিক্ষকদের গাইড বাংলায় আছে, বাকিগুলো এখনও English-এ।
+            আগে আপনার কাজটা বেছে নিন। শিক্ষক, marketer আর designer-দের গাইড বাংলায় আছে, বাকিগুলো এখনও English-এ।
           </p>
           <ul className="mt-6 grid gap-4 sm:grid-cols-2">
             <GuideCard
@@ -155,6 +158,18 @@ export default function BengaliGuidePage() {
               title="ডিজাইনারদের জন্য Claude"
               duration={guideCount(BN_DESIGNER_GUIDES)}
               description={BN_DESIGNERS_HUB.content.hero.lead}
+            />
+            <GuideCard
+              href="/bn/for-marketers"
+              title="Marketer-দের জন্য Claude"
+              duration={guideCount(BN_MARKETER_GUIDES)}
+              description={BN_MARKETERS_HUB.content.hero.lead}
+            />
+            <GuideCard
+              href="/bn/docs/comparisons/claude-vs-chatgpt-vs-gemini"
+              title="Claude, ChatGPT নাকি Gemini?"
+              duration="তুলনা"
+              description="কোন কাজে কোনটা, কোনটা ফ্রি, আর Codex ও Antigravity আসলে কী।"
             />
           </ul>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2">
@@ -188,13 +203,13 @@ export default function BengaliGuidePage() {
 
           <div className="space-y-4 text-fd-muted-foreground leading-relaxed">
             <p>
-              <strong className="text-fd-foreground">Claude Code হলো একটি AI যেটি আপনার কম্পিউটারে থাকে।</strong>{' '}
-              এটি আপনার ফাইল পড়তে পারে, কোড লিখতে পারে, কমান্ড চালাতে পারে, এবং ওয়েব ব্রাউজ করতে পারে।
-              আপনি সাধারণ বাংলা বা ইংরেজিতে বলবেন, এটি কাজ করবে।
+              <strong className="text-fd-foreground">Claude Code হলো এমন একটা AI, যেটা আপনার কম্পিউটারের folder-এ বসে কাজ করে।</strong>{' '}
+              File পড়ে, code লেখে, command চালায়, web-এও খুঁজতে পারে।
+              আপনি সাধারণ বাংলা বা ইংরেজিতে বলবেন কী চান, বাকিটা ও করে দেবে।
             </p>
             <p>
-              ChatGPT যদি এমন কেউ হয় যাকে আপনি মেসেজ করে পরামর্শ নেন, তাহলে Claude Code হলো
-              এমন একজন সহকর্মী যে আপনার পাশে বসে আপনার আসল প্রজেক্টে কাজ করতে পারে।
+              ধরুন, chat app হলো এমন এক বন্ধু, যাকে message দিয়ে পরামর্শ নেন। Claude Code হলো
+              পাশের চেয়ারে বসা সহকর্মী, যে আপনার আসল file-গুলোতেই কাজটা করে দেয়।
             </p>
           </div>
 
@@ -214,30 +229,30 @@ export default function BengaliGuidePage() {
               <thead>
                 <tr className="border-b border-fd-border bg-[var(--code)]">
                   <th className="px-4 py-3 text-left font-medium text-fd-foreground"></th>
-                  <th className="px-4 py-3 text-left font-medium text-fd-foreground">ChatGPT</th>
+                  <th className="px-4 py-3 text-left font-medium text-fd-foreground">Chat app</th>
                   <th className="px-4 py-3 text-left font-medium text-fd-foreground">Claude Code</th>
                 </tr>
               </thead>
               <tbody className="text-fd-muted-foreground">
                 <tr className="border-b border-fd-border">
                   <td className="px-4 py-3 font-medium text-fd-foreground">কোথায় চলে</td>
-                  <td className="px-4 py-3">ব্রাউজারে</td>
+                  <td className="px-4 py-3">Browser, phone বা desktop app-এ</td>
                   <td className="px-4 py-3">আপনার কম্পিউটারে</td>
                 </tr>
                 <tr className="border-b border-fd-border">
                   <td className="px-4 py-3 font-medium text-fd-foreground">কী দেখতে পায়</td>
-                  <td className="px-4 py-3">শুধু যা পেস্ট করেন</td>
-                  <td className="px-4 py-3">পুরো প্রজেক্ট ফোল্ডার</td>
+                  <td className="px-4 py-3">যা paste, upload বা connect করেন</td>
+                  <td className="px-4 py-3">আপনার পুরো project folder</td>
                 </tr>
                 <tr className="border-b border-fd-border">
                   <td className="px-4 py-3 font-medium text-fd-foreground">কী করতে পারে</td>
-                  <td className="px-4 py-3">টেক্সট উত্তর দেয়</td>
-                  <td className="px-4 py-3">ফাইল পড়ে, লেখে, কমান্ড চালায়</td>
+                  <td className="px-4 py-3">উত্তর আর draft দেয়</td>
+                  <td className="px-4 py-3">File পড়ে, লেখে, command চালায়</td>
                 </tr>
                 <tr>
-                  <td className="px-4 py-3 font-medium text-fd-foreground">সেরা যেটির জন্য</td>
-                  <td className="px-4 py-3">প্রশ্ন ও ব্রেইনস্টর্মিং</td>
-                  <td className="px-4 py-3">আসল জিনিস তৈরি করা</td>
+                  <td className="px-4 py-3 font-medium text-fd-foreground">কোন কাজে ভালো</td>
+                  <td className="px-4 py-3">প্রশ্ন, লেখালেখি, idea</td>
+                  <td className="px-4 py-3">আসল জিনিস বানানো</td>
                 </tr>
               </tbody>
             </table>
@@ -253,14 +268,14 @@ export default function BengaliGuidePage() {
               <Zap className="h-5 w-5 text-fd-foreground" />
             </div>
             <h2 className="font-display text-2xl font-semibold text-fd-foreground tracking-[-0.035em]">
-              কীভাবে ইনস্টল করবেন
+              কীভাবে install করবেন
             </h2>
           </div>
 
           <div className="space-y-4 text-fd-muted-foreground leading-relaxed">
             <p>
-              <strong className="text-fd-foreground">যা লাগবে:</strong> একটি কম্পিউটার (Mac বা Windows),
-              ইন্টারনেট সংযোগ, এবং একটি paid Claude account। কোনো terminal বা command লাগবে না।
+              <strong className="text-fd-foreground">যা লাগবে:</strong> একটা কম্পিউটার (Mac বা Windows),
+              internet, আর একটা paid Claude account। Terminal বা command লাগবে না।
             </p>
           </div>
 
@@ -310,15 +325,15 @@ export default function BengaliGuidePage() {
               <FileText className="h-5 w-5 text-fd-foreground" />
             </div>
             <h2 className="font-display text-2xl font-semibold text-fd-foreground tracking-[-0.035em]">
-              CLAUDE.md: সবচেয়ে গুরুত্বপূর্ণ ফাইল
+              CLAUDE.md: যে file-টা আগে বানাবেন
             </h2>
           </div>
 
           <div className="space-y-4 text-fd-muted-foreground leading-relaxed">
             <p>
-              CLAUDE.md হলো একটি সাধারণ টেক্সট ফাইল যা Claude Code কে বলে দেয় কীভাবে কাজ করতে হবে।
-              এটি ছাড়া, Claude Code অনুমান করে। এটি থাকলে, Claude Code জানে আপনার প্রজেক্ট কী,
-              আপনি কী চান, এবং কোন ভুলগুলো এড়াতে হবে।
+              CLAUDE.md একটা সাধারণ text file। এখানে লেখা থাকে Claude Code আপনার project-এ কীভাবে কাজ করবে।
+              File-টা না থাকলে Claude আন্দাজ করে। থাকলে জানে project-টা কী, আপনি কী চান,
+              আর কোন ভুলগুলো করা যাবে না।
             </p>
             <p>
               <strong className="text-fd-foreground">সবচেয়ে সহজ উপায়:</strong>{' '}
@@ -339,24 +354,24 @@ export default function BengaliGuidePage() {
 
           <div className="mt-8 rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-6">
             <h3 className="mb-3 text-lead font-semibold text-fd-foreground">
-              CLAUDE.md এ কী থাকে?
+              CLAUDE.md-তে কী থাকে?
             </h3>
             <ul className="space-y-2 text-fd-muted-foreground">
               <li className="flex items-start gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--acc)]" />
-                <span><strong className="text-fd-foreground">প্রজেক্টের তথ্য:</strong> কোন ভাষা, কোন ফ্রেমওয়ার্ক, কোথায় ডিপ্লয় হয়</span>
+                <span><strong className="text-fd-foreground">Project-এর তথ্য:</strong> কী বানাচ্ছেন, কোন framework, কোথায় deploy হয়</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--acc)]" />
-                <span><strong className="text-fd-foreground">আপনার পছন্দ:</strong> কোডিং স্টাইল, আউটপুট ফরম্যাট, যোগাযোগের ধরন</span>
+                <span><strong className="text-fd-foreground">আপনার পছন্দ:</strong> code style, output-এর format, কীভাবে উত্তর চান</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--acc)]" />
-                <span><strong className="text-fd-foreground">নিয়ম:</strong> কোন ভুলগুলো এড়াতে হবে, কীভাবে টেস্ট করতে হবে</span>
+                <span><strong className="text-fd-foreground">নিয়ম:</strong> কী করা যাবে না, আর কাজ শেষে কীভাবে test করবে</span>
               </li>
               <li className="flex items-start gap-2">
                 <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--acc)]" />
-                <span><strong className="text-fd-foreground">সেশন লাইফসাইকেল:</strong> কীভাবে শুরু এবং শেষ করতে হবে</span>
+                <span><strong className="text-fd-foreground">শুরু আর শেষ:</strong> প্রতিটা session-এর শুরুতে আর শেষে কী করবে</span>
               </li>
             </ul>
           </div>
@@ -447,6 +462,24 @@ export default function BengaliGuidePage() {
               ) : null,
             )}
           </ul>
+
+          <h2 className="mt-12 font-display text-2xl font-semibold text-fd-foreground tracking-[-0.035em]">
+            Marketer-দের জন্য গাইড
+          </h2>
+          <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+            {Object.entries(BN_MARKETER_GUIDES).map(([slug, g]) =>
+              g ? (
+                <GuideCard
+                  key={slug}
+                  href={`/bn/for-marketers/${slug}`}
+                  image={cardImage('for-marketers', slug)}
+                  title={g.content.title}
+                  duration={g.content.duration}
+                  description={g.content.description}
+                />
+              ) : null,
+            )}
+          </ul>
         </div>
       </section>
 
@@ -456,8 +489,7 @@ export default function BengaliGuidePage() {
             এরপর কী করবেন?
           </h2>
           <p className="mt-3 text-fd-muted-foreground">
-            গাইডের বাকি অংশ এখনও ইংরেজিতে আছে। আমরা ধীরে ধীরে আরও বাংলা কন্টেন্ট যোগ করছি।
-            নিচের লিংকগুলো দিয়ে শুরু করুন:
+            গাইডের কিছু অংশ এখনও English-এ। নিচের যেকোনোটা দিয়ে শুরু করতে পারেন:
           </p>
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             <Link
@@ -466,37 +498,37 @@ export default function BengaliGuidePage() {
             >
               <div>
                 <p className="font-medium text-fd-foreground">Interactive Guide</p>
-                <p className="text-sm text-fd-muted-foreground">ধাপে ধাপে সেটআপ গাইড</p>
+                <p className="text-sm text-fd-muted-foreground">ধাপে ধাপে setup (English)</p>
               </div>
               <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
             </Link>
             <Link
-              href="/tutorials"
+              href="/bn/tutorials"
               className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
             >
               <div>
                 <p className="font-medium text-fd-foreground">Tutorials</p>
-                <p className="text-sm text-fd-muted-foreground">হাতে-কলমে টিউটোরিয়াল (English)</p>
+                <p className="text-sm text-fd-muted-foreground">সব টিউটোরিয়াল, বাংলায়</p>
               </div>
               <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
             </Link>
             <Link
-              href="/docs/foundations/what-is-claude-code"
+              href="/bn/docs/foundations/what-is-claude-code"
               className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
             >
               <div>
-                <p className="font-medium text-fd-foreground">What is Claude Code?</p>
-                <p className="text-sm text-fd-muted-foreground">বিস্তারিত ইংরেজি ভার্সন</p>
+                <p className="font-medium text-fd-foreground">Claude Code কী?</p>
+                <p className="text-sm text-fd-muted-foreground">পুরো explainer, বাংলায়</p>
               </div>
               <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
             </Link>
             <Link
-              href="/docs/foundations/claude-md"
+              href="/bn/docs/foundations/claude-md"
               className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
             >
               <div>
-                <p className="font-medium text-fd-foreground">CLAUDE.md Guide</p>
-                <p className="text-sm text-fd-muted-foreground">বিস্তারিত CLAUDE.md গাইড</p>
+                <p className="font-medium text-fd-foreground">CLAUDE.md গাইড</p>
+                <p className="text-sm text-fd-muted-foreground">কী লিখবেন, উদাহরণসহ</p>
               </div>
               <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
             </Link>
@@ -504,16 +536,15 @@ export default function BengaliGuidePage() {
 
           <div className="mt-10 rounded-xl border border-fd-border bg-[var(--code)] p-6 text-center">
             <p className="text-fd-muted-foreground">
-              আরও বাংলা কন্টেন্ট চান?{' '}
+              আর কোন পেজ বাংলায় চান?{' '}
               <a
                 href="https://github.com/mshadmanrahman/claudecode-guide/issues"
                 className="underline hover:text-fd-foreground"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                GitHub এ জানান
-              </a>{' '}
-              কোন পেজগুলো বাংলায় চান।
+                GitHub-এ জানান
+              </a>।
             </p>
           </div>
         </div>
