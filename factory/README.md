@@ -25,7 +25,7 @@ Page: /docs/comparisons/vs-claude-web
 Change: search-title
 ```
 
-`Change` is `search-title` or `page-content`. One change per issue. This repo is public, so traffic numbers stay out of issues and pull requests.
+`Change` is `search-title` or `page-content`. One change per issue. Something broken or wrong gets the label `factory:bug` instead and needs no such lines. This repo is public, so traffic numbers stay out of issues and pull requests.
 
 A daily Claude job runs `node factory/pickup.mjs --apply` and works on the one issue it returns, or stops. The picker ignores issues from any account but the owner's (and GitHub Actions for sensor issues). It holds a `search-title` change until 28 days after the last one on that page. If the advice is wrong, Claude comments why, adds `factory:needs-shadman` and opens no PR. Remove that label to have it tried again.
 

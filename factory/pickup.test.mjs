@@ -28,8 +28,14 @@ test("a title changed over 28 days ago is picked", () => {
 test("a page-content change ignores the title clock", () => {
   assert.equal(decide([growth(1, "page-content")], [], changed("2026-12-20T00:00:00Z"), now).next.change, "page-content");
 });
-test("no source file, a missing field or an odd path fails closed", () => {
-  assert.equal(decide([growth(1, "search-title")], [], changed(), now).waiting[0].kind, "no-source");
+test("a title git cannot date is flagged for the agent to check", () => {
+  assert.equal(decide([growth(1, "search-title")], [], changed(), now).next.titleAge, "unknown");
+});
+test("a bug needs no page lines, but only from the owner", () => {
+  assert.equal(decide([issue(1, "factory:bug")], [], changed(), now).next.type, "bug");
+  assert.equal(decide([issue(1, "factory:bug", "", "app/github-actions")], [], changed(), now).next, null);
+});
+test("a missing field or an odd path fails closed", () => {
   assert.equal(decide([issue(1, "factory:growth", "Page: /docs/a")], [], changed(), now).waiting[0].kind, "malformed");
   assert.equal(decide([issue(1, "factory:growth", "Page: /../x\nChange: page-content")], [], changed(), now).waiting[0].kind, "malformed");
 });
