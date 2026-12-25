@@ -1,19 +1,9 @@
 /** Shared plumbing for verify.mjs: builds and starts the site, opens a browser, counts results. */
 import { spawn, spawnSync } from "node:child_process";
-import { createRequire } from "node:module";
-import { dirname } from "node:path";
+import { chromium } from "playwright";
 
 // Works from any folder: everything below runs from the repo root.
 process.chdir(new URL("../../../", import.meta.url).pathname);
-
-// This repo does not install Playwright, so borrow it from a neighbor of the main checkout (also from a worktree).
-const { chromium } = (() => {
-  const main = dirname(spawnSync("git", ["rev-parse", "--path-format=absolute", "--git-common-dir"], { encoding: "utf8" }).stdout.trim());
-  for (const from of [process.cwd(), `${main}/../printpick`, `${main}/../ceremonies`]) {
-    try { return createRequire(`${from}/package.json`)("playwright"); } catch { /* try the next one */ }
-  }
-  console.log("FAIL  Playwright not found here, in ../printpick or in ../ceremonies"); process.exit(1);
-})();
 
 export const must = (ok, why) => { if (!ok) throw new Error(why); };
 
@@ -60,8 +50,10 @@ export async function verify(port, journey) {
       if (await fetch(`${base}/robots.txt`).then(() => true, () => false)) break;
       await new Promise((r) => setTimeout(r, 1000));
     }
-    // Falls back to installed Chrome when this Playwright version has no browser downloaded.
-    browser = await chromium.launch().catch(() => chromium.launch({ channel: "chrome" }));
+    // Falls back to installed Chrome when Playwright's own browser is not downloaded.
+    browser = await chromium.launch().catch(() => chromium.launch({ channel: "chrome" })).catch(() => {
+      throw new Error("no browser here. Run: npx playwright install --with-deps chromium");
+    });
     await journey({ base, check, visitor, fits });
   } catch (e) {
     results.push(false); console.log(`FAIL  could not finish: ${e.message}`);

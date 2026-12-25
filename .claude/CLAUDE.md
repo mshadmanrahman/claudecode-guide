@@ -20,6 +20,8 @@ node .claude/skills/verify/verify.mjs
 
 It uses the site the way a visitor would, in a real browser. If a check fails, fix the site, not the check.
 
+GitHub runs the same check on every pull request. Merge one only when both `pr-gate` jobs, `gate` and `verify`, are green on its latest commit. Never merge while one is failing, still running or missing.
+
 ## Build Commands
 ```
 npm run dev      # Dev server with Turbopack

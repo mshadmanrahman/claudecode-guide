@@ -1,6 +1,7 @@
 # Factory gate for every pull request into main.
 # Builds the site (prebuild runs check:bn and check:links on the source), serves the build,
 # then factory/link-gate.mjs follows every internal link on every sitemap page.
+# The verify job uses the site like a visitor, in a real browser (.claude/skills/verify).
 # The gate only reports; nothing in this workflow merges. The daily Claude job merges its own PR when this is green.
 name: pr-gate
 
@@ -50,3 +51,21 @@ jobs:
           name: link-report
           path: factory/out/
           if-no-files-found: ignore
+
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - run: npx playwright install --with-deps chromium
+
+      - name: Use the site like a visitor (builds and starts it first)
+        run: node .claude/skills/verify/verify.mjs
