@@ -31,5 +31,6 @@ It takes about one minute, starts and stops its own server, and leaves the live 
 ## Good to know
 
 - It checks the production build, because the dev server dropped pages at random on a busy computer.
-- This repo has no Playwright. The script borrows it from `../printpick` or `../ceremonies`, so one of them must sit next to this folder with its packages installed.
+- It needs a browser. If it says there is none, such as in a new cloud session, run `npx playwright install --with-deps chromium` and try again.
+- GitHub runs it on every pull request too, as the `verify` job in `.github/workflows/pr-gate.yml`.
 - It cannot tell whether a fact is true. Check facts about Claude, Codex or Gemini against the maker's own page.
