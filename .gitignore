@@ -17,3 +17,6 @@ _scratch/
 # Temporary hero-image preview route (7.4MB of generated PNGs, not shipped)
 public/tmp-hero-preview/
 src/app/(home)/tmp-hero-preview/
+
+# working notes stay on the machine that wrote them
+/progress*.md

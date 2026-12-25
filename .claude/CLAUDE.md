@@ -10,6 +10,16 @@ Live: https://claudecodeguide.dev
 
 An earlier "Dub.co-inspired" redesign brief used to live in this file. It never matched what shipped (fonts, dark-mode background, and tone all diverged) and has been removed. Recover it from git history if you ever need it.
 
+## Verify
+
+Before you say a change is done, and before every commit, merge or deploy, run the verify skill in `.claude/skills/verify/SKILL.md`:
+
+```
+node .claude/skills/verify/verify.mjs
+```
+
+It uses the site the way a visitor would, in a real browser. If a check fails, fix the site, not the check.
+
 ## Build Commands
 ```
 npm run dev      # Dev server with Turbopack
