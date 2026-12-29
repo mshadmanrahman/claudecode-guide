@@ -1,7 +1,7 @@
 // node --test factory/pickup.test.mjs
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { decide, OWNER } from "./pickup.mjs";
+import { decide, fromIssue, fromPr, OWNER } from "./pickup.mjs";
 
 const now = Date.parse("2026-12-24T12:00:00Z");
 const changed = (d) => () => (d ? Date.parse(d) : null);
@@ -53,4 +53,13 @@ test("an issue handed back to Shadman is not picked again", () => {
   const i = growth(1, "page-content");
   i.labels.push({ name: "factory:needs-shadman" });
   assert.equal(decide([i], [], changed(), now).next, null);
+});
+test("REST issues and PRs map to what decide reads", () => {
+  const rest = (number, user) => fromIssue({ number, title: "t", body: "", user, labels: [{ name: "factory:sensor" }], created_at: "2026-12-24T00:00:00Z" });
+  const bot = rest(1, { login: "github-actions[bot]", type: "Bot" });
+  assert.equal(decide([bot], [], changed(), now).next.number, 1);
+  assert.equal(decide([rest(2, { login: "github-actions", type: "User" })], [], changed(), now).next, null);
+  assert.equal(decide([rest(3, { login: "other[bot]", type: "Bot" })], [], changed(), now).next, null);
+  const merged = fromPr({ number: 9, body: "Fixes #1", state: "closed", merged_at: "2026-12-24T00:00:00Z", user: { login: OWNER, type: "User" } });
+  assert.match(decide([bot], [merged], changed(), now).waiting[0].reason, /PR #9 is merged/);
 });

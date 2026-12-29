@@ -18,6 +18,7 @@
  * --apply also posts one comment on each held or malformed issue, saying why.
  *   node factory/pickup.mjs [--apply]
  * Same file in every factory repo, with pickup.test.mjs.
+ * Uses GitHub's REST API only: Claude cloud sessions block GraphQL, which `gh issue` and `gh pr` need.
  */
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
@@ -101,17 +102,31 @@ function titleChangedAt(page) {
   return secs ? Number(secs) * 1000 : null;
 }
 
+/** REST names differ from what decide() reads: user, not author; "x[bot]", not "app/x"; merged is a date. */
+const login = (user) => (user?.type === "Bot" ? `app/${user.login.replace(/\[bot\]$/, "")}` : (user?.login ?? "ghost"));
+export const fromIssue = (i) => ({ number: i.number, title: i.title, body: i.body, author: { login: login(i.user) }, labels: i.labels, createdAt: i.created_at });
+export const fromPr = (p) => ({ number: p.number, body: p.body, state: p.merged_at ? "MERGED" : p.state.toUpperCase(), author: { login: login(p.user) } });
+
+function getAll(path) {
+  const all = [];
+  for (let page = 1; ; page++) {
+    const rows = JSON.parse(run("gh", "api", `repos/{owner}/{repo}/${path}${path.includes("?") ? "&" : "?"}per_page=100&page=${page}`));
+    all.push(...rows);
+    if (rows.length < 100) return all;
+  }
+}
+
 function main() {
   run("git", "fetch", "--quiet", "origin", "main");
-  const list = (label) => JSON.parse(run("gh", "issue", "list", "--state", "open", "--label", label, "--limit", "200", "--json", "number,title,body,author,labels,createdAt"));
+  const list = (label) => getAll(`issues?state=open&labels=${encodeURIComponent(label)}`).filter((i) => !i.pull_request).map(fromIssue);
   const issues = [...new Map(["factory:sensor", "factory:bug", "factory:growth"].flatMap(list).map((i) => [i.number, i])).values()];
-  const prs = JSON.parse(run("gh", "pr", "list", "--state", "all", "--author", OWNER, "--limit", "300", "--json", "number,body,state,author"));
+  const prs = getAll("pulls?state=all").map(fromPr);
   const result = decide(issues, prs, titleChangedAt, Date.now());
   if (process.argv.includes("--apply")) {
     for (const w of result.waiting.filter((x) => ["hold", "malformed"].includes(x.kind))) {
-      const { comments } = JSON.parse(run("gh", "issue", "view", String(w.number), "--json", "comments"));
-      if (comments.some((c) => c.author.login === OWNER && c.body.includes(marker(w.kind)))) continue;
-      run("gh", "issue", "comment", String(w.number), "--body", `Not started: ${w.reason}.\n\n${marker(w.kind)}`);
+      const comments = getAll(`issues/${w.number}/comments`);
+      if (comments.some((c) => c.user?.login === OWNER && c.body.includes(marker(w.kind)))) continue;
+      run("gh", "api", `repos/{owner}/{repo}/issues/${w.number}/comments`, "-f", `body=Not started: ${w.reason}.\n\n${marker(w.kind)}`);
     }
   }
   console.log(JSON.stringify(result, null, 2));
