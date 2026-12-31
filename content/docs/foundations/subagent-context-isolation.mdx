@@ -1,8 +1,19 @@
 ---
 title: "The Subagent Context-Isolation Pattern"
-description: "Once you run several agents, a big CLAUDE.md and cron jobs, the problem becomes what not to load. The isolation pattern that keeps context clean."
+seoTitle: "Use Subagents to Keep Claude Code's Context Clean"
+description: "Send noisy work (tests, logs, wide searches) to a subagent and keep only its summary in your main context. When that pays off and when it does not."
 image: /subagent-context-isolation/hero.png
+checkedOn: "2026-12-31"
+sources:
+  - title: "Create custom subagents"
+    url: "https://code.claude.com/docs/en/sub-agents"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+The pattern in one line: when a task will produce a lot of output you won't need again (a test run, a log search, a sweep across dozens of files), have a subagent do it. The subagent works in its own context window and only its summary comes back to your main conversation. In practice that is one sentence in your prompt, such as "use a subagent to run the test suite and report only the failing tests with their error messages".
+
+It does not pay off for quick edits, for work you want to steer step by step, or for tasks that depend on everything you have already discussed. The [full list is below](#when-a-subagent-pays-off-and-when-it-does-not). For what a subagent is and how to write your own, see [Claude Code sub-agents](/docs/patterns/agents).
 
 ![A blueprint diagram of a context-isolation architecture: a thin router fanning out to faded shards, bounded subagent boxes returning thin summaries, and scoped per-persona state folders](/subagent-context-isolation/hero.png)
 
@@ -30,13 +41,40 @@ Three kinds of wall, doing three different jobs.
 
 **Wall two is between agents.** A subagent runs in its own context window. It reads what it needs, does the work, and returns a short summary. The parent never sees the forty files the subagent opened. That is the point: you spend a fresh window on the messy part and pay only the summary back into the main thread. Research, log triage, a wide grep sweep, a code review. Anything that produces a lot of intermediate noise belongs behind this wall.
 
-The wall isn't sealed against your instructions, though. Explore, Plan and any custom subagent with `omitClaudeMd: true` start without your user, project and local CLAUDE.md files, but when they work with files in a subdirectory, that folder's `CLAUDE.md` and any matching path-scoped rules still load. Leaving CLAUDE.md out shapes where a subagent starts, not everything it can end up reading.
+The wall isn't sealed against your instructions, though. A subagent you define loads the same CLAUDE.md files as your main conversation by default. Explore, Plan and any custom subagent with `omitClaudeMd: true` start without your user, project and local CLAUDE.md files, but when they work with files in a subdirectory, that folder's `CLAUDE.md` and any matching path-scoped rules still load. Leaving CLAUDE.md out shapes where a subagent starts, not everything it can end up reading.
 
 **Wall three is between personas and their state.** If you run scheduled agents, each one accumulates state: caches, logs, outputs, last-run markers. That state has to be scoped to the agent that owns it, or every agent ends up reading every other agent's clutter. One namespace per persona. No shared dumping ground.
 
 <Callout type="info" title="Wall two is the one people skip">
 Splitting memory into shards is the famous move. Spawning subagents for noisy work is the one that gets left out, and it is doing more for your context budget than the shards are. A research task that reads thirty files in the main thread costs you those thirty files for the rest of the session. The same task in a subagent costs you one paragraph.
 </Callout>
+
+## When a subagent pays off, and when it does not
+
+Anthropic's subagent docs draw the line like this:
+
+| Use a subagent when | Stay in the main conversation when |
+|---|---|
+| The task produces verbose output you don't need in your main context | The task needs frequent back-and-forth or iterative refinement |
+| The work is self-contained and can return a summary | Several phases share a lot of context, such as planning, building and testing |
+| You want to enforce specific tool restrictions or permissions | You're making a quick, targeted change |
+| | Latency matters. A fresh subagent has to gather its own context first |
+
+The trade has costs, and they are easy to miss:
+
+- **A subagent starts from zero.** It does not see your conversation history, the skills you have invoked, or the files Claude already read. It gets only the task message Claude writes for it. If a rule must reach it, such as "ignore the `vendor/` directory", say so in the prompt you give Claude when you delegate.
+- **It still uses your plan.** A subagent sends its own requests, and they count toward the same usage limits as your main conversation. The pattern protects space in your main context window. It does not make the work free.
+- **The summaries add up.** Each finished subagent's result returns to your main conversation. Many subagents that each send back a detailed report can use a lot of context on their own. Ask for the short version: "report only the failures".
+- **Sometimes a fork fits better.** If the side task needs everything you have discussed so far, a fork inherits the whole conversation instead of starting fresh, and only its final result comes back. Start one with `/subtask` and the task.
+- **A question about what is already on screen needs no subagent.** Anthropic points to `/btw` for that: it answers from the current conversation, has no tool access, and the answer isn't added to history.
+
+How to use the pattern, step by step:
+
+1. Notice the noisy step before it runs: a test suite, a build log, "find every place we call this function".
+2. Ask for it behind the wall, and say what you want back. For example: "Use a subagent to run the test suite and report only the failing tests with their error messages."
+3. Keep working from the summary. If you need a detail the summary left out, ask Claude to resume that subagent instead of redoing the work in the main thread. A resumed subagent keeps its full history.
+
+Claude often does step 2 without being asked. The built-in Explore agent exists for this: it searches the codebase and keeps the search results out of your main context.
 
 ## A real system
 
@@ -84,3 +122,46 @@ Your context stays lean. Your agents stay sharp. The knowledge base, the agent r
 ---
 
 The walls each have their own page. Start with [the context window](/docs/foundations/context-window) for why this matters, then [the memory router](/docs/foundations/memory-router) for wall one, [the memory system](/docs/foundations/memory-system) for what goes in the shards, and [keeping contexts separate](/docs/foundations/separate-contexts) for the work-versus-personal version of the same idea.
+
+## Subagent context questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'Do Claude Code subagents share context with the main conversation?',
+      answer:
+        'No. Each subagent starts with a fresh context window. It does not see your conversation history or the files Claude has already read. It gets its own system prompt and a task message that Claude writes, and it returns a summary. The exception is a fork, which inherits the whole conversation.',
+    },
+    {
+      question: 'Do subagents read CLAUDE.md?',
+      answer:
+        'Subagents you define load the same CLAUDE.md files as the main conversation. The built-in Explore and Plan agents skip them, and so does a custom subagent with omitClaudeMd set to true. Even then, a CLAUDE.md in a subdirectory still loads when the subagent works with files there.',
+    },
+    {
+      question: 'Does using a subagent save tokens?',
+      answer:
+        'It saves space in your main context window, because only the summary comes back. It does not make the work free: a subagent sends its own requests, and they count toward the same usage limits as your main conversation.',
+    },
+    {
+      question: 'When should I not use a subagent?',
+      answer:
+        'Skip it for quick, targeted changes, for work that needs frequent back-and-forth, and when several phases share a lot of context. A fresh subagent has to gather its own context first, which adds latency.',
+    },
+  ]}
+/>
+
+### Do Claude Code subagents share context with the main conversation?
+
+No. Each subagent starts with a fresh context window. It does not see your conversation history or the files Claude has already read. It gets its own system prompt and a task message that Claude writes, and it returns a summary. The exception is a fork, which inherits the whole conversation.
+
+### Do subagents read CLAUDE.md?
+
+Subagents you define load the same CLAUDE.md files as the main conversation. The built-in Explore and Plan agents skip them, and so does a custom subagent with `omitClaudeMd: true`. Even then, a CLAUDE.md in a subdirectory still loads when the subagent works with files there.
+
+### Does using a subagent save tokens?
+
+It saves space in your main context window, because only the summary comes back. It does not make the work free: a subagent sends its own requests, and they count toward the same usage limits as your main conversation.
+
+### When should I not use a subagent?
+
+Skip it for quick, targeted changes, for work that needs frequent back-and-forth, and when several phases share a lot of context. A fresh subagent has to gather its own context first, which adds latency.

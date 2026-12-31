@@ -1,13 +1,32 @@
 ---
 title: "Plan Mode: Think Before You Build"
-description: "One toggle that stops Claude Code from sprinting in the wrong direction. Saves 30-40% on tokens. Takes two seconds to turn on."
+seoTitle: "Claude Code Plan Mode: Turn It On, Approve, Exit"
+description: "Press Shift+Tab or type /plan and Claude Code writes a plan before it edits. How to approve or edit the plan, leave plan mode, and make it the default."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Choose a permission mode (plan mode)"
+    url: "https://code.claude.com/docs/en/permission-modes"
+  - title: "Model configuration (effort, opusplan)"
+    url: "https://code.claude.com/docs/en/model-config"
+  - title: "Manage costs effectively"
+    url: "https://code.claude.com/docs/en/costs"
+  - title: "Commands"
+    url: "https://code.claude.com/docs/en/commands"
+  - title: "Settings reference"
+    url: "https://code.claude.com/docs/en/settings-reference"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+Plan mode makes Claude Code read your project and write a plan before it edits anything. In the terminal, press `Shift+Tab` until the status bar reads `⏸ plan mode on`, or start one prompt with `/plan`. When the plan is ready you approve it, send it back with changes, or press `Ctrl+G` to edit it yourself.
+
+One caveat up front: plan mode blocks Claude's file-editing tools, but a shell command that runs during planning can still change your files. [What Claude can do while it plans](#what-claude-can-do-while-it-plans) covers that.
 
 ## The most expensive mistake in Claude Code is letting it start coding without alignment.
 
 You send a big prompt. Claude Code starts immediately. Three files in, you realize it chose the wrong approach. Now you're spending tokens to undo work that shouldn't have been done in the first place. I've done this more times than I want to admit.
 
-Plan mode fixes this. Claude Code outlines its full approach first, you review it, optionally correct it, then it executes. One toggle. Massive impact on complex tasks.
+Plan mode fixes this. Claude Code outlines its full approach first, you review it, optionally correct it, then it executes.
 
 <ClaudeCodeMock steps={[
   { kind: 'prompt', text: 'refactor auth to use JWT instead of sessions' },
@@ -22,19 +41,80 @@ Before the Write, Claude showed a five-step plan and changed nothing; you added 
 
 ## How to Activate Plan Mode
 
-Three ways:
+| Where | How |
+|---|---|
+| Terminal, during a session | Press `Shift+Tab` until the status bar reads `⏸ plan mode on` |
+| Terminal, for one prompt | Start the prompt with `/plan`, for example `/plan fix the auth bug` |
+| Terminal, from the start | Launch with `claude --permission-mode plan` |
+| VS Code extension | Click the mode indicator at the bottom of the prompt box and pick **Plan** |
+| Desktop app (Code tab) | Use the mode selector in the row under the prompt box |
+| claude.ai/code | Click **+** in the prompt box, then **Permission mode** |
 
-**Shift+Tab** is the one to memorize. It cycles through the permission modes, so press it until the status bar reads `plan mode on`. Typing `/plan` does the same in one go.
+**Shift+Tab** is the one to memorize. It cycles through the permission modes: Manual, accept edits, then plan. New terminal sessions start in auto mode (since v2.1.283), and from there the first press goes to Manual, so plan mode is three presses away. Watch the status bar, not the count.
 
-**Type "plan" or "think about" in your prompt.** Including either phrase nudges Claude Code toward planning behavior even without the toggle. Useful when you just want one-off planning without changing the mode.
-
-**CLAUDE.md instruction.** Add `Always plan before implementing changes that touch more than 2 files` to your project config and planning becomes the automatic default for anything substantial.
+**Asking in words is not the same thing.** You can write "plan this first, don't edit yet" in a prompt, or add `Always plan before implementing changes that touch more than 2 files` to your [CLAUDE.md](/docs/foundations/claude-md). Claude will usually follow it. But that is an instruction, not a mode. Nothing stops an edit, and you get no approval prompt. When you want the guardrail, use the real mode.
 
 <Callout type="warn" title="In a wide fullscreen terminal, /plan may not be plan mode">
 Since v2.1.346, `/plan` can open the plan in a sidebar instead. You see it only when the session starts in fullscreen mode in a terminal at least 110 columns wide. In that session you stay in your current permission mode, so Claude can still edit files while it plans if that mode allows edits, and `Shift+Tab` skips plan mode.
 
 To get plan mode back for one session, start with `claude --permission-mode plan`. To get it back for good, run `/plugin`, find `cc-plugin-plan` in the **Built-in** tab, and disable it. Source: Anthropic's [permission modes page](https://code.claude.com/docs/en/permission-modes#plan-in-a-sidebar), read December 31, 2026.
 </Callout>
+
+## What Claude can do while it plans
+
+In plan mode Claude reads files, runs shell commands to explore, and writes a plan. Edits through its file tools are usually blocked until you approve the edit or the plan.
+
+Shell commands are the gap. A command that runs during planning can change your files, and what happens to it depends on your session:
+
+- **Auto mode available**: a classifier reviews each shell command for you. You don't get a prompt. This is the `useAutoModeDuringPlan` setting, on by default.
+- **Auto mode not available, or that setting off**: any command outside the built-in read-only set asks for your approval first.
+- **Session started with bypass permissions available**: planning commands can run with no review and no prompt.
+
+If you want a prompt for every planning command that isn't read-only, set `"useAutoModeDuringPlan": false` in your user settings, or turn off **Use auto mode during plan** in `/config`. [Permissions](/docs/foundations/permissions) explains the modes and rules behind this.
+
+<Callout type="info" title="Changing on February 16, 2027">
+From February 16, 2027, in Claude Code v2.1.348 or later, permission prompts can replace the classifier's review while you plan in three kinds of session: on a cloud provider such as Amazon Bedrock or a Claude apps gateway, with feature-flag fetching turned off, or in VS Code with telemetry off. You'll be asked to approve shell commands the classifier would have reviewed.
+</Callout>
+
+## Review and approve the plan
+
+When the plan is ready, Claude shows it and asks how to proceed:
+
+| Option | What it does |
+|---|---|
+| **Yes, and use auto mode** | Approves the plan and starts in auto mode. Reads **Yes, auto-accept edits** when auto mode isn't available to your session. |
+| **Yes, manually approve edits** | Approves the plan. You review each edit one at a time. |
+| **No, keep planning** | Stays in plan mode. Tell Claude what to change. |
+
+Approving the plan ends plan mode. The session switches to the mode named in the option you picked, and Claude starts editing.
+
+Three things worth knowing at this prompt:
+
+1. **Edit the plan yourself.** Press `Ctrl+G` to open the plan in your default text editor. Change it, save, close, and Claude works from your version.
+2. **Don't press Shift+Tab here.** At the approval prompt, `Shift+Tab` approves the plan. Press `Esc` first if you meant to back out.
+3. **Clear the planning context.** Planning can use a lot of context. Set `"showClearContextOnPlanAccept": true` in settings and the menu gains a first option that approves the plan, clears the conversation, and starts work from the plan alone.
+
+## How to leave plan mode
+
+- **You approve a plan.** That exits plan mode by itself.
+- **No approval prompt is open.** Press `Shift+Tab` to move to the next mode.
+- **An approval prompt is open.** Press `Esc` first, then `Shift+Tab`.
+
+In VS Code, the desktop app and claude.ai/code, pick another mode from the same control you used to turn plan mode on.
+
+## Make plan mode the default
+
+For one project's terminal sessions, set `defaultMode` to `plan` in `.claude/settings.json`:
+
+```json
+{
+  "permissions": {
+    "defaultMode": "plan"
+  }
+}
+```
+
+Put the same block in `~/.claude/settings.json` to start every terminal session on your machine in plan mode. The VS Code extension doesn't read project settings for its starting mode. There, set `claudeCode.initialPermissionMode` to `plan` in your VS Code user settings.
 
 ## When Plan Mode Is Worth It
 
@@ -60,13 +140,13 @@ Not everything needs planning. Overthinking simple tasks just adds friction.
 
 Rough rule: fewer than 3 steps, skip the plan.
 
-## The Token Math (This Is Why It Actually Saves Money)
+## Does plan mode save tokens?
 
-Here's the counterintuitive part. Plan mode adds an extra step, which feels like it should cost more. It doesn't.
+Anthropic doesn't publish a number, so treat any percentage you see quoted as a guess. What its [cost guide](https://code.claude.com/docs/en/costs) does say is that plan mode on complex tasks prevents "expensive re-work when the initial direction is wrong."
 
-Without planning, Claude Code might write 500 lines of code, realize the approach was wrong, then rewrite 400 of those lines. That's 900 lines of output tokens billed.
+Plan mode adds an extra step, which feels like it should cost more. Planning does cost tokens: Claude reads files and thinks before it writes the plan. On a small task that is pure overhead, which is why the rule above says to skip it.
 
-With planning, it spends maybe 50 tokens on a plan, you catch the problem, it writes 500 lines correctly the first time. That's 550 tokens total. You just saved 40%. The plan paid for itself 7 times over.
+On a big task the trade flips. A wrong approach means Claude writes the code, you reject it, and it writes the code again, with the whole failed attempt still sitting in the context it re-reads on every turn. A plan is short. Reading one and saying "no, use the existing queue" costs far less than finding that out three files in.
 
 <ClaudeCodeMock steps={[
   { kind: 'prompt', text: 'migrate our REST endpoints to tRPC' },
@@ -83,3 +163,62 @@ After the Glob, Claude laid out five phases and waited until you said "start wit
 When plan mode is on and the effort level is high (`/effort high` or `xhigh`), Claude Code does its deepest reasoning before touching a single file. On Opus 5.6 thinking is always on, so effort is the dial, not the `Option+T` toggle. It considers edge cases, alternative approaches, and potential problems you haven't even thought to ask about.
 
 For complex architectural work, this combination is worth every extra token. For everything else, plan mode alone is enough.
+
+Two shortcuts that go with it:
+
+- **`ultrathink` in a prompt** asks for deeper reasoning on that one turn without changing your effort setting. Other phrases such as "think hard" are read as ordinary text.
+- **`/model opusplan`** uses Opus while you are in plan mode and switches to Sonnet when Claude starts the work. You pay Opus prices for the planning and Sonnet prices for the rest.
+
+[Thinking modes](/docs/patterns/thinking-modes) covers effort levels in full, and [which model should I use](/docs/foundations/model-selection) covers the model side.
+
+## Plan mode questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'How do I turn on plan mode in Claude Code?',
+      answer:
+        'In the terminal, press Shift+Tab until the status bar reads "plan mode on", or start a prompt with /plan. To start a session in plan mode, run claude --permission-mode plan. In VS Code, the desktop app and claude.ai/code, pick Plan from the permission mode control by the prompt box.',
+    },
+    {
+      question: 'How do I exit plan mode in Claude Code?',
+      answer:
+        'Approving a plan exits plan mode by itself. To leave without approving, press Shift+Tab when no approval prompt is open. If the approval prompt is open, press Esc first, because Shift+Tab at that prompt approves the plan.',
+    },
+    {
+      question: 'Can Claude Code change files while it is in plan mode?',
+      answer:
+        'Its file-editing tools are usually blocked until you approve the plan or the edit. Shell commands are different: a command that runs during planning can change files. With auto mode available, a classifier reviews those commands. Otherwise commands outside the read-only set ask you first.',
+    },
+    {
+      question: 'How do I edit the plan before Claude starts?',
+      answer:
+        'At the approval prompt, press Ctrl+G to open the plan in your default text editor, change it and save. You can also pick "No, keep planning" and tell Claude what to change.',
+    },
+    {
+      question: 'How do I make plan mode the default?',
+      answer:
+        'Set permissions.defaultMode to "plan" in .claude/settings.json for one project, or in ~/.claude/settings.json for every terminal session. In VS Code, set claudeCode.initialPermissionMode to plan in your user settings.',
+    },
+  ]}
+/>
+
+### How do I turn on plan mode in Claude Code?
+
+In the terminal, press `Shift+Tab` until the status bar reads `⏸ plan mode on`, or start a prompt with `/plan`. To start a session in plan mode, run `claude --permission-mode plan`. In VS Code, the desktop app and claude.ai/code, pick Plan from the permission mode control by the prompt box.
+
+### How do I exit plan mode in Claude Code?
+
+Approving a plan exits plan mode by itself. To leave without approving, press `Shift+Tab` when no approval prompt is open. If the approval prompt is open, press `Esc` first, because `Shift+Tab` at that prompt approves the plan.
+
+### Can Claude Code change files while it is in plan mode?
+
+Its file-editing tools are usually blocked until you approve the plan or the edit. Shell commands are different: a command that runs during planning can change files. With auto mode available, a classifier reviews those commands. Otherwise commands outside the read-only set ask you first.
+
+### How do I edit the plan before Claude starts?
+
+At the approval prompt, press `Ctrl+G` to open the plan in your default text editor, change it and save. You can also pick **No, keep planning** and tell Claude what to change.
+
+### How do I make plan mode the default?
+
+Set `permissions.defaultMode` to `"plan"` in `.claude/settings.json` for one project, or in `~/.claude/settings.json` for every terminal session. In VS Code, set `claudeCode.initialPermissionMode` to `plan` in your user settings.

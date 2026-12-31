@@ -92,6 +92,18 @@ await verify(3491, async ({ base, check, visitor, fits }) => {
       must(page.headers.get("content-type").startsWith("text/html"), `${u} is not a web page for a browser`);
     }
   });
+  await check("Computer: search from the keyboard, open the first result", async () => {
+    const p = desk.page;
+    for (const [from, query, to] of [["/", "lesson plan", "/for-teachers/"], ["/bn", "শিক্ষক", "/bn/"]]) {
+      await p.goto(base + from);
+      const box = p.getByRole("dialog").getByRole("textbox").or(p.getByRole("dialog").getByRole("combobox")).first();
+      // The shortcut works once the page's scripts have loaded.
+      for (let i = 0; i < 20 && !(await box.isVisible()); i++) { await p.keyboard.press("ControlOrMeta+k"); await box.waitFor({ timeout: 500 }).catch(() => {}); }
+      await box.fill(query);
+      await p.getByRole("dialog").getByRole("option").or(p.getByRole("dialog").locator("button[aria-selected]")).first().click();
+      await p.waitForURL((u) => u.pathname.startsWith(to));
+    }
+  });
   await check("Phone pages fit the screen", async () => {
     for (const u of ["/", "/start", "/docs/comparisons/vs-chatgpt", ...JOBS.map((j) => `/${j}`), "/bn", ...hubs.map((h) => `/bn/${h}`)]) { await phone.page.goto(base + u); await fits(phone.page); }
   });

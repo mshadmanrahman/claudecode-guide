@@ -1,18 +1,67 @@
 ---
 title: Claude Code Troubleshooting
-description: "The actual fixes for the most common Claude Code problems. Installation errors, auth issues, rate limits, disappearing changes. I've hit all of these."
+seoTitle: "Claude Code Not Working? Fix Common Errors Fast"
+description: "Find your exact Claude Code error and its fix: command not found, 401 and login errors, usage limits, 529 overloaded, context limit. I've hit all of these."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Troubleshoot installation and login"
+    url: "https://code.claude.com/docs/en/troubleshoot-install"
+  - title: "Claude Code troubleshooting"
+    url: "https://code.claude.com/docs/en/troubleshooting"
+  - title: "Claude Code error reference"
+    url: "https://code.claude.com/docs/en/errors"
+  - title: "Claude Code advanced setup"
+    url: "https://code.claude.com/docs/en/setup"
+  - title: "Checkpointing"
+    url: "https://code.claude.com/docs/en/checkpointing"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
 ---
 
-Something's broken. Let's fix it. Here's what I've seen come up most often, and the shortest path to each solution.
+import { FaqSchema } from '@/components/faq-schema';
+
+Most Claude Code problems are one of four things: the `claude` command isn't on your PATH, your login expired, you hit a usage limit, or the conversation grew too long. Run the two commands below, then find your exact message in the table and jump to its fix.
 
 ```bash
 claude --version
 claude doctor
 ```
 
-Run these two first. They catch most install problems. `claude doctor` checks your install and settings without starting a session.
+Run these two first. They catch most install problems. `claude doctor` checks your install and settings without starting a session. If Claude Code does start, type `/doctor` inside it for the same kind of check, and `/status` to see which account you are signed in with.
+
+Something's broken. Let's fix it. Here's what I've seen come up most often, and the shortest path to each solution.
+
+## Find your error
+
+Search this page for the words on your screen (Ctrl+F, or Cmd+F on a Mac). The message doesn't have to match letter for letter.
+
+| What you see | What it means | Fix |
+|---|---|---|
+| `command not found: claude` or `'claude' is not recognized` | The install folder isn't on your PATH | [Fix your PATH](#claude-command-not-found-after-installing) |
+| `npm: command not found` | You don't have npm, and you don't need it | [Use the native installer](#npm-command-not-found) |
+| `EACCES: permission denied` | npm can't write to its folder | [Switch installers](#eacces-permission-denied) |
+| `Error: claude native binary not installed` | npm skipped Claude Code's install script | [Fix the npm install](#claude-native-binary-not-installed) |
+| `syntax error near unexpected token '<'` or `curl: (22) The requested URL returned error: 403` | The install link returned a web page, not the script | [Retry or use another installer](#the-install-command-returns-a-syntax-error-or-a-403) |
+| `'irm' is not recognized`, `The token '&&' is not a valid statement separator` or `'bash' is not recognized` | You ran the command for a different shell | [Use the right command](#wrong-install-command-on-windows) |
+| `running scripts is disabled on this system` | PowerShell is blocking npm's launcher scripts | [Allow them or switch installers](#running-scripts-is-disabled-on-this-system) |
+| `Killed` or `Installation was killed before it could finish` | The Linux machine ran out of memory | [Free memory or add swap](#killed-during-install-on-a-small-linux-server) |
+| `Not logged in · Please run /login` or `Login expired` | No valid login for this session | [Sign in again](#session-expired-mid-work) |
+| `API Error: 401` | Your login or API key was rejected | [Check which credential is active](#401-unauthorized) |
+| `API Error: 403 Request not allowed` | Your plan or role doesn't cover Claude Code | [Check your subscription](#403-request-not-allowed-after-login) |
+| `OAuth error: Invalid code` or `That doesn't look like the full code` | The login code was cut short or expired | [Paste the whole code](#the-login-code-is-rejected-or-the-browser-never-opens) |
+| `You've hit your session limit` or `You've hit your weekly limit` | Your plan's allowance ran out | [Wait, switch or add credits](#youve-hit-your-session-limit-or-weekly-limit) |
+| `API Error: Repeated 529 Overloaded errors` | Anthropic's API is at capacity. Not your limit. | [Wait or switch models](#529-overloaded-500-and-other-api-errors) |
+| `API Error: 500 Internal server error` | A problem on the server side | [Check status and retry](#529-overloaded-500-and-other-api-errors) |
+| `Unable to connect to API` or `Request timed out` | Your network, VPN or proxy is in the way | [Test the connection](#529-overloaded-500-and-other-api-errors) |
+| `Context limit reached · /compact or /clear to continue` or `Prompt is too long` | The conversation no longer fits in the model's context window | [Compact or clear](#response-gets-cut-off) |
+| `The response above may be incomplete` | The connection broke partway through an answer | [Reply with continue](#response-gets-cut-off) |
+| `Auto-update failed · Run claude doctor` | A background update didn't install. You can keep working. | [Run the update yourself](#other-install-errors) |
+
+Not in the table? Anthropic's [install error list](https://code.claude.com/docs/en/troubleshoot-install#find-your-error) and [error reference](https://code.claude.com/docs/en/errors) cover the rare ones.
 
 ## Installation Problems
+
+This section covers errors. For the normal install steps, see [How to Install Claude Code](/docs/foundations/installation).
 
 ### "npm: command not found"
 
@@ -48,6 +97,8 @@ Then remove the old npm copy with `npm uninstall -g @anthropic-ai/claude-code`.
 
 **Windows:** You don't need to run PowerShell as Administrator to install Claude Code. Open a normal PowerShell window and use `irm https://claude.ai/install.ps1 | iex`.
 
+If the native installer itself reports a permission error, a folder it writes to (such as `~/.local/bin` or `~/.claude`) is owned by another user, often after an old `sudo` install. Anthropic's guide has the [commands to take the folders back](https://code.claude.com/docs/en/troubleshoot-install#check-directory-permissions).
+
 ### "claude native binary not installed"
 
 You installed with npm, and running `claude` prints `Error: claude native binary not installed.` On Windows, PowerShell may say it can't run the file instead.
@@ -64,11 +115,20 @@ npm i -g @anthropic-ai/claude-code --allow-scripts=@anthropic-ai/claude-code
 
 If your company restricts install scripts, ask before you run this. Anthropic's [install troubleshooting guide](https://code.claude.com/docs/en/troubleshoot-install#native-binary-not-found-after-npm-install) explains how to make the setting stick for future updates.
 
+Not on npm 12? Then check that your install command doesn't skip optional packages (`--omit=optional`) or scripts (`--ignore-scripts`). Claude Code's program arrives as an optional package, so skipping those leaves nothing to run.
+
 ### "claude: command not found" After Installing
 
-The install succeeded but your terminal doesn't know where the `claude` program lives. PATH issue.
+The install succeeded but your terminal doesn't know where the `claude` program lives. PATH issue. The wording depends on your system:
 
-**Fix 1:** Close your terminal and open a new one. Sometimes the PATH just needs a refresh.
+| System | Message |
+|---|---|
+| Mac | `zsh: command not found: claude` |
+| Linux | `bash: claude: command not found` |
+| Windows CMD | `'claude' is not recognized as an internal or external command` |
+| PowerShell | `claude : The term 'claude' is not recognized as the name of a cmdlet` |
+
+**Fix 1:** Close your terminal and open a new one. Sometimes the PATH just needs a refresh. A terminal inside an editor such as VS Code takes its PATH from the editor, so quit and reopen the editor too.
 
 **Fix 2 (Mac, Linux, WSL):** The native installer puts `claude` in `~/.local/bin`. Add that folder to your PATH:
 
@@ -77,17 +137,110 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
 source ~/.zshrc
 ```
 
-Replace `.zshrc` with `.bashrc` if you use bash.
+Replace `.zshrc` with `.bashrc` if you use bash on Linux. If you use bash on a Mac, use `.bash_profile` instead.
 
-**Fix 3 (Windows):** Restart your computer. Windows sometimes needs a full restart to pick up new PATH entries.
+**Fix 3 (Windows):** The installer puts `claude.exe` in `%USERPROFILE%\.local\bin`. Add that folder to your user PATH in PowerShell, then open a new terminal:
+
+```powershell
+$currentPath = [Environment]::GetEnvironmentVariable('PATH', 'User')
+[Environment]::SetEnvironmentVariable('PATH', ("$currentPath;$env:USERPROFILE\.local\bin" -replace ';+', ';').TrimStart(';'), 'User')
+```
+
+**Only installed the VS Code extension?** Then there is no `claude` command to find. The extension keeps its own private copy and doesn't add it to your terminal. Run the [install command](/docs/foundations/installation) to get the terminal version.
+
+### The install command returns a syntax error or a 403
+
+You pasted the install command and got one of these:
+
+- `bash: line 1: syntax error near unexpected token '<'`
+- `curl: (22) The requested URL returned error: 403`
+- In PowerShell, a wall of parse errors that quote HTML, or `The term 'System.Xml.XmlDocument' is not recognized`
+- In CMD, a line ending in `was unexpected at this time`, followed by HTML
+
+They all mean the install link sent back a web page or an error where the script should be. If the output mentions "App unavailable in region," Claude Code isn't offered in your country. See Anthropic's [supported countries](https://www.anthropic.com/supported-countries).
+
+**Fix:**
+
+1. Wait a few minutes and run the same command again. This is often temporary.
+2. If it keeps failing and you are in a supported country, use another installer. On a Mac: `brew install --cask claude-code`. On Windows: `winget install Anthropic.ClaudeCode`. Neither updates itself, so you upgrade by hand later.
+3. On a work network, a proxy or firewall may be blocking `downloads.claude.ai`. Ask your IT team to allow it. The other installers reach the same address, so they won't get around a block.
+
+### Wrong install command on Windows
+
+Windows has two terminals, and each has its own install command. These errors mean you pasted the command for the other one, or the Mac and Linux one.
+
+| Message | You are in | Run this instead |
+|---|---|---|
+| `'irm' is not recognized as an internal or external command` | CMD | Open PowerShell and run the `irm` command, or use the CMD command below |
+| `The token '&&' is not a valid statement separator` | PowerShell | The `irm` command below |
+| `A parameter cannot be found that matches parameter name 'fsSL'` | PowerShell, with the Mac and Linux command | The `irm` command below |
+| `'bash' is not recognized as the name of a cmdlet` | PowerShell, with the Mac and Linux command | The `irm` command below |
+
+PowerShell (your prompt starts with `PS C:\`):
+
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+
+CMD (your prompt starts with `C:\`, with no `PS`):
+
+```batch
+curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
+```
+
+If the installer says `Claude Code does not support 32-bit Windows` on a normal 64-bit PC, you opened **Windows PowerShell (x86)**. Close it and open the Start menu entry without "(x86)" in its name.
+
+### "running scripts is disabled on this system"
+
+This comes up on Windows when you install or run Claude Code through npm. PowerShell's execution policy is blocking the `.ps1` launcher scripts that npm creates. It doesn't affect the `irm` installer.
+
+**Fix (pick one):**
+
+1. Use the PowerShell installer instead of npm: `irm https://claude.ai/install.ps1 | iex`.
+2. Allow scripts you create locally, for your user only, then retry:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+3. Type `npm.cmd` and `claude.cmd` in place of `npm` and `claude`. The policy doesn't cover `.cmd` files.
+
+### "Killed" during install on a small Linux server
+
+On a small VPS or cloud machine, the install can stop with `Killed`, or with `Installation was killed before it could finish (exit code 137)`. Linux ended the installer because the machine ran out of memory. Installing needs roughly 512 MB of free memory, and running Claude Code needs at least 4 GB of RAM.
+
+**Fix:** Close other programs and run the installer again. If the machine is short on RAM, add 2 GB of swap first:
+
+```bash
+sudo fallocate -l 2G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+```
+
+### Other install errors
+
+| What you see | Fix |
+|---|---|
+| `Cask 'claude-code' is unavailable: No Cask with this name exists` | Your Homebrew list is out of date. Run `brew update`, then `brew install --cask claude-code`. |
+| `Claude Code on Windows requires either Git for Windows (for bash) or PowerShell` | Claude Code found neither shell. Install [Git for Windows](https://git-scm.com/downloads/win) and pick "Add to PATH" during setup, then restart your terminal. |
+| `dyld: Symbol not found` or `Abort trap: 6` on a Mac | Your macOS is too old. Claude Code needs macOS 13.0 or later. Check under Apple menu > About This Mac, then update macOS. |
+| `Illegal instruction` | The program doesn't match your processor. Very old CPUs (roughly before 2013) and some virtual machines lack an instruction it needs. No other installer fixes this. |
+| `cannot execute binary file: Exec format error` in WSL | You are on WSL 1. Convert to WSL 2 from PowerShell with `wsl --set-version` followed by your distribution's name and `2`. |
+| `TLS connect error`, `Could not create SSL/TLS secure channel` or `unable to get local issuer certificate` | A certificate problem, usually from a company proxy or an out-of-date system. Anthropic's guide has the [fix for each case](https://code.claude.com/docs/en/troubleshoot-install#tls-or-ssl-connection-errors). |
+| `Auto-update failed · Run claude doctor` in red at the bottom of a session | A background update didn't install. You can keep working. Run `claude update` in your terminal to finish it or to see the real error. |
+| Typing `claude` on Windows opens the Claude desktop app | An old desktop app version is taking over the command. Update the Claude desktop app. |
 
 ## Authentication Problems
 
 ### "401 Unauthorized"
 
-Your login session expired or was never completed.
+A 401 means the API rejected the login or key that Claude Code sent. It usually appears as `Please run /login · API Error: 401 ...`.
 
 **Fix:**
+
+1. Type `/status` inside Claude Code to see which credential is active.
+2. If it shows only your login, type `/login` and sign in again. From a normal terminal, the same thing is:
 
 ```bash
 claude auth login
@@ -95,30 +248,94 @@ claude auth login
 
 This opens a browser window where you sign in with your Anthropic account. Follow the prompts.
 
+3. If `/status` shows an API key, that key is being used in place of your subscription, and `/login` won't change it. An `ANTHROPIC_API_KEY` set on your computer takes priority once you approve it. Remove it with `unset ANTHROPIC_API_KEY` (in PowerShell: `Remove-Item Env:ANTHROPIC_API_KEY`), then start Claude Code again.
+
+If the same 401 returns for the same account after a fresh login, the account or organization is no longer active. Ask your admin, or contact Anthropic support.
+
 ### "You need a paid plan"
 
-Claude Code isn't included in the Free plan. It comes with every paid plan.
+Claude Code isn't included in the Free plan. It comes with every paid plan. On a Free account, the desktop app's Code tab asks you to upgrade.
 
-**Fix:** Sign up at [claude.ai](https://claude.ai). Claude Pro ($20/month) works well for most people. Claude Max ($100/month) gives you 5x Pro's usage if you keep hitting Pro's limits, and Claude Ultra ($200/month) gives you 10x Pro's weekly usage. After subscribing, run `claude auth login` to re-authenticate.
+**Fix:** Sign up at [claude.ai](https://claude.ai). Claude Pro ($20/month) works well for most people. Claude Max ($100/month) gives you 5x Pro's usage if you keep hitting Pro's limits, and Claude Ultra ($200/month) gives you 10x Pro's weekly usage. After subscribing, type `/logout` and then `/login` inside Claude Code. Your saved login remembers the plan you had when you signed in, so an upgrade doesn't count until you sign in again.
+
+### "403 Request not allowed" after login
+
+You signed in, and requests fail with `API Error: 403 Request not allowed`.
+
+**Fix:**
+
+- **Pro, Max or Ultra:** check that your subscription is active at [claude.ai/settings](https://claude.ai/settings).
+- **Claude Console:** your account needs the "Claude Code" or "Developer" role. An admin sets it on the Console's Members page.
+- **Work account:** if the sign-in page says `Claude Code access has not been granted for this account`, an Owner of your organization has to give your role access. Nothing you change in Claude Code fixes it.
+- **Behind a company proxy:** the proxy may be changing the request. Ask your IT team.
+
+### The login code is rejected, or the browser never opens
+
+You see `OAuth error: Invalid code`, `That doesn't look like the full code`, or nothing opens when Claude Code tries to send you to the browser. This is common over SSH, in WSL and in containers.
+
+**Fix:**
+
+1. At the login prompt, press `c` to copy the login link. Open it in a browser on your own computer.
+2. Sign in. The browser shows a code.
+3. Copy the whole code, including the `#` in the middle, and paste it into the terminal. Do it soon after the browser opens, because the code expires.
+
+If pasting does nothing, try your terminal's other paste shortcut (often right-click or Shift+Insert), or quit and run `claude auth login`.
 
 ### Session Expired Mid-Work
 
-If Claude Code suddenly stops working with an authentication error during a session, your token likely expired.
+If Claude Code suddenly stops working with an authentication error during a session, your token likely expired. The message is usually one of these:
 
-**Fix:** Run `claude auth login` to get a fresh session. Your actual work is safe because Claude Code edits your local files directly, it doesn't hold your code hostage.
+- `Not logged in · Please run /login`
+- `Login expired · Please run /login`
+- `OAuth token revoked · Please run /login`
+
+**Fix:** Type `/login` inside the session, or run `claude auth login` from a normal terminal, to get a fresh session. Your actual work is safe because Claude Code edits your local files directly, it doesn't hold your code hostage.
+
+If it keeps asking you to log in:
+
+- Check that your computer's clock is right. Login checks depend on the time.
+- Don't copy your saved login file to another computer. Sign in on each one.
+- Quit any other tool that uses your Claude login, such as a usage tracker, then log in again.
+- Not sure what is wrong? Do a clean reset: type `/logout`, close Claude Code, start `claude` again and sign in.
 
 ## Performance Problems
 
-### "Rate limit reached"
+### "You've hit your session limit" or weekly limit
 
-You've hit your plan's usage limit. More common on Pro during heavy-use days. Pro and Max have a limit that resets every 5 hours, plus a weekly limit. Ultra has only the weekly limit for verified accounts. Claude Code and your Claude chats draw from the same pool.
+You've hit your plan's usage limit, which people often call a rate limit. More common on Pro during heavy-use days. Pro and Max have a limit that resets every 5 hours, plus a weekly limit. Ultra has only the weekly limit for verified accounts. Claude Code and your Claude chats draw from the same pool.
 
-**Fix:** Wait for the limit to reset. Check where you stand in Settings > Usage on claude.ai. While you wait:
+The message names the limit and when it resets:
+
+```text
+You've hit your session limit · resets 3:45pm
+You've hit your weekly limit · resets Mon 12:00am
+You've hit your Opus limit · resets 3:45pm
+```
+
+**Fix:** Wait for the limit to reset. Type `/usage` to see where you stand, or look in Settings > Usage on claude.ai. Switching models doesn't help with the session or weekly limit, because every model shares them. It does help with an Opus or Sonnet limit: type `/model` and pick a model from another family. While you wait:
 
 - Run `/compact` to compress your conversation history and reduce context per request
 - Start fresh sessions for new tasks instead of continuing a long running one
 - Write more specific prompts so Claude Code doesn't need multiple rounds to understand what you want
+- Type `/usage-credits` to buy extra usage on Pro, Max and Ultra. This is billed on top of your plan.
 - Upgrade to Max ($100/month, 5x Pro) or Ultra ($200/month, 10x Pro weekly) if you consistently hit limits. You'll know it's time when it starts frustrating you.
+
+[When you run out of usage](/docs/foundations/usage-limits) explains each message and when credits are worth it.
+
+### 529 Overloaded, 500 and other API errors
+
+These start with `API Error:` and are not about your plan.
+
+| Message | What it means | What to do |
+|---|---|---|
+| `Repeated 529 Overloaded errors` | The API is at capacity for everyone. It doesn't count against your usage. | Try again in a few minutes. Capacity is tracked per model, so `/model` and a different model can get you moving. |
+| `500 Internal server error` | A failure on the server, not caused by your prompt or account | Check [status.claude.com](https://status.claude.com). Wait a minute, then type `try again`. Your message is still in the conversation. |
+| `Server is temporarily limiting requests (not your usage limit)` | A short throttle on the server side | Wait briefly and try again |
+| `Request rejected (429)` | Your API provider, gateway or proxy is limiting requests | Type `/status` and confirm the active credential is the one you expect. A stray `ANTHROPIC_API_KEY` can send requests through a low-limit key. |
+| `Unable to connect to API` or `Request timed out` | Claude Code can't reach Anthropic. Usually no internet, a VPN, or a company proxy. | Run `curl -I https://api.anthropic.com` (in PowerShell, `curl.exe -I https://api.anthropic.com`). If that fails, fix the network first. Behind a company proxy, set `HTTPS_PROXY` before you start Claude Code. |
+| `Claude Opus is not available with the Claude Pro plan` | Your saved login doesn't include the model you picked | Type `/model` and pick another. If you upgraded recently, type `/logout` and then `/login`. |
+
+Claude Code retries several of these on its own before it shows you the error.
 
 ### "Claude Code is slow"
 
@@ -130,11 +347,23 @@ Long conversations accumulate a large context window, which makes each response 
 - Run `/compact` to reduce context size without losing important information. I do this every 30-40 minutes in long sessions.
 - Write a [handoff document](/docs/foundations/session-lifecycle) before ending a session, then start fresh next time. Warm starts are faster than bloated old sessions.
 
+If a fresh session is slow too, something you added may be the cause. Quit and start with `claude --safe-mode`, which starts Claude Code with your customizations turned off. If the speed comes back, a plugin, MCP server or hook is the source.
+
+### Claude Code hangs or freezes
+
+1. Press Ctrl+C to cancel what it is doing.
+2. If nothing happens, close the terminal window.
+3. Open a new terminal in the same folder and run `claude --resume` to pick the session back up.
+
 ### Response Gets Cut Off
 
-Context window is full. Claude Code ran out of room to finish its response.
+There are two causes, and the message tells you which.
 
-**Fix:** Start a new session. Before you do, ask Claude Code to summarize what it was working on so you can pick up in the new session. Better yet, set up a [session lifecycle](/docs/foundations/session-lifecycle) so context carries over automatically.
+**The context window is full.** Claude Code ran out of room and shows `Context limit reached · /compact or /clear to continue`. Type `/compact` to summarize the earlier conversation and free space, or `/clear` to start fresh. Type `/context` to see what is using the room. Claude Code normally compacts on its own before this happens, so if you see it often, check that auto-compact is still on in `/config`.
+
+**The connection broke mid-answer.** Claude Code keeps what arrived and adds a line ending in `The response above may be incomplete`. Reply with `continue`.
+
+Before you start a new session, ask Claude Code to summarize what it was working on so you can pick up where you left off. Better yet, set up a [session lifecycle](/docs/foundations/session-lifecycle) so context carries over automatically. [The context window](/docs/foundations/context-window) explains what fills it.
 
 ## File and Project Problems
 
@@ -155,13 +384,17 @@ cd /path/to/your/project
 claude
 ```
 
+If you are in the right folder and search or `@file` mentions still find nothing, the search tool built into Claude Code may not run on your system. Install `ripgrep` yourself (`brew install ripgrep` on a Mac, `sudo apt install ripgrep` on Ubuntu or Debian, `winget install BurntSushi.ripgrep.MSVC` on Windows), then set the environment variable `USE_BUILTIN_RIPGREP` to `0`. [Environment variables](/docs/foundations/environment-variables) shows where to set one.
+
 ### Claude Modified the Wrong File
 
 Happens when your project has similarly named files in different directories.
 
 **Fix:** Be specific in your prompts. Instead of "update the config file," say "update `src/config/database.ts`." Full file paths remove all ambiguity.
 
-To undo unwanted changes:
+To undo unwanted changes, the quickest way is built in. Type `/rewind`, or press Esc twice when the prompt box is empty. Pick the message from before the bad edit, then choose **Restore code**. One catch: it only tracks files Claude changed with its edit tools. A file changed only by a shell command (a script, `mv`, `rm`) is not covered.
+
+For those, or if you already closed the session, use git:
 
 ```bash
 git diff           # See what changed
@@ -191,6 +424,61 @@ git add -A && git commit -m "work in progress"
 
 None of the above fixed it:
 
-- **[Anthropic's official docs](https://docs.anthropic.com/en/docs/claude-code)**: latest setup and usage guides, updated more frequently than any third-party site
-- **[GitHub Issues](https://github.com/anthropics/claude-code/issues)**: where actual bugs are tracked. Search for your error message before filing a new one.
-- **[Anthropic Discord](https://discord.gg/anthropic)**: community of Claude Code users. If you've hit a weird edge case, someone else probably has too.
+- **[Anthropic's official docs](https://code.claude.com/docs/en/troubleshooting)**: latest setup and usage guides, updated more frequently than any third-party site
+- **[Service status](https://status.claude.com)**: check here first when errors start for no reason
+- **[GitHub Issues](https://github.com/anthropics/claude-code/issues)**: where actual bugs are tracked. Search for your error message before filing a new one. Include your operating system, the command you ran and the full error.
+- **`/feedback`**: type it inside Claude Code to report a problem straight to Anthropic
+- **[Anthropic Discord](https://www.anthropic.com/discord)**: community of Claude Code users. If you've hit a weird edge case, someone else probably has too.
+- **[Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support)**: for account, billing and subscription problems, such as a plan that isn't recognized
+
+## Claude Code troubleshooting questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'Why does my terminal say "command not found: claude"?',
+      answer:
+        'The install worked, but the folder that holds claude is not on your PATH. Open a new terminal window first. If it still fails on Mac or Linux, add ~/.local/bin to your PATH in your shell file (.zshrc or .bashrc) and reopen the terminal.',
+    },
+    {
+      question: 'How do I fix a 401 or "Please run /login" error in Claude Code?',
+      answer:
+        'Type /status to see which credential is active. If it is your login, type /login and sign in again. If it shows an API key, that key is overriding your subscription: remove the ANTHROPIC_API_KEY environment variable and restart Claude Code.',
+    },
+    {
+      question: 'What does "529 Overloaded" mean in Claude Code?',
+      answer:
+        'Anthropic\'s API is at capacity for all users. It is not your usage limit and does not count against it. Try again in a few minutes, or type /model and switch to a different model, since capacity is tracked per model.',
+    },
+    {
+      question: 'Why is Claude Code so slow?',
+      answer:
+        'Most often the conversation has grown long. Type /compact to shrink it, or start a new session for a new task. If a fresh session is also slow, start with claude --safe-mode to check whether a plugin, MCP server or hook is the cause.',
+    },
+    {
+      question: 'How do I undo changes Claude Code made to my files?',
+      answer:
+        'Type /rewind, or press Esc twice with an empty prompt box, pick the message from before the change, and choose Restore code. Files changed only by shell commands are not tracked, so use git for those.',
+    },
+  ]}
+/>
+
+### Why does my terminal say "command not found: claude"?
+
+The install worked, but the folder that holds `claude` is not on your PATH. Open a new terminal window first. If it still fails on Mac or Linux, add `~/.local/bin` to your PATH in your shell file (`.zshrc` or `.bashrc`) and reopen the terminal.
+
+### How do I fix a 401 or "Please run /login" error in Claude Code?
+
+Type `/status` to see which credential is active. If it is your login, type `/login` and sign in again. If it shows an API key, that key is overriding your subscription: remove the `ANTHROPIC_API_KEY` environment variable and restart Claude Code.
+
+### What does "529 Overloaded" mean in Claude Code?
+
+Anthropic's API is at capacity for all users. It is not your usage limit and does not count against it. Try again in a few minutes, or type `/model` and switch to a different model, since capacity is tracked per model.
+
+### Why is Claude Code so slow?
+
+Most often the conversation has grown long. Type `/compact` to shrink it, or start a new session for a new task. If a fresh session is also slow, start with `claude --safe-mode` to check whether a plugin, MCP server or hook is the cause.
+
+### How do I undo changes Claude Code made to my files?
+
+Type `/rewind`, or press Esc twice with an empty prompt box, pick the message from before the change, and choose **Restore code**. Files changed only by shell commands are not tracked, so use git for those.

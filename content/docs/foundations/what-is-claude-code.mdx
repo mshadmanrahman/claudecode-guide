@@ -1,7 +1,28 @@
 ---
 title: "What is Claude Code?"
-description: "ChatGPT tells you what to do. Claude Code actually does it. Here's what it is, what it's genuinely good at, and whether it's worth your time."
+seoTitle: "What Is Claude Code? Cost, Uses and Where It Runs"
+description: "Claude Code is Anthropic's AI agent that edits your files and runs commands for you. Who it is for, what it costs (it is not free), and where it runs."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Claude Code overview"
+    url: "https://code.claude.com/docs/en/overview"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Claude Code model configuration"
+    url: "https://code.claude.com/docs/en/model-config"
+  - title: "Claude API pricing"
+    url: "https://platform.claude.com/docs/en/about-claude/pricing"
+  - title: "Claude Code advanced setup"
+    url: "https://code.claude.com/docs/en/setup"
+  - title: "Computer use in Claude Code"
+    url: "https://code.claude.com/docs/en/computer-use"
+  - title: "Agent teams"
+    url: "https://code.claude.com/docs/en/agent-teams"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+Claude Code is an AI agent from Anthropic that works inside a folder on your computer. You ask in plain English, and it reads your files, edits them, runs commands and checks the result. It is not free: it comes with every paid Claude plan, starting with Pro at $20 a month, and it runs in a terminal, a desktop app, VS Code, JetBrains and a web browser.
 
 ## The 30-Second Version
 
@@ -20,32 +41,39 @@ If ChatGPT is a person you text for advice, Claude Code is a colleague sitting n
 
 ## How Is This Different from ChatGPT?
 
-This is the question everyone asks. Honest answer:
+This is the question everyone asks. Honest answer: a chat app, whether that is ChatGPT or Claude's own app, works in a conversation. Claude Code works in your folder.
 
-| | ChatGPT | Claude Code |
+| | A chat app | Claude Code |
 |---|---|---|
-| **Where it runs** | In a browser tab or the ChatGPT app | On your computer (or in a browser) |
-| **What it sees** | What you paste or upload, plus apps you connect (like Gmail) | Your entire project folder |
-| **What it can do** | Give you text answers | Read files, write files, run commands, test code, deploy |
-| **Memory** | With Memory on, remembers your preferences and details from past chats | Remembers your preferences, projects, and past decisions |
-| **Output** | Text you copy-paste | Actual files on your computer |
-| **Best for** | Questions and brainstorming | Building, fixing, and shipping real things |
+| **Where the work happens** | In the conversation | In a folder on your computer, or a cloud copy of your code |
+| **What it sees** | What you paste, upload or connect | The files in the folder you open it in |
+| **What you get back** | An answer, or a file to download | Changed files, already saved, plus the commands it ran |
+| **Who does the steps** | You copy the result and apply it | It makes the change, then you review it |
+| **Best for** | Questions, writing and brainstorming | Building, fixing and automating work across many files |
 
 Neither is "better." They're different tools for different jobs.
 
 Need a quick answer while browsing? ChatGPT. Need to build something, fix a bug, or automate a workflow? Claude Code.
+
+For the full side-by-side, see [Claude Code vs ChatGPT](/docs/comparisons/vs-chatgpt).
+
+### Claude Code vs Claude: is it the same thing?
+
+Same company, same models, same subscription, two different tools. Claude (the app at claude.ai, on desktop and on your phone) is where you chat, write and make documents. Claude Code is where Claude works on your files and runs commands. One paid plan covers both, and they draw from the same usage allowance.
+
+[Claude vs Claude Code](/docs/comparisons/vs-claude-web) goes through the differences and which one to pick.
 
 ## What Can It Actually Do?
 
 Here are real things people use it for every day.
 
 ### If You're a Complete Beginner
-- **Build a personal website** from scratch in about 30 minutes
+- **Build a personal website** from scratch
 - **Automate boring tasks** like renaming files, organizing folders, or processing spreadsheets
 - **Learn to code** with Claude explaining and building alongside you
 
 ### If You're a Product Manager
-- **Turn meeting notes into Jira tickets** in seconds
+- **Turn meeting notes into Jira tickets**, once you connect Jira
 - **Write competitive analyses** by researching and comparing products
 - **Build slide deck outlines** and status reports from your project data
 
@@ -67,7 +95,11 @@ Claude Code started as a developer tool, but it's grown into something much broa
 
 The tutorials on this site are written for people who've never touched code. If you can describe what you want, you can build with Claude Code.
 
+One honest caveat: if your work is writing, planning or documents and not files in a folder, the normal Claude app may be all you need. [Which Claude to use](/docs/foundations/which-interface) helps you choose.
+
 ## How Much Does It Cost?
+
+Claude Code is not free. The Free plan does not include it, and there is no separate price for it: you get it with any paid Claude plan.
 
 | Plan | Price | What You Get |
 |---|---|---|
@@ -75,33 +107,54 @@ The tutorials on this site are written for people who've never touched code. If 
 | **Pro** | $20/month ($17/month billed yearly) | Claude Code included. Good for most people. |
 | **Max** | $100/month | 5x the usage of Pro, every 5 hours and every week. For people who use Claude all day. |
 | **Ultra** | $200/month | 10x Pro's weekly usage, no 5-hour limit for verified accounts. For the longest tasks. |
-| **API** | Pay per use | For developers building on top of Claude. |
+| **Team** | $25 per seat/month ($20 billed yearly) for a Standard seat | Claude Code included, with central billing and admin controls. For teams of 2 to 150. |
+| **Enterprise** | $20 per seat/month plus usage at API rates | For large organizations. Whether you get Claude Code depends on your seat and role. |
+| **API** | Pay per use | For developers building on top of Claude. You can also sign in to Claude Code with a Claude Console account and pay per use, with no subscription. |
 
-From Anthropic's [pricing page](https://claude.com/pricing), checked December 2026.
+From Anthropic's [pricing page](https://claude.com/pricing), checked December 2026. Prices don't include tax.
 
 Most people start with Pro. It's the sweet spot.
 
 **Which plan is right for you?** Read the [detailed comparison](/docs/comparisons/pro-vs-max).
 
+## Where does it run?
+
+Claude Code is one engine with several front doors. Your settings and project instructions carry across all of them.
+
+| Where | What it is | Needs a terminal? |
+|---|---|---|
+| **Terminal** | The original command-line tool, on Mac, Windows and Linux | Yes |
+| **Desktop app** | The Claude app's **Code** tab, on Mac and Windows. Linux is in beta. | No |
+| **VS Code** | An extension that adds a chat panel next to your files. Also works in Cursor. | No |
+| **JetBrains** | A plugin for IntelliJ IDEA, PyCharm, WebStorm and others | Yes. It uses the terminal version. |
+| **Web and phone** | claude.ai/code in a browser, or the Claude app on iOS and Android. It runs on Anthropic's servers against code in a GitHub repository. | No |
+
+To set up any of them, see [How to Install Claude Code](/docs/foundations/installation). For help choosing, see [Which Claude to use](/docs/foundations/which-interface).
+
 ## The Models Behind It
 
-Claude Code runs on three AI models. You don't have to pick manually: it starts on Opus 5.6 at `medium` effort on Pro, Max and Team (Enterprise stays on Opus 5.5 until an admin turns 5.6 on), and you switch with `/model`. {/* factory:allow-5.5 */} But it helps to know what you're working with:
+Claude Code runs on Anthropic's Claude models. You don't have to pick manually: it starts on Opus 5.6 at `medium` effort on Pro, Max, Ultra and Team (Enterprise stays on Opus 5.5 until an admin turns 5.6 on), and you switch with `/model`. {/* factory:allow-5.5 */}
 
-- **Claude Opus 5.6**: Deepest reasoning, and the default. 1M <VocabBridge term="token" explanation="A small chunk of text (roughly a word) that AI models use to measure how much they read and write.">token</VocabBridge> <VocabBridge term="context window" explanation="How much text the AI can 'see' at once: like how many pages it can hold in its head.">context window</VocabBridge>. Use it when the problem is genuinely hard and you need it right the first time.
-- **Claude Sonnet 5.6**: Fast and capable. Handles most daily work at half the Opus price.
+But it helps to know what you're working with:
+
+- **Claude Opus 5.6**: The default, so it is what you are using unless you switch. 1M <VocabBridge term="token" explanation="A small chunk of text (roughly a word) that AI models use to measure how much they read and write.">token</VocabBridge> <VocabBridge term="context window" explanation="How much text the AI can 'see' at once: like how many pages it can hold in its head.">context window</VocabBridge>.
+- **Claude Sonnet 5.6**: Fast and capable. Handles most daily work at half the Opus price on the API.
 - **Claude Haiku 5.5**: Fastest and cheapest, at a twentieth of the Sonnet price on prompts up to 100K tokens ($2 / $0.10 = 20). Great for quick edits, summaries, and simple lookups.
+- **Claude Fable 5.2**: The most capable model in Claude Code, built for tasks too big for one sitting. It is never the default. You choose it with `/model fable`. On Pro it is paid for with usage credits on top of your plan. Max and Ultra include it, up to half of your weekly limit.
+
+[Which model to use](/docs/foundations/model-selection) covers when each one is worth it.
 
 ## What's New in 2026?
 
 Claude Code has shipped a lot recently. The ones worth knowing about:
 
-- **Computer Use** (March 2026): Claude can see your screen, click buttons, and navigate apps. It is off until you turn it on: in the desktop app under **Settings > Capabilities**, or with `/mcp` in the terminal. On a Mac, you also grant Accessibility and Screen Recording permission. Available on Pro, Max and Ultra, and in beta on Team and Enterprise once an Owner turns it on.
-- **Desktop App**: Full native app on Mac, Windows, and Linux. No terminal needed.
-- **Web App**: Use Claude Code at claude.ai/code. Zero install.
+- **Computer Use**: Claude can see your screen, click buttons, and navigate apps. It is off until you turn it on: in the desktop app under **Settings > Capabilities**, or with `/mcp` in the terminal (Mac only there). On a Mac, you also grant Accessibility and Screen Recording permission. Available on Pro, Max and Ultra, and in beta on Team and Enterprise once an Owner turns it on.
+- **Desktop App**: Full native app on Mac and Windows, with a Linux beta for Ubuntu and Debian. No terminal needed.
+- **Web App**: Use Claude Code at claude.ai/code. Zero install. It works on code in a GitHub repository.
 - **1M Token Context**: Both Opus and Sonnet can process massive projects in a single session.
 - **Skills**: Create custom <VocabBridge term="slash commands" explanation="Shortcuts you type starting with / that trigger a specific action, like /commit or /review.">slash commands</VocabBridge> with a simple Markdown file. No code required.
-- **Agent Teams**: Run multiple Claude sessions in parallel, each focused on a different task.
-- **<VocabBridge term="MCP" explanation="Model Context Protocol: a standard that lets Claude plug into other tools like GitHub, Slack, or databases.">MCP</VocabBridge> Protocol**: Connect Claude to GitHub, Slack, Jira, databases, and 50+ other tools.
+- **Agent Teams**: Run multiple Claude sessions in parallel, each focused on a different task. Still experimental and off by default, and it uses a lot more of your allowance than one session.
+- **<VocabBridge term="MCP" explanation="Model Context Protocol: a standard that lets Claude plug into other tools like GitHub, Slack, or databases.">MCP</VocabBridge> Protocol**: Connect Claude to GitHub, Slack, Jira, databases, and other tools.
 
 ## Where to Start
 
@@ -112,3 +165,55 @@ Three paths:
 3. **I just want to install it**: [Installation Guide](/docs/foundations/installation).
 
 Pick one and go.
+
+## Claude Code: common questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'Is Claude Code free?',
+      answer:
+        'No. The Free Claude plan does not include Claude Code. You get it with any paid plan, starting with Claude Pro at $20 a month ($17 a month billed yearly), or by paying per use through a Claude Console account.',
+    },
+    {
+      question: 'What is the difference between Claude and Claude Code?',
+      answer:
+        'Claude is the chat app at claude.ai, on desktop and on mobile, where you ask, write and make documents. Claude Code is an agent that works on the files in a folder and runs commands for you. They use the same models and the same paid plan.',
+    },
+    {
+      question: 'Do I need to know how to code to use Claude Code?',
+      answer:
+        'No. You describe what you want in plain English and review what it makes. The desktop app and the web version need no terminal. Knowing some code helps you check its work on bigger projects.',
+    },
+    {
+      question: 'Does Claude Code work on Windows?',
+      answer:
+        'Yes. It runs on Windows 10 version 1809 or later, natively in PowerShell or CMD, or inside WSL. It also runs on macOS 13 or later and on Linux, and the desktop app is available for Windows and Mac.',
+    },
+    {
+      question: 'Who makes Claude Code?',
+      answer:
+        'Anthropic, the company that makes the Claude models. Claude Code is its agent for working on files and code, and it is included in the same subscription as the Claude app.',
+    },
+  ]}
+/>
+
+### Is Claude Code free?
+
+No. The Free Claude plan does not include Claude Code. You get it with any paid plan, starting with Claude Pro at $20 a month ($17 a month billed yearly), or by paying per use through a Claude Console account.
+
+### What is the difference between Claude and Claude Code?
+
+Claude is the chat app at claude.ai, on desktop and on mobile, where you ask, write and make documents. Claude Code is an agent that works on the files in a folder and runs commands for you. They use the same models and the same paid plan.
+
+### Do I need to know how to code to use Claude Code?
+
+No. You describe what you want in plain English and review what it makes. The desktop app and the web version need no terminal. Knowing some code helps you check its work on bigger projects.
+
+### Does Claude Code work on Windows?
+
+Yes. It runs on Windows 10 version 1809 or later, natively in PowerShell or CMD, or inside WSL. It also runs on macOS 13 or later and on Linux, and the desktop app is available for Windows and Mac.
+
+### Who makes Claude Code?
+
+Anthropic, the company that makes the Claude models. Claude Code is its agent for working on files and code, and it is included in the same subscription as the Claude app.

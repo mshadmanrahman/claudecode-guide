@@ -1,0 +1,163 @@
+---
+title: "কোন Claude model ব্যবহার করব?"
+seoTitle: "কোন Claude model ব্যবহার করব? Opus, Sonnet, Haiku, Fable"
+description: "Opus 5.6 দিয়ে medium effort-এ শুরু করুন, model বদলানোর আগে effort কমান, আর গতি দরকার হলে Sonnet 5.6-এ যান। Haiku আর Fable কখন কাজে লাগে, তাও এখানে।"
+sourceHash: "7612a793738fe0f3"
+translatedAt: "2026-12-31"
+---
+
+## Opus 5.6 দিয়ে শুরু করুন। Model বদলানোর আগে effort কমান।
+
+এই page আগে বলত, "কাজ করার জন্য Sonnet, সিদ্ধান্ত নেওয়ার জন্য Opus।" Claude 5.5 model-গুলো এসে হিসাবটা বদলে দিয়েছে। Anthropic-এর models page এখন বলছে, বেশিরভাগ কাজে Claude Opus 5.6 দিয়ে শুরু করতে। আর তাদের Opus 5.5 guide জানিয়েছিল, default `medium` effort-এই coding-এর কাজে এটা `high`-এ চলা Opus 5-এর সমান বা তার চেয়ে ভালো করেছে, কম ধাপে আর কম token-এ। {/* factory:allow-5.5 */}
+
+তাই প্রথমে যেটা ঘোরাবেন সেটা effort, model না। কাজ সহজ হলে Opus 5.6-এ `/effort low` দিন, সে কম ভাববে আর খরচও কম হবে। Anthropic-এর Opus 5.5 guide কয়েকটা coding evaluation-এ দেখেছে, `low` প্রায় `high`-এ চলা Opus 5-এর কাছাকাছি। Sonnet 5.6-এ যান তখন, যখন গতি দরকার বা একই ছোট কাজ অনেকবার চালাচ্ছেন, কারণ প্রতি token-এ এর দাম অর্ধেক। {/* factory:allow-5.5 */}
+
+| | Fable 5.2 | Opus 5.6 | Sonnet 5.6 | Haiku 5.5 |
+|---|---|---|---|---|
+| প্রতি দশ লাখ token-এর দাম (input / output) | $8 / $40 | $4 / $20 | $2 / $10 | $0.10 / $0.50 (100K পর্যন্ত prompt-এ) |
+| Default effort | `high` | `medium` | `medium` | `medium` |
+| Context window | 1M | 1M | 1M | 1M |
+| গতি | মাঝারি | মাঝারি | দ্রুত | সবচেয়ে দ্রুত |
+
+Anthropic-এর [models overview](https://platform.claude.com/docs/en/about-claude/models/overview) থেকে নেওয়া, 22 December 2026-এ যাচাই করা। Opus-এর দাম Sonnet-এর 2x ($4 / $2 = 2), Fable-এর দাম Opus-এর 2x ($8 / $4 = 2), আর 100K token পর্যন্ত prompt-এ Haiku-র দাম Sonnet-এর বিশ ভাগের এক ভাগ ($2 / $0.10 = 20)।
+
+<ModelPickerMock />
+
+Desktop app-এ model আর effort থাকে send button-এর পাশে, আর দুটোতেই click করা যায়। Model-এর নামে click করলে model-এর তালিকা আসে। Effort level-এ click করলে একটা slider খোলে, যা `low` থেকে `max` পর্যন্ত যায়।
+
+Terminal-এ একই কাজ করে `/model` আর `/effort`।
+
+## Fable কখন ব্যবহার করবেন
+
+Fable 5.2 হলো Anthropic-এর সবচেয়ে ওপরের model, 9 November 2026-এ এসেছে। এর models page বলছে, এটা ব্যবহার করতে কঠিন যুক্তির কাজে আর লম্বা সময় ধরে চলা agentic কাজে, অথবা যখন বেশি effort-এর Opus 5.6-ও পেরে ওঠে না। সোজা কথায়: আগে Opus 5.6 `high`-এ চেষ্টা করুন, তাতেও না হলে তবেই Fable-এ যান। এতে বাড়তি safety classifier চলে, তাই একটু অন্য রকম কিছু request-এর ছোট একটা অংশ সে ফিরিয়ে দেয়। Anthropic-এর নিজের page: [anthropic.com/claude/fable](https://www.anthropic.com/claude/fable)।
+
+**দাম:** প্রতি দশ লাখ token-এ $8 / $40। চারটার মধ্যে এখনো সবচেয়ে দামি, তবে Fable 5.1-এর ($10 / $50) চেয়ে সস্তা। Cache read-এর দাম প্রতি দশ লাখে $0.20, input-এর দামের 2.5%।
+
+**আগে Fable 5.1 বেছে রেখে থাকলে।** Claude Code 2.1.321 আপনার save করা Fable 5.1 পছন্দকে `fable` alias-এ সরিয়ে দিয়েছে, যা এখন Fable 5.2 বোঝায়। কিছুদিনের জন্য আগেরটায় ফিরতে চাইলে `/model claude-fable-5-1` চালান।
+
+**Fable-এ fast mode** 2.5x পর্যন্ত দ্রুত চলে, দাম $16 / $80, আর bill হয় usage credits থেকে, আপনার plan থেকে না। দেখুন [fast mode আর তার খরচ](/docs/foundations/fast-mode)।
+
+**Fable-এ usage credits-এর সম্মতি।** Fable-এর bill যখন plan-এর limit-এর বদলে usage credits থেকে যায়, তখন request পাঠানোর আগে Claude Code আপনার কাছে নিশ্চিত হয়ে নেয়। আপনি `/login` দিয়ে sign in করে terminal বা VS Code-এ Fable চালিয়ে গেলে Claude Code সেই পছন্দটা পরের session-গুলোর জন্য save করে রাখে।
+
+Interactive terminal session-এ Remote Control যুক্ত থাকলে (v2.1.323 বা তার পরে) session-এর মাঝখানে আসা prompt-এর উত্তর আপনি নিজের device থেকে দিতে পারেন, শুধু ওই session-এর জন্য। সাধারণত prompt-টা আপনার উত্তর না পাওয়া পর্যন্ত অপেক্ষা করে। নিচের session-গুলোতে এটা `dialogExpiry`-তে (default ৫ মিনিট) বন্ধ হয়ে যায় আর request না পাঠিয়েই turn শেষ করে:
+
+- Remote Control বা split-pane teammate session-এ সময়সীমা বাতিল করতে terminal-এ right arrow key চাপুন।
+- Background session-এ বা VS Code-এর মতো Agent SDK app-এ সময়সীমার আগেই উত্তর দিন, Remote Control যুক্ত থাকলেও।
+
+`-p` mode-এ, অথবা যে Agent SDK app prompt দেখায় না সেখানে, usage credits লাগে এমন যেকোনো Fable request জিজ্ঞেস না করেই bill করে। দেখুন Anthropic-এর [Fable and usage credits](https://code.claude.com/docs/en/model-config#fable-and-usage-credits)।
+
+পড়ার চেয়ে দেখতে ভালো লাগে? এই video-তে (ইংরেজিতে) Fable 5.2 আর 5.5 model-গুলো দেখানো হয়েছে, আর কোনটা কখন নেওয়ার মতো তা বলা আছে।
+
+<YouTubeEmbed id="7HWB0ytfksY" medium="docs" />
+
+## Opus কখন ব্যবহার করবেন
+
+Opus 5.6-ই default, আর বেশিরভাগ কাজে সেটাই থাকা উচিত।
+
+- বেশিরভাগ coding, অনেক file জুড়ে পরিবর্তন আর refactor সহ
+- Debugging, যেখানে আপনার প্রথম চেষ্টা এরই মধ্যে ব্যর্থ হয়েছে
+- Code review: Anthropic বলছে, শুরুর tester-রা Opus 5-এর চেয়ে বেশি bug ধরা পড়তে আর কম ভুল সতর্কবার্তা দেখেছেন
+- ঘন chart, diagram আর screenshot পড়া
+- PRD, analysis আর strategy document লেখা
+
+Anthropic-এর guide অনুযায়ী এটা Opus 5-এর চেয়ে ৩০%-এর বেশি দ্রুত output লেখে, তাই "Opus ধীর" বলে পুরোনো যে অভিযোগ ছিল, তার বেশিরভাগটাই আর নেই। `xhigh` আর `max` তুলে রাখুন সেই কাজের জন্য, যেখানে নিজে দেখেছেন এগুলোতে লাভ হয়। Anthropic-ও একই কথা বলে।
+
+**দাম:** প্রতি দশ লাখ token-এ $4 / $20।
+
+## Sonnet কখন ব্যবহার করবেন
+
+গতি জরুরি হলে বা একই কাজ অনেকবার করতে হলে Sonnet 5.6 ব্যবহার করুন।
+
+- ছোটখাটো edit, যার ফল আপনি সঙ্গে সঙ্গেই পড়ে নেবেন
+- একসঙ্গে অনেক কাজ: অনেক file-এ নাম বদলানো, formatting, একই রকম অনেক জিনিস তৈরি করা
+- Background agent, যারা যান্ত্রিক কাজ করে
+- Chat-এর মতো কথা চালাচালি, যেখানে প্রথম শব্দটা তাড়াতাড়ি আসা জরুরি
+
+দুটো জিনিস জেনে রাখুন। Sonnet 5.5-এর guide বলছে, কেউ না চাইলেও সে test আর docs যোগ করতে চায়, আর `low` ও `medium` effort-এ লম্বা কাজ শেষ হওয়ার আগেই থেমে আপনাকে জিজ্ঞেস করার সম্ভাবনা বেশি। এর কোনোটা বিরক্ত করলে effort বাড়ান, অথবা কাজের পরিধি নিয়ে একটা লাইন যোগ করুন ([prompt লেখার গাইড](/bn/docs/foundations/prompting) দেখুন)। সবচেয়ে কঠিন, লম্বা সময়ের কাজের জন্য Anthropic নিজেই বলে, Opus model বেশি ভালো পছন্দ। {/* factory:allow-5.5 */}
+
+**দাম:** প্রতি দশ লাখ token-এ $2 / $10, Opus-এর অর্ধেক।
+
+## Haiku কখন ব্যবহার করবেন
+
+Haiku 5.5 হলো সস্তা default, সেই সব ছোট পরিধির যান্ত্রিক কাজের জন্য যেখানে গভীর চিন্তা লাগে না। ভাবুন এমন একজন intern, যে খুব দ্রুত type করে। Anthropic-এর launch post-এ compaction, summarization আর subagent-এর কাজের কথা বলা আছে, আর বলা আছে জটিল agentic coding-এর কাজে Sonnet 5.5 আর Opus 5.5 এখনো ভালো পছন্দ। Terminal-Bench 4.0-তে Haiku 5.5 পেয়েছে 39.2%, যেখানে Sonnet 5.5 পেয়েছে 70.6%। {/* factory:allow-5.5 */}
+
+- চটজলদি code formatting
+- সহজ খোঁজ ("এই function-টা কী করে?")
+- Checklist ধরে ধরে এগোনো
+- Text-এর সাধারণ রূপান্তর
+- Syntax check
+
+আসল ব্যবহার হলো sub-agent। Background-এ code review চালানোর সময়, বা test চালানোর একটা agent দাঁড় করানোর সময়, Haiku এতটাই দ্রুত আর সস্তা যে bill বাড়ার চিন্তা না করে একসঙ্গে কয়েকটা চালানো যায়।
+
+**দাম:** 100,000 token পর্যন্ত prompt-এ প্রতি দশ লাখ token-এ input $0.10 / output $0.50, Claude-এর সবচেয়ে সস্তা model। Prompt 100,000 token-এর বেশি হলে bill হয় $0.50 / $2.50 হিসেবে, অর্থাৎ প্রতি token-এ 5x বেশি ($0.50 / $0.10 = 5)। তাই Haiku-র কাজ ছোট রাখুন। Haiku 4.5-এর ($1 / $5) তুলনায় 100K-এর নিচে এটা প্রতি token-এ 10x সস্তা ($1 / $0.10 = 10)। Anthropic গড় সাশ্রয় ধরে প্রায় ৭৫%, ৯০% না, কারণ Haiku 5.5-এর নতুন tokenizer একই লেখাকে প্রায় ৩০% বেশি token হিসেবে গোনে।
+
+Haiku 5.5 প্রথম Haiku, যার effort setting আছে (default `medium`), আর এর context window-ও Opus আর Sonnet-এর মতোই 1M। Haiku 4.5 এখন আর Anthropic-এর চলতি তালিকায় নেই। Sources: [Introducing Claude Haiku 5.5](https://www.anthropic.com/claude-haiku-5-5) আর [Haiku 5.5 model page](https://platform.claude.com/docs/en/models/haiku-5-5/overview), দুটোই 8 October 2026-এ পড়া।
+
+**Claude Code v2.1.293 বা তার পরের version ব্যবহার করুন।** ওই version থেকে `/model haiku` আর `--model haiku` দিলে Haiku 5.5 চলে। v2.1.288-এ আমরা alias-টা পরীক্ষা করেছিলাম, তখনো সেটা Haiku 4.5 চালাচ্ছিল। পুরো ID `claude-haiku-5-5` সেখানে কাজ করেছিল, কিন্তু একটা `unrecognized_model` warning দেখিয়েছিল আর cache write-এর bill করেছিল Haiku-র $0.20-এর বদলে Opus-এর প্রতি দশ লাখ token-এ $8 হিসেবে। মানে খরচের হিসাব 40x বেশি দেখাচ্ছিল ($8 / $0.20 = 40)।
+
+**যে কাজে কিছু ধরা পড়া জরুরি, সেটা সরানোর আগে একটা eval চালান।** আমরা পাঁচটা scheduled background job Sonnet থেকে সরিয়েছিলাম, প্রতিটার জন্য একটা eval সহ। তিনটা Haiku 5.5-এ দুবার করে pass করেছে: একটা log alerter, একটা yield sweep আর একটা সাপ্তাহিক action list। দুটো Sonnet-এই থেকে গেছে। একটা meeting coach পুরো একটা meeting আবার চালানোয় Haiku-তে ৪টা ভুল সতর্কবার্তা দিয়েছে, Sonnet-এ দিয়েছিল ২টা। একটা Microsoft 365 sync Haiku-তে ৫ বারের মধ্যে ৩ বার একটা `[truncated]` চিহ্ন বাদ দিয়ে ফেলেছে, Sonnet ৫ বারে ৫ বারই সেটা রেখেছিল।
+
+## Claude Code আপনার হয়ে যেভাবে বেছে নেয়
+
+**Claude Pro** ($20/মাস), **Max** আর **Team**-এ Claude Code 2.1.354 ও তার পরের version default হিসেবে Opus 5.6 নেয়, `medium` effort-এ। **Enterprise**-এ admin চালু না করা পর্যন্ত 5.6 বন্ধ থাকে, আর default থাকে Opus 5.5। v2.1.280-এর আগে Pro শুরু হতো Sonnet-এ। `/model sonnet` এখন Sonnet 5.6 বেছে নেয়। {/* factory:allow-5.5 */}
+
+### 5.5 থেকে upgrade করলে
+
+Claude Code 2.1.354 আপনার save করা Opus আর Sonnet 5.5 পছন্দকে 5.6-এ সরিয়ে দেয়। Settings-এ লিখে রাখা model ID যেমন লেখা তেমনই থাকে। যা যা বদলায়: {/* factory:allow-5.5 */}
+
+- দুটো model-এই effort আবার `medium` হয়ে যায়। Sonnet 5.5-এর default ছিল `high`। {/* factory:allow-5.5 */}
+- 5.5-এর জন্য save করা effort level বা auto-compact window সঙ্গে আসে না। `/effort` আর `/autocompact` দিয়ে আবার ঠিক করে নিন।
+- User settings-এর (`~/.claude/settings.json`) `effortLevel` key-টা Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 আর তার পরের model-এ ধরা হয় না। প্রতিটা model-এর জন্য level save করতে `/effort` ব্যবহার করুন। Project, local আর managed settings-এ key-টা এখনো কাজ করে। Source: Anthropic-এর [model configuration page](https://code.claude.com/docs/en/model-config#set-the-effort-level)।{/* factory:allow-5.5 */}
+- Sonnet 5.6 সব সময় ভাবে। Thinking বন্ধ করা যায় না।
+- Enterprise-এ admin চালু না করা পর্যন্ত 5.6 বন্ধ থাকে।
+- যেখানে Opus 5.6 fast চলতে পারে না, সেখানে fast mode-এর session Opus 5.5-এই থাকে। {/* factory:allow-5.5 */}
+- আগেরটায় ফিরতে `/model claude-opus-5-5` চালান। {/* factory:allow-5.5 */}
+- নতুন model-গুলো pin করতে তাদের ID ব্যবহার করুন: `claude-opus-5-6` আর `claude-sonnet-5-6`।
+
+**Claude Max**-এ ($100/মাস) পাবেন Pro-এর 5x usage, আর **Claude Ultra**-তে ($200/মাস) Pro-এর 10x সাপ্তাহিক usage। ওদিকে যান তখন, যখন Pro-এর ৫ ঘণ্টার বা সাপ্তাহিক limit-এ বারবার আটকাচ্ছেন, তার আগে না।
+
+**API**-তে (যতটুকু ব্যবহার, ততটুকু দাম) প্রতিটা request-এ model আপনিই বেছে নেন। নিয়ন্ত্রণ পুরোটা আপনার, bill-এর দায়ও পুরোটা আপনার।
+
+### Model-এর allowlist মানে version pin করা না
+
+আপনার organization যদি `availableModels` দিয়ে model সীমিত করে, তাহলে prefix matching-এর কারণে `claude-sonnet-5`-এর মতো একটা entry তার পরে বাড়ানো নতুন ID-গুলোর সঙ্গেও মিলে যায়। ফলে pin না করা `sonnet` দিয়ে Sonnet 5.6 চলতে পারে, v2.1.332 থেকে Google Cloud-এর Agent Platform আর Microsoft Foundry-তেও।
+
+`availableModels` যে release-কে অনুমতি দিত, সেটা আটকাতে চাইলে তাকে `deniedModels`-এ যোগ করুন। `availableModels`-এর প্রতিটা ID-কে ঠিক তার নিজের version-এ বেঁধে রাখতে `availableModelsMatch: "exact"` দিন। দুটো key-ই শুধু managed settings-এ কাজ করে, v2.1.283 বা তার পরের version লাগে, আর user, project বা local settings-এ, অথবা `--settings`-এর সঙ্গে দিলে একটা warning দিয়ে উপেক্ষা করা হয়। সঙ্গে `requiredMinimumVersion` দিন, যাতে পুরোনো client এগুলো পাশ কাটাতে না পারে। Organization-এর policy বদলানোর আগে Anthropic-এর [Restrict model selection](https://code.claude.com/docs/en/model-config#restrict-model-selection) আর [Block specific models or versions](https://code.claude.com/docs/en/model-config#block-specific-models-or-versions) দেখে নিন।
+
+### Session-এর মাঝখানে model বদলানো
+
+App-এ send button-এর পাশের picker ব্যবহার করুন, ওপরের session-এর মতো। Terminal-এ লিখুন:
+
+```bash
+/effort low     # Same model, less thinking, lower cost
+/model sonnet   # Faster and half the price, for bulk work
+/model haiku    # Cheapest, for simple background jobs
+/model opus     # Back to the default
+```
+
+এটা conversation-এর মাঝখানে, কাজের মাঝখানেও করা যায়। Context সঙ্গে থাকে। একটা খরচের কথা জেনে রাখুন: model বদলালে পরের turn-এ পুরো session cache ছাড়া আবার পড়তে হয়। তাই সম্ভব হলে শুরুতেই model বেছে নিন। Effort বদলালে বেশিরভাগ setup-এ এখনকার model-গুলোতে cache থেকে যায়। ব্যতিক্রমগুলো আছে [prompt caching page](/docs/foundations/prompt-caching)-এ।
+
+## কোন plan নেব?
+
+শুধু চেষ্টা করে দেখতে চাইলে: Free plan-এ Claude chat ব্যবহার করে দেখা যায়, কিন্তু এতে Claude Code নেই। ঢোকার সবচেয়ে সস্তা পথ Pro।
+
+নিয়মিত ব্যবহার করলে: মাসে $20-এর Pro-তে বেশিরভাগ মানুষের আসল ব্যবহার চলে যায়। এখান থেকে শুরু করুন, আর upgrade করুন শুধু তখন, যখন limit-এ আটকাতে শুরু করেছেন আর তাতে বিরক্ত লাগছে। নিজেই বুঝবেন।
+
+সারাদিন কিছু না কিছু বানালে: মাসে $100-এর Max-এ পাবেন Pro-এর 5x usage, আর মাসে $200-এর Ultra-তে Pro-এর 10x সাপ্তাহিক usage, verified account-এ ৫ ঘণ্টার limit ছাড়া। Pro-তেই Opus আছে, তাই আপনি টাকা দিচ্ছেন বাড়তি usage-এর জন্য, model পাওয়ার জন্য না।
+
+Claude-কে ডাকে এমন app বানালে: API, প্রতি token-এ দাম, প্রতি call-এ নিজের পছন্দের model।
+
+বিস্তারিত তুলনা: [Pro, Max নাকি Ultra](/bn/docs/comparisons/pro-vs-max)। বাংলাদেশ থেকে payment: [দামের page](/bn/pricing)।
+
+## এক লাইনে সিদ্ধান্ত
+
+Default হিসেবে Opus 5.6, খরচ কমানো-বাড়ানোর জন্য effort, গতি আর বেশি পরিমাণ কাজের জন্য Sonnet 5.6, আর `high`-এর Opus-ও না পারলে Fable।
+
+এখান থেকে শুরু করুন, তারপর নিজে যা দেখছেন তার ভিত্তিতে বদলান, কোনটা ভালো হতে পারে বলে মনে হচ্ছে তার ভিত্তিতে না।
+
+## কাজের টিপস
+
+1. **Model নামানোর আগে effort নামান।** Opus 5.6-এ `/effort low` দিলে শক্তিশালী model-টাই থাকে, শুধু ভাবনা কমে। গতি দরকার হলে Sonnet-এ নামুন।
+2. **যান্ত্রিক sub-agent-এ Sonnet বা Haiku দিন।** Background-এ test চালানো আর খোঁজাখুঁজিতে Opus-এর মতো চিন্তা লাগে না। Code review Opus-এই রাখুন।
+3. **Context window-এর দিকে নজর রাখুন।** 1M token-এর limit শুনতে বিশাল, কিন্তু বারবার পুরো codebase load করলে তা জমতে থাকে। ছাঁটতে `/compact` ব্যবহার করুন। Default-ভাবে Claude Code 1M-context-এর model-এ 400K token-এর কাছাকাছি গেলেই auto-compact করে, 1M-এ গিয়ে না, তাই লম্বা session-এ খরচ কম হয়। পুরো 1M window রাখতে `/autocompact 1m` চালান, আর আগের অবস্থায় ফিরতে `/autocompact auto`। Source: Anthropic-এর [model configuration docs](https://code.claude.com/docs/en/model-config#compaction-near-400k-on-a-1m-model), 2 December 2026-এ পড়া।
+4. **ভাবনারও দাম দিতে হয়।** Thinking token-এর bill হয় output হিসেবে, Claude Code সেগুলো screen-এ গুটিয়ে রাখলেও। নিয়ন্ত্রণ করে effort: Opus 5.6-এ `/effort low` দিলে সে কম ভাবে, খরচও কম হয়। দেখুন [thinking modes](/docs/patterns/thinking-modes)।

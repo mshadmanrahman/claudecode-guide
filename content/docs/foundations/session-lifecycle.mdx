@@ -1,7 +1,172 @@
 ---
 title: Claude Code Session Lifecycle
-description: "Stop re-explaining yourself every session. A five-minute setup makes Claude Code remember your projects, preferences, and yesterday's work automatically."
+seoTitle: "Claude Code Sessions: Resume, Compact, Clear, Rewind"
+description: "How to start, name, resume, compact, clear, rewind and end a Claude Code session, with the exact commands and what survives each one."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Manage sessions"
+    url: "https://code.claude.com/docs/en/sessions"
+  - title: "Checkpointing"
+    url: "https://code.claude.com/docs/en/checkpointing"
+  - title: "Explore the context window"
+    url: "https://code.claude.com/docs/en/context-window"
+  - title: "CLI reference"
+    url: "https://code.claude.com/docs/en/cli-reference"
+  - title: "Claude Code commands"
+    url: "https://code.claude.com/docs/en/commands"
+  - title: "Interactive mode"
+    url: "https://code.claude.com/docs/en/interactive-mode"
+  - title: "Best practices"
+    url: "https://code.claude.com/docs/en/best-practices"
+  - title: "Claude Code changelog"
+    url: "https://code.claude.com/docs/en/changelog"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+A Claude Code session is a saved conversation tied to a project folder. Start one with `claude`. Pick up the most recent one with `claude --continue`, or choose from a list with `claude --resume`. Inside a session, `/compact` shrinks the history to a summary, `/clear` starts an empty conversation, and `/rewind` (or `Esc` twice) undoes Claude's edits. Closing the terminal loses nothing: the conversation is saved to disk as you work and kept for 30 days by default.
+
+This page covers the terminal. The VS Code extension shares the same conversation history, and the desktop app can resume a terminal session.
+
+## Every session command, and what survives it
+
+| You want to | Run | Conversation | Claude's file edits | CLAUDE.md and memory |
+|---|---|---|---|---|
+| Start a session | `claude` | New and empty | Untouched | Loaded from disk |
+| Start with a name | `claude -n auth-refactor` | New and empty | Untouched | Loaded from disk |
+| Reopen the latest session in this folder | `claude --continue` (or `-c`) | Restored | Untouched | Loaded from disk |
+| Pick an earlier session | `claude --resume` (or `-r`), or `/resume` inside a session | Restored | Untouched | Loaded from disk |
+| Free up context, same conversation | `/compact` | Replaced by a summary | Untouched | Reloaded from disk |
+| Start over on a new task | `/clear` | New and empty. The old one is saved | Untouched | Still loaded |
+| Undo what Claude did | `/rewind`, or `Esc` twice on an empty prompt | Your choice | Your choice | Untouched |
+| Try another approach, keep the original | `/branch` | Copied into a new session | Untouched | Still loaded |
+| Leave | `/exit`, or `Ctrl+D` twice | Saved to disk | Untouched | Untouched |
+
+Memory files and CLAUDE.md live on disk, so no session command deletes them. How they load is covered in [the memory system](/docs/foundations/memory-system).
+
+## Start and name a session
+
+Run `claude` in your project folder. Sessions are stored per project folder, so the folder you start in decides which sessions `--continue` and `--resume` can see later.
+
+Name a session when you expect to come back to it:
+
+- **At startup:** `claude -n auth-refactor`
+- **During a session:** `/rename auth-refactor`. The name also shows on the prompt bar.
+- **From the session picker:** highlight a session and press `Ctrl+R`.
+
+If you do not name it, Claude Code writes a short title from your first prompt. Accepting a plan in [plan mode](/docs/foundations/plan-mode) replaces that title with one based on the plan. Either title works with `--resume`.
+
+## Resume a session
+
+| Command | What it does |
+|---|---|
+| `claude --continue` | Reopens the most recent session in the current folder |
+| `claude --resume` | Opens the session picker |
+| `claude --resume auth-refactor` | Resumes the session with that name |
+| `claude --resume <session-id>` | Resumes by ID, from any folder |
+| `claude --from-pr 123` | Opens the picker filtered to sessions linked to that pull request |
+| `/resume` | Switches to another session from inside one |
+
+In the picker, type to search, press `Space` to preview a session, `Ctrl+B` to filter to the current git branch, and `Ctrl+A` to show sessions from every project on the machine.
+
+**What comes back:** the full message history with tool calls and results, the model the session was using, and in most cases the permission mode. If the session was compacted, Claude continues from the last summary plus everything after it. Checkpoints come back too, so you can still `/rewind` after you resume.
+
+**What does not come back:** background shell commands and background subagents that ended with the old process. They show up in the transcript as a note that they did not finish. A session that ended in bypass-permissions mode resumes in the mode a new session would start in.
+
+**Flags to pass again:** `--add-dir`, `--mcp-config`, `--plugin-dir`, `--settings`, `--fallback-model`, and the tool-access flags (`--tools`, `--allowedTools`, `--disallowedTools`) are not restored. Repeat them, as in `claude --continue --add-dir ../shared`.
+
+Three caveats:
+
+- `claude --continue` skips sessions created with `claude -p` or the Agent SDK, and sessions whose first prompt was `/loop`. Resume those by ID.
+- If you resume a long conversation after a long break or on a different model, on Pro, Max and Ultra plans you may see a "Resume this conversation?" dialog. It estimates the share of your 5-hour usage limit the saved conversation would use. Pick **Start a new conversation** if your next task does not need the old one.
+- Do not resume the same session in two terminals at once. Both write to one transcript and messages can go missing. Add `--fork-session` to each command to keep both.
+
+## /compact: keep the conversation, shrink the history
+
+`/compact` replaces the history with a summary so you can keep going in the same session. You can tell it what to keep:
+
+```text
+/compact keep the API changes and the test commands
+```
+
+Claude Code also compacts by itself as the conversation nears the auto-compact window, so a long conversation does not end your session. Run `/autocompact 500k` to set that point yourself, or `/autocompact auto` to go back to the default for your model.
+
+What survives a compaction:
+
+| Thing | After compaction |
+|---|---|
+| Project-root CLAUDE.md and rules with no `paths` | Reloaded from disk |
+| Auto memory | Reloaded from disk |
+| The plan Claude wrote in plan mode | Reloaded from disk |
+| Background commands and background subagents | Keep running |
+| Rules with `paths`, and subdirectory CLAUDE.md files | Gone until Claude touches a matching file again |
+| Files Claude read or edited | On v2.1.345 or later, Claude keeps the paths of up to five recently modified files so it can read them again |
+| Skills you invoked | Added back up to a token limit, oldest dropped first |
+| Instructions you only typed in chat | Summarized with everything else |
+
+The last row is the one that bites. If an instruction should outlast a compaction, put it in CLAUDE.md. For how the window fills up in the first place, see [the context window](/docs/foundations/context-window).
+
+## /clear: same terminal, empty conversation
+
+`/clear` starts a new conversation with an empty context. Its aliases are `/reset` and `/new`. The old conversation is not deleted. Get it back with `/resume`, or, while Claude Code is still running, from the top entry of the `/rewind` menu.
+
+Pass a name to label the session you are leaving so you can find it later:
+
+```text
+/clear oauth-migration
+```
+
+Use `/clear` between unrelated tasks, so the next task does not carry the last one's history. Anthropic's guidance for a session that keeps going wrong is the same: after two failed corrections, run `/clear` and write one better prompt instead of a third correction.
+
+### /compact, /clear or a new terminal?
+
+| Situation | Use |
+|---|---|
+| Same task, context getting full | `/compact`, with a focus instruction |
+| New, unrelated task | `/clear` |
+| Claude keeps repeating a mistake you corrected twice | `/clear`, then a better first prompt |
+| One exchange went wrong and you want it gone | `/rewind` |
+| You want to try a second approach and keep the first | `/branch` |
+
+## /rewind: undo edits and roll back the conversation
+
+Claude Code makes a checkpoint every time you send a prompt. Run `/rewind` (aliases `/undo` and `/checkpoint`), or press `Esc` twice when the prompt is empty, to open the list of your prompts. Pick one, then choose:
+
+- **Restore code and conversation**: both go back to that point
+- **Restore conversation**: the chat goes back, your files stay as they are
+- **Restore code**: files go back, the chat stays
+- **Summarize from here** or **Summarize up to here**: compress part of the conversation, like a targeted `/compact`
+
+<Callout type="warn" title="Checkpoints only cover Claude's file edits">
+A file that only a Bash command changed (for example `rm`, `mv` or `sed -i`) is not tracked, and `/rewind` leaves it as it is. Most subagent edits are not restored either. Checkpoints are kept for the 100 most recent prompts in a session and their snapshots are deleted after about 30 days. Use Git for anything you cannot afford to lose.
+</Callout>
+
+Restoring code can also discard changes that you or another session made to a file Claude edited. Commit first if you have your own changes in the same files.
+
+## /branch: fork a session
+
+`/branch try-streaming-approach` copies the conversation so far into a new session and switches you into it. The original is unchanged and still in the picker. From the shell, the same thing is:
+
+```bash
+claude --continue --fork-session
+```
+
+To run two sessions on separate copies of the code at the same time, use [git worktrees](/docs/patterns/git-worktrees).
+
+## End a session
+
+Type `/exit` (or `/quit`), or press `Ctrl+D` twice. `Ctrl+C` twice on an empty prompt also exits. There is no save step. The transcript is already on disk.
+
+Two things happen when you exit that are easy to miss. Since v2.1.300, background commands that are still running 1.5 seconds after Claude Code asks them to stop get force-killed, so a dev server or watcher you started from the session won't outlive it (in fullscreen mode they could be left running before). And the local transcript now records each API request's system prompt, tools and parameters too, so a transcript you share can reproduce a request exactly. Read it before you send it to anyone.
+
+Where things go:
+
+- **Transcripts:** `~/.claude/projects/<project>/<session-id>.jsonl`, one file per session.
+- **Retention:** deleted after 30 days by default. Change it with `cleanupPeriodDays` in `settings.json`.
+- **A readable copy:** `/export` copies the conversation to your clipboard or saves it as plain text.
+- **Delete sooner:** run `claude purge` in your shell to remove a project's transcripts and related state.
+
+When you come back to a terminal you left open, Claude Code shows a one-line recap of the session once you have been away at least three minutes. Run `/recap` to get one on demand.
 
 ## If your first message every session is explaining what you're working on, you're wasting 10 minutes.
 
@@ -9,50 +174,39 @@ That's not an AI limitation. That's a workflow problem. And it's fully fixable.
 
 I built this system after realizing I was typing the same three paragraphs of context at the start of every session: what project, what stage, what just happened. Once I stopped doing that, sessions got noticeably faster. Not because Claude Code got smarter, but because I stopped treating it like a first meeting every time.
 
+`claude --continue` brings back yesterday's conversation, history and all. That is the quick fix. A handoff note is the other option: a fresh, small context that still knows where you stopped. It also works when the old session is gone, on another machine, or picked up by a teammate.
+
 <ClaudeCodeMock steps={[
   { kind: 'prompt', text: 'continue with the dashboard feature' },
   { kind: 'thinking', verb: 'Recalling', ms: 900 },
-  { kind: 'tool', name: 'Read', arg: 'docs/handoffs/dashboard.md', result: 'Read 28 lines' },
+  { kind: 'tool', name: 'Read', arg: 'handoffs/dashboard.md', result: 'Read 28 lines' },
   { kind: 'say', text: 'Layout and 3 components are done; the chart is next.\nStarting in DashboardChart.tsx.' },
 ]} />
 
 No re-explaining: memory and yesterday's handoff carried the context.
 
-## The Three Phases
+### Start (Don't Start Cold)
 
-Every productive session follows the same pattern: start warm, work smart, end with a trail. Simple as that.
-
-### Phase 1: Start (Don't Start Cold)
-
-When a session begins, Claude Code reads three things:
-
-1. **Memory** (`MEMORY.md`): Who you are, what you're working on, your preferences, past corrections
-2. **Latest handoff**: What happened last session, what decisions were made, what's next
-3. **Project docs**: Current state of your active projects
-
-You configure this in CLAUDE.md:
+Claude Code loads your CLAUDE.md files and auto memory at the start of every session without being asked. It does not know about your handoff notes. Those are your own files, so CLAUDE.md has to point at them:
 
 ```markdown
 ## Session Lifecycle
 
-**Starting**: Read MEMORY.md. Check handoffs/ for latest handoff. Resume context.
+**Starting**: Check handoffs/ for the latest handoff. Resume context.
+**Ending**: Write a handoff if work is in-progress.
 ```
 
-Three reads. Zero re-explanation. It picks up where you left off, and you say "continue with the dashboard feature" instead of typing four paragraphs of setup.
+It picks up where you left off, and you say "continue with the dashboard feature" instead of typing four paragraphs of setup.
 
-### Phase 2: Work (Stop Guessing, Start Planning)
+### Work
 
-Four things separate "using Claude Code" from "being productive with Claude Code":
+Two habits during the session make the next one easier:
 
-**Plan before you build.** If the task has more than two steps, don't just start coding. Enter plan mode, align on the approach, then execute. This sounds slower. It genuinely saves tokens and prevents the "that's not what I wanted" rework loops that cost real time.
+**Plan before you build.** If the task has more than two steps, enter [plan mode](/docs/foundations/plan-mode), align on the approach, then execute.
 
-**Delegate to sub-agents.** Research in one agent, code review in another, test execution in a third. Your main conversation stays on decisions. Sub-agents handle the grunt work so you're not burning your context window on mechanical tasks.
+**Capture every correction.** When Claude Code makes a mistake and you fix it, tell it to remember the correction. Otherwise next session: same mistake.
 
-**Capture every correction.** This is the one people skip, and it's the highest-ROI habit here. When Claude Code makes a mistake and you fix it, save that correction as a memory entry. Otherwise next session: same mistake. It's like training a team member who gets complete amnesia every night.
-
-**Verify before done.** Nothing is done until tests pass, logs are clean, and the behavior matches what you asked for. "It looks right" is not verification. Run the thing.
-
-### Phase 3: End (Two Minutes That Save Ten)
+### End (Two Minutes That Save Ten)
 
 Before you close the session:
 
@@ -61,9 +215,7 @@ Before you close the session:
    - What's next
    - Any decisions or blockers
 
-2. **Save corrections** to memory if Claude Code made mistakes you had to fix. These become permanent rules.
-
-Two things happen when you exit that are easy to miss. Since v2.1.300, background commands that are still running 1.5 seconds after Claude Code asks them to stop get force-killed, so a dev server or watcher you started from the session won't outlive it (in fullscreen mode they could be left running before). And the local transcript now records each API request's system prompt, tools and parameters too, so a transcript you share can reproduce a request exactly. Read it before you send it to anyone.
+2. **Save corrections** to memory if Claude Code made mistakes you had to fix.
 
 Here's a handoff template:
 
@@ -84,48 +236,66 @@ Here's a handoff template:
 - Wire up real API data
 ```
 
-That took 60 seconds to write. Tomorrow's session reads it and skips 10 minutes of "where was I" fumbling.
-
-## The Memory Types
-
-Not everything belongs in memory. Here's the cheat sheet:
-
-| Save this | Skip this |
-|-----------|-----------|
-| Your role and preferences | Code patterns (read the code instead) |
-| Corrections and confirmations | Git history (use `git log`) |
-| Active project context | Debugging solutions (the fix is in the code) |
-| Where to find external things | Temporary task details |
-
-Four memory types, each with a different purpose:
-
-- **user**: Who you are, how you work ("Senior PM, prefers direct communication")
-- **feedback**: What you corrected ("Don't mock databases in tests. We got burned last quarter.")
-- **project**: What's happening ("Auth rewrite is compliance-driven, not tech debt")
-- **reference**: Where to look ("Pipeline bugs tracked in Linear project INGEST")
-
-Each memory is its own markdown file. MEMORY.md is just an index that links to them. The system stays lean because you only load what's relevant to the current task.
-
-## What This Looks Like Over Time
-
-Week 1: Sessions start faster. Less re-explanation. Writing handoffs feels like extra work (it is, slightly).
-
-Month 1: Memory captures your style. Common mistakes stop repeating. The friction of writing handoffs disappears because you see the payoff.
-
-Month 3: It knows your projects, people, preferences. Anticipates what you need without you spelling it out.
-
-Month 6: Institutional knowledge is encoded. A new team member could read your memory files to get up to speed on how you work and what matters in your projects.
-
-This isn't the AI getting smarter. It's your practice getting more efficient. Small investments that compound.
+You can ask Claude to write it: "write a handoff for this session to handoffs/dashboard.md". Tomorrow's session reads it and skips the "where was I" fumbling.
 
 ## Set It Up Right Now
 
-Five minutes. Seriously.
-
+- [ ] Name today's session with `/rename` so you can find it again
+- [ ] Tomorrow, run `claude --continue` instead of starting cold
 - [ ] Add the session lifecycle section to your CLAUDE.md
-- [ ] Create `memory/MEMORY.md` as an empty file
 - [ ] Create a `handoffs/` directory
-- [ ] Write your first memory: who you are, what you're focused on
 - [ ] At the end of today's session, write a three-line handoff
 
-That's it. You're in the system. Everything after this compounds.
+What belongs in memory and what does not is covered in [the memory system](/docs/foundations/memory-system). If the real problem is that Claude does not know your project at all, start with [Stop Re-Explaining Your Project Every Session](/docs/workflows/stop-reexplaining-your-project).
+
+## Claude Code session questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'How do I resume a Claude Code session?',
+      answer:
+        'Run claude --continue to reopen the most recent session in the current folder, or claude --resume to choose from a list. Inside a session, /resume switches to another one. You can also resume by name or ID, as in claude --resume auth-refactor.',
+    },
+    {
+      question: 'What is the difference between /clear and /compact in Claude Code?',
+      answer:
+        '/compact keeps you in the same conversation and replaces the history with a summary to free up context. /clear starts a new conversation with empty context. The old conversation is saved and you can return to it with /resume. Use /compact to continue a task and /clear to switch tasks.',
+    },
+    {
+      question: 'Does closing the terminal lose my Claude Code conversation?',
+      answer:
+        'No. Claude Code saves the conversation to a local transcript file as you work. Run claude --continue in the same folder to reopen it. Transcripts are deleted after 30 days by default, and background commands that were running do not come back.',
+    },
+    {
+      question: 'How do I undo changes Claude Code made?',
+      answer:
+        'Run /rewind, or press Esc twice on an empty prompt, pick the prompt to go back to, and choose Restore code, Restore conversation, or both. Checkpoints only cover edits made with Claude\'s file editing tools. A file changed only by a shell command is not tracked, so use Git for that.',
+    },
+    {
+      question: 'Where are Claude Code sessions stored?',
+      answer:
+        'As JSONL transcript files under ~/.claude/projects/<project>/ on your machine, one file per session. They are kept for 30 days by default. Change that with the cleanupPeriodDays setting, or delete a project\'s transcripts sooner with claude purge.',
+    },
+  ]}
+/>
+
+### How do I resume a Claude Code session?
+
+Run `claude --continue` to reopen the most recent session in the current folder, or `claude --resume` to choose from a list. Inside a session, `/resume` switches to another one. You can also resume by name or ID, as in `claude --resume auth-refactor`.
+
+### What is the difference between /clear and /compact in Claude Code?
+
+`/compact` keeps you in the same conversation and replaces the history with a summary to free up context. `/clear` starts a new conversation with empty context. The old conversation is saved and you can return to it with `/resume`. Use `/compact` to continue a task and `/clear` to switch tasks.
+
+### Does closing the terminal lose my Claude Code conversation?
+
+No. Claude Code saves the conversation to a local transcript file as you work. Run `claude --continue` in the same folder to reopen it. Transcripts are deleted after 30 days by default, and background commands that were running do not come back.
+
+### How do I undo changes Claude Code made?
+
+Run `/rewind`, or press `Esc` twice on an empty prompt, pick the prompt to go back to, and choose **Restore code**, **Restore conversation**, or both. Checkpoints only cover edits made with Claude's file editing tools. A file changed only by a shell command is not tracked, so use Git for that.
+
+### Where are Claude Code sessions stored?
+
+As JSONL transcript files under `~/.claude/projects/<project>/` on your machine, one file per session. They are kept for 30 days by default. Change that with the `cleanupPeriodDays` setting, or delete a project's transcripts sooner with `claude purge`.
