@@ -1,14 +1,28 @@
 ---
 title: "Deep Context"
 command: "/deep-context"
-description: "Searches Jira, Slack, Confluence, and memory all at once. Good for onboarding to a problem fast."
+description: "Searches every connected tool for one topic and returns a briefing: summary, dated timeline, current status, stakeholders, open questions and sources."
 ---
+
+/deep-context researches one topic across every tool you have connected and merges the results into a single briefing. You get back a summary, a dated timeline, the current status, who is involved, what is still open, and a list of every source it checked.
 
 ## What it does
 
-/deep-context runs a multi-source search across all your connected systems simultaneously. Jira tickets, Slack threads, Confluence pages, and your memory files. It synthesizes everything into a coherent summary of what's known about a topic.
+/deep-context runs a multi-source search across all your connected systems at the same time: Jira, Confluence, Slack, GitHub, Gmail and Google Calendar. It synthesizes everything into a coherent account of what's known about a topic, in date order.
 
-The use case is speed. When you're handed a new problem or joining a project mid-stream, you need to understand what's already been decided, where the debates are, and what's still open. Doing that manually across four systems takes 45 minutes. /deep-context does it in 2.
+The use case is speed. When you're handed a new problem or joining a project mid-stream, you need to understand what's already been decided, where the debates are, and what's still open. Doing that by hand means opening each system and searching it yourself.
+
+## What you get back
+
+- **Summary**: three to five sentences on what the topic is, where it stands and who is involved
+- **Timeline**: a table of date, event and source, from first mention to latest activity
+- **Current status**: state (active, stalled, completed or planned), owner, next milestone, blockers
+- **Stakeholders**: person, role in this topic, last activity
+- **Key documents**, linked, with a one-line description each
+- **Open questions**: unresolved threads and decisions that look pending
+- **Sources**: every source consulted, whether or not it returned results
+
+The briefing appears in the conversation. The skill does not create a file unless you ask.
 
 ## When to use it
 
@@ -20,10 +34,58 @@ The use case is speed. When you're handed a new problem or joining a project mid
 
 Say: `tell me everything about [topic]`
 
-Example: `tell me everything about the free text search feature`
+Other phrases that work: `deep context on [topic]`, `full context on [topic]`, `what do we know about [topic]`
+
+Two optional inputs: a time range (the default is 90 days back) and a depth, either `quick` for the summary only or `deep` for the full timeline and all sources (the default).
+
+## Example
+
+```
+Tell me everything about the authentication redesign. Go back six months.
+```
+
+Example of the output shape (placeholders, not real data):
+
+```
+# Deep Context: (topic)
+Generated: (date) | Sources searched: (count) | Time range: (range)
+
+## Summary
+## Timeline
+| Date | Event | Source |
+## Current Status
+## Stakeholders
+| Person | Role | Last Activity |
+## Key Documents
+## Open Questions
+## Sources
+```
+
+## How it works
+
+1. It reads four context files if they exist: `context/company.md`, `context/product.md`, `context/competitors.md` and `context/personas.md`. They sharpen the search terms.
+2. It expands the topic into three to five related terms. The skill file's own example turns "authentication redesign" into "auth redesign", "login", "SSO", "identity" and "auth v2".
+3. It searches every connected source in parallel with each term: Jira issues and comments, Confluence specs and meeting notes, Slack discussions, GitHub code, issues and pull requests, Gmail threads and calendar events.
+4. It orders the findings by date and identifies the origin, key milestones, current state and stakeholders.
+5. It writes the briefing. Where sources disagree, it prefers the more recent one and notes the disagreement.
+6. It offers to update the context files with anything new it learned.
 
 ## What you need
 
-Best results with Jira, Slack, and Confluence all connected. Each source adds a different type of context: Jira has the formal record, Slack has the real debate, Confluence has the decisions that made it to documentation. Without integrations, paste the relevant content manually.
+Best results with Jira, Slack, and Confluence all connected. Each source adds a different type of context: Jira has the formal record, Slack has the real debate, Confluence has the decisions that made it to documentation. See [integrations](/pm-pilot/guide/integrations) for setup.
+
+If a tool is unreachable, the skill names it, uses web search as a supplement for public topics, and produces the briefing with the gaps marked.
+
+## Limits
+
+- It does not speculate. Anything unclear goes under Open questions.
+- Every claim is tied to a source, so thin sources mean a thin briefing.
+- It stays on the topic. Tangents get a short "Related topics" note at the end.
+- A search across six tools uses a lot of context. For how that affects a session, see [the context window](/docs/foundations/context-window).
+
+## Related
+
+- [Meeting Prep](/pm-pilot/guide/skills/meeting-prep) for a brief scoped to one meeting
+- [Ask Company](/pm-pilot/guide/skills/ask-company) for a quick ownership or process answer
 
 <GitHubCta skill="deep-context" />

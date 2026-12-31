@@ -1,29 +1,90 @@
 ---
 title: "Manifest Reader"
 command: "/manifest-reader"
-description: "Reads CLAUDE.md, skills, rules, and settings.json files and explains in plain language what an agent or workspace is configured to do."
+description: "Reads the result files that parallel sub-agents leave in .claude/manifests/ and gives one short report: status counts, findings, errors, files changed."
 ---
+
+/manifest-reader reads the result files ("manifests") that sub-agents write after a parallel run and rolls them into one report. You get back a summary under 20 lines: how many tasks completed, failed or finished partially, the key findings, every error, and the files that were created or changed.
 
 ## What it does
 
-/manifest-reader reads agent configuration files (CLAUDE.md, skills files, rules files, settings.json) and gives you a plain-language summary of what an agent or workspace is configured to do. Useful when you inherit a Claude Code setup or return to one after a long gap.
+When the [Orchestrator](/pm-pilot/guide/productivity/orchestrator) skill splits a job across several sub-agents, each agent writes its results to its own file in `.claude/manifests/`. /manifest-reader reads all of those files and tells you what happened across the whole run.
 
-Agent configurations can get complex. This skill translates the technical config back into human terms: what does this agent do, what tools does it have access to, what rules govern its behavior.
+It does not read CLAUDE.md, settings or other configuration files. The "manifest" here is an agent's result file, not a workspace config.
+
+## What you get back
+
+- **Manifests**: how many were found
+- **Status**: complete out of total, plus the failed count
+- **Key findings**, grouped by theme
+- **Errors**, collected from every manifest into one list, or "none"
+- **Files modified**: the paths the agents created or changed
+
+Failures are shown prominently, not buried at the end.
 
 ## When to use it
 
-- When you inherit a Claude Code workspace from someone else
-- When you return to a project after weeks away and want to reorient
-- When you're debugging unexpected behavior and want to understand what the agent is configured to do
+- After an orchestrator wave completes and you want to know what the agents found
+- When you ran several agents in parallel and need one view of the results
+- As a session recap of what was accomplished
+- When a sub-agent produced something unexpected and you want to see what it reported
 
 ## How to trigger it
 
-Say: `read the manifest` or `summarize this agent config`
+Say: `what did agents find`
 
-Or point at a specific file: `explain what this CLAUDE.md does`
+Other phrases that work: `manifest`, `session recap`
+
+You can narrow it to one session or one task prefix by saying which.
+
+## Example
+
+```
+What did the agents find in the competitor research run?
+```
+
+Example of the output shape (placeholders, not real data):
+
+```
+Manifests: (count) found
+Status: (complete) of (total) complete, (failed) failed
+
+Key Findings:
+- (finding)
+
+Errors:
+- (error, or "none")
+
+Files Modified:
+- (path)
+```
+
+## How it works
+
+1. It reads every file in `.claude/manifests/` and sorts them newest first. If you named a session or task prefix, it filters to that.
+2. From each file's header it takes three fields: `task` (what was assigned), `status` (complete, failed or partial) and `agent` (which agent ran it).
+3. From the body it takes the key findings, the errors and the files created or modified.
+4. It counts the statuses, groups the findings and collects the errors.
+5. It prints the report.
+
+It reads all the manifests before it summarizes anything, so you do not get a partial picture while files are still being parsed.
 
 ## What you need
 
-A configuration file to read. Works without integrations. Works well alongside /session-init for a complete orientation at the start of a new session.
+Claude Code, and manifest files to read. Those exist only after sub-agents have written them, which in PM Pilot means after an orchestrator run. No external integrations are involved.
+
+If the folder is empty or missing, the skill says so plainly. It does not make up a recap.
+
+## Limits
+
+- The report is only as good as what each agent wrote down. An agent that failed without writing a manifest will not appear in the counts.
+- It is capped at about 20 lines. For detail, open the individual manifest file.
+- It does not delete manifests. The orchestrator cleans them up after its final merge, so run the reader before that step if you want the raw files.
+- It summarizes results. It does not judge whether a finding is correct.
+
+## Related
+
+- [Orchestrator](/pm-pilot/guide/productivity/orchestrator), which produces the manifests
+- [Agents](/docs/patterns/agents) in the main guide, for how sub-agents work in Claude Code
 
 <GitHubCta skill="manifest-reader" />

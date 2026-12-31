@@ -1,20 +1,34 @@
 ---
 title: "Search First"
 command: "/search-first"
-description: "Checks your codebase, installed packages, and existing utilities before you write new code, then points to what exists or suggests an approach."
+description: "Searches GitHub, package registries and library docs before you write new code, then returns a decision: reuse, adapt or build, with the reason."
 ---
+
+/search-first researches existing solutions before any new code gets written. You get back a short report of the repositories and packages it evaluated and one of three decisions: REUSE an existing package, ADAPT one with changes, or BUILD because nothing suitable exists, each with a rationale.
 
 ## What it does
 
-/search-first checks your codebase, installed packages, and existing utilities before writing anything new. It answers: does this already exist? Is there a library for this? Is someone else on the team solving the same problem?
+/search-first answers one question before you build: has someone already solved this? It searches GitHub for existing implementations, checks the package registry for your language, and reads the documentation of the candidates.
 
-The output is either "here's what already exists" (with a pointer to use it) or "nothing found, safe to implement" (with a suggested approach).
+The search is outward-facing. It looks at public repositories and registries, not at your own codebase. To check what already exists inside your project, ask Claude Code to search the repo directly.
+
+## What you get back
+
+- **Search**: what was needed
+- **GitHub**: how many repositories were found and the strong matches, with stars, license and activity
+- **Registry**: the packages evaluated, with download counts and current version
+- **Decision**: one of
+  - `REUSE`: the package or repo, and why it fits
+  - `ADAPT`: the package or repo, and what needs to change
+  - `BUILD`: no suitable solution, and why the alternatives were rejected
+- **Rationale**, and the install command when the decision is to reuse
 
 ## When to use it
 
-- Before implementing any utility function or component you think might already exist
-- When you're adding a new dependency and want to check if you already have something that does the same thing
-- When you're onboarding to a codebase and want to understand what's already there before writing new code
+- Before implementing a new feature
+- Before writing a utility function you suspect already exists somewhere
+- Before adding a new dependency
+- Before building infrastructure such as CI, deploy scripts or tooling
 
 ## How to trigger it
 
@@ -22,8 +36,53 @@ Say: `search first for [what you're about to build]`
 
 Example: `search first for a date formatting utility`
 
+Other phrases that work: `find existing solution`. The skill is also written to run on its own before any non-trivial implementation.
+
+## Example
+
+```
+Search first for a rate limiter for our Express API
+```
+
+Example of the output shape (placeholders, not real data):
+
+```
+Search: (what was needed)
+
+GitHub: (count) repos found, (count) strong match
+  - (repo) ((stars), (license), (activity))
+
+Registry: (count) packages evaluated
+  - (package) ((downloads), (version))
+
+Decision: (REUSE / ADAPT / BUILD) (package or repo)
+Rationale: (why)
+Install: (command, if reusing)
+```
+
+## How it works
+
+1. **GitHub search.** It runs `gh search repos` and `gh search code` with your feature keywords. It looks for implementations with real usage and recent activity, patterns that cover most of the problem, and code with a compatible license.
+2. **Package registry search.** It checks the registry for your stack: npm, PyPI, crates.io or pkg.go.dev. It weighs download count and trend, last publish date, dependency count and license.
+3. **Library documentation.** It reads the official docs for the candidates, checks that the API matches your use case, and verifies version compatibility with your project.
+4. **Decision.** It outputs REUSE, ADAPT or BUILD with the reason.
+
 ## What you need
 
-Claude Code CLI with access to the project directory. The skill runs grep and file searches across the codebase. Works best when the codebase has consistent naming conventions.
+Claude Code CLI with a terminal. The GitHub step uses the `gh` command-line tool, so it needs to be installed and signed in. The registry step uses your language's own tooling (for example `npm search` or `cargo search`) or a web search.
+
+## Limits
+
+- Popularity is a signal, not proof. Stars and downloads say a package is used, not that it is safe or right for you. Read the decision's rationale and look at the package yourself before you install it.
+- It always checks the license, but a compatible license is your call (or your legal team's) for anything commercial.
+- For a trivial utility of under ten lines, it skips the registry search. Writing it is faster than evaluating a dependency.
+- It prefers reuse. The skill file's rule is that a library covering 90% of the need beats a custom build covering all of it. If you have a reason to build anyway, say so and it will record why.
+- A BUILD decision comes with the rejected alternatives, so you can defend it in review.
+
+## Related
+
+- [TDD Workflow](/pm-pilot/guide/dev/tdd-workflow), the next step once you know what you are building
+- [Security Review](/pm-pilot/guide/dev/security-review) to check a new dependency for known vulnerabilities
+- [Skills](/docs/patterns/skills) in the main guide
 
 <GitHubCta skill="search-first" />

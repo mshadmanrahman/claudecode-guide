@@ -1,14 +1,25 @@
 ---
 title: "Dogfood"
 command: "/dogfood"
-description: "Walks through your app systematically and produces structured bug reports."
+description: "Explores a web app in a real browser at desktop, tablet and mobile sizes and writes a bug report with severity, repro steps and screenshots."
 ---
+
+/dogfood opens a web app in an automated browser, works through it section by section at three screen sizes, and documents what breaks. You get back a bug report where every issue has an ID, a severity, numbered reproduction steps, expected and actual behavior, and a screenshot or video.
 
 ## What it does
 
-/dogfood runs a systematic walkthrough of a web application and generates structured bug reports for everything it finds: broken flows, UI inconsistencies, missing states, confusing copy, accessibility gaps. Each report includes reproduction steps, severity, and suggested fix.
+/dogfood runs a systematic walkthrough of a web application and generates structured bug reports for what it finds: broken flows, UI inconsistencies, missing states, unhelpful error messages, console errors and basic accessibility gaps.
 
 The output is something you can hand directly to engineering without rewriting it first.
+
+## What you get back
+
+- A **summary** with counts by severity: Critical, High, Medium, Low
+- **Viewports tested**: desktop (1280x800), tablet (768x1024) and mobile (375x812)
+- One entry per **issue**: ID such as ISSUE-001, severity, category (Functional, Visual, UX, Performance, Accessibility or Console Error), page, viewport, steps to reproduce, expected, actual, and the screenshot or video path
+- **Pages tested**, with a status for each
+- **Console errors**, with the page and how often each occurred
+- A folder of screenshots and videos next to the report
 
 ## When to use it
 
@@ -20,12 +31,64 @@ The output is something you can hand directly to engineering without rewriting i
 
 Say: `dogfood this app` and provide the URL
 
-Or specify scope: `dogfood the search flow on [URL]`
+Or specify scope: `dogfood the onboarding flow on [URL]`
+
+Other phrases that work: `QA this`, `find bugs`, `test this app`, `bug hunt`
+
+## Example
+
+```
+Dogfood https://staging.example.com. Focus on the billing page.
+```
+
+Example of the output shape (placeholders, not real data):
+
+```
+# Dogfood Report: (app name)
+URL: (url) | Date: (date)
+
+## Summary
+(counts by severity)
+
+## Viewports Tested
+
+## Issues
+### ISSUE-001: (short title)
+- Severity / Category / Page / Viewport
+Steps to Reproduce:
+1. (step) [screenshot]
+Expected: (what should happen)
+Actual: (what happens)
+
+## Pages Tested
+## Console Errors
+```
+
+## How it works
+
+1. It creates an output folder for screenshots, videos and the report, opens the URL and takes a first screenshot.
+2. If the app needs a login, it fills in the credentials you gave it and saves the signed-in state. For a one-time code, it asks you and waits.
+3. It maps the main navigation and decides which sections to visit.
+4. It explores section by section: links, forms (empty, invalid and boundary input), buttons and modals, error states, empty states, tablet and mobile layouts, the browser console, and basics such as focus order, image alt text and color contrast.
+5. It writes up each issue the moment it finds it. Behavior bugs get step-by-step screenshots or a video. Visual bugs get one annotated screenshot.
+6. It updates the summary counts and closes the browser.
 
 ## What you need
 
-Claude Code with browser access (Chrome DevTools MCP). The skill navigates the app, takes screenshots, inspects console logs and network requests, and uses all of that to surface issues a human tester might miss.
+Claude Code with browser automation. The skill file is written for Playwright. You provide the target URL. Scope, credentials and custom viewports are optional. The default scope is the whole app.
 
-Without Claude Code, describe the flow you want tested. The skill will generate a testing checklist and a template for the bug reports.
+This skill needs a real browser to work from, so it is one of the few PM Pilot skills that does not carry over to a plain chat window.
+
+## Limits
+
+- It tests as a user. It does not read your source code, so it reports symptoms, not root causes.
+- It aims for five to ten well-documented issues per run. Depth of evidence wins over count, so a run is not a full regression pass.
+- It spends more time on core features than on peripheral pages. Name a scope if a specific flow matters.
+- Accessibility checks are basics only. They do not replace an accessibility audit.
+
+## Related
+
+- [Verification Loop](/pm-pilot/guide/dev/verification-loop) for lint, types and tests before a commit
+- [Skills](/docs/patterns/skills) in the main guide, for how a skill file like this one is loaded
 
 <GitHubCta skill="dogfood" />

@@ -1,27 +1,76 @@
 ---
 title: "Session Init"
 command: "/session-init"
-description: "Reads your memory files at session start and summarizes active projects, open items, recent decisions, and what you said you would do next."
+description: "Reads your memory file, latest handoff, task list and lessons at the start of a session and returns a five-line summary of where things stand."
 ---
+
+/session-init restores your working context at the start of a session by reading the files your previous sessions left behind. You get back exactly five lines: the date, what you last worked on, how many tasks are open and which matters most, any blockers, and a recommended first action.
 
 ## What it does
 
-/session-init reads your memory files at the start of a session and gives you a summary of where things stand: active projects, open items, recent decisions, and what you said you'd do next. It's the briefing you give yourself before you start working.
+/session-init reads your memory files at the start of a session and gives you a summary of where things stand: what was last worked on, open items, blockers, and what you said you'd do next. It's the briefing you give yourself before you start working.
 
 Without it, every session starts cold. You have to remember what you were working on, what's blocked, and what you owe people. With it, you're oriented in 30 seconds.
+
+## What you get back
+
+```
+Session: (date)
+Last: (what was last worked on)
+Open: (count) tasks ((top priority item))
+Blockers: (any blockers, or "none")
+Next: (recommended first action)
+```
+
+That is the whole output. It is five lines on purpose, so you read it instead of skimming it.
 
 ## When to use it
 
 - At the start of every Claude Code session
 - When you're switching between different projects and need to reorient
 - On Monday morning before your first meeting
+- When you pick up work someone else left, as long as they wrote a handoff
 
 ## How to trigger it
 
 Say: `init` or `/session-init`
 
+Other phrases that work: `resume`, `pick up where I left off`
+
+## Example
+
+```
+Pick up where I left off
+```
+
+The reply is the five-line block shown above, filled in from your files. Then it waits for you.
+
+## How it works
+
+1. **Memory.** It scans `MEMORY.md` for recent entries and any session-specific notes.
+2. **Handoffs.** It reads the most recent file in `.claude/handoffs/` and pulls out the last task, the decisions, the blockers and the next steps.
+3. **Open tasks.** It reads `tasks/todo.md`, counts open and completed items, and finds the highest-priority item that is not done.
+4. **Lessons.** It scans `tasks/lessons.md` for entries from the last three sessions and notes any recurring patterns or warnings.
+5. **Summary.** It prints the five lines.
+
+If no handoff exists, it says so and asks you for context. It does not guess what you were doing.
+
 ## What you need
 
-Memory files with project and task context. The more consistently you use other PM Pilot skills (weekly-status, people-sync, meeting-prep), the richer the session-init output becomes. Works out of the box with the MEMORY-TEMPLATE.md file included in the PM Pilot install.
+Claude Code in a project folder that holds some or all of these files: `MEMORY.md`, `.claude/handoffs/`, `tasks/todo.md` and `tasks/lessons.md`. No external integrations are involved.
+
+The summary is only as rich as those files. The quickest way to feed it is to run [Handoff Doc](/pm-pilot/guide/productivity/handoff-doc) at the end of each session. The [memory system page](/pm-pilot/guide/memory-system) explains the files PM Pilot sets up.
+
+## Limits
+
+- It does not start work. It presents the summary and waits for your direction.
+- It is meant to be quick. The skill file sets a 30-second budget, so it scans the files and does not analyze them in depth.
+- It reads local files only. It will not check Jira, Slack or your calendar. For that, use [Meeting Prep](/pm-pilot/guide/skills/meeting-prep) or [Weekly Status](/pm-pilot/guide/skills/weekly-status).
+- A stale task list gives a stale summary. If the "Next" line looks wrong, fix `tasks/todo.md`.
+
+## Related
+
+- [Handoff Doc](/pm-pilot/guide/productivity/handoff-doc), the other half of this pair
+- [Session lifecycle](/docs/foundations/session-lifecycle) in the main guide, for what carries over between Claude Code sessions and what does not
 
 <GitHubCta skill="session-init" />

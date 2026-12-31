@@ -1,14 +1,27 @@
 ---
 title: "Lenny Podcast"
 command: "/lenny-podcast"
-description: "Searches 269+ PM podcast episodes. Good for a second opinion before a decision."
+description: "Answers a product question from a local archive of Lenny's Podcast transcripts: a recommendation, the framework behind it, cited guests and tradeoffs."
 ---
+
+/lenny-podcast answers a product management question by searching a local copy of Lenny's Podcast transcripts and a short library of PM frameworks. You get back a direct recommendation, the framework it rests on, one to three insights from named guests, the tradeoffs, and one thing to do next.
 
 ## What it does
 
-/lenny-podcast searches the Lenny's Podcast archive across 269+ episodes and extracts what guests have said about a specific topic. The output is a synthesis of their perspectives with episode citations so you can go to the source if you want.
+/lenny-podcast searches the Lenny's Podcast archive (the skill file describes it as 269+ episodes) and extracts what guests have said about a specific topic. It pulls from several episodes, looks for patterns and contradictions, and gives you a synthesis with guest names so you can go to the source.
 
 This is most useful when you're about to make a decision and want to know what experienced PMs have found to be true. It's a sanity check, not a substitute for judgment.
+
+## What you get back
+
+A response in six parts, in this order:
+
+1. **Direct answer**: the recommendation, first
+2. **Framework grounding**: the framework or frameworks that apply
+3. **Practitioner wisdom**: one to three quotes or insights from guests, cited by name
+4. **Tradeoffs**: what could go wrong with this approach
+5. **Next step**: one concrete action you can take today
+6. **Episode references**: guest name and topic, for further reading
 
 ## When to use it
 
@@ -22,10 +35,52 @@ Say: `what does Lenny say about [topic]`
 
 Example: `what does Lenny say about saying no to stakeholders`
 
+Other phrases that work: `ask lenny`, `PM advice`, `product strategy advice`
+
+## Example
+
+```
+What does Lenny say about improving activation for a B2B product?
+```
+
+Example of the output shape (placeholders, not real data):
+
+```
+Direct answer: (the recommendation)
+Framework: (the framework that applies and why)
+Practitioner wisdom:
+- (guest name): (insight found in their transcript)
+Tradeoffs: (what could go wrong)
+Next step: (one action for today)
+Episodes: (guest name and topic)
+```
+
+On a complex question, expect two or three clarifying questions before the answer. The skill asks for context first because product advice depends on your situation.
+
+## How it works
+
+1. It looks for the transcript archive in your workspace. The default path is `_context/lennys-podcast-transcripts/`, with one folder per guest under `episodes/` and topic files under `index/`.
+2. For a broad topic such as growth or retention, it reads the matching topic index and picks the three to five most relevant episodes.
+3. For a specific concept, it searches the transcripts for the phrase and reads a few lines around each match.
+4. It reads only the first lines of a transcript to confirm relevance, then pulls targeted passages. It never loads a whole transcript, because each one is very long.
+5. It combines what it found with its framework library (JTBD, RICE, ICE, Opportunity Solution Trees, North Star Metric, Kano, Working Backwards, Shape Up, AARRR) and writes the answer.
+
 ## What you need
 
-Works without integrations. The skill uses a pre-indexed knowledge base of the podcast. No Spotify or podcast subscription needed.
+A local copy of the transcript archive. This is the part people miss: the skill does not ship with the transcripts and does not fetch them from the web. No Jira or Slack connection is needed.
 
-The output includes episode names and guest names so you can look up the full episode if the synthesis isn't enough.
+If the archive is not found, the skill tells you, suggests cloning the transcripts into your workspace or updating the path in the skill, and falls back to framework-only advice with no guest citations. It says clearly when it is doing that.
+
+## Limits
+
+- It does not invent episode numbers, guest names or quotes. If no relevant transcript turns up, it says so.
+- When guests disagree, you get both views with context on each guest's background, not a forced consensus.
+- Some guests appear in more than one episode, so one name can cover several conversations.
+- Without the archive, you get frameworks only.
+
+## Related
+
+- [Prioritize](/pm-pilot/guide/skills/prioritize) to apply a scoring framework to your own backlog
+- [Getting started](/pm-pilot/guide/getting-started) for where skill files live and how to edit one
 
 <GitHubCta skill="lenny-podcast" />

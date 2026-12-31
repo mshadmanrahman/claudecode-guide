@@ -1,14 +1,35 @@
 ---
 title: "Synthesize Interviews"
 command: "/synthesize-interviews"
-description: "Turns user interview notes or transcripts into a theme analysis with frequency, plus a recommendation section on what to do about what users said."
+description: "Turns interview transcripts or notes into two documents: a pain points list with no solutions, and a synthesis report with themes and checked quotes."
 ---
+
+/synthesize-interviews reads user interview transcripts, notes or feedback and groups what people said into themes with counts. You get back two documents: a pain points document that contains problems only, and a synthesis report with themes, evidence, contradictions, recommendations and open questions.
 
 ## What it does
 
-/synthesize-interviews reads a set of user interview notes or transcripts and produces two things: a theme analysis (what came up repeatedly, with frequency) and a recommendation section (what you should actually do based on what you heard). The recommendation is the part most research synthesis skips.
+/synthesize-interviews reads a set of user interview notes or transcripts and produces a theme analysis (what came up repeatedly, with frequency) and a recommendation section (what you should actually do based on what you heard). The recommendation is the part most research synthesis skips.
 
-Most research summaries describe what users said. This skill tells you what to do about it.
+It also keeps the problems in their own document, separate from any solutions, so the team does not jump to fixes before agreeing on what is broken.
+
+## What you get back
+
+**Pain points document**
+
+- Three tiers by how many participants raised each one: Critical (60% or more), Significant (30 to 60%) and Emerging signals (under 30% but strongly felt)
+- For each pain point: frequency, intensity, direct quotes with the participant and date, and the current workaround
+- No solutions, on purpose
+
+**Synthesis report**
+
+- Executive summary and methodology
+- Key themes, each with a participant count, evidence quotes and what it means for the product
+- Contradictions and tensions, and surprises that challenged an assumption
+- Recommendations tied to themes, and open questions
+- A participant table: role, context, key quote
+- A footer with how many quotes were verified against the source
+
+With a single interview, you get per-interview notes. With three or more, you get the cross-interview synthesis.
 
 ## When to use it
 
@@ -20,12 +41,64 @@ Most research summaries describe what users said. This skill tells you what to d
 
 Say: `synthesize these interviews` and paste your notes
 
-Or: `synthesize my research on [topic]` if you've stored research notes in memory
+Or point to files: `synthesize the interview notes in /research`
+
+Other phrases that work: `what did users say about [topic]`, `analyze this feedback`
+
+## Example
+
+```
+Synthesize the interviews in /research/onboarding. Eight calls with admins at mid-size customers.
+```
+
+Example of the output shape (placeholders, not real data):
+
+```
+# Pain Points: (research topic)
+## Critical Pain Points
+### 1. (pain point title)
+- Frequency: (n of total participants)
+- Intensity: (High / Medium / Low)
+- Evidence: (direct quote) (participant, date)
+- Current workaround: (how they cope today)
+
+# Research Synthesis: (topic)
+## Executive Summary
+## Methodology
+## Key Themes
+## Contradictions and Tensions
+## Surprises
+## Recommendations
+## Open Questions
+## Appendix: Participant Summary
+(n of n quotes verified against source)
+```
+
+## How it works
+
+1. For three or more raw transcripts, it offers once to turn each into a structured interview snapshot first, using the pm-discovery plugin, because quote accuracy drops when reading and synthesis happen in one pass. If you decline, it carries on.
+2. For each source it identifies the participant and extracts direct quotes, behaviors (what people do, not what they say they do) and surprises.
+3. It clusters the observations into themes, usually three to seven, counts the participants behind each, and ranks by frequency and intensity.
+4. It writes the pain points document, then the synthesis report.
+5. It checks every direct quote against the source text. A quote it cannot match is marked `[UNVERIFIED - edit before citing]`. It is never silently repaired.
+6. It offers to update `context/personas.md` with what it learned.
 
 ## What you need
 
-Interview notes in any format: bullet points, transcripts, messy text. The skill handles unstructured input. For best results, include participant context (role, company size, how long they've been a customer) so it can break down themes by segment.
+Interview notes in any format: bullet points, transcripts, messy text. Paste them, give a file or folder path, or point to a place in your workspace. For best results, include participant context (role, company size, how long they've been a customer).
 
-Works without integrations. If you have notes stored in a Google Doc, paste the content into the prompt.
+Works without integrations.
+
+## Limits
+
+- Every quote must come from your input. Check the verified count in the footer before you put a quote on a slide.
+- With fewer than five interviews, the output carries a small-sample note: treat it as directional, not conclusive.
+- One participant out of three is not a pattern, and the report says so.
+- Disagreement between participants is kept as a finding, not averaged away.
+
+## Related
+
+- [Prioritize](/pm-pilot/guide/skills/prioritize) to rank the pain points
+- [Synthesize user research into findings](/docs/workflows/synthesize-user-research-into-findings), the full workflow in the main guide
 
 <GitHubCta skill="synthesize-interviews" />

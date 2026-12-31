@@ -1,20 +1,35 @@
 ---
 title: "Orchestrator"
 command: "/orchestrator"
-description: "Breaks a complex task into independent subtasks and runs them in parallel waves of Claude Code agents, then synthesizes the results at the end."
+description: "Breaks a large task into waves of up to five parallel sub-agents, collects each agent's result file, and merges everything into one summary."
 ---
+
+/orchestrator splits a complex task into small independent pieces, runs them as parallel sub-agents in waves, and merges the results. You get back one summary with the number of waves, how many tasks completed, the merged findings and a list of any failures.
 
 ## What it does
 
 /orchestrator breaks a complex task into independent subtasks and runs them in parallel using multiple Claude Code agents. Instead of one agent doing everything sequentially, you get several agents working simultaneously, each on a focused piece, with the results synthesized at the end.
 
-The speed improvement on multi-part tasks is significant. A task that takes 30 minutes in sequence might take 8 minutes in parallel.
+Work is grouped into waves. Tasks inside a wave have no dependencies on each other. A later wave can use the results of an earlier one.
+
+## What you get back
+
+```
+Orchestration: (task name)
+Waves: (count)
+Results: (completed) of (total) tasks completed
+Summary: (merged findings)
+Failures: (list, or "none")
+```
+
+Before it launches anything, it shows the wave plan: which tasks run together, which wave depends on which, and the final merge step.
 
 ## When to use it
 
-- When a task has multiple independent parts that don't need each other to complete
+- When a task has three or more independent parts that don't need each other to complete
 - Research tasks where you need to gather information from several sources simultaneously
 - Review tasks where different agents can check different aspects (security, style, logic) at the same time
+- Bulk operations such as triage or analysis across many items
 
 ## How to trigger it
 
@@ -22,8 +37,49 @@ Describe the task and let the skill break it down: `orchestrate a review of this
 
 Or specify the waves: `run these three research tasks in parallel: [list]`
 
+Other phrases that work: `run waves`, `parallel execute`
+
+## Example
+
+```
+Orchestrate competitor research: pricing pages, public changelogs and review sites for our three main competitors, then merge into one comparison.
+```
+
+Example of the wave plan it would show first (placeholders, not real data):
+
+```
+Wave 1 (parallel): (task a), (task b), (task c)
+Wave 2 (parallel, depends on wave 1): (task d), (task e)
+Wave 3 (sequential): merge results
+```
+
+## How it works
+
+1. It breaks the task into atomic, independent units.
+2. It groups the units into waves and orders the waves by dependency.
+3. It launches one sub-agent per item in the wave. Each agent gets a clear objective, its input data and an output format.
+4. Each agent writes its results to `.claude/manifests/{task-id}.md` with a status of complete, failed or partial.
+5. It waits for every agent in the wave, reads the manifests with [Manifest Reader](/pm-pilot/guide/productivity/manifest-reader), and checks for failures before it starts the next wave.
+6. A final merge step combines the results, resolves conflicts between them and produces the summary.
+7. It cleans up the manifest files after the merge.
+
 ## What you need
 
-Claude Code CLI with enough API capacity for parallel agent runs. The orchestrator creates sub-agents in your Claude Code session. Works best for tasks where the subtasks are genuinely independent. If subtask B depends on the output of subtask A, sequential is the right approach.
+Claude Code CLI with enough capacity for parallel agent runs. The orchestrator creates sub-agents in your Claude Code session, and five agents working at once use more than one agent working alone.
+
+Works best for tasks where the subtasks are genuinely independent. If subtask B depends on the output of subtask A, put them in separate waves or run them in sequence.
+
+## Limits
+
+- At most five agents per wave.
+- Each agent's task should be small enough to finish in under two minutes. Bigger pieces should be split further.
+- A failed agent does not stop the wave. The failure is noted and the rest continue, so check the Failures line before you trust the summary.
+- Wave 2 never starts before wave 1 completes.
+- Parallel agents cannot see each other's work. Tasks that need shared decisions do not parallelize well.
+
+## Related
+
+- [Agents](/docs/patterns/agents) and [subagent context isolation](/docs/foundations/subagent-context-isolation) in the main guide
+- [Manifest Reader](/pm-pilot/guide/productivity/manifest-reader) to inspect a run's results yourself
 
 <GitHubCta skill="orchestrator" />
