@@ -8,6 +8,10 @@ sources:
     url: "https://platform.claude.com/docs/en/about-claude/pricing"
   - title: "Models overview"
     url: "https://platform.claude.com/docs/en/about-claude/models/overview"
+dataset:
+  name: "Claude models on ten hard office jobs"
+  description: "Four Claude models on ten hard office jobs through Claude Code 2.1.358: 120 runs with code tools, with every prompt, answer, check, tool call, time and cost. A second file holds 48 reading-only runs."
+  file: "/data/claude-models-hard-jobs.json"
 ---
 
 import { FaqSchema } from '@/components/faq-schema';
@@ -26,6 +30,17 @@ Each model ran 10 jobs x 3 runs = 30 runs, with 560 checks in each pass through 
 | Sonnet 5.6 | 1,680 of 1,680 | 30 of 30 | 398 s | $2.56 | 6.7x |
 | Opus 5.6 | 1,680 of 1,680 | 30 of 30 | 409 s | $4.55 | 12.0x |
 | Fable 5.2 | 1,680 of 1,680 | 30 of 30 | 607 s | $8.85 | 23.3x |
+
+<InkBars
+  label="Total time for 30 runs with code tools, by model"
+  rows={[
+    { label: "Haiku 5.5", value: 1244, display: "1,244 s", accent: true },
+    { label: "Sonnet 5.6", value: 398, display: "398 s" },
+    { label: "Opus 5.6", value: 409, display: "409 s" },
+    { label: "Fable 5.2", value: 607, display: "607 s" },
+  ]}
+  caption="Seconds to finish all ten jobs three times, with code tools. Accuracy was 99.7% for Haiku and 100% for the other three."
+/>
 
 Three things to take from this table:
 
@@ -47,6 +62,17 @@ Each model ran 4 jobs x 3 runs = 12 runs, with 445 checks in each pass.
 | Sonnet 5.6 | 1,326 of 1,335 | 8 of 12 | 490 s | $1.97 |
 | Opus 5.6 | 1,335 of 1,335 | 12 of 12 | 415 s | $3.53 |
 | Fable 5.2 | 1,335 of 1,335 | 12 of 12 | 924 s | $8.39 |
+
+<InkBars
+  label="Runs with every check right when Claude could only read, out of 12"
+  rows={[
+    { label: "Haiku 5.5", value: 7, display: "7 of 12" },
+    { label: "Sonnet 5.6", value: 8, display: "8 of 12" },
+    { label: "Opus 5.6", value: 12, display: "12 of 12", accent: true },
+    { label: "Fable 5.2", value: 12, display: "12 of 12" },
+  ]}
+  caption="Four jobs, three runs each, with code execution off. Opus cost $3.53 for its 12 runs and Fable $8.39."
+/>
 
 By job, checks passed over three runs, with the median time of a run:
 
