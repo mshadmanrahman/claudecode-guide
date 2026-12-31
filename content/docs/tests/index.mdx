@@ -1,0 +1,31 @@
+---
+title: "Claude Tests: Measured, With Data You Can Rerun"
+seoTitle: "Claude and Claude Code Tests: Measured Results and Data"
+description: "Original tests of Claude and Claude Code. Each one states its version and date, publishes its script and raw data, and says what it does not show."
+---
+
+Most pages on this site explain how something works. The pages in this section measure it. Each test names the version and the day it ran, publishes the script and the raw results, and lists what it can't tell you.
+
+## The tests
+
+| Test | What it found | Ran on |
+|---|---|---|
+| [How many tokens Claude Code uses before you type](/docs/tests/context-overhead) | An empty folder costs 19,202 input tokens per request on Sonnet 5.6. A 1,000-word CLAUDE.md adds 2,676, a skill adds 88, and six MCP servers add 3,983 with tool search on and 30,929 with it off. | Claude Code 2.1.358, 31 December 2026 |
+| [Haiku, Sonnet, Opus or Fable for everyday work](/docs/tests/models-office-jobs) | Four models ran seven office jobs three times each. All four got 369 of 369 checks right. The set cost $0.05 on Haiku 5.5 and $2.65 on Fable 5.2. | Claude Code 2.1.358, 31 December 2026 |
+
+## How these tests are run
+
+- **Real runs, not estimates.** Every number comes from Claude Code's own output or the token counts the API reports.
+- **A clean room.** Each run starts with an empty home folder and an empty project folder, so nobody's personal setup leaks into the result.
+- **Checks a script can make.** Scores come from string and number comparisons against an answer key that is in the repository.
+- **Dated and versioned.** Claude Code ships often. A result is tied to the version it ran on and is rerun, not edited, when that changes.
+- **Limits stated.** Each page ends with what the test does not show.
+
+## The data
+
+| File | Rows | Script |
+|---|---|---|
+| [claude-code-context-overhead.json](/data/claude-code-context-overhead.json) | 42 scenarios | [scripts/measure-context](https://github.com/mshadmanrahman/claudecode-guide/tree/main/scripts/measure-context) |
+| [claude-models-office-jobs.json](/data/claude-models-office-jobs.json) | 84 runs | [scripts/model-jobs](https://github.com/mshadmanrahman/claudecode-guide/tree/main/scripts/model-jobs) |
+
+You can quote the numbers or reuse the files with a link to the page they come from. If you rerun a test and get a different result, or have a job that separates the models, [open an issue or a pull request](https://github.com/mshadmanrahman/claudecode-guide/issues).

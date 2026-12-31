@@ -9,7 +9,7 @@ import { getPublicVideos } from '@/data/youtube-videos';
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: 'Videos: YouTube episodes and Shorts, with their guides',
+  title: { absolute: 'Claude Code Videos: Episodes and Shorts, With Guides' },
   description:
     'Watch the Claude videos from YouTube, TikTok and Instagram, and open the free step-by-step guide behind each one.',
   alternates: { canonical: 'https://claudecodeguide.dev/videos' },

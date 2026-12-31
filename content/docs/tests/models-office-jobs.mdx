@@ -1,0 +1,149 @@
+---
+title: "Haiku, Sonnet, Opus or Fable for Everyday Work: Seven Office Jobs, Tested"
+seoTitle: "Claude Haiku vs Sonnet vs Opus vs Fable: 7 Office Jobs"
+description: "Four Claude models ran the same seven office jobs three times. All got every check right. Haiku 5.5 cost 5 cents, Fable 5.2 cost $2.65. Jobs and data are public."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Claude API pricing"
+    url: "https://platform.claude.com/docs/en/about-claude/pricing"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
+---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+For routine office work with a clear ask, the cheapest Claude model was enough. Haiku 5.5, Sonnet 5.6, Opus 5.6 and Fable 5.2 each ran seven office jobs three times, and each got **369 of 369 checks right**. What separated them was the bill: the 21 runs cost $0.05 on Haiku and $2.65 on Fable, at list prices.
+
+The jobs are the kind this site is about: pull action items from a meeting, total a spreadsheet, answer questions from a handbook, shorten an email, read a stack of invoices, apply policy to edge cases, and reconcile a bank statement. The test ran on 31 December 2026 through Claude Code 2.1.358. The [jobs, answer keys and script](https://github.com/mshadmanrahman/claudecode-guide/tree/main/scripts/model-jobs) and the [raw results](/data/claude-models-office-jobs.json) are public.
+
+This is a small test with a narrow claim. It doesn't rank the models. It shows that on these seven jobs none of them made a mistake, so the extra money bought nothing you could check.
+
+## Results by model
+
+Each model ran 7 jobs x 3 runs = 21 runs.
+
+| Model | Checks passed | Total time, 21 runs | Total cost, 21 runs | Cost against Haiku |
+|---|---|---|---|---|
+| Haiku 5.5 | 369 of 369 | 150 s | $0.05 | 1x |
+| Sonnet 5.6 | 369 of 369 | 111 s | $0.76 | 15.5x |
+| Opus 5.6 | 369 of 369 | 127 s | $1.66 | 34x |
+| Fable 5.2 | 369 of 369 | 154 s | $2.65 | 54x |
+
+Three things to take from this table:
+
+- **Accuracy was a tie.** 123 checks per pass through the seven jobs, three passes, no misses on any model.
+- **The cheapest model was not the fastest.** Sonnet 5.6 finished the set in 111 seconds. Haiku took 150, because it wrote more: 35,662 output tokens across its 21 runs against 13,834 to 15,842 for the other three. Most of Haiku's extra output was thinking before it answered.
+- **The price gap is wide.** $2.65 / $0.05 = 54. For work that all four do correctly, Fable costs 54 times what Haiku does.
+
+## Results by job
+
+Median time per run, from three runs:
+
+| Job | Checks | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 | Fable 5.2 |
+|---|---|---|---|---|---|
+| Meeting transcript to action items | 14 | 8.3 s | 8.3 s | 8.7 s | 10.5 s |
+| Spreadsheet totals from a 240-row CSV | 7 | 4.9 s | 5.6 s | 5.9 s | 6.8 s |
+| Ten questions about a staff handbook | 10 | 3.4 s | 3.2 s | 4.3 s | 3.5 s |
+| Cut a 300-word email to 120 words | 9 | 8.5 s | 3.5 s | 3.4 s | 3.5 s |
+| Twelve invoices to structured data | 60 | 6.1 s | 5.7 s | 7.1 s | 7.7 s |
+| Apply a handbook to twelve edge cases | 12 | 10.1 s | 4.5 s | 5.8 s | 6.5 s |
+| Reconcile a bank statement with a ledger | 11 | 7.3 s | 6.3 s | 7.1 s | 11.2 s |
+
+Median cost per run, at list prices:
+
+| Job | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 | Fable 5.2 |
+|---|---|---|---|---|
+| Meeting transcript to action items | $0.0018 | $0.038 | $0.077 | $0.157 |
+| Spreadsheet totals from a 240-row CSV | $0.0025 | $0.037 | $0.073 | $0.121 |
+| Ten questions about a staff handbook | $0.0020 | $0.034 | $0.068 | $0.127 |
+| Cut a 300-word email to 120 words | $0.0021 | $0.027 | $0.052 | $0.095 |
+| Twelve invoices to structured data | $0.0017 | $0.039 | $0.093 | $0.150 |
+| Apply a handbook to twelve edge cases | $0.0028 | $0.038 | $0.074 | $0.143 |
+| Reconcile a bank statement with a ledger | $0.0044 | $0.052 | $0.133 | $0.191 |
+
+The slowest of the 84 runs took 12.0 seconds, so time is not a reason to choose here either.
+
+## The seven jobs
+
+Each job is a folder of files and one prompt. Every model got the same prompt, word for word.
+
+1. **Meeting transcript to action items.** A 780-word transcript of a product meeting. Find 14 action items with owner and final due date. The traps: a task handed from one person to another, a deadline moved from Friday to Thursday, "tomorrow" and "next Monday" to turn into dates, two things that were discussed and parked, and two tasks with no date.
+2. **Spreadsheet totals.** A 240-row order file. Revenue per region for completed orders, the top product by units, the best month, and the number of refunds. Seven values, each checked to the cent.
+3. **Handbook questions.** A 1,000-word staff handbook and ten questions. Eight have answers in the text, two of them needing a small sum. Two have no answer in the handbook, and the right reply is "not stated".
+4. **Shorten an email.** A rambling 300-word email, cut to 120 words or fewer. It has to keep the meeting date, time, room, budget figure, comment deadline and one name, and drop the exclamation marks.
+5. **Invoices to data.** Twelve documents, eleven invoices and a credit note, from vendors in Norway, the US, Germany, the UK, France, Japan, Brazil, Australia, the Netherlands and Switzerland. Five fields each: number, vendor, date, total and currency. The traps: European decimal commas, a balance due that is not the invoice total, a statement with a carried-forward balance, and a negative credit note.
+6. **Policy edge cases.** The same handbook, and twelve cases that sit on a boundary or need two rules at once. One example: leave for someone on 60% hours with five years of service, which is (25 + 2) x 0.6 = 16.2 days.
+7. **Bank reconciliation.** A 120-row ledger and a 122-row bank statement with 11 planted problems: missing payments on each side, three wrong amounts and two duplicates. Around them sits harmless noise that must not be flagged: bank dates a day or two late, lower-case references, stray spaces and thousands separators.
+
+The answer key for each job is a short function in the script. The checks are string and number comparisons, so nothing depends on anyone's opinion of the output.
+
+## Two small differences that did show up
+
+**Following "reply with only JSON".** Each prompt asked for bare JSON. Sonnet and Opus sent bare JSON in all 21 runs. Haiku wrapped its answer in a Markdown code fence in 10 of 21 runs, and Fable in 6 of 21. The content inside was correct every time. It matters only if another program reads the reply, in which case strip the fence.
+
+**A fifteenth action item.** In 3 of the 12 runs of the meeting job (Haiku once, Sonnet twice), the model listed one more item than the answer key: Jonas shipping the payment step on Friday. He does say the flag goes out Friday morning, so it is a fair reading, and the test counts it neither for nor against.
+
+## What this means for your own work
+
+- **Start routine jobs on the cheapest model you have.** Summaries, extraction, spreadsheet sums, lookups in a document and short rewrites are the jobs in this test, and the smallest model got all of them right.
+- **Move up when the answer is wrong, not before.** If a cheaper model misses something, rerun that job one model up. The reverse habit, starting at the top, cost 54 times more here for the same result.
+- **Give the instructions you'd give a new colleague.** Each prompt here says what to count, what to leave out and what shape the answer takes. That is a large part of why every model passed.
+- **These are API list prices.** On a Pro, Max or Ultra plan you don't pay per token. This test did not measure how each model counts against plan limits.
+
+To pick a model in Claude Code, type `/model`. For what each model is for, see [model selection](/docs/foundations/model-selection).
+
+## What this test does not show
+
+- **Judgment and taste.** Nothing here asks which of two strategies is better, or whether a paragraph reads well. Those can't be checked with string comparisons, and they are where a larger model is most likely to earn its price.
+- **Long or open-ended work.** The longest input was about 1,000 words. No run took more than about 12 seconds or more than four steps. Multi-hour tasks, large codebases and long documents are a different test.
+- **Coding.** These are office jobs. Other people have published coding comparisons.
+- **A ranking.** When every model scores 100%, the test has hit its ceiling. It can tell you all four clear this bar. It can't tell you which is best.
+- **Vague prompts.** Every prompt spelled out the output. A one-line ask might separate the models more.
+
+## How the test ran
+
+- **Setup.** Claude Code 2.1.358 on Linux, 31 December 2026, in headless mode (`claude -p`), default effort. Each run started with an empty home folder and a fresh folder holding only the job's files. Claude could read files and run shell commands in that folder. Web access was off.
+- **Order.** Runs were interleaved by model, four at a time, so no model got all the early or late slots.
+- **Cost.** Dollar figures are what Claude Code reported at list prices: Haiku 5.5 at $0.10 in and $0.50 out per million tokens, Sonnet 5.6 at $2 and $10, Opus 5.6 at $4 and $20, Fable 5.2 at $8 and $40. Cost per run varies with how much of the request was already in the prompt cache, which is why the tables use medians and totals.
+- **Most of the tokens were not the job.** A run used 41,000 to 87,000 input tokens over two to four requests, and about 19,000 of every request is Claude Code's own instructions and tools. See [how many tokens Claude Code uses before you type](/docs/tests/context-overhead). The Claude chat app has a different overhead, so its token counts for the same job will differ.
+- **Time.** Seconds are wall-clock time for the whole run as Claude Code reported it, through one network path on one day. Treat differences under a second or two as noise.
+
+## Data, and an open invitation
+
+- Results: [claude-models-office-jobs.json](/data/claude-models-office-jobs.json). 84 rows, each with the model's full reply, the checks it failed (none), tokens, time and cost.
+- Jobs and script: [scripts/model-jobs](https://github.com/mshadmanrahman/claudecode-guide/tree/main/scripts/model-jobs). One Node file, no dependencies.
+
+If you have an office job where a cheaper model fails and a dearer one passes, [open a pull request](https://github.com/mshadmanrahman/claudecode-guide/pulls) with the files and an answer key. A job that separates the models is the most useful thing this test could gain.
+
+## Related
+
+- [How many tokens Claude Code uses before you type](/docs/tests/context-overhead)
+- [Model selection](/docs/foundations/model-selection)
+- [Claude Pro vs Max vs Ultra](/docs/comparisons/pro-vs-max)
+- [Cost optimization](/docs/foundations/cost-optimization)
+- [Give Claude a whole task](/tutorials/give-claude-a-whole-task)
+
+<FaqSchema
+  items={[
+    {
+      question: 'Which Claude model should I use for everyday office work?',
+      answer:
+        'Start with the cheapest one you have. In a test on 31 December 2026, Haiku 5.5, Sonnet 5.6, Opus 5.6 and Fable 5.2 each ran seven office jobs three times and each got 369 of 369 checks right. The 21 runs cost $0.05 on Haiku and $2.65 on Fable at list prices.',
+    },
+    {
+      question: 'Is Claude Haiku good enough for summaries, spreadsheets and data extraction?',
+      answer:
+        'In this test, yes. Haiku 5.5 found all 14 action items in a meeting transcript, got 7 spreadsheet values right to the cent, extracted 60 fields from 12 invoices in several languages and reconciled a bank statement with 11 planted problems, with no errors in three runs of each.',
+    },
+    {
+      question: 'Is the cheapest Claude model also the fastest?',
+      answer:
+        'Not in this test. Sonnet 5.6 finished the 21 runs in 111 seconds and Haiku 5.5 took 150 seconds, because Haiku produced more than twice as many output tokens, most of them thinking before the answer.',
+    },
+    {
+      question: 'When is a larger Claude model worth paying for?',
+      answer:
+        'This test does not measure that. It covers short, clearly specified office jobs. Judgment calls, writing quality, long open-ended tasks and coding were not tested, and those are where a larger model is most likely to earn its price.',
+    },
+  ]}
+/>

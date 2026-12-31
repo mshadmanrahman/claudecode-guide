@@ -1,0 +1,46 @@
+[
+  {
+    "reference": "PAY-20009",
+    "type": "amount_mismatch"
+  },
+  {
+    "reference": "PAY-20017",
+    "type": "missing_in_bank"
+  },
+  {
+    "reference": "PAY-20030",
+    "type": "duplicate_in_bank"
+  },
+  {
+    "reference": "PAY-20044",
+    "type": "amount_mismatch"
+  },
+  {
+    "reference": "PAY-20058",
+    "type": "missing_in_bank"
+  },
+  {
+    "reference": "PAY-20073",
+    "type": "duplicate_in_bank"
+  },
+  {
+    "reference": "PAY-20087",
+    "type": "amount_mismatch"
+  },
+  {
+    "reference": "PAY-20101",
+    "type": "missing_in_bank"
+  },
+  {
+    "reference": "PAY-29901",
+    "type": "missing_in_ledger"
+  },
+  {
+    "reference": "PAY-29902",
+    "type": "missing_in_ledger"
+  },
+  {
+    "reference": "PAY-29903",
+    "type": "missing_in_ledger"
+  }
+]

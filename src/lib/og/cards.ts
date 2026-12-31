@@ -170,6 +170,30 @@ const STANDALONE: Record<string, OgCard> = {
     description: "Installation, setup, and your first project, from zero. No prior experience needed.",
     scene: "delta",
   },
+  tools: {
+    title: "Free Claude Code tools",
+    section: ["Tools"],
+    description: "Look up an error, build a CLAUDE.md for your job, and see what your setup costs in tokens.",
+    scene: "workshop",
+  },
+  "tools/claude-code-error-lookup": {
+    title: "Claude Code error lookup",
+    section: ["Tools"],
+    description: "Paste an error. Get what it means and what to do, in plain words.",
+    scene: "signposts",
+  },
+  "tools/claude-md-generator": {
+    title: "CLAUDE.md generator",
+    section: ["Tools"],
+    description: "Pick your job, answer a few questions, copy your CLAUDE.md.",
+    scene: "workshop",
+  },
+  "tools/claude-code-context-calculator": {
+    title: "Claude Code context calculator",
+    section: ["Tools"],
+    description: "See how many tokens your setup uses before you type a word.",
+    scene: "watermills",
+  },
   about: {
     title: "About Shadman Rahman",
     section: ["About"],

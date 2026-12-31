@@ -33,6 +33,7 @@ interface Dropdown {
 }
 
 const PRIMARY_NAV: ReadonlyArray<NavLink> = [
+  { href: "/tools", label: "Tools" },
   { href: "/blog", label: "Blog" },
   { href: "/about", label: "About", wideOnly: true },
 ];
@@ -88,6 +89,7 @@ const DROPDOWNS: ReadonlyArray<Dropdown> = [
 const BN_TEXT: Readonly<Record<string, string>> = {
   Paths: "আপনার কাজ",
   Learn: "শিখুন",
+  Tools: "টুলস",
   Blog: "ব্লগ",
   About: "পরিচিতি",
   Read: "পড়ুন",

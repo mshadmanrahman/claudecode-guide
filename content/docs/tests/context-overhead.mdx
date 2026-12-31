@@ -1,0 +1,253 @@
+---
+title: "How Many Tokens Claude Code Uses Before You Type"
+seoTitle: "Claude Code Token Usage Before You Type: Measured"
+description: "Measured on Claude Code 2.1.358: an empty folder costs about 19,200 tokens per request. What a CLAUDE.md, a skill and six MCP servers add, with script and data."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Extend Claude Code: context cost by feature"
+    url: "https://code.claude.com/docs/en/features-overview"
+  - title: "Explore the context window"
+    url: "https://code.claude.com/docs/en/context-window"
+  - title: "MCP tool search"
+    url: "https://code.claude.com/docs/en/mcp"
+  - title: "Claude API pricing"
+    url: "https://platform.claude.com/docs/en/about-claude/pricing"
+---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+In an empty folder, Claude Code 2.1.358 sent **19,202 input tokens** with a one-word prompt on Sonnet 5.6. That is the price of every request before your own setup adds anything. A 1,000-word CLAUDE.md added 2,676 tokens, a skill added 88, and six MCP servers added 3,983 with tool search on and 30,929 with it off.
+
+Anthropic's docs describe these costs in words: "every request", "low", "zero". This test puts a number on each one. It ran on 31 December 2026, in 42 scenarios, and the [script](https://github.com/mshadmanrahman/claudecode-guide/tree/main/scripts/measure-context) and the [raw data](/data/claude-code-context-overhead.json) are public so you can check or rerun it.
+
+## The short version
+
+Every figure is what the API reported for one request, minus the empty-folder request.
+
+| What you add | Tokens added to every request |
+|---|---|
+| Nothing (empty folder, Sonnet 5.6) | 19,202 in total |
+| CLAUDE.md, 500 words | +1,348 |
+| CLAUDE.md, 1,000 words (206 lines) | +2,676 |
+| CLAUDE.md, 5,000 words | +12,506 |
+| A rule file scoped to `src/**/*.ts`, 500 words | +0 until Claude touches a matching file |
+| A CLAUDE.md in a subfolder, 500 words | +0 until Claude works in that folder |
+| One skill (39-word description, 1,562-word body) | +88 |
+| The same skill with `disable-model-invocation: true` | +0 |
+| One subagent (35-word description) | +85 |
+| Playwright MCP server, 25 tools, tool search on | +385 |
+| Playwright MCP server, 25 tools, tool search off | +7,226 |
+| Six MCP servers, 89 tools, tool search on | +3,983 |
+| Six MCP servers, 89 tools, tool search off | +30,929 |
+
+## Check your own number in one minute
+
+You don't need the script for this. Run these two commands in a project folder:
+
+```bash
+claude -p "/context"              # your setup as it is
+claude --safe-mode -p "/context"  # the same folder with CLAUDE.md, skills, plugins and MCP servers off
+```
+
+The gap between the two totals is what your setup adds to every request. In an interactive session, type `/context` for the same table.
+
+## The baseline: 19,202 tokens
+
+The baseline is an empty folder and an empty home folder: no CLAUDE.md, no settings, no plugins, no MCP servers. The prompt was `Reply with the single word: ok`.
+
+| Model | Input tokens for the request | What `/context` showed |
+|---|---|---|
+| Haiku 5.5 | 19,399 | 18.0k |
+| Sonnet 5.6 | 19,202 | 17.8k |
+| Opus 5.6 | 18,853 | 17.4k |
+| Fable 5.2 | 19,996 | 18.6k |
+
+Two things stand out. The model barely matters: the spread between the four is 1,143 tokens. And `/context` read about 1,400 tokens lower than the API count each time. Claude Code labels its figure an estimate, so treat `/context` as a close guide and the API count as the bill.
+
+On Sonnet 5.6, `/context` split the baseline like this:
+
+| Part | Tokens |
+|---|---|
+| System tools (the built-in tools Claude can call) | 11.5k |
+| System prompt | 3.3k |
+| Skills (descriptions of 15 built-in skills) | 2.5k |
+| Messages (the prompt and its wrapper) | 465 |
+
+A further 16.2k of built-in tools were listed as deferred. Claude Code holds those back and loads one only when Claude asks for it. With the deferral switched off (`ENABLE_TOOL_SEARCH=false`), the same empty folder sent 37,564 tokens. Tool search saves 37,564 - 19,202 = 18,362 tokens per request before you connect a single MCP server.
+
+## CLAUDE.md: about 2.5 tokens per word
+
+The test text is real CLAUDE.md content: the first N words of the four [templates on this site](/docs/templates), with their headings, bullet lists and code blocks.
+
+| Words | Lines | Tokens added | Tokens per word | Share of the baseline |
+|---|---|---|---|---|
+| 100 | 27 | +388 | 3.9 | 2% |
+| 250 | 55 | +767 | 3.1 | 4% |
+| 500 | 102 | +1,348 | 2.7 | 7% |
+| 1,000 | 206 | +2,676 | 2.7 | 14% |
+| 2,000 | 383 | +5,096 | 2.5 | 27% |
+| 5,000 | 934 | +12,506 | 2.5 | 65% |
+
+Rules of thumb from this table:
+
+- **Count 2.5 tokens per word, or 13 per line.** A CLAUDE.md is denser than prose because of paths, commands and Markdown symbols. Small files run higher per word because a fixed wrapper of about 130 tokens comes with any CLAUDE.md.
+- **Anthropic's 200-line target costs about 2,700 tokens.** The official docs say to keep each CLAUDE.md under 200 lines. At 206 lines the file added 2,676 tokens, or 14% on top of the baseline.
+- **A 5,000-word file adds two thirds of a second baseline.** 12,506 / 19,202 = 65%.
+
+The four templates on this site, as published:
+
+| Template | Words | Lines | Tokens added |
+|---|---|---|---|
+| [Next.js app](/docs/templates/nextjs-app) | 279 | 60 | +829 |
+| [Python project](/docs/templates/python-project) | 277 | 58 | +801 |
+| [Monorepo](/docs/templates/monorepo) | 506 | 94 | +1,440 |
+| [PM workspace](/docs/templates/pm-workspace) | 568 | 87 | +1,464 |
+
+## Where the words live matters more than how many
+
+The same 500 words went into six different places.
+
+| Where the 500 words are | Tokens added at startup |
+|---|---|
+| `CLAUDE.md` in the project root | +1,348 |
+| `~/.claude/CLAUDE.md` (your personal file) | +1,350 |
+| A file that CLAUDE.md pulls in with `@docs/conventions.md` | +1,406 |
+| `.claude/rules/conventions.md`, no `paths` | +1,352 |
+| `.claude/rules/conventions.md`, with `paths: src/**/*.ts` | +0 |
+| `packages/api/CLAUDE.md` (a subfolder) | +0 |
+| Inside an HTML comment in CLAUDE.md | +129 |
+
+Three results worth acting on:
+
+- **An `@` import saves nothing.** The imported file loads in full, plus 58 tokens for the import line and the second file's wrapper. Imports organize a CLAUDE.md. They don't shrink it.
+- **Path-scoped rules and subfolder files cost nothing until they are needed.** If an instruction only matters for one part of the project, this is the cheapest home for it.
+- **HTML comments are free notes.** Claude Code strips them before the file reaches Claude. The +129 here is the wrapper and the one heading left in the file.
+
+## Skills: 88 tokens each until you use one
+
+Each test skill had a 39-word description and a 1,562-word body.
+
+| Setup | Tokens added |
+|---|---|
+| 1 skill | +88 |
+| 10 skills | +880 |
+| 50 skills | +4,400 |
+| 10 skills with `disable-model-invocation: true` | +0 |
+| 1 skill, then invoked with `/lab-skill-01` | +3,947 on that request |
+
+Only the description loads at startup. The cost scales in a straight line, 88 tokens per skill, so the 1,562-word body is free until the skill runs. When it runs, the whole body arrives: 3,947 - 88 = 3,859 tokens for the body.
+
+A skill that only you trigger, marked `disable-model-invocation: true`, costs nothing at startup. Claude can't pick it by itself, but `/skill-name` still works.
+
+Compare the two homes for the same instructions. 1,562 words in CLAUDE.md would cost about 1,562 x 2.5 = 3,900 tokens on every request. As a skill they cost 88.
+
+## Subagents: 85 tokens each
+
+A subagent defined in `.claude/agents/` with a 35-word description added 85 tokens. Ten added 850. Its instructions (540 words here) don't load into your session at all. They load into the subagent's own context when it runs.
+
+## MCP servers: small when deferred, large when not
+
+Each server was connected alone, then all six together. "Tool search on" is the default in current Claude Code.
+
+| Server | Tools | Tool search on | Tool search off |
+|---|---|---|---|
+| sequential-thinking 1.0.0 | 1 | +20 | +1,530 |
+| memory 1.0.0 | 9 | +151 | +2,507 |
+| filesystem 1.0.0 | 14 | +209 | +2,983 |
+| Playwright 0.0.88 | 25 | +385 | +7,226 |
+| Chrome DevTools 1.17.0 | 38 | +697 | +14,162 |
+| Context7 4.9.21 | 2 | +2,559 | +3,290 |
+| All six | 89 | +3,983 | +30,929 |
+
+With tool search on, a server costs you its tool names and little else: 15 to 20 tokens per tool for the five servers that defer. The full definitions (27.3k tokens for all six, by `/context`) wait until Claude searches for a tool.
+
+Context7 is the exception, and it shows the catch. A server can mark its tools to load up front and can send instructions of its own. Context7 does both, so its two tools cost 2,559 tokens even with tool search on, more than Chrome DevTools' 38 tools. Tool count is a poor guide to cost. Run `/context` after you add a server and read its row.
+
+With tool search off, the "off" column is measured against the empty folder with tool search off (37,564 tokens). So six servers with no deferral means 37,564 + 30,929 = 68,493 tokens per request, against 19,202 + 3,983 = 23,185 with it on. If you set `ENABLE_TOOL_SEARCH=false`, or your setup can't use tool search, this is the bill.
+
+## What the overhead costs in dollars
+
+Claude Code sends all of this with every request, and a single prompt from you can become many requests, one per round of tool calls. Prompt caching is what keeps that affordable. A token read from the cache costs a small fraction of a token written to it.
+
+One request, an empty folder, at list prices on 31 December 2026:
+
+| Model | Baseline tokens | Cold: all written to cache | Warm: all read from cache |
+|---|---|---|---|
+| Haiku 5.5 | 19,399 | 19,399 x $0.20 / 1M = $0.0039 | 19,399 x $0.01 / 1M = $0.0002 |
+| Sonnet 5.6 | 19,202 | 19,202 x $4 / 1M = $0.077 | 19,202 x $0.10 / 1M = $0.0019 |
+| Opus 5.6 | 18,853 | 18,853 x $8 / 1M = $0.151 | 18,853 x $0.20 / 1M = $0.0038 |
+| Fable 5.2 | 19,996 | 19,996 x $16 / 1M = $0.320 | 19,996 x $0.20 / 1M = $0.0040 |
+
+The cold column uses the one-hour cache write price, which is what these runs were billed at. The runs bear the arithmetic out: one Sonnet 5.6 request that read all 19,200 tokens from cache cost $0.0020, and a request that had to write all 40,545 of its tokens cost $0.162.
+
+So a cold start costs 40 times a warm request on Sonnet and Opus, and 80 times on Fable. That is the case for not letting a session sit idle past the cache lifetime and then sending one small follow-up. See [prompt caching](/docs/foundations/prompt-caching) for how the lifetime works.
+
+Now the extras, as a worked example. Suppose a working day adds up to 200 requests on Opus 5.6, all warm. That count is an assumption for the arithmetic, not a measurement.
+
+- Baseline: 200 x 18,853 x $0.20 / 1M = $0.75
+- A 5,000-word CLAUDE.md on top: 200 x 12,506 x $0.20 / 1M = $0.50
+- Six MCP servers with tool search off, on top: 200 x 30,929 x $0.20 / 1M = $1.24
+
+On Pro, Max or Ultra you don't pay these dollars. The same tokens draw on your plan's allowance instead, so the advice is the same.
+
+## What to do with this
+
+In order of tokens saved in this test:
+
+1. **Leave tool search on.** It was worth 18,362 tokens with no MCP servers and 45,308 tokens (68,493 - 23,185) with six.
+2. **Run `/context` after adding an MCP server.** Most cost a few hundred tokens. One cost 2,559 for two tools.
+3. **Move instructions for one part of the project into a path-scoped rule or a subfolder CLAUDE.md.** 500 words went from 1,348 tokens to 0.
+4. **Move long procedures into a skill.** 1,562 words went from about 3,900 tokens per request to 88.
+5. **Keep CLAUDE.md near 200 lines.** That is about 2,700 tokens. Splitting it with `@` imports doesn't reduce the count.
+6. **Don't count skills and subagents.** At 85 to 88 tokens each, ten of them cost less than a 500-word CLAUDE.md (880 against 1,348).
+
+## Method and limits
+
+- **Version and date.** Claude Code 2.1.358 on Linux, 31 December 2026. Expect the numbers to change with new versions. The data file records the version it was measured on.
+- **Isolation.** Every scenario ran with an empty home folder and an empty project folder, so no personal CLAUDE.md, settings, plugins or synced skills were counted.
+- **Sign-in.** The runs authenticated through an API endpoint, with no Claude account signed in. A session signed in with a Claude account can load more, for example skills synced from that account, so your baseline will differ. The two commands above give you yours.
+- **Two measurements.** Each scenario ran `claude -p "/context"` for the breakdown and one real request with `--output-format json` for the API's token count. Every "+N" on this page is the API count minus the empty-folder count.
+- **Repeatability.** Three scenarios that add nothing (the scoped rule, the subfolder file, the hidden skills) each returned exactly 19,202 tokens, the same as the baseline. Each scenario ran once.
+- **Headless mode, no git.** The runs used `claude -p` in a folder that was not a git repository. In a repository, Claude Code can add a git status snapshot at the start of a session.
+- **Not covered.** Plugins, output styles, hooks that return text, auto memory, and how a conversation grows after the first request.
+
+## Data and script
+
+- Data: [claude-code-context-overhead.json](/data/claude-code-context-overhead.json). 42 rows, each with the `/context` output as printed and the API usage.
+- Script: [scripts/measure-context](https://github.com/mshadmanrahman/claudecode-guide/tree/main/scripts/measure-context). One Node file, no dependencies. The README lists the six MCP packages and the command to rerun the table.
+
+You're welcome to quote the numbers or reuse the data with a link back to this page. If you rerun it on another version or a signed-in account and get different numbers, [open an issue](https://github.com/mshadmanrahman/claudecode-guide/issues) with your JSON file.
+
+## Related
+
+- [Context window: size, /context and /compact](/docs/foundations/context-window)
+- [The CLAUDE.md guide](/docs/foundations/claude-md)
+- [MCP servers](/docs/patterns/mcp-servers)
+- [Skills](/docs/patterns/skills)
+- [Cost optimization](/docs/foundations/cost-optimization)
+- [The same seven office jobs on four models](/docs/tests/models-office-jobs)
+
+<FaqSchema
+  items={[
+    {
+      question: 'How many tokens does Claude Code use before I type anything?',
+      answer:
+        'In a test on Claude Code 2.1.358 on 31 December 2026, an empty folder with no CLAUDE.md, plugins or MCP servers sent 19,202 input tokens with a one-word prompt on Sonnet 5.6. Haiku 5.5 sent 19,399, Opus 5.6 sent 18,853 and Fable 5.2 sent 19,996. Your own CLAUDE.md, skills and MCP servers add to that.',
+    },
+    {
+      question: 'How many tokens does a CLAUDE.md file cost?',
+      answer:
+        'About 2.5 tokens per word, or 13 per line, on every request. In the test a 500-word CLAUDE.md added 1,348 tokens, a 1,000-word file of 206 lines added 2,676 and a 5,000-word file added 12,506.',
+    },
+    {
+      question: 'Do MCP servers use a lot of context in Claude Code?',
+      answer:
+        'With tool search on, which is the default, most servers cost little: Playwright with 25 tools added 385 tokens and six servers with 89 tools added 3,983. With tool search off the same six servers added 30,929 tokens. A server can also opt its tools out of deferral: Context7 added 2,559 tokens for two tools.',
+    },
+    {
+      question: 'How do I see my own Claude Code token overhead?',
+      answer:
+        'Run claude -p "/context" in your project folder, then claude --safe-mode -p "/context". The difference between the two totals is what your CLAUDE.md, skills, plugins and MCP servers add to every request.',
+    },
+  ]}
+/>
