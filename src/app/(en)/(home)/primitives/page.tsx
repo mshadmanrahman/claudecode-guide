@@ -175,7 +175,7 @@ const kitchenAnalogy = [
 const mistakes = [
   {
     title: 'Using a rule when you need a hook',
-    body: '"I told Claude not to push to main without my approval." That\'s a rule. Claude will follow it 95% of the time. The 5% it doesn\'t, you lose work. If the cost of failure is high, write a hook.',
+    body: '"I told Claude not to push to main without my approval." That\'s a rule. Claude will follow it most of the time. The time it doesn\'t, you lose work. If the cost of failure is high, write a hook.',
   },
   {
     title: 'Using a skill when you need a workflow',

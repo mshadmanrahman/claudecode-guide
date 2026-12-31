@@ -58,7 +58,7 @@ export const metadata: Metadata = {
 
 export default function PmPilotPage() {
   return (
-    <main className="overflow-x-clip">
+    <div className="overflow-x-clip">
       <PmPilotHero />
       <PmPilotWorksWith />
       <PmPilotBeforeAfter />
@@ -71,6 +71,6 @@ export default function PmPilotPage() {
       <PmPilotWhyExists />
       <FrameworkLink href="/docs/frameworks/for-pms" audience="product managers" />
       <PmPilotFooter />
-    </main>
+    </div>
   );
 }

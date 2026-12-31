@@ -47,6 +47,10 @@ export default defineConfig({
         light: "github-light",
         dark: claudeGuideTheme,
       },
+      // github-light colors under 4.5:1 contrast on the light code background, a shade darker.
+      colorReplacements: {
+        "github-light": { "#6a737d": "#5f6872", "#d73a49": "#cb2431", "#22863a": "#1f7a35", "#e36209": "#b84c00" },
+      },
       transformers: [
         ...(rehypeCodeDefaultOptions.transformers ?? []),
         {

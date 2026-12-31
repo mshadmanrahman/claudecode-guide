@@ -1,9 +1,28 @@
 ---
 title: Catch Up on a Codebase After a Week Away
-description: "You were out for a week and the repo kept moving. Claude reads the git history, explains what changed and why, and flags what needs your attention."
+seoTitle: "Catch Up on a Codebase After Time Off With Claude Code"
+description: "Back from a week off? Open Claude Code in the repo and ask for a summary of the git history: what shipped, what is half-done and what looks risky."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Common workflows"
+    url: "https://code.claude.com/docs/en/common-workflows"
+  - title: "Quickstart"
+    url: "https://code.claude.com/docs/en/quickstart"
+  - title: "Platforms and integrations"
+    url: "https://code.claude.com/docs/en/platforms"
+  - title: "Use Claude Code in the cloud"
+    url: "https://code.claude.com/docs/en/claude-code-on-the-web"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
 ---
 
+import { FaqSchema } from '@/components/faq-schema';
+
 <UseCaseMeta time="3 minutes" tools={["Claude Code"]} model="Claude (any)" />
+
+To catch up on a repo after time away, pull the latest code, open Claude Code in the project folder, and ask it to read the git log and the changed files for the days you missed. Ask for three lists: what shipped, what is half-done, and what looks risky. Then check the risky list yourself before you trust it. The prompt below does this for a 7-day window.
+
+This job needs Claude Code, because Claude has to read your git history and files. It runs in a terminal, in the **Code** tab of the Claude desktop app, or in the browser at claude.ai/code for a GitHub repository, and it needs a paid Claude plan or a Console account. The normal Claude chat can't see your repo. If chat is all you have, run `git log --since="7 days ago" --stat` yourself, paste the output and use the same prompt. You get a thinner summary, because Claude sees file names and commit messages but not the code.
 
 <UseCaseWalkthrough
   steps={[
@@ -44,6 +63,8 @@ description: "You were out for a week and the repo kept moving. Claude reads the
 
 Use this on the first morning back. Don't open Slack first.
 
+Run `git pull` before you paste it. Claude reads the copy of the repo on your machine, so if you haven't pulled, it summarizes the week you already knew about. If your company has rules about where its code can go, read [what is safe to paste into Claude](/tutorials/what-is-safe-to-paste) first.
+
 <PromptCard
   id="catch-up-codebase-primary"
   variant="primary"
@@ -58,7 +79,11 @@ Read the git log for that window and the diffs of the most-changed files. Then w
 Only flag things you're reasonably confident about. If something is ambiguous, ask me one clarifying question instead of guessing.`}
 />
 
+If you only want the short version, this one line from your shell works without opening a session: `git log --oneline -20 | claude -p "summarize these recent commits"`.
+
 ## What you get back
+
+An example of the shape. The repo, the people and the numbers in it are made up.
 
 <FromClaude>
 
@@ -80,6 +105,17 @@ Welcome back. Here's the week in plain English. I read 23 commits across 6 contr
 One question before I dig deeper: do you want the same lens on the `infra/` directory, or skip it? It changed a lot but I don't know if that's your scope.
 
 </FromClaude>
+
+## What to check in the result
+
+Claude wrote this from commits and files. It did not sit in the meetings. Before you act on the summary, check these:
+
+- **The reasons.** The "why" behind a change is often a guess from a commit message. Treat it as a lead and confirm it in the pull request or with the author.
+- **Anything about production.** Claude sees the repo, not your servers. "This migration hasn't been run" means it couldn't find proof in the repo. Check the real environment.
+- **Test claims.** If it says a test fails, ask whether it ran the test or only read it. Have it run the test and show the output.
+- **Who owns what.** Names come from git authors. A person who merged a change may not be the person who wrote it or who owns it now.
+- **The window.** Ask how many commits it read and from which dates. If the count looks low, you may be on a stale branch or forgot to pull.
+- **What it left out.** A big week gets trimmed. Ask "which areas did you skip or only skim?" so you know where the blind spots are.
 
 ## Variations
 
@@ -134,6 +170,10 @@ Don't write a verdict. Just give me what I need to ask the author smart question
 
 **Cap the hedging.** Without guardrails Claude will flag every change as "potentially risky." Ask it to flag only what it's reasonably confident about.
 
+**Keep it read-only.** This job is reading. Say "don't change any files" in the prompt, or switch to [plan mode](/docs/foundations/plan-mode) first so edits wait for your approval.
+
+Once you're caught up and writing code again, [review your branch before pushing](/docs/workflows/review-your-branch-before-pushing). If you'd like Claude to already know the project next time, [put the basics in a CLAUDE.md](/docs/workflows/stop-reexplaining-your-project).
+
 ## Ready to try?
 
 <PromptCard
@@ -150,5 +190,48 @@ Read the git log for that window and the diffs of the most-changed files. Then w
 
 Only flag things you're reasonably confident about. If something is ambiguous, ask me one clarifying question instead of guessing.`}
 />
+
+## Questions people ask
+
+<FaqSchema
+  items={[
+    {
+      question: 'How do I get Claude to summarize what changed in a repo?',
+      answer:
+        'Open Claude Code in the project folder and ask it to read the git log and the diffs for a set window, such as the last 7 days, then list what shipped, what is in progress and what looks risky. For a quick version, run git log --oneline -20 | claude -p "summarize these recent commits" from your shell.',
+    },
+    {
+      question: 'Can the normal Claude app read my git history?',
+      answer:
+        'No. A normal Claude chat cannot see the repo on your computer. Use Claude Code in a terminal, the Code tab of the desktop app, or claude.ai/code with a GitHub repository. Or run git log yourself and paste the output into a chat, which gives a thinner summary.',
+    },
+    {
+      question: 'Do I need a paid plan to do this?',
+      answer:
+        'Claude Code needs a paid Claude plan (Pro, Max, Ultra, Team or Enterprise), a Claude Console account, or access through a supported cloud provider. Pasting git log output into a chat works on the free plan.',
+    },
+    {
+      question: 'How far back can Claude catch me up?',
+      answer:
+        'As far as the git history goes, but a long window gives a worse summary. For a week, ask for a commit-level summary. For a month or more, ask Claude to group changes by area and name the three things to read in full.',
+    },
+  ]}
+/>
+
+### How do I get Claude to summarize what changed in a repo?
+
+Open Claude Code in the project folder and ask it to read the git log and the diffs for a set window, such as the last 7 days, then list what shipped, what is in progress and what looks risky. For a quick version, run `git log --oneline -20 | claude -p "summarize these recent commits"` from your shell.
+
+### Can the normal Claude app read my git history?
+
+No. A normal Claude chat cannot see the repo on your computer. Use Claude Code in a terminal, the **Code** tab of the desktop app, or claude.ai/code with a GitHub repository. Or run `git log` yourself and paste the output into a chat, which gives a thinner summary.
+
+### Do I need a paid plan to do this?
+
+Claude Code needs a paid Claude plan (Pro, Max, Ultra, Team or Enterprise), a Claude Console account, or access through a supported cloud provider. Pasting `git log` output into a chat works on the free plan.
+
+### How far back can Claude catch me up?
+
+As far as the git history goes, but a long window gives a worse summary. For a week, ask for a commit-level summary. For a month or more, ask Claude to group changes by area and name the three things to read in full.
 
 <AuthorBio />

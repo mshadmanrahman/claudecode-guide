@@ -520,7 +520,7 @@ export default function JourneyPage() {
   return (
     <div className="flex flex-col">
       <DeprecationBanner
-        message="Want the fastest path? The new guided setup gets you from zero to your first win in under 5 minutes."
+        message="Want the fastest path? The new guided setup gets you from zero to your first win in a few minutes."
         linkText="Go to Start Here"
         linkHref="/start"
       />

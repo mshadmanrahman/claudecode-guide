@@ -1,0 +1,265 @@
+---
+title: "Claude Code-এর context window: আকার, /context আর /compact"
+seoTitle: "Claude Code context window: /clear নাকি /compact, 1M token"
+description: "Claude Code-এ কখন /clear আর কখন /compact চালাবেন, 1M token-এর window আসলে কত বড়, কেন 400K-র কাছে এসে compact হয়, আর /context কীভাবে পড়বেন।"
+checkedOn: "2026-12-31"
+sources:
+  - title: "Explore the context window"
+    url: "https://code.claude.com/docs/en/context-window"
+  - title: "Model configuration: context window and auto-compaction"
+    url: "https://code.claude.com/docs/en/model-config"
+  - title: "How Claude Code uses prompt caching"
+    url: "https://code.claude.com/docs/en/prompt-caching"
+  - title: "Manage costs effectively"
+    url: "https://code.claude.com/docs/en/costs"
+  - title: "Commands"
+    url: "https://code.claude.com/docs/en/commands"
+  - title: "Checkpointing: rewind and summarize"
+    url: "https://code.claude.com/docs/en/checkpointing"
+  - title: "Settings reference: idleCompaction"
+    url: "https://code.claude.com/docs/en/settings-reference"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/models/overview"
+  - title: "Pricing"
+    url: "https://platform.claude.com/docs/en/about-claude/pricing"
+sourceHash: "b7d129e86c36b9a1"
+translatedAt: "2026-12-31"
+---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+এক session-এ Claude Code যা যা দেখতে পায়, তার সবটাই context window: আপনার instruction, আপনার message, যে file সে পড়েছে আর command-এর output। এখনকার model-গুলো (Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5) 1,000,000 token ধরে রাখতে পারে, আর default-এ Claude Code 400,000-এর কাছে এসে নিজে থেকেই conversation-এর একটা summary বানিয়ে নেয়। কী দিয়ে window ভরছে দেখতে `/context` চালান, কাজ বদলালে খালি context নিয়ে শুরু করতে `/clear`, আর একই কাজ চালিয়ে যেতে হলে conversation ছোট করতে `/compact`।
+
+## /clear নাকি /compact?
+
+পরের কাজে পুরোনো conversation না লাগলে `/clear` চালান। লাগলে `/compact`।
+
+| আপনার অবস্থা | যা চালাবেন | কী হয় |
+|---|---|---|
+| একেবারে আলাদা একটা কাজে যাচ্ছেন | `/clear` | খালি context নিয়ে নতুন conversation। কোনো খরচ নেই। পুরোনো conversation `/resume`-এ থেকে যায়। |
+| কাজ একই, কিন্তু conversation লম্বা হয়ে গেছে | `/compact` | Conversation-এর জায়গায় একটা summary বসে, আর আপনি কাজ চালিয়ে যান। Summary বানাতে পুরো conversation পড়তে হয়, তাই request-টা বড়। |
+| কাজ একই, আর আপনি জানেন কোনটা জরুরি | `/compact focus on the auth bug fix` | ওপরের মতোই, তবে আপনি যেটার নাম বলেন, summary সেটা রেখে দেয়। |
+| Session-এর একটা অংশ ছিল বাজে খরচ (যেমন debugging-এর লম্বা একটা চক্কর) | `/rewind`, একটা message বেছে নিন, তারপর **Summarize from here** বা **Summarize up to here** | শুধু ওই অংশটুকুর summary হয়। বাকিটা হুবহু থাকে। |
+| এমন পথে গিয়েছিলেন যা বাদ দিতে চান | `/rewind` দিয়ে আগের কোনো message-এ ফিরে যান | Conversation ওই জায়গা পর্যন্ত কেটে ছোট হয়ে যায়। |
+| ফাঁকে একটা ছোট প্রশ্ন আছে | `/btw আপনার প্রশ্ন` | Context-এ যা আগে থেকেই আছে, Claude তা থেকে উত্তর দেয়। Conversation-এ কিছু যোগ হয় না। |
+
+দোটানায় পড়লে তিনটা তথ্য কাজে লাগে:
+
+- **`/clear` মানে মুছে ফেলা না।** Terminal-এ `/clear oauth-migration` লিখলে যে conversation ছেড়ে যাচ্ছেন তার একটা নাম হয়ে যায়, আর `/resume` সেটা ফিরিয়ে আনে। `/reset` আর `/new` একই command-এর অন্য নাম।
+- **কাজের মাঝে স্বাভাবিক একটা বিরতিতে `/compact` সবচেয়ে সস্তা**, আর লম্বা বিরতির ঠিক পরে সবচেয়ে দামি। কেন, তা পরের অংশে।
+- **দুটোই project root-এর `CLAUDE.md` disk থেকে আবার load করে।** Session-এর মাঝে file-টা বদলে থাকলে যেকোনো একটা চালালেই নতুনটা ধরা পড়ে।
+
+### বিরতি নিলে খরচ কেন বাড়ে
+
+প্রতিটা message-এর সঙ্গে পুরো conversation আবার পাঠানো হয়। আপনি কাজ চালিয়ে গেলে তার বেশিরভাগটা prompt cache থেকে কম দামে পড়া হয়। একটা ফাঁকের পর cache-এর মেয়াদ শেষ হয়ে যায়: Claude subscription-এ plan-এর usage-এর ভেতরে থাকলে প্রায় এক ঘণ্টা, আর API key, cloud provider বা usage credits-এ পাঁচ মিনিট। এর চেয়ে লম্বা ফাঁকের পর আপনার প্রথম message পুরো context আবার স্বাভাবিক দামে process করে, তাই সেটা ধীর হয় আর খরচও বেশি পড়ে।
+
+পুরোনো session-এ `/compact` এ জন্যই দামি: cache আর নেই, তাই summary-র request পুরো ইতিহাসটা cache ছাড়া input হিসেবে আবার process করে। লম্বা বিরতির পর বড় কোনো session-এ ফিরে এসে যদি পুরোনো ইতিহাস না লাগে, `/clear` চালানোই সস্তা। দাম, মেয়াদ আর সেগুলো বদলানোর উপায় আছে [prompt caching page](/docs/foundations/prompt-caching)-এ (ইংরেজিতে)।
+
+## Context window আসলে কী?
+
+এটাকে কাজ চলার সময়ের স্মৃতি ভাবুন। এই session-এর সবকিছু (আপনার message, Claude-এর উত্তর, তার পড়া file, command-এর output) এই window-তে জায়গা নেয়। কিছু জিনিস আপনি কিছু লেখার আগেই সেখানে থাকে: system prompt, আপনার `CLAUDE.md`, auto memory, MCP tool-এর নাম আর skill-এর বর্ণনা। Conversation auto-compact window-র কাছাকাছি পৌঁছালে Claude Code নিজে থেকেই compact করে: conversation-এর জায়গায় একটা summary বসিয়ে দেয়। আপনার session চলতে থাকে, কিন্তু summary-তে সব থাকে না, তাই শুরুর দিকে দেওয়া খুঁটিনাটি instruction বাদ পড়ে যেতে পারে।
+
+## কত বড়?
+
+এখনকার সব model-এর আকার একই:
+
+| Model | Context window | মোটামুটি |
+|---|---|---|
+| Claude Fable 5.2 | 1,000,000 token | ~555,000 শব্দ |
+| Claude Opus 5.6 | 1,000,000 token | ~555,000 শব্দ |
+| Claude Sonnet 5.6 | 1,000,000 token | ~555,000 শব্দ |
+| Claude Haiku 5.5 | 1,000,000 token | ~555,000 শব্দ |
+
+তাই আকারের জন্য আর model বাছতে হয় না। বড় সংখ্যাটার চেয়ে দুটো জিনিস বেশি জরুরি।
+
+**Claude Code default-এ compact করে 400K-র কাছে, 1M-এ গিয়ে না।** এখনকার 1M model-এ default auto-compact window হলো `auto`, যা লম্বা session-এর খরচ কমাতে Anthropic 400K-তে রেখেছে। Compaction তখন চলে প্রায় 367K token-এ। এখনকার model-এ পুরো window ব্যবহার করতে চাইলে `/autocompact 1M` চালান (তখন compaction চলে প্রায় 967K-তে)। `/autocompact 500k` দিয়ে 100K থেকে ওপরের যেকোনো আকার ঠিক করা যায়, `/autocompact auto` আবার default-এ ফেরায়, আর কোনো মান ছাড়া `/autocompact` দেখায় আপনার session এখন কোনটা ব্যবহার করছে। Command-টার জন্য Claude Code v2.1.221 বা তার পরের version লাগে।
+
+**Haiku 5.5-এর দাম prompt-এর দৈর্ঘ্য দেখে ঠিক হয়।** 100,000 token-এর বেশি লম্বা prompt-এ প্রতি token-এর দাম 5 গুণ (input-এ $0.50 / $0.10 = 5)। Haiku-তে context ছোট রাখলে window ভরার অনেক আগে থেকেই টাকা বাঁচে।
+
+দশ লাখ token শুনলে মনে হয় এটা কখনো ভরবে না। তবু agent-এর কাজে এটা ভাবনার চেয়ে তাড়াতাড়ি ফুরায়, কারণ Claude file পড়ে, command চালায়, আর সেই output আবার নিজের কাজে ফিরিয়ে আনে।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: '/context' },
+  { kind: 'output', text: 'claude-opus-5-6 · 340k/1000k tokens (34%)' },
+  { kind: 'prompt', text: '/compact' },
+  { kind: 'thinking', verb: 'Compacting conversation', ms: 1400 },
+  { kind: 'output', text: 'Compacted (ctrl+o to see full summary)' },
+  { kind: 'prompt', text: '/context' },
+  { kind: 'output', text: 'claude-opus-5-6 · 45k/1000k tokens (4%)' },
+]} />
+
+এটা একটা উদাহরণ session। Summary আপনার request আর জরুরি code-এর টুকরোগুলো রাখে, আর tool-এর লম্বা output ও কথা চালাচালির বেশিরভাগটা ফেলে দেয়।
+
+মাপের একটা মোটামুটি ধারণা। সংখ্যাগুলো Anthropic-এর নিজের উদাহরণ session থেকে নেওয়া, শুধু বোঝানোর জন্য। আপনার `CLAUDE.md`, MCP server আর file-এর আকার অনুযায়ী আপনারটা আলাদা হবে:
+
+| Context-এ যা ঢোকে | উদাহরণের token |
+|---|---|
+| System prompt | 4,200 |
+| Project-এর `CLAUDE.md` | 1,800 |
+| একটা source file পড়া | 1,100 থেকে 2,400 |
+| `npm test`-এর output | 1,200 |
+| Sub-agent থেকে ফেরত আসা একটা summary | 420 (sub-agent নিজের window-তে খরচ করেছে 9,890) |
+| `/compact`-এর আগে পুরো উদাহরণ session | 22,225 |
+| `/compact`-এর পরে একই session | 10,195 |
+
+একটা কাজে মন দেওয়া session সাধারণত সহজেই এঁটে যায়। যে session-এ অনেক কাজ, প্রচুর file পড়া আর লম্বা debugging চলে, সেটাই compaction পর্যন্ত পৌঁছায়।
+
+## জায়গা ফুরিয়ে আসার লক্ষণ
+
+Auto-compaction চালু থাকলে আপনি শক্ত কোনো দেয়ালে প্রায় কখনোই ঠেকবেন না। চোখে পড়বে পাশের প্রভাবগুলো:
+
+- **শুরুতে দেওয়া একটা শর্ত Claude "ভুলে যায়"।** Session compact হয়েছে, আর ওই তথ্যটা summary-তে জায়গা পায়নি।
+- **সিদ্ধান্তের খেই হারিয়ে ফেলে।** ২০টা message আগে আপনারা একটা পথ ঠিক করেছিলেন। এখন সে অন্য কিছু বলছে।
+- **Compaction-এর একটা notice দেখতে পান।** Terminal-এ `Compacted while idle, before the prompt cache expired` দিয়ে শুরু হওয়া লাইন মানে আপনি দূরে থাকার সময় এটা হয়েছে। `Resumed from a summary to save usage` মানে session আবার খোলার সময় হয়েছে।
+- **Context বা auto-compact নিয়ে একটা warning দেখতে পান।** এটা usage limit না। এর মানে conversation auto-compact window-র কাছে চলে এসেছে।
+- **Auto-compaction একটা error দিয়ে থেমে যায়।** একটা file বা tool-এর output এত বড় হলে যে প্রতিটা summary-র পরপরই context আবার ভরে যায়, Claude Code কয়েকবার চেষ্টার পর থেমে যায়, ঘুরপাক খেতে থাকে না।
+
+## Token কীভাবে কাজ করে
+
+এখনকার tokenizer-এ 1 token মোটামুটি 2.5 অক্ষর, আর একটা শব্দে গড়ে প্রায় 1.8 token লাগে: Anthropic-এর হিসাবে 1M token প্রায় 555,000 শব্দ। Opus 4.7-এর আগের model-গুলোতে 1M token-এ প্রায় 750,000 শব্দ ধরত, মানে শব্দপ্রতি 1.3 token।
+
+Context-এর দাম আপনি একবার দেন না, দেন প্রতিটা turn-এ। প্রতিটা request পুরো conversation আবার পাঠায়, তাই যে session-এ সম্পর্কহীন তিনটা কাজ জমেছে, সেটা চতুর্থ কাজের প্রতিটা message-এ ওই তিনটাই আবার পড়ে। খরচের বাকি ছবিটা আছে [খরচ কমানোর page](/bn/docs/foundations/cost-optimization)-এ।
+
+## /context command
+
+Compact করবেন কি না ঠিক করার আগে দেখে নিন window আসলে কী দিয়ে ভরছে। Claude Code-এ `/context` চালালে এখনকার ব্যবহার একটা রঙিন grid-এ দেখায়, ভাগ ধরে ধরে হিসাব দেয়, আর সঙ্গে পরামর্শ দেয়: কোন tool বেশি context খাচ্ছে, memory file ফুলে গেছে কি না, আর আপনি শেষ সীমার কত কাছে। কোন কোন `CLAUDE.md` আর auto memory file load হয়েছে, সেটাও দেখায়। Fullscreen mode-এ প্রতিটা জিনিসের তালিকা গুটানো থাকে, `/context all` সেটা খুলে দেয়।
+
+বেশিরভাগ মানুষ এই command-টা কখনো খুঁজেই পান না, অথচ এরপর কী করবেন তা এটাই বদলে দেয়। 60%-এ বসে থাকা session মানে একটা সমস্যা না, কয়েক রকম সমস্যা হতে পারে, আর প্রতিটার সমাধান আলাদা:
+
+- **সবচেয়ে বড় ভাগ memory file-এর।** আপনার [`CLAUDE.md`](/bn/docs/foundations/claude-md) বেশি লম্বা, অথবা এমন rule file load করছেন যা এই কাজে লাগে না। File-টা ছাঁটুন, session compact করবেন না।
+- **MCP tool-এর ভাগ বড়।** Tool-এর পুরো বর্ণনা default-এ পরে load হয়, তাই Claude কোনো tool ব্যবহার না করা পর্যন্ত শুধু tool-এর নাম আর server-এর instruction ঢোকে। তবু ভাগটা বড় থাকলে `/mcp` চালিয়ে যে server এই কাজে লাগবে না সেগুলো বন্ধ করুন।
+- **সবচেয়ে বড় ভাগ conversation-এর।** `/compact` আসলে এই সমস্যাটাই মেটায়।
+
+আগে দেখে নিতে পাঁচ সেকেন্ড লাগে। তাতে এমন session compact করা থেকে বাঁচবেন, যার আসল সমস্যা 2,000 লাইনের একটা `CLAUDE.md`, যা সঙ্গে সঙ্গেই window আবার ভরে ফেলবে।
+
+## /compact command
+
+Context বড় হয়ে গেলে `/compact` চালান। এটা এ পর্যন্ত হওয়া conversation-এর summary বানায় আর সেখান থেকে কাজ চালিয়ে যায়। ভাবুন, একটা meeting-এর নোট নিলেন, তারপর শুধু নোটগুলো নিয়ে নতুন meeting শুরু করলেন।
+
+Summary-তে কী থাকবে তা আপনি ঠিক করে দিতে পারেন। `/compact focus on the auth bug fix` লিখলে আপনি যা বলেন সেটাই থাকে, automatic pass যা জরুরি বলে আন্দাজ করে তা না। প্রতিবার না লিখে compaction-এ কী থাকবে তা পাকাপাকি ঠিক করতে project root-এর `CLAUDE.md`-তে একটা অংশ যোগ করুন:
+
+```markdown
+# Compact instructions
+
+When you are using compact, please focus on test output and code changes
+```
+
+সম্পর্কহীন কাজে গেলে `/clear`-ই ভালো: সেটা পরিষ্কার জায়গা থেকে শুরু করে, যে summary আপনার লাগবে না তা বয়ে বেড়ায় না।
+
+**কখন ব্যবহার করবেন:**
+- লম্বা কাজের মাঝে স্বাভাবিক একটা বিরতিতে, পরের বড় ধাপের আগে
+- যখন দেখছেন Claude Code আগের context ভুলে যাচ্ছে
+- যখন context বা auto-compact-এর warning পান
+- লম্বা debugging session-এর পর, যদি একই কাজে থাকেন
+
+**যা নিজে থেকেই ফিরে আসে:**
+
+| কী | Compaction-এর পরে |
+|---|---|
+| System prompt আর output style | আগের মতোই চালু থাকে |
+| Project root-এর `CLAUDE.md` আর `paths:` ছাড়া rule | Disk থেকে আবার load হয় |
+| Auto memory | Disk থেকে আবার load হয় |
+| [Plan mode](/bn/docs/foundations/plan-mode)-এ Claude-এর লেখা plan | Disk থেকে আবার load হয় |
+| Skill-এর বর্ণনা | নতুন করে তৈরি হয়ে আবার load হয় (v2.1.304 বা পরের version) |
+| যে skill আপনি আগেই চালিয়েছেন | একটা token সীমা পর্যন্ত ফিরিয়ে আনা হয়, সবচেয়ে পুরোনোটা আগে বাদ পড়ে |
+| Claude যে file পড়েছে বা edit করেছে | সবচেয়ে সম্প্রতি বদলানো বড়জোর পাঁচটা file-এর শুধু path (v2.1.345 বা পরের version), যাতে Claude সেগুলো আবার পড়তে পারে |
+| Background-এর command আর background sub-agent | চলতে থাকে |
+
+**যা হারায়:** file-এর ভেতরের লেখা, error message-এর খুঁটিনাটি, সূক্ষ্ম যুক্তিতর্কের আদান-প্রদান, আর আগে কোনো hook যা যোগ করেছিল (বাকি সবকিছুর সঙ্গে সেটারও summary হয়ে যায়)। Path ধরে বাঁধা rule আর subfolder-এর `CLAUDE.md` তখনই আবার load হয়, যখন Claude মিলে যাওয়া কোনো file-এ আবার কাজ করে। তাই যা compaction পেরিয়ে টিকে থাকতেই হবে, তা project root-এর `CLAUDE.md`-তে রাখুন।
+
+**আপনি দূরে থাকার সময়ও idle compaction হতে পারে।** এক ঘণ্টার prompt cache-এ, 200,000 বা তার বেশি token-এর conversation প্রায় এক ঘণ্টা অলস পড়ে থাকলে compact হয়ে যায়, ফলে আপনার পরের message পুরো conversation-এর বদলে একটা summary পাঠায়। এটা চলে terminal-এ, VS Code-এর chat panel-এ আর desktop app-এর Code tab-এ, আর শুধু যতক্ষণ আপনার কম্পিউটার জেগে থাকে। `CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS` দিয়ে ওই 200K সীমা সরানো যায় (সবচেয়ে কম 100,000), আর `settings.json`-এ `"idleCompaction": false` লিখলে এটা বন্ধ হয় (v2.1.290 বা পরের version)। v2.1.302 থেকে `/config`-এও Idle compaction নামে একটা সারি আছে। ফিরে এসে যদি দেখেন summary আপনার ধারণার চেয়ে ছোট, কারণ এটাই। এক ঘণ্টার cache কীভাবে কাজ করে তা [prompt caching](/docs/foundations/prompt-caching)-এ আছে (ইংরেজিতে)।
+
+## সীমার নিচে থাকার কৌশল
+
+### ১. এক session, এক কাজ
+
+একটা session-এ পাঁচ রকম কাজের context জমতে দেবেন না। একটা কাজ শেষ করুন, তারপর পরেরটার জন্য `/clear` চালান বা নতুন session খুলুন। সবচেয়ে কাজের কৌশল এটাই, অথচ বেশিরভাগ মানুষ কখনোই করেন না।
+
+### ২. টানা লম্বা session-এর বদলে handoff
+
+তিন ঘণ্টার একটা session-এর বদলে ৩০-৬০ মিনিটের গোছানো ভাগে কাজ করুন। প্রতিটা ভাগ শেষ করুন একটা handoff দিয়ে (কী হলো, এরপর কী)। তারপর নতুন session খুলুন, যা শুধু handoff-টা পড়ে। প্রতিবার তাজা context।
+
+Handoff লেখার নিয়ম আছে [session lifecycle guide](/docs/foundations/session-lifecycle)-এ (ইংরেজিতে)।
+
+### ৩. File paste না করে file-টা দেখিয়ে দিন
+
+Claude Code-কে দরকারমতো file পড়তে দিন। File-এর লেখা chat-এ paste করবেন না। Paste করা file আর Claude-এর পড়া file, দুটোই compact বা clear না করা পর্যন্ত conversation-এ থেকে যায়। পার্থক্যটা বোঝা যায় compaction-এর পরে: disk-এর file আবার পড়া যায়, আর paste করা লেখার শুধু ততটুকুই বাঁচে, যতটুকু summary রেখেছে।
+
+### ৪. খোঁজাখুঁজির কাজ sub-agent-কে দিন
+
+Sub-agent (যা Agent tool দিয়ে চালু হয়, v2.1.63-এর আগে এর নাম ছিল Task tool) নিজের আলাদা context window পায়। Claude Code-কে দিয়ে বড় কোনো codebase ঘেঁটে দেখতে বা কিছু নিয়ে খোঁজ করাতে হলে কাজটা sub-agent-কে দিন। মূল conversation-এ ফেরত আসে শুধু summary। Anthropic-এর উদাহরণ session-এ sub-agent নিজের window-তে খরচ করেছে 9,890 token, আর মূল thread-এর খরচ হয়েছে 420 token-এর একটা summary। এটা বড় একটা পদ্ধতির একটা অংশ মাত্র: memory, agent আর cron state জুড়ে আলাদা রাখার এই ধারণা কীভাবে বড় হয়, তা দেখুন [subagent context-isolation pattern](/docs/foundations/subagent-context-isolation)-এ (ইংরেজিতে)।
+
+### ৫. Prompt-এ নির্দিষ্ট করে বলুন
+
+ঝাপসা prompt পেলে Claude Code আপনি কী বোঝাচ্ছেন তা খুঁজতে গিয়ে বেশি file পড়ে। "Fix the auth bug" লিখলে সে auth-এর সঙ্গে জড়িত সব file পড়ে। "Fix the token refresh logic in `src/auth/refresh.ts` where expired tokens are not being caught" লিখলে সে সোজা ঠিক file-এ যায়।
+
+### ৬. কাজের ফাঁকে /compact বা /clear
+
+একই session-এর ভেতরেও শেষ হয়ে যাওয়া কাজ পরের কাজে টেনে নেবেন না। Test যোগ করা শেষ, এবার অন্য feature-এ যাচ্ছেন? নতুন feature-এ পুরোনো ইতিহাস না লাগলে `/clear`, আগের কাজের ওপর দাঁড়িয়ে হলে `/compact`।
+
+## Handoff কৌশল
+
+যাঁরা অনেক ব্যবহার করেন, তাঁদের সেরা চাল এটাই। Context window-র সঙ্গে লড়াই না করে তার সঙ্গে মিলিয়ে কাজ করুন:
+
+1. গোছানো একটা ভাগে কাজ করুন (৩০-৬০ মিনিট, একটা কাজ)
+2. Session শেষ করুন একটা handoff দিয়ে: কী হলো, এরপর কী, জরুরি সিদ্ধান্তগুলো
+3. নতুন session খুলুন। শুধু handoff আর দরকারি `CLAUDE.md` load করুন
+4. তাজা 1M token, এক ফোঁটাও context নষ্ট না
+
+আপনি কিছুই হারান না, কারণ যা জরুরি তার সবটাই handoff-এ ধরা থাকে। আর পরের কাজের জন্য পান পুরো একটা context window। সারা দিনের কাজে এই পদ্ধতি এমন একটা লম্বা session-এর চেয়ে অনেক বেশি কাজের, যা context ভরতে ভরতে খারাপ হতে থাকে।
+
+## দশ লাখ token অনেক। তবু কৌশল লাগে।
+
+Fable 5.2, Opus 5.6, Sonnet 5.6 আর Haiku 5.5 আপনাকে দশ লাখ token-এর কাজের স্মৃতি দেয়, যা বিশাল। ওপরের কৌশলগুলো তবু দরকারি, শুধু লম্বা session-এ এদের টান পড়ে একটু দেরিতে। দুটো কারণে এগুলো এখনো কাজে লাগে। আপনি যত token বয়ে বেড়ান, পরের turn-এ তার সবটার দাম দেন, তাই ফুলে ওঠা session-এ খরচ হয় প্রতিটা message-এ, একবার না। আর Haiku 5.5-এ prompt 100,000 token পেরোলে প্রতি token-এর দাম 5 গুণ হয়ে যায়।
+
+## প্রায়ই যা জিজ্ঞেস করা হয়
+
+<FaqSchema
+  items={[
+    {
+      question: 'Claude Code-এ /clear ব্যবহার করব, নাকি /compact?',
+      answer:
+        'সম্পর্কহীন কাজে গেলে /clear ব্যবহার করুন: এটা খালি context নিয়ে নতুন conversation শুরু করে, কোনো খরচ নেই, আর পুরোনো conversation /resume-এ থেকে যায়। একই কাজে থাকলে আর আগের ইতিহাস লাগলে /compact ব্যবহার করুন: এটা conversation-এর জায়গায় একটা summary বসায়। Summary বানাতে /compact পুরো conversation পড়ে, তাই request-টা বড়, আর লম্বা বিরতির পর prompt cache-এর মেয়াদ শেষ হয়ে গেলে এর খরচ সবচেয়ে বেশি।',
+    },
+    {
+      question: 'Claude Code-এর context window কত বড়?',
+      answer:
+        'Claude Fable 5.2, Opus 5.6, Sonnet 5.6 আর Haiku 5.5, সবগুলোই 1,000,000 token ধরে, যা মোটামুটি 555,000 শব্দ। লম্বা session-এর খরচ কমাতে Claude Code default-এ এই model-গুলোতে 400,000 token-এর কাছে conversation compact করে। পুরো window ব্যবহার করতে /autocompact 1M চালান। Haiku 5.5-এ 100,000 token-এর বেশি লম্বা prompt-এ প্রতি token-এর দাম 5 গুণ।',
+    },
+    {
+      question: 'বিরতির পর আমার প্রথম message-এ খরচ বেশি হয় কেন?',
+      answer:
+        'প্রতিটা message পুরো conversation আবার পাঠায়, আর সাধারণত সেটা prompt cache থেকে কম দামে পড়া হয়। একটা ফাঁকের পর cache-এর মেয়াদ শেষ হয়: Claude subscription-এ plan-এর usage-এর ভেতরে প্রায় এক ঘণ্টা, আর API key, cloud provider বা usage credits-এ পাঁচ মিনিট। এর চেয়ে লম্বা ফাঁকের পর প্রথম message পুরো context স্বাভাবিক দামে আবার process করে। পুরোনো ইতিহাস না লাগলে কাজ শুরুর আগে /clear চালান।',
+    },
+    {
+      question: 'Claude Code-এ /context command কী করে?',
+      answer:
+        'এই মুহূর্তে context window কী দিয়ে ভরে আছে তা একটা রঙিন grid-এ ভাগ ধরে দেখায়, আর কোন tool বেশি context খাচ্ছে বা কোন memory file ফুলে গেছে তা নিয়ে পরামর্শ দেয়। এটা কিছুই বদলায় না। Compact করার আগে এটা চালান। CLAUDE.md বা অন্য memory file সবচেয়ে বড় ভাগ হলে compact করে লাভ হবে না, কারণ সেগুলো ঠিক পরেই disk থেকে আবার load হয়।',
+    },
+    {
+      question: 'আমি আগে যা বলেছি Claude Code তা ভুলে যায় কেন?',
+      answer:
+        'Conversation compact হয়েছে, তাই আগের খুঁটিনাটি এখন শুধু একটা summary-তে আছে, আর session-এর শুরুতে দেওয়া বিস্তারিত instruction হারিয়ে যেতে পারে। Compaction নিজে থেকেই চলে auto-compact window-র কাছে (এখনকার model-এ default-এ প্রায় 400,000 token), আর বড় কোনো session প্রায় এক ঘণ্টা অলস পড়ে থাকলেও চলতে পারে। যে নিয়ম টিকে থাকতেই হবে তা project root-এর CLAUDE.md-তে রাখুন, যা প্রতিটা compaction-এর পর disk থেকে আবার load হয়।',
+    },
+  ]}
+/>
+
+### /clear ব্যবহার করব, নাকি /compact?
+
+সম্পর্কহীন কাজে গেলে `/clear`: খালি context, কোনো খরচ নেই, আর পুরোনো conversation `/resume`-এ থেকে যায়। একই কাজে থাকলে আর আগের ইতিহাস লাগলে `/compact`। এটা বড় একটা request, আর লম্বা বিরতির পর এর খরচ সবচেয়ে বেশি।
+
+### Claude Code-এর context window কত বড়?
+
+Fable 5.2, Opus 5.6, Sonnet 5.6 আর Haiku 5.5, সবগুলোই 1,000,000 token ধরে, মোটামুটি 555,000 শব্দ। Claude Code default-এ এই model-গুলোতে 400,000 token-এর কাছে compact করে। পুরো window ব্যবহার করতে `/autocompact 1M` চালান। Haiku 5.5-এ 100,000 token-এর বেশি লম্বা prompt-এ প্রতি token-এর দাম 5 গুণ।
+
+### বিরতির পর আমার প্রথম message-এ খরচ বেশি হয় কেন?
+
+Prompt cache-এর মেয়াদ শেষ হয়ে গেছে, তাই পুরো conversation cache-এর কম দামের বদলে স্বাভাবিক দামে আবার process হয়। Cache টেকে subscription-এ plan-এর usage-এর ভেতরে প্রায় এক ঘণ্টা, আর API key, cloud provider বা usage credits-এ পাঁচ মিনিট। পুরোনো ইতিহাস না লাগলে আগে `/clear` চালান। বিস্তারিত আছে [prompt caching page](/docs/foundations/prompt-caching)-এ (ইংরেজিতে)।
+
+### /context command কী করে?
+
+এই মুহূর্তে window কী দিয়ে ভরছে তা ভাগ ধরে দেখায়, সঙ্গে পরামর্শ দেয়। এটা কিছুই বদলায় না। Compact করার আগে এটা চালান, কারণ সমস্যা আপনার `CLAUDE.md` হলে সেটা ঠিক পরেই disk থেকে আবার load হয়, আর আপনার লাভ হয় সামান্যই।
+
+### আমি আগে যা বলেছি Claude Code তা ভুলে যায় কেন?
+
+Conversation compact হয়েছে, তাই শুরুর খুঁটিনাটি এখন শুধু একটা summary-তে আছে। যে নিয়ম টিকে থাকতেই হবে তা project root-এর `CLAUDE.md`-তে রাখুন, যা প্রতিটা compaction-এর পর disk থেকে আবার load হয়।

@@ -72,7 +72,7 @@ function guideCount(guides: Record<string, unknown>): string {
 
 export default function BengaliGuidePage() {
   return (
-    <main lang="bn" className="min-h-screen">
+    <div lang="bn" className="min-h-screen">
       <CollectionSchema
         name="Claude Code গাইড : বাংলায়"
         description="শিক্ষক, marketer আর designer-দের জন্য বাংলায় Claude গাইড, সঙ্গে Claude Code দিয়ে প্রথম project।"
@@ -632,6 +632,46 @@ export default function BengaliGuidePage() {
               </div>
               <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
             </Link>
+            <Link
+              href="/bn/docs/foundations/shortcuts"
+              className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
+            >
+              <div>
+                <p className="font-medium text-fd-foreground">সব command-এর cheatsheet</p>
+                <p className="text-sm text-fd-muted-foreground">যে দশটা আগে শিখবেন, তারপর বাকি সব</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/bn/docs/foundations/context-window"
+              className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
+            >
+              <div>
+                <p className="font-medium text-fd-foreground">Context window</p>
+                <p className="text-sm text-fd-muted-foreground">/clear নাকি /compact, কখন কোনটা</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/bn/docs/foundations/cost-optimization"
+              className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
+            >
+              <div>
+                <p className="font-medium text-fd-foreground">খরচ কমানো</p>
+                <p className="text-sm text-fd-muted-foreground">Limit বেশি দিন টেকানোর সাতটা অভ্যাস</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/bn/docs/comparisons/vs-cursor"
+              className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
+            >
+              <div>
+                <p className="font-medium text-fd-foreground">Claude Code নাকি Cursor</p>
+                <p className="text-sm text-fd-muted-foreground">Cursor এখন Grok Build: দাম আর রায়</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
+            </Link>
           </div>
 
           <div className="mt-10 rounded-xl border border-fd-border bg-[var(--code)] p-6 text-center">
@@ -649,6 +689,6 @@ export default function BengaliGuidePage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

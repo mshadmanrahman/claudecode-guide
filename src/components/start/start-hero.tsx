@@ -5,8 +5,8 @@ import { StartJobPicker } from "@/components/start/start-job-picker";
 // here gives crawlers the h1, the intro and the job links without JavaScript.
 export function StartHero() {
   return (
-    <main className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col">
       <StartJobPicker />
-    </main>
+    </div>
   );
 }

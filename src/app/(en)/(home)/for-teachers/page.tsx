@@ -9,7 +9,7 @@ import { TEACHER_GUIDES } from '@/lib/teacher-guides';
 
 export default function ForTeachersPage() {
   return (
-    <main className="overflow-x-clip">
+    <div className="overflow-x-clip">
       <TeacherHero />
       <PersonaWorkflowStrip persona="teachers" />
       <div id="guides">
@@ -26,6 +26,6 @@ export default function ForTeachersPage() {
       <div className="mx-auto max-w-3xl px-6 py-24">
         <EmailCapture placement="for-teachers-footer" />
       </div>
-    </main>
+    </div>
   );
 }

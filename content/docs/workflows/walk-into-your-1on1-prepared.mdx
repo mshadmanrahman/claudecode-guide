@@ -1,9 +1,22 @@
 ---
 title: Walk Into Your 1:1 Already Prepared
-description: "Stop opening Slack and Jira five minutes before a 1:1. One prompt gets you a one-page brief: context, open items, and questions to ask and expect."
+seoTitle: "How to Prepare for a 1:1 Meeting With Claude"
+description: "Connect your email and calendar to Claude, or paste your notes, and ask for a one-page 1:1 brief: recent context, open items, questions to ask."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Get started with connectors"
+    url: "https://claude.com/docs/connectors/getting-started"
+  - title: "Claude connectors directory"
+    url: "https://claude.com/connectors"
+  - title: "Claude plans and pricing"
+    url: "https://claude.com/pricing"
 ---
 
-<UseCaseMeta time="2 minutes" tools={["Meeting prep skill", "Calendar MCP"]} />
+import { FaqSchema } from '@/components/faq-schema';
+
+<UseCaseMeta time="2 minutes" tools={["Claude app", "Connectors (email, calendar)"]} />
+
+To prepare for a 1:1 with Claude, ask for a one-page brief with four parts: recent context, open items, three questions to ask and two things to be ready to answer. Claude can only pull from email, calendar and notes you have connected, under **Customize**, then **Connectors**, in the Claude app. With nothing connected, paste your last notes and recent messages into the paste version of the prompt below. Both routes work in the normal Claude app on the web, desktop or phone. No terminal is needed.
 
 <UseCaseWalkthrough
   steps={[
@@ -15,7 +28,7 @@ description: "Stop opening Slack and Jira five minutes before a 1:1. One prompt 
     {
       headline: "You drop the prompt into Claude.",
       caption: "One paste. Two minutes of your time.",
-      illustration: <PromptComposerIllustration text="Prep me for my 1:1 with Sarah. Pull recent emails between us, the last 4 meeting notes I have on her, and any open project items where she's a stakeholder..." />,
+      illustration: <PromptComposerIllustration text="Prep me for my 1:1 with my manager. Pull recent emails between us, the last 4 meeting notes I have on her, and any open project items where she's a stakeholder..." />,
     },
     {
       headline: "Claude pulls from email, calendar, and project notes.",
@@ -40,6 +53,17 @@ description: "Stop opening Slack and Jira five minutes before a 1:1. One prompt 
   ]}
 />
 
+## Before you run it: connect your sources
+
+The main prompt says "pull recent emails." That only works if Claude can reach them.
+
+1. In the Claude app, open **Customize**, then **Connectors**. If the sidebar shows **Plugins** instead, select that.
+2. If you see **Discover**, select it. Find the service, then select **Connect to Claude** or **Add**, whichever the page shows. Anthropic's directory lists Gmail, Google Calendar, Google Drive, Microsoft 365 (Outlook, Teams, SharePoint, OneDrive), Slack, Notion and Atlassian (Jira and Confluence), among others.
+3. Sign in to the service and approve the access Claude asks for.
+4. In your chat, select **+** in the message box, find the connector under **Connectors** or **Plugins**, and check that its toggle is on.
+
+Anthropic's pricing page lists connectors on every individual plan, including Free. The service you connect may need its own account or paid plan. On a Team or Enterprise plan, an Owner has to add a connector for the organization before you can connect to it. Claude can ask for your approval before it uses a connector tool. That is normal, select **Allow once** or **Always allow**.
+
 ## The prompt
 
 Drop this into Claude with the person's name in the placeholder. Run it the morning of the meeting, not the day before.
@@ -47,16 +71,39 @@ Drop this into Claude with the person's name in the placeholder. Run it the morn
 <PromptCard
   id="walk-1on1-primary"
   variant="primary"
-  prompt={`Prep me for my 1:1 with [name].
+  prompt={`Prep me for my 1:1 with [full name, and who they are to me].
 
-Pull recent emails between us, the last 4 meeting notes I have on them, and any open project items where they're a stakeholder.
+Use my connected email, calendar and notes. Pull recent emails between us, the last 4 meeting notes I have on them, and any open project items where they're a stakeholder.
 
 Write a one-page brief with: Recent context (what's been happening with them), Open items (anything I owe them or they owe me), 3 questions I should ask them today, and 2 things I should be ready to answer.
+
+After each item, name the email or note it came from and its date. If you find nothing for a section, say so. Do not guess. Tell me which sources you could not reach.
 
 Keep it skimmable. I'm walking to the meeting in 5 minutes.`}
 />
 
+No connectors, or your company does not allow them? Use the paste version. It gives the same brief from what you paste in.
+
+<PromptCard
+  id="walk-1on1-paste"
+  variant="variation"
+  kicker="Paste version, no connectors needed"
+  prompt={`Prep me for my 1:1 with [name, and who they are to me].
+
+My notes from our last few meetings: [paste them]
+Recent messages or emails between us that matter: [paste them]
+Projects we share and where each one stands: [two or three lines]
+
+Write a one-page brief with: Recent context, Open items (what I owe them, what they owe me), 3 questions I should ask today, and 2 things I should be ready to answer.
+
+Use only what I pasted. If something is missing, list it under "I don't know" and do not fill the gap.`}
+/>
+
+Emails and meeting notes about a colleague are private. Read [what is safe to paste into Claude](/tutorials/what-is-safe-to-paste) before you paste them.
+
 ## What you get back
+
+This is an example. The person, projects and dates are made up.
 
 <FromClaude>
 
@@ -81,7 +128,18 @@ Keep it skimmable. I'm walking to the meeting in 5 minutes.`}
 - "What does the new scope mean for the Match Maker roadmap?"
 - "How are you thinking about Q3 OKRs given the recent reorg?"
 
+Sources used: 6 emails, 4 meeting notes, your calendar. Not reached: Slack (not connected).
+
 </FromClaude>
+
+## What to check in the result
+
+- **Every item has a source.** The prompt asks Claude to name the email or note and the date behind each line. An item with no source is a guess. Delete it.
+- **"You owe her" items are real.** A promise Claude says you made is the line most worth opening the original for. Getting it wrong in the meeting costs more than any other mistake here.
+- **Closed items are gone.** Something you finished last week can still show up as open if the follow-up lived somewhere Claude could not see.
+- **It is the right person.** Two people with the same first name get mixed together. Give the full name and role.
+- **What Claude could not reach.** If Slack or your notes app was not connected, the brief is built from email alone. The prompt asks Claude to say so. Read that line.
+- **Nothing you should not repeat.** The brief can surface things from threads the other person was not on. Decide what you say out loud.
 
 ## Variations
 
@@ -122,11 +180,15 @@ Then help me figure out: what does this person care about that's different from 
 
 ## Tips and gotchas
 
-**Run it the morning of, not the day before.** State changes overnight. That email Sarah sent at 11pm or that PR Marcus merged at 7am won't be in yesterday's snapshot.
+**Run it the morning of, not the day before.** State changes overnight. An email sent at 11pm or a PR merged at 7am won't be in yesterday's snapshot.
 
 **Don't paste secrets into the prompt.** Names, project names, meeting dates are fine. API keys, customer data, compensation numbers stay out.
 
-**If the person doesn't show up in the brief, give Claude a hint.** "Sarah Chen, my manager since the reorg in March." One sentence of context fixes most cases where Claude couldn't find them.
+**If the person doesn't show up in the brief, give Claude a hint.** For example: "[Full name], my manager since the reorg in March." One sentence of context fixes most cases where Claude couldn't find them.
+
+**The variations need connectors too.** Each one says "pull." With nothing connected, paste the material in, as in the paste version above.
+
+**Related.** [Turn retro notes into commitments](/docs/workflows/turn-retro-notes-into-commitments) and [prepare for a roadmap review](/docs/workflows/prepare-for-a-roadmap-review) use the same shape.
 
 ## Ready to try?
 
@@ -134,13 +196,58 @@ Then help me figure out: what does this person care about that's different from 
   id="walk-1on1-tryagain"
   variant="try-now"
   kicker="Copy and paste"
-  prompt={`Prep me for my 1:1 with [name].
+  prompt={`Prep me for my 1:1 with [full name, and who they are to me].
 
-Pull recent emails between us, the last 4 meeting notes I have on them, and any open project items where they're a stakeholder.
+Use my connected email, calendar and notes. Pull recent emails between us, the last 4 meeting notes I have on them, and any open project items where they're a stakeholder.
 
 Write a one-page brief with: Recent context (what's been happening with them), Open items (anything I owe them or they owe me), 3 questions I should ask them today, and 2 things I should be ready to answer.
 
+After each item, name the email or note it came from and its date. If you find nothing for a section, say so. Do not guess. Tell me which sources you could not reach.
+
 Keep it skimmable. I'm walking to the meeting in 5 minutes.`}
 />
+
+## Questions people ask
+
+<FaqSchema
+  items={[
+    {
+      question: 'How do I prepare for a 1:1 meeting with Claude?',
+      answer:
+        'Ask for a one-page brief with recent context, open items, three questions to ask and two things to be ready to answer. Connect your email, calendar and notes under Customize, then Connectors, so Claude can pull the material, or paste your last notes and recent messages into the chat.',
+    },
+    {
+      question: 'Can Claude read my email and calendar?',
+      answer:
+        'Only if you connect them. Anthropic\'s connectors directory lists Gmail, Google Calendar, Google Drive, Microsoft 365 and Slack, among others. You add one under Customize, then Connectors, sign in to the service, and turn it on in the chat from the + menu. Claude can ask for approval before each use.',
+    },
+    {
+      question: 'Do I need Claude Code or a paid plan for 1:1 prep?',
+      answer:
+        'No terminal and no Claude Code. It works in the normal Claude app. Anthropic\'s pricing page lists connectors on the Free plan as well as the paid ones, with limited usage on Free. On Team and Enterprise plans an Owner has to add a connector before members can use it.',
+    },
+    {
+      question: 'What if I can\'t connect my work email to Claude?',
+      answer:
+        'Use the paste version of the prompt. Paste your notes from the last few meetings, the messages that matter and a few lines on shared projects. Tell Claude to use only what you pasted and to list what is missing.',
+    },
+  ]}
+/>
+
+### How do I prepare for a 1:1 meeting with Claude?
+
+Ask for a one-page brief with recent context, open items, three questions to ask and two things to be ready to answer. Connect your email, calendar and notes under Customize, then Connectors, so Claude can pull the material, or paste your last notes and recent messages into the chat.
+
+### Can Claude read my email and calendar?
+
+Only if you connect them. Anthropic's connectors directory lists Gmail, Google Calendar, Google Drive, Microsoft 365 and Slack, among others. You add one under Customize, then Connectors, sign in to the service, and turn it on in the chat from the + menu. Claude can ask for approval before each use.
+
+### Do I need Claude Code or a paid plan for 1:1 prep?
+
+No terminal and no Claude Code. It works in the normal Claude app. Anthropic's pricing page lists connectors on the Free plan as well as the paid ones, with limited usage on Free. On Team and Enterprise plans an Owner has to add a connector before members can use it.
+
+### What if I can't connect my work email to Claude?
+
+Use the paste version of the prompt. Paste your notes from the last few meetings, the messages that matter and a few lines on shared projects. Tell Claude to use only what you pasted and to list what is missing.
 
 <AuthorBio />

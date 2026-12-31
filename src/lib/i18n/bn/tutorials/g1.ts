@@ -412,7 +412,7 @@ export const BN_TUTORIALS_G1: Partial<Record<string, Translation<Tutorial>>> = {
       ],
       nextLink: {
         label: "CLAUDE.md-এর পুরো guide পড়ুন",
-        href: "/docs/foundations/claude-md",
+        href: "/bn/docs/foundations/claude-md",
       },
     },
   },
