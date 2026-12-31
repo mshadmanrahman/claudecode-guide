@@ -372,6 +372,397 @@ export const SECTION_NOTES: Record<string, Note> = {
       'If you just upgraded, run /logout and then /login so Claude Code sees the new plan.',
     ],
   },
+  'no-response-from-api': {
+    side: 'Your network',
+    means: 'Claude Code sent your message and heard nothing back in time. It already tried again before showing this.',
+    todo: [
+      'Type "try again". Your message is still in the conversation.',
+      'If it repeats, treat it as a network or proxy problem and check your connection.',
+      'On an office network, show the message to your IT team. A proxy that holds answers back causes this.',
+    ],
+  },
+  'auto-mode-cannot-determine-the-safety-of-an-action': {
+    side: 'Anthropic',
+    means: 'In auto mode, a second model checks each action before it runs. That check failed, so the action was not approved. Your request itself is fine.',
+    todo: [
+      'Wait a few seconds. Claude usually retries by itself, and the next attempt tends to work.',
+      'If it keeps failing, carry on with reading and planning, and come back to the blocked action later.',
+      'You do not need to change any settings.',
+    ],
+  },
+  'the-server-returned-no-safety-verdict': {
+    side: 'Anthropic',
+    means: 'Auto mode asked the server whether an action was safe and got no answer, so the action did not run.',
+    todo: [
+      'Send another message so Claude tries again.',
+      'If the message says the conversation is too long for the check, run /compact first.',
+      'To approve actions yourself instead, switch out of auto mode.',
+    ],
+  },
+  'agent-terminated-early-due-to-an-api-error': {
+    side: 'Anthropic',
+    means: 'A subagent, a helper Claude started for part of the task, hit an error and stopped before it finished.',
+    todo: [
+      'Read the text after the colon. That is the real error, so paste that part here.',
+      'Once that error clears, ask Claude to retry the task.',
+    ],
+  },
+  'the-prompt-to-confirm-went-unanswered': {
+    side: 'Your plan',
+    means: 'Claude Code asked you to agree to pay usage credits for this model, and the question closed without an answer.',
+    todo: [
+      'Send your message again and answer the question when it comes back.',
+      'Or run /model and pick a model that does not bill usage credits.',
+    ],
+  },
+  'could-not-update-your-spend-limit': {
+    side: 'Your plan',
+    means: 'You tried to change your spending limit and the server refused the change.',
+    todo: [
+      'If the message gives a reason, pick an amount that fits it, such as a lower one.',
+      'If it gives no reason, try once more.',
+      'If it still fails, change the limit in your billing settings on claude.ai.',
+    ],
+  },
+  'spend-limit-reached': {
+    side: 'Your organization',
+    means: 'Your company routes Claude Code through its own gateway, and you reached the spending cap your company set there.',
+    todo: [
+      'If the message shows a date, wait for that reset.',
+      'Otherwise ask the person who runs the gateway at your company to raise the cap.',
+    ],
+  },
+  'couldnt-save-your-login': {
+    side: 'Your login',
+    means: 'You signed in, but Claude Code could not store the login on this computer, so the sign-in did not finish.',
+    todo: [
+      'On a Mac, unlock your login keychain, then run /login again.',
+      'On Windows or Linux, run /login again.',
+    ],
+  },
+  'could-not-resolve-authentication-method': {
+    side: 'Your login',
+    means: 'Claude Code started a request with no login and no key at all.',
+    todo: [
+      'In a normal session, run /login.',
+      'In a background or cloud session, update Claude Code, then check that your key or token is set where that session starts.',
+      'Run /status to see which login Claude Code finds.',
+    ],
+  },
+  'your-organization-has-disabled-api-key-authentication': {
+    side: 'Your organization',
+    means: 'Your organization turned off API keys, and Claude Code is still sending one.',
+    todo: [
+      'If the message names ANTHROPIC_API_KEY, remove it from your terminal settings and any .env file, then start Claude Code again.',
+      'Run /login and sign in with your Claude account.',
+      'Run /status to confirm the key is no longer in use.',
+    ],
+  },
+  'your-organization-has-disabled-claude-subscription-access': {
+    side: 'Your organization',
+    means: 'Your organization does not allow signing in to Claude Code with a Claude subscription.',
+    todo: [
+      'Ask your admin to turn on Claude Code access for your organization.',
+      'Or sign in with a Claude Console API key instead.',
+    ],
+  },
+  'claude-login-not-accepted': {
+    side: 'Your login',
+    means: 'You tried to start a cloud session, and the server did not accept the login saved on this computer. It usually expired.',
+    todo: ['Run /login, finish signing in, then start the session again.'],
+  },
+  'mcp-server-needs-you-to-sign-in-again': {
+    side: 'Your login',
+    means: 'A connected tool (an MCP server) rejected its saved sign-in in the middle of your session. Claude Code itself is still signed in.',
+    todo: [
+      'Run /mcp, select the server the message names, and sign in again from its menu.',
+      'If the message mentions a header or a helper script, the fix is in that server\u2019s configuration. Update it, then reconnect from /mcp.',
+    ],
+  },
+  'sign-in-timed-out-while-waiting-for-you-to-continue': {
+    side: 'Your login',
+    means: 'The sign-in asked you to confirm your account, and the confirmation stayed open too long.',
+    todo: ['Run /login again and confirm the account straight away.'],
+  },
+  'aws-credentials-expired-or-invalid': {
+    side: 'Your login',
+    means: 'You use Claude through Amazon Web Services, and your AWS sign-in expired.',
+    todo: [
+      'If the message names a command, such as aws sso login, run it in another terminal window and finish the browser sign-in. Then try again.',
+      'If the message says the credentials are managed by this environment, try again or contact your administrator.',
+    ],
+  },
+  'google-cloud-credentials-expired-or-invalid': {
+    side: 'Your login',
+    means: 'You use Claude through Google Cloud, and your Google Cloud sign-in expired.',
+    todo: [
+      'Run the command the message names, or gcloud auth application-default login, and finish the sign-in. Then try again.',
+      'If the message says the credentials are managed by this environment, try again or contact your administrator.',
+    ],
+  },
+  'oauth-scope-requirement': {
+    side: 'Your login',
+    means: 'Your saved login is older than a feature you just used, and it lacks a permission that feature needs.',
+    todo: ['Run /login. You do not need to log out first.'],
+  },
+  'anthropic-profile-login-expired': {
+    side: 'Your login',
+    means: 'The saved login for your Anthropic Console profile expired, and Claude Code cannot renew it by itself.',
+    todo: [
+      'If the message starts with "Login expired", run /login.',
+      'If an administrator set the profile up for you, ask them for a new credential.',
+    ],
+  },
+  'unable-to-connect-to-anthropic-services': {
+    side: 'Your network',
+    means: 'During first setup, Claude Code checks that it can reach Anthropic. That check failed, so it stopped before the sign-in step.',
+    todo: [
+      'Check your internet connection and try again.',
+      'If the message names a proxy setting, ask your network team to allow Claude Code through it.',
+      'If your network is open and it still fails, Claude Code may not be available in your country yet.',
+    ],
+  },
+  'socket-is-closed': {
+    side: 'Your network',
+    means: 'The connection was cut while the answer was still arriving. A company proxy on Windows is the most common cause.',
+    todo: [
+      'Run claude update, then send your message again.',
+      'If it keeps failing on the same network, show the message to your IT team.',
+    ],
+  },
+  'api-returned-an-empty-or-malformed-response': {
+    side: 'Your network',
+    means: 'Something between you and Anthropic answered in Anthropic\u2019s place, such as a Wi-Fi sign-in page or a company gateway.',
+    todo: [
+      'On guest or hotel Wi-Fi, open a browser, finish the Wi-Fi sign-in, then try again.',
+      'Read the "Response:" part of the message. It names the system that answered.',
+      'On a company network, send that part to your IT team.',
+    ],
+  },
+  'host-not-allowed-in-a-cloud-session': {
+    side: 'Your setup',
+    means: 'A cloud session can reach only the websites on its allowed list. The site Claude needed is not on it.',
+    todo: [
+      'Open the cloud environment for editing, from where you start cloud sessions.',
+      'Under Network access, choose Limited and add the blocked domain to Allowed domains.',
+      'Save. The next run uses the new list.',
+    ],
+  },
+  'the-proxy-refused-the-connection': {
+    side: 'Your network',
+    means: 'Claude tried to read an artifact through your company proxy, and the proxy refused to open the connection.',
+    todo: [
+      'Check the proxy address and password in your proxy setting.',
+      'Ask your network team to allow the host named in the message.',
+    ],
+  },
+  'couldnt-send-feedback': {
+    side: 'Your setup',
+    means: 'The report you sent with /feedback did not arrive. Treat it as not received.',
+    todo: [
+      'If the message says you are not signed in, run /login and send it again.',
+      'If it says "timed out" or "couldn\u2019t reach the service", send it again. The dialog keeps your text.',
+      'If it mentions your organization, your organization does not allow feedback reports.',
+    ],
+  },
+  'mcp-server-connection-timed-out-during-a-sleep-or-clock-change': {
+    side: 'Your setup',
+    means: 'A connected tool (an MCP server) lost its connection because your computer went to sleep or its clock changed.',
+    todo: ['Run /mcp, select the server, and choose Reconnect.'],
+  },
+  'unable-to-resize-image': {
+    side: 'Your request',
+    means: 'Claude Code could not shrink the image you attached before sending it.',
+    todo: [
+      'Save the image as PNG or JPEG and attach it again.',
+      'If the message gives a size limit, make the image smaller than that first.',
+    ],
+  },
+  'model-is-not-a-recognized-model-id': {
+    side: 'Your request',
+    means: 'The model name you gave is not one Claude Code knows. It kept the model you had.',
+    todo: [
+      'Run /model with nothing after it and pick from the list.',
+      'If the name is new, run claude update and try again.',
+    ],
+  },
+  'model-not-found': {
+    side: 'Your request',
+    means: 'You switched to a model by name, and Claude Code could not confirm that model exists for your account.',
+    todo: [
+      'Run /model with nothing after it and pick from the list.',
+      'Use a short name such as sonnet or opus instead of a full model ID.',
+    ],
+  },
+  'claude-code-does-not-support-this-model': {
+    side: 'Your setup',
+    means: 'Your copy of Claude Code is too old for the model you picked, or for what your organization requires.',
+    todo: [
+      'Run claude update.',
+      'If the update does not go far enough, you are on the stable channel. Move to the latest channel and update again.',
+      'To keep working right now, run /model and pick another model.',
+    ],
+  },
+  'model-is-restricted-by-your-organizations-settings': {
+    side: 'Your organization',
+    means: 'Your organization\u2019s admin turned this model off.',
+    todo: [
+      'Run /model and pick from the models your organization allows.',
+      'If you need this model, ask your admin to enable it.',
+    ],
+  },
+  'response-exceeded-the-output-token-maximum': {
+    side: 'Your request',
+    means: 'Claude\u2019s answer hit the length limit for one reply and was cut off.',
+    todo: [
+      'Type "continue" to get the rest.',
+      'Next time, ask for the work in smaller pieces, such as one file or one section per reply.',
+    ],
+  },
+  'tool-use-or-thinking-block-mismatch': {
+    side: 'Your request',
+    means: 'The saved conversation got into a broken state, so Anthropic rejects every new message in it.',
+    todo: [
+      'Run claude update first. Older versions caused this in normal use.',
+      'Press Esc twice, or run /rewind, to step back to a point before the broken turn.',
+    ],
+  },
+  'usage-policy-refusal': {
+    side: 'Your request',
+    means: 'Something in the conversation triggered a check against Anthropic\u2019s Usage Policy, so Claude declined to answer.',
+    todo: [
+      'Press Esc twice, or run /rewind, to step back before that turn. Then rephrase.',
+      'If you cannot tell which turn caused it, run /clear. Your old conversation stays available in /resume.',
+    ],
+  },
+  'safety-measures-flagged-a-cybersecurity-topic': {
+    side: 'Your request',
+    means: 'The model flagged the conversation as a cybersecurity topic and stopped.',
+    todo: [
+      'If your request was not about security, run /feedback to report the false alarm.',
+      'Press Esc twice, or run /rewind, to step back before that turn and try a different approach.',
+      'If your job needs this kind of work, apply to the Cyber Verification Program named in the official section.',
+    ],
+  },
+  'output-blocked-by-content-filtering-policy': {
+    side: 'Your request',
+    means: 'A filter stopped the answer Claude was writing.',
+    todo: [
+      'Rephrase your last message or ask for it another way.',
+      'Press Esc twice, or run /rewind, to step back before that turn.',
+    ],
+  },
+  'effort-isnt-available-with-thinking-turned-off': {
+    side: 'Your setup',
+    means: 'You turned extended thinking off and set the effort level above high. The model does not accept those two together.',
+    todo: ['Lower the effort level to high or below, or', 'turn thinking back on.'],
+  },
+  'no-such-tool-available': {
+    side: 'Your setup',
+    means: 'Claude tried to use a tool that is not available in this session. Claude sees the error too and carries on.',
+    todo: [
+      'If it happened once, do nothing.',
+      'If a connected tool keeps failing this way, run /mcp, check its status and reconnect it.',
+    ],
+  },
+  'mcp-server-is-disabled': {
+    side: 'Your setup',
+    means: 'Claude tried to use a connected tool (an MCP server) that is switched off.',
+    todo: [
+      'If you switched it off on purpose, do nothing.',
+      'If Claude needs it, switch it back on from /mcp.',
+    ],
+  },
+  'file-is-covered-by-a-read-deny-rule': {
+    side: 'Your setup',
+    means: 'A permission rule says Claude may not read this file, so Claude Code also refuses to change it.',
+    todo: [
+      'If Claude should be able to change the file, remove or narrow the rule in /permissions.',
+      'If the file must stay untouched, leave it. The rule is doing its job.',
+    ],
+  },
+  'setting-blocks-writes-outside-the-working-directories': {
+    side: 'Your setup',
+    means: 'Claude tried to save a file outside your project folder, and a setting blocks that.',
+    todo: [
+      'If Claude should not write there, do nothing.',
+      'To allow that folder, run /add-dir followed by the folder path.',
+    ],
+  },
+  'file-is-not-valid-utf-8': {
+    side: 'Your setup',
+    means: 'The file is saved in an older text format that Claude\u2019s edit tool cannot handle. Nothing was changed.',
+    todo: [
+      'Let Claude make the change with a shell command instead, as the message suggests, or',
+      'save the file as UTF-8 in your editor and ask Claude to edit it again.',
+    ],
+  },
+  'git-is-not-installed-on-this-mac': {
+    side: 'Your setup',
+    means: 'Claude Code needed git, the tool that tracks file changes, and this Mac does not have it yet.',
+    todo: ['Open Terminal, run xcode-select --install, finish the install, then try again.'],
+  },
+  'webfetch-cannot-fetch-localhost': {
+    side: 'Your setup',
+    means: 'Claude\u2019s web tool does not open addresses on your own computer or office network, such as localhost.',
+    todo: ['Usually nothing. Claude switches to another tool that can reach local addresses.'],
+  },
+  'claude-code-is-unable-to-fetch-from-a-host': {
+    side: 'Anthropic',
+    means: 'Before Claude opens a web page, the site is checked against Anthropic\u2019s safety blocklist. This site is on it, so Claude did not visit it.',
+    todo: ['Give Claude another source for the same information, or paste the text you need into the chat.'],
+  },
+  'webfetch-domain-safety-check-failed': {
+    side: 'Your network',
+    means: 'Before Claude opens a web page, the site is checked for safety. The check could not finish, so the page was not opened.',
+    todo: [
+      'If the message says "rate-limited", carry on without that page and try once more later.',
+      'If it says "Unable to verify", your network may block api.anthropic.com. Ask your IT team to allow it.',
+    ],
+  },
+  'could-not-locate-the-claude-cli-on-path': {
+    side: 'Your setup',
+    means: 'The VS Code extension on Windows cannot find where Claude Code is installed.',
+    todo: [
+      'Open PowerShell outside VS Code and run where.exe claude. If it prints nothing, Claude Code is not on your PATH.',
+      'Add its folder to PATH in Windows environment variables, not in your PowerShell profile.',
+      'Restart VS Code.',
+    ],
+  },
+  'claude-code-process-exited-with-code-n': {
+    side: 'Your setup',
+    means: 'Claude Code stopped unexpectedly inside your editor or app. The number does not say why. The real error is in the logs.',
+    todo: [
+      'In VS Code, click Show logs next to the error.',
+      'Or open a terminal in the same project and run claude. The real error usually shows there. Paste it here.',
+      'Run claude doctor to check the installation.',
+    ],
+  },
+  'transcript-writes-are-failing': {
+    side: 'Your setup',
+    means: 'Claude Code cannot save this conversation to disk. You can keep working, but recent messages may be missing if you resume later.',
+    todo: [
+      'If the message says ENOSPC, your disk is full. Free some space.',
+      'If it says EACCES, EPERM or EROFS, Claude Code is not allowed to write to its folder. Fix the folder permissions.',
+      'The warning clears by itself after the next successful save.',
+    ],
+  },
+  'restored-the-code-but-skipped-files': {
+    side: 'Your setup',
+    means: '/rewind put your files back, except for some it chose not to touch, such as linked files.',
+    todo: [
+      'Ask Claude to reverse its own edits to the skipped files.',
+      'Or restore those files from git if your project uses it.',
+    ],
+  },
+  'no-files-were-restored': {
+    side: 'Your setup',
+    means: '/rewind could not put your files back. Running it again fails the same way if the backups are gone.',
+    todo: [
+      'Ask Claude to reverse its edits, or restore the files from git.',
+      'If a file could not be written, fix its permissions and run /rewind again.',
+    ],
+  },
 };
 
 /** Common messages that live on other official pages and are not in the error reference table. */
