@@ -1,3 +1,4 @@
+import { GuideHeader } from "@/components/guide/guide-header";
 import { pmPilotSource } from '@/lib/source-pm-pilot';
 import { notFound } from 'next/navigation';
 import defaultMdxComponents from 'fumadocs-ui/mdx';
@@ -48,52 +49,35 @@ export default async function PmPilotGuidePage(props: PageProps) {
         description={(data.description as string | undefined) ?? ''}
         url={`https://claudecodeguide.dev${currentUrl}`}
       />
-      <header className="mb-10">
-        {data.command && (
-          <div className="mb-3">
-            <span className="inline-block rounded-md border border-fd-border bg-[var(--code)] px-2.5 py-1 font-mono text-xs font-medium text-fd-muted-foreground">
-              {data.command}
-            </span>
-          </div>
-        )}
-        <h1 className="font-display text-3xl font-semibold text-fd-foreground sm:text-4xl tracking-[-0.035em]">
-          {data.title}
-        </h1>
-        {data.description && (
-          <p className="mt-3 text-lg text-fd-muted-foreground leading-relaxed">{data.description}</p>
-        )}
-      </header>
+      <GuideHeader
+        hub={{ label: "PM Pilot guide", href: "/pm-pilot/guide" }}
+        meta={data.command as string | undefined}
+        title={data.title as string}
+        lead={data.description as string | undefined}
+        pages={allPages.map((p) => ({ slug: p.url.slice(1), url: p.url, title: p.data.title as string }))}
+        current={currentUrl.slice(1)}
+      />
 
-      <div className="prose prose-fd max-w-none">
+      <div className="prose prose-fd ccg-prose max-w-none">
         <MDX components={mdxComponents} />
       </div>
 
-      <div className="mt-16 flex items-stretch gap-4 border-t border-fd-border pt-8">
+      <nav aria-label="Previous and next page" className="ccg-pager">
         {prev ? (
-          <Link
-            href={prev.url}
-            className="group flex flex-1 items-center gap-3 rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-5 transition-all hover:bg-fd-accent"
-          >
-            <ArrowLeft className="h-4 w-4 shrink-0 text-fd-muted-foreground group-hover:text-fd-foreground transition-colors" />
-            <div className="min-w-0">
-              <span className="text-xs text-fd-muted-foreground">Previous</span>
-              <p className="text-sm font-medium text-fd-foreground truncate">{prev.data.title as string}</p>
-            </div>
+          <Link href={prev.url} className="ccg-pager-card">
+            <span className="ccg-pager-label">previous</span>
+            <span className="ccg-pager-title">{prev.data.title as string}</span>
           </Link>
-        ) : <div className="flex-1" />}
+        ) : (
+          <span aria-hidden="true" className="max-sm:hidden" />
+        )}
         {next ? (
-          <Link
-            href={next.url}
-            className="group flex flex-1 items-center justify-end gap-3 rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-5 text-right transition-all hover:bg-fd-accent"
-          >
-            <div className="min-w-0">
-              <span className="text-xs text-fd-muted-foreground">Next</span>
-              <p className="text-sm font-medium text-fd-foreground truncate">{next.data.title as string}</p>
-            </div>
-            <ArrowRight className="h-4 w-4 shrink-0 text-fd-muted-foreground group-hover:text-fd-foreground transition-colors" />
+          <Link href={next.url} className="ccg-pager-card ccg-pager-card--next">
+            <span className="ccg-pager-label">next</span>
+            <span className="ccg-pager-title">{next.data.title as string}</span>
           </Link>
-        ) : <div className="flex-1" />}
-      </div>
+        ) : null}
+      </nav>
     </article>
   );
 }

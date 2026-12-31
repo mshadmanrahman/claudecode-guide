@@ -1,5 +1,6 @@
+import { GuideHeader } from '@/components/guide/guide-header';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Clock, Languages } from 'lucide-react';
+import { ArrowRight, Languages } from 'lucide-react';
 import type { DesignerGuide } from '@/lib/designer-guides';
 import { EmailCapture } from '@/components/email-capture';
 import { CopyBlock } from '@/components/guide/copy-block';
@@ -60,21 +61,13 @@ export function DesignerGuideArticle({ guide, locale, alternateHref, stale }: De
       />
       <PersonaGuideTracker slug={guide.slug} title={guide.title} section="for-designers" />
       <article className="mx-auto w-full max-w-3xl px-6 pt-12 pb-24">
-        {/* Back link */}
-        <Link
-          href={`${prefix}/for-designers`}
-          className="mb-8 inline-flex items-center gap-1.5 text-sm text-fd-muted-foreground hover:text-fd-foreground transition-colors"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          {t.allDesignerGuides}
-        </Link>
 
         {alternateHref && (
           <Link
             href={alternateHref}
             hrefLang={locale === 'en' ? 'bn' : 'en'}
             lang={locale === 'en' ? 'bn' : 'en'}
-            className="mb-8 ml-4 inline-flex items-center gap-1.5 rounded-full border border-fd-border px-3 py-1 text-xs text-fd-muted-foreground transition-colors hover:text-fd-foreground"
+            className="mb-6 ml-auto flex w-fit items-center gap-1.5 rounded-full border border-fd-border px-3 py-1 text-xs text-fd-muted-foreground transition-colors hover:text-fd-foreground"
           >
             <Languages className="h-3.5 w-3.5" aria-hidden="true" />
             {t.switchLanguage}
@@ -91,31 +84,23 @@ export function DesignerGuideArticle({ guide, locale, alternateHref, stale }: De
         )}
 
         {/* Header */}
-        <header className="mb-10">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-wide text-fd-muted-foreground font-mono">
-            {t.forDesigners}
-          </p>
-
-          <h1 className="font-display text-3xl font-semibold tracking-[-0.035em] text-fd-foreground sm:text-4xl leading-snug">
-            {guide.title}
-          </h1>
-
-          <p className="mt-4 text-lg text-fd-muted-foreground leading-relaxed">
-            {guide.description}
-          </p>
-
-          <div className="mt-5 flex items-center gap-2">
-            <span className="flex items-center gap-1.5 rounded-md border border-fd-border px-2.5 py-1 text-[11px] font-medium text-fd-muted-foreground">
-              <Clock className="h-3 w-3" />
-              {guide.duration}
-            </span>
-            <DifficultyBadge label={guide.difficulty === 'beginner' ? t.beginner : t.intermediate} />
-          </div>
-        </header>
+        <GuideHeader
+          locale={locale}
+          hub={{ label: t.allDesignerGuides, href: `${prefix}/for-designers` }}
+          meta={`${guide.duration} / ${guide.difficulty === 'beginner' ? t.beginner : t.intermediate}`}
+          title={guide.title}
+          lead={guide.description}
+          pages={Object.values(DESIGNER_GUIDES).flatMap((g) => {
+            if (locale === 'en') return [{ slug: `for-designers/${g.slug}`, url: `/for-designers/${g.slug}`, title: g.title }];
+            const bn = BN_DESIGNER_GUIDES[g.slug];
+            return bn ? [{ slug: `bn/for-designers/${g.slug}`, url: `/bn/for-designers/${g.slug}`, title: bn.content.title }] : [];
+          })}
+          current={`${prefix ? "bn/" : ""}for-designers/${slug}`}
+        />
 
         {/* Situation card — shown prominently like impeccable.style output box */}
         {guide.situation && (
-          <div className="mb-10 overflow-hidden rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2]">
+          <div className="mb-10 overflow-hidden rounded-xl border border-fd-border bg-[var(--glass)]">
             <div className="flex items-center justify-between border-b border-fd-border bg-[var(--code)] px-5 py-3">
               <span className="font-mono text-xs text-fd-muted-foreground">{guide.slug}</span>
               <span className="text-[10px] font-semibold uppercase tracking-wide text-fd-muted-foreground/60 font-mono">
@@ -151,7 +136,7 @@ export function DesignerGuideArticle({ guide, locale, alternateHref, stale }: De
             </p>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               {guide.outcomes.map((outcome, i) => (
-                <div key={i} className="rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-5">
+                <div key={i} className="rounded-xl border border-fd-border bg-[var(--glass)] p-5">
                   <span className="font-mono text-3xl font-light text-fd-muted-foreground/25">
                     {String(i + 1).padStart(2, '0')}
                   </span>
@@ -163,7 +148,7 @@ export function DesignerGuideArticle({ guide, locale, alternateHref, stale }: De
             </div>
           </div>
         ) : (
-          <div data-persona-guide-intro className="mb-12 rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-6">
+          <div data-persona-guide-intro className="mb-12 rounded-xl border border-fd-border bg-[var(--glass)] p-6">
             <p className="text-sm leading-relaxed text-fd-muted-foreground">
               {guide.intro}
             </p>
@@ -249,8 +234,8 @@ export function DesignerGuideArticle({ guide, locale, alternateHref, stale }: De
         {/* Footer */}
         <div data-persona-guide-sentinel className="mt-20 space-y-8">
           {/* What's next */}
-          <div className="rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-6">
-            <p className="text-sm font-medium text-fd-muted-foreground mb-2">
+          <div className="guide-next">
+            <p className="guide-next-label">
               {t.whatsNext}
             </p>
             <Link

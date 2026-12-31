@@ -1,7 +1,8 @@
+import { GuideHeader } from '@/components/guide/guide-header';
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { HR_GUIDES } from "@/lib/hr-guides";
 import { EmailCapture } from "@/components/email-capture";
 import { CopyBlock } from "@/components/guide/copy-block";
@@ -90,30 +91,18 @@ export default async function HrGuidePage({
         section="for-hr"
       />
       <article className="mx-auto w-full max-w-3xl px-6 pt-12 pb-24">
-        <Link
-          href="/for-hr"
-          className="mb-8 inline-flex items-center gap-1.5 text-sm text-fd-muted-foreground hover:text-fd-foreground transition-colors"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          All HR guides
-        </Link>
 
-        <header className="mb-12">
-          <div className="flex items-center gap-2 mb-4">
-            <span className="flex items-center gap-1.5 rounded-full bg-fd-accent px-2.5 py-1 text-[11px] font-medium text-fd-muted-foreground">
-              <Clock className="h-3 w-3" />
-              {guide.duration}
-            </span>
-            <DifficultyBadge level={guide.difficulty} />
-          </div>
-          <h1 className="font-display text-3xl font-semibold tracking-[-0.035em] text-fd-foreground sm:text-4xl">
-            {guide.title}
-          </h1>
+        <GuideHeader
+          locale="en"
+          hub={{ label: "All HR guides", href: "/for-hr" }}
+          meta={`${guide.duration} / ${guide.difficulty}`}
+          title={guide.title}
+          lead={guide.description}
+          pages={Object.values(HR_GUIDES).map((g) => ({ slug: `for-hr/${g.slug}`, url: `/for-hr/${g.slug}`, title: g.title }))}
+          current={`for-hr/${slug}`}
+        >
           <WhereToPaste />
-          <p className="mt-4 text-lg text-fd-muted-foreground">
-            {guide.description}
-          </p>
-        </header>
+        </GuideHeader>
 
         {guide.situation && (
           <div className="mb-10 rounded-xl border border-fd-border bg-fd-accent/50 px-6 py-5">
@@ -138,7 +127,7 @@ export default async function HrGuidePage({
               {guide.outcomes.map((outcome, i) => (
                 <div
                   key={i}
-                  className="rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-5"
+                  className="rounded-xl border border-fd-border bg-[var(--glass)] p-5"
                 >
                   <span className="font-mono text-3xl font-light text-fd-muted-foreground/25">
                     {String(i + 1).padStart(2, "0")}
@@ -153,7 +142,7 @@ export default async function HrGuidePage({
         ) : (
           <div
             data-persona-guide-intro
-            className="mb-12 rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-6"
+            className="mb-12 rounded-xl border border-fd-border bg-[var(--glass)] p-6"
           >
             <p className="text-sm leading-relaxed text-fd-muted-foreground">
               {guide.intro}
@@ -183,7 +172,7 @@ export default async function HrGuidePage({
               </p>
             </div>
             {guide.promptContrast.why && (
-              <div className="rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4">
+              <div className="rounded-xl border border-fd-border bg-[var(--glass)] p-4">
                 <p className="text-xs text-fd-muted-foreground leading-relaxed">
                   {guide.promptContrast.why}
                 </p>
@@ -236,8 +225,8 @@ export default async function HrGuidePage({
         </div>
 
         <div data-persona-guide-sentinel className="mt-20 space-y-8">
-          <div className="rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-6">
-            <p className="text-sm font-medium text-fd-muted-foreground mb-2">
+          <div className="guide-next">
+            <p className="guide-next-label">
               What&apos;s next?
             </p>
             <Link
