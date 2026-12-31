@@ -1,7 +1,8 @@
 # Office jobs on four models
 
-Runs the same seven office jobs on Haiku, Sonnet, Opus and Fable through
+Runs the same office jobs on Haiku, Sonnet, Opus and Fable through
 Claude Code, and records time, tokens, list-price cost and an automatic score.
+There are two sets: seven everyday jobs, and ten harder ones.
 
 The results on the site are in `public/data/claude-models-office-jobs.json`
 and are written up at `/docs/tests/models-office-jobs`.
@@ -42,6 +43,47 @@ plain string and number comparisons, so anyone can read why a run passed or fail
 
 `make-sales.mjs` and `make-reconcile.mjs` rebuild the two generated fixtures.
 They are seeded, so the files never change between runs.
+
+## The harder set
+
+`--set hard` runs ten harder jobs from `hard-jobs.mjs`. The results are in
+`public/data/claude-models-hard-jobs.json` (with tools) and
+`public/data/claude-models-hard-jobs-read-only.json` (reading only), and are
+written up at `/docs/tests/models-hard-jobs`.
+
+```bash
+node scripts/model-jobs/run.mjs --set hard --out public/data/claude-models-hard-jobs.json
+node scripts/model-jobs/run.mjs --set hard --tools read \
+  --jobs budget-rollup,dedupe,warehouse-log,expense-claims \
+  --out public/data/claude-models-hard-jobs-read-only.json
+```
+
+| Job | Files | Checks |
+|---|---|---|
+| `thread-state` | a 37-email thread, 16 questions | 16 final terms after every change |
+| `report-audit` | 4 tables, 40 statements | each statement flagged or left alone, 10 are wrong |
+| `schedule` | a rambling brief | 23 rules, checked by `schedule-rules.mjs`; one schedule fits |
+| `budget-rollup` | 4 cost files, rates, budget, notes | 4 actuals, 4 over or under, 1 variance |
+| `dedupe` | 283 customer rows, matching rules | count, 5 kinds of duplicate, 5 kinds of look-alike, no extra groups |
+| `deadlines` | calendar rules, 15 cases | 15 dates and times across two time zones |
+| `incident-notice` | an internal incident report | length, 10 facts kept, 6 kinds of internal detail left out |
+| `warehouse-log` | opening stock and 916 log lines | 24 closing stock figures |
+| `expense-claims` | a policy and 400 free-text claims | 400 amounts |
+| `budget-one-line` | the budget files, a one-line prompt | 4 departments over or under |
+
+- `--tools read` starts Claude with only the file reader (`--tools Read`), so it
+  cannot run code. The default lets it read files and run shell commands.
+- Every run's tool calls are saved in the output (`toolCalls`, first 400
+  characters of each), so you can see whether a model reasoned or wrote a script.
+- A run that never reaches the model, for example because a usage limit was
+  hit, is saved as an error and not as a wrong answer.
+- Models write scripts to the system temp folder, which parallel runs share.
+  Use `--concurrency 1` if you want to rule out any overlap.
+- The measured set (120 runs with tools, 48 reading only) cost about 31 US
+  dollars at list prices.
+- `make-report.mjs`, `make-budget.mjs`, `make-customers.mjs`, `make-warehouse.mjs`
+  and `make-claims.mjs` rebuild the generated fixtures. They are seeded or fixed,
+  so the files never change between runs.
 
 ## Add a job
 

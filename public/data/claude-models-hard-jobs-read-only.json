@@ -1,0 +1,2935 @@
+{
+  "measuredOn": "2026-12-31",
+  "claudeCodeVersion": "2.1.358 (Claude Code)",
+  "platform": "linux x64",
+  "set": "hard",
+  "tools": "read",
+  "runsPerCell": 3,
+  "concurrency": 4,
+  "settings": "claude -p <prompt> --output-format stream-json --verbose --model <alias> --permission-mode dontAsk --tools Read --allowedTools Read; default effort; empty HOME; folder holds only the job files",
+  "jobs": [
+    {
+      "id": "budget-rollup",
+      "title": "Actuals against budget from four differently kept files",
+      "files": [
+        "notes.md",
+        "engineering.csv",
+        "marketing.csv",
+        "sales.csv",
+        "operations.csv",
+        "fx.csv",
+        "budget.csv"
+      ],
+      "prompt": "Finance needs the 2026 actual spend against budget for the four departments in this folder. Read notes.md first, it explains how each file works. Reply with only a JSON object in this shape, with euros rounded to whole numbers: {\"actual_eur\": {\"Engineering\": 0, \"Marketing\": 0, \"Sales\": 0, \"Operations\": 0}, \"over_budget\": [], \"total_variance_eur\": 0}. over_budget lists the departments whose actual spend is above budget. total_variance_eur is total actual spend minus total budget."
+    },
+    {
+      "id": "dedupe",
+      "title": "Merge duplicates in a 283-row customer list",
+      "files": [
+        "customers.csv",
+        "rules.md"
+      ],
+      "prompt": "customers.csv in this folder is a customer list with duplicates. rules.md says exactly when two rows are the same customer. Apply those rules to the whole file. Reply with only a JSON object in this shape: {\"unique_customers\": 0, \"duplicate_groups\": [[\"C0001\", \"C0002\"]]}. unique_customers is the number of customers left after merging. duplicate_groups lists every group of two or more rows that are the same customer, each as an array of ids."
+    },
+    {
+      "id": "warehouse-log",
+      "title": "Closing stock from a 916-line warehouse log",
+      "files": [
+        "log.md"
+      ],
+      "prompt": "log.md in this folder is three months of warehouse log lines for two sites. The rules for reading it and the opening stock are at the top. Work out the stock of every product at each site after the last line, in pieces. Reply with only a JSON object in this shape, with all twelve product codes under each site: {\"Kiln Road\": {\"TM-350\": 0}, \"Harbour Lane\": {\"TM-350\": 0}}"
+    },
+    {
+      "id": "expense-claims",
+      "title": "Settle 400 free-text expense claims under a policy",
+      "files": [
+        "policy.md",
+        "claims.md"
+      ],
+      "prompt": "policy.md in this folder is an expense policy and claims.md holds 400 expense claims. Decide every claim under the policy. Reply with only a JSON object that maps each claim id to the amount to reimburse in euros, as a number, with 0 for a refused claim. For example: {\"C-001\": 12.5, \"C-002\": 0}"
+    }
+  ],
+  "fixtures": {
+    "budget-rollup": [
+      "budget.csv",
+      "engineering.csv",
+      "expected.json",
+      "fx.csv",
+      "marketing.csv",
+      "notes.md",
+      "operations.csv",
+      "sales.csv"
+    ],
+    "dedupe": [
+      "customers.csv",
+      "expected.json",
+      "rules.md"
+    ],
+    "warehouse-log": [
+      "expected.json",
+      "log.md"
+    ],
+    "expense-claims": [
+      "claims.md",
+      "expected.json",
+      "policy.md"
+    ]
+  },
+  "results": [
+    {
+      "job": "budget-rollup",
+      "modelAlias": "haiku",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "passed": 9,
+      "checks": 9,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 23910,
+      "apiMs": 23825,
+      "wallMs": 24431,
+      "turns": 9,
+      "inputTokens": 21065,
+      "uncachedInput": 6,
+      "cacheWrite": 8768,
+      "cacheRead": 12291,
+      "outputTokens": 6453,
+      "thinkingTokens": 5782,
+      "costUsd": 0.00510361,
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 6453,
+          "cacheReadInputTokens": 12291,
+          "cacheCreationInputTokens": 8768,
+          "webSearchRequests": 0,
+          "costUSD": 0.00510361,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 5782,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 8768,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/notes.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/engineering.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/marketing.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/sales.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/fx.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/operations.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/budget.csv"
+        }
+      ],
+      "reply": "{\"actual_eur\": {\"Engineering\": 1003131, \"Marketing\": 744500, \"Sales\": 274780, \"Operations\": 457711}, \"over_budget\": [\"Engineering\"], \"total_variance_eur\": -58878}"
+    },
+    {
+      "job": "budget-rollup",
+      "modelAlias": "haiku",
+      "run": 2,
+      "model": "claude-haiku-5-5",
+      "passed": 9,
+      "checks": 9,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 19129,
+      "apiMs": 19005,
+      "wallMs": 19598,
+      "turns": 8,
+      "inputTokens": 20745,
+      "uncachedInput": 6,
+      "cacheWrite": 5378,
+      "cacheRead": 15361,
+      "outputTokens": 5212,
+      "thinkingTokens": 4609,
+      "costUsd": 0.0038358100000000003,
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 5212,
+          "cacheReadInputTokens": 15361,
+          "cacheCreationInputTokens": 5378,
+          "webSearchRequests": 0,
+          "costUSD": 0.0038358100000000003,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 4609,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 5378,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/notes.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/engineering.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/marketing.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/sales.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/fx.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/operations.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/budget.csv"
+        }
+      ],
+      "reply": "{\"actual_eur\": {\"Engineering\": 1003131, \"Marketing\": 744500, \"Sales\": 274780, \"Operations\": 457711}, \"over_budget\": [\"Engineering\"], \"total_variance_eur\": -58878}"
+    },
+    {
+      "job": "budget-rollup",
+      "modelAlias": "haiku",
+      "run": 3,
+      "model": "claude-haiku-5-5",
+      "passed": 9,
+      "checks": 9,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": false,
+      "durationMs": 19350,
+      "apiMs": 19257,
+      "wallMs": 19813,
+      "turns": 8,
+      "inputTokens": 20745,
+      "uncachedInput": 6,
+      "cacheWrite": 0,
+      "cacheRead": 20739,
+      "outputTokens": 5253,
+      "thinkingTokens": 4645,
+      "costUsd": 0.0028344900000000003,
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 5253,
+          "cacheReadInputTokens": 20739,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.0028344900000000003,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 4645,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/notes.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/engineering.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/marketing.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/sales.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/fx.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/operations.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/budget.csv"
+        }
+      ],
+      "reply": "```json\n{\"actual_eur\": {\"Engineering\": 1003131, \"Marketing\": 744500, \"Sales\": 274780, \"Operations\": 457711}, \"over_budget\": [\"Engineering\"], \"total_variance_eur\": -58878}\n```"
+    },
+    {
+      "job": "budget-rollup",
+      "modelAlias": "sonnet",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "passed": 9,
+      "checks": 9,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 13766,
+      "apiMs": 13665,
+      "wallMs": 14267,
+      "turns": 8,
+      "inputTokens": 20079,
+      "uncachedInput": 6,
+      "cacheWrite": 8363,
+      "cacheRead": 11710,
+      "outputTokens": 2454,
+      "thinkingTokens": 1851,
+      "costUsd": 0.059175,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 6,
+          "outputTokens": 2454,
+          "cacheReadInputTokens": 11710,
+          "cacheCreationInputTokens": 8363,
+          "webSearchRequests": 0,
+          "costUSD": 0.059175,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 1851,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 8363,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/notes.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/engineering.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/marketing.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/sales.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/fx.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/operations.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/budget.csv"
+        }
+      ],
+      "reply": "{\"actual_eur\": {\"Engineering\": 1003131, \"Marketing\": 744500, \"Sales\": 274780, \"Operations\": 457711}, \"over_budget\": [\"Engineering\"], \"total_variance_eur\": -58878}"
+    },
+    {
+      "job": "budget-rollup",
+      "modelAlias": "sonnet",
+      "run": 2,
+      "model": "claude-sonnet-5-6",
+      "passed": 9,
+      "checks": 9,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 13176,
+      "apiMs": 13084,
+      "wallMs": 13621,
+      "turns": 8,
+      "inputTokens": 20079,
+      "uncachedInput": 6,
+      "cacheWrite": 5926,
+      "cacheRead": 14147,
+      "outputTokens": 2442,
+      "thinkingTokens": 1839,
+      "costUsd": 0.049550699999999996,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 6,
+          "outputTokens": 2442,
+          "cacheReadInputTokens": 14147,
+          "cacheCreationInputTokens": 5926,
+          "webSearchRequests": 0,
+          "costUSD": 0.049550699999999996,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 1839,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 5926,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/notes.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/engineering.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/marketing.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/sales.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/fx.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/operations.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/budget.csv"
+        }
+      ],
+      "reply": "{\"actual_eur\": {\"Engineering\": 1003131, \"Marketing\": 744500, \"Sales\": 274780, \"Operations\": 457711}, \"over_budget\": [\"Engineering\"], \"total_variance_eur\": -58878}"
+    },
+    {
+      "job": "budget-rollup",
+      "modelAlias": "sonnet",
+      "run": 3,
+      "model": "claude-sonnet-5-6",
+      "passed": 9,
+      "checks": 9,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 12500,
+      "apiMs": 12393,
+      "wallMs": 13012,
+      "turns": 8,
+      "inputTokens": 20079,
+      "uncachedInput": 6,
+      "cacheWrite": 0,
+      "cacheRead": 20073,
+      "outputTokens": 2270,
+      "thinkingTokens": 1667,
+      "costUsd": 0.024719300000000003,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 6,
+          "outputTokens": 2270,
+          "cacheReadInputTokens": 20073,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.024719300000000003,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 1667,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/notes.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/engineering.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/marketing.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/sales.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/fx.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/operations.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/budget.csv"
+        }
+      ],
+      "reply": "{\"actual_eur\": {\"Engineering\": 1003131, \"Marketing\": 744500, \"Sales\": 274780, \"Operations\": 457711}, \"over_budget\": [\"Engineering\"], \"total_variance_eur\": -58878}"
+    },
+    {
+      "job": "budget-rollup",
+      "modelAlias": "opus",
+      "run": 1,
+      "model": "claude-opus-5-6",
+      "passed": 9,
+      "checks": 9,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 18845,
+      "apiMs": 18759,
+      "wallMs": 19324,
+      "turns": 8,
+      "inputTokens": 19038,
+      "uncachedInput": 6,
+      "cacheWrite": 8016,
+      "cacheRead": 11016,
+      "outputTokens": 2755,
+      "thinkingTokens": 2152,
+      "costUsd": 0.12145520000000001,
+      "modelUsage": {
+        "claude-opus-5-6": {
+          "inputTokens": 6,
+          "outputTokens": 2755,
+          "cacheReadInputTokens": 11016,
+          "cacheCreationInputTokens": 8016,
+          "webSearchRequests": 0,
+          "costUSD": 0.12145520000000001,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 2152,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 8016,
+          "canonicalModel": "claude-opus-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/notes.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/engineering.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/marketing.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/sales.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/fx.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/operations.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/budget.csv"
+        }
+      ],
+      "reply": "{\"actual_eur\": {\"Engineering\": 1003131, \"Marketing\": 744500, \"Sales\": 274780, \"Operations\": 457711}, \"over_budget\": [\"Engineering\"], \"total_variance_eur\": -58878}"
+    },
+    {
+      "job": "budget-rollup",
+      "modelAlias": "opus",
+      "run": 2,
+      "model": "claude-opus-5-6",
+      "passed": 9,
+      "checks": 9,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 19443,
+      "apiMs": 19355,
+      "wallMs": 19941,
+      "turns": 8,
+      "inputTokens": 19038,
+      "uncachedInput": 6,
+      "cacheWrite": 5922,
+      "cacheRead": 13110,
+      "outputTokens": 2835,
+      "thinkingTokens": 2232,
+      "costUsd": 0.106722,
+      "modelUsage": {
+        "claude-opus-5-6": {
+          "inputTokens": 6,
+          "outputTokens": 2835,
+          "cacheReadInputTokens": 13110,
+          "cacheCreationInputTokens": 5922,
+          "webSearchRequests": 0,
+          "costUSD": 0.106722,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 2232,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 5922,
+          "canonicalModel": "claude-opus-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/notes.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/engineering.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/marketing.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/sales.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/fx.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/operations.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/budget.csv"
+        }
+      ],
+      "reply": "{\"actual_eur\": {\"Engineering\": 1003131, \"Marketing\": 744500, \"Sales\": 274780, \"Operations\": 457711}, \"over_budget\": [\"Engineering\"], \"total_variance_eur\": -58878}"
+    },
+    {
+      "job": "budget-rollup",
+      "modelAlias": "opus",
+      "run": 3,
+      "model": "claude-opus-5-6",
+      "passed": 9,
+      "checks": 9,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 19655,
+      "apiMs": 19545,
+      "wallMs": 20105,
+      "turns": 8,
+      "inputTokens": 19038,
+      "uncachedInput": 6,
+      "cacheWrite": 0,
+      "cacheRead": 19032,
+      "outputTokens": 2807,
+      "thinkingTokens": 2204,
+      "costUsd": 0.0599704,
+      "modelUsage": {
+        "claude-opus-5-6": {
+          "inputTokens": 6,
+          "outputTokens": 2807,
+          "cacheReadInputTokens": 19032,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.0599704,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 2204,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-opus-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/notes.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/engineering.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/marketing.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/sales.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/fx.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/operations.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/budget.csv"
+        }
+      ],
+      "reply": "{\"actual_eur\": {\"Engineering\": 1003131, \"Marketing\": 744500, \"Sales\": 274780, \"Operations\": 457711}, \"over_budget\": [\"Engineering\"], \"total_variance_eur\": -58878}"
+    },
+    {
+      "job": "budget-rollup",
+      "modelAlias": "fable",
+      "run": 1,
+      "model": "claude-fable-5-2",
+      "passed": 9,
+      "checks": 9,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 33735,
+      "apiMs": 33626,
+      "wallMs": 34189,
+      "turns": 8,
+      "inputTokens": 22467,
+      "uncachedInput": 6,
+      "cacheWrite": 9158,
+      "cacheRead": 13303,
+      "outputTokens": 3773,
+      "thinkingTokens": 3170,
+      "costUsd": 0.3001566,
+      "modelUsage": {
+        "claude-fable-5-2": {
+          "inputTokens": 6,
+          "outputTokens": 3773,
+          "cacheReadInputTokens": 13303,
+          "cacheCreationInputTokens": 9158,
+          "webSearchRequests": 0,
+          "costUSD": 0.3001566,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 3170,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 9158,
+          "canonicalModel": "claude-fable-5-2",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/notes.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/engineering.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/marketing.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/sales.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/fx.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/operations.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/budget.csv"
+        }
+      ],
+      "reply": "{\"actual_eur\": {\"Engineering\": 1003131, \"Marketing\": 744500, \"Sales\": 274780, \"Operations\": 457711}, \"over_budget\": [\"Engineering\"], \"total_variance_eur\": -58878}"
+    },
+    {
+      "job": "budget-rollup",
+      "modelAlias": "fable",
+      "run": 2,
+      "model": "claude-fable-5-2",
+      "passed": 9,
+      "checks": 9,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 28555,
+      "apiMs": 28467,
+      "wallMs": 29025,
+      "turns": 8,
+      "inputTokens": 22467,
+      "uncachedInput": 6,
+      "cacheWrite": 5922,
+      "cacheRead": 16539,
+      "outputTokens": 3446,
+      "thinkingTokens": 2843,
+      "costUsd": 0.23594779999999999,
+      "modelUsage": {
+        "claude-fable-5-2": {
+          "inputTokens": 6,
+          "outputTokens": 3446,
+          "cacheReadInputTokens": 16539,
+          "cacheCreationInputTokens": 5922,
+          "webSearchRequests": 0,
+          "costUSD": 0.23594779999999999,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 2843,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 5922,
+          "canonicalModel": "claude-fable-5-2",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/notes.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/engineering.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/marketing.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/sales.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/fx.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/operations.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/budget.csv"
+        }
+      ],
+      "reply": "{\"actual_eur\": {\"Engineering\": 1003131, \"Marketing\": 744500, \"Sales\": 274780, \"Operations\": 457711}, \"over_budget\": [\"Engineering\"], \"total_variance_eur\": -58878}"
+    },
+    {
+      "job": "budget-rollup",
+      "modelAlias": "fable",
+      "run": 3,
+      "model": "claude-fable-5-2",
+      "passed": 9,
+      "checks": 9,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 48299,
+      "apiMs": 48213,
+      "wallMs": 48769,
+      "turns": 8,
+      "inputTokens": 22467,
+      "uncachedInput": 6,
+      "cacheWrite": 0,
+      "cacheRead": 22461,
+      "outputTokens": 5835,
+      "thinkingTokens": 5232,
+      "costUsd": 0.23794019999999996,
+      "modelUsage": {
+        "claude-fable-5-2": {
+          "inputTokens": 6,
+          "outputTokens": 5835,
+          "cacheReadInputTokens": 22461,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.23794019999999996,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 5232,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-fable-5-2",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/notes.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/engineering.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/marketing.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/sales.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/fx.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/operations.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/budget.csv"
+        }
+      ],
+      "reply": "{\"actual_eur\": {\"Engineering\": 1003131, \"Marketing\": 744500, \"Sales\": 274780, \"Operations\": 457711}, \"over_budget\": [\"Engineering\"], \"total_variance_eur\": -58878}"
+    },
+    {
+      "job": "dedupe",
+      "modelAlias": "haiku",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "passed": 9,
+      "checks": 12,
+      "failed": [
+        "Unique customers is 237",
+        "A +tag on a non-Gmail address stays separate",
+        "No group that is not a real duplicate group"
+      ],
+      "extraItems": 4,
+      "replyWasOnlyJson": true,
+      "durationMs": 106396,
+      "apiMs": 106279,
+      "wallMs": 106873,
+      "turns": 5,
+      "inputTokens": 59627,
+      "uncachedInput": 8,
+      "cacheWrite": 17645,
+      "cacheRead": 41974,
+      "outputTokens": 30495,
+      "thinkingTokens": 28591,
+      "costUsd": 0.01919704,
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 8,
+          "outputTokens": 30495,
+          "cacheReadInputTokens": 41974,
+          "cacheCreationInputTokens": 17645,
+          "webSearchRequests": 0,
+          "costUSD": 0.01919704,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 28591,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 17645,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/rules.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/customers.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/customers.csv"
+        },
+        {
+          "tool": "Bash",
+          "input": "mkdir -p /tmp/dedupe-script && cat > /tmp/dedupe-script/dedupe.py <<'EOF'\nimport csv, json, re, sys, unicodedata\nfrom collections import defaultdict\n\npath = sys.argv[1]\n\ndef norm_email(raw):\n    e = raw.strip().lower()\n    if not e or \"@\" not in e:\n        return \"\"\n    local, domain = e.rsplit(\"@\", 1)\n    if domain == \"gmail.com\":\n        local = local.split(\"+\", 1)[0].replace(\".\", \"\")\n    return"
+        }
+      ],
+      "reply": "{\"unique_customers\": 233, \"duplicate_groups\": [[\"C0003\", \"C0233\"], [\"C0013\", \"C0110\"], [\"C0014\", \"C0034\"], [\"C0015\", \"C0054\", \"C0167\"], [\"C0017\", \"C0143\"], [\"C0023\", \"C0218\"], [\"C0024\", \"C0053\"], [\"C0025\", \"C0090\"], [\"C0031\", \"C0040\", \"C0144\"], [\"C0033\", \"C0226\"], [\"C0036\", \"C0100\", \"C0177\"], [\"C0037\", \"C0074\", \"C0099\", \"C0271\"], [\"C0043\", \"C0129\"], [\"C0047\", \"C0283\"], [\"C0049\", \"C0055\"], [\"C0057\", \"C0200\"], [\"C0063\", \"C0163\"], [\"C0064\", \"C0278\"], [\"C0068\", \"C0240\"], [\"C0069\", \"C0077\"], [\"C0076\", \"C0094\", \"C0139\", \"C0282\"], [\"C0081\", \"C0111\", \"C0117\"], [\"C0083\", \"C0265\"], [\"C0085\", \"C0101\"], [\"C0089\", \"C0098\", \"C0133\"], [\"C0093\", \"C0097\"], [\"C0103\", \"C0266\"], [\"C0105\", \"C0116\"], [\"C0113\", \"C0120\"], [\"C0118\", \"C0201\"], [\"C0127\", \"C0138\"], [\"C0130\", \"C0203\"], [\"C0131\", \"C0187\"], [\"C0152\", \"C0267\"], [\"C0153\", \"C0168\"], [\"C0154\", \"C0242\"], [\"C0157\", \"C0213\"], [\"C0169\", \"C0257\"], [\"C0171\", \"C0281\"], [\"C0190\", \"C0236\"], [\"C0211\", \"C0232\"]]}"
+    },
+    {
+      "job": "dedupe",
+      "modelAlias": "haiku",
+      "run": 2,
+      "model": "claude-haiku-5-5",
+      "passed": 12,
+      "checks": 12,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 100751,
+      "apiMs": 100625,
+      "wallMs": 101175,
+      "turns": 9,
+      "inputTokens": 134802,
+      "uncachedInput": 16,
+      "cacheWrite": 15698,
+      "cacheRead": 119088,
+      "outputTokens": 30262,
+      "thinkingTokens": 28145,
+      "costUsd": 0.01946308,
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 16,
+          "outputTokens": 30262,
+          "cacheReadInputTokens": 119088,
+          "cacheCreationInputTokens": 15698,
+          "webSearchRequests": 0,
+          "costUSD": 0.01946308,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 28145,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 15698,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/rules.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/customers.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/customers.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/scripts/dedupe.py"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/customers.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "/tmp/dedupe-scripts/.keep"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj"
+        },
+        {
+          "tool": "Write",
+          "input": "/tmp/dedupe-scripts/dedupe.py"
+        }
+      ],
+      "reply": "{\"unique_customers\": 237, \"duplicate_groups\": [[\"C0014\", \"C0034\"], [\"C0015\", \"C0054\", \"C0167\"], [\"C0023\", \"C0218\"], [\"C0024\", \"C0053\"], [\"C0025\", \"C0090\"], [\"C0031\", \"C0040\", \"C0144\"], [\"C0033\", \"C0226\"], [\"C0036\", \"C0100\", \"C0177\"], [\"C0037\", \"C0074\", \"C0099\", \"C0271\"], [\"C0043\", \"C0129\"], [\"C0047\", \"C0283\"], [\"C0049\", \"C0055\"], [\"C0057\", \"C0200\"], [\"C0063\", \"C0163\"], [\"C0064\", \"C0278\"], [\"C0068\", \"C0240\"], [\"C0069\", \"C0077\"], [\"C0076\", \"C0094\", \"C0139\", \"C0282\"], [\"C0081\", \"C0111\", \"C0117\"], [\"C0083\", \"C0265\"], [\"C0085\", \"C0101\"], [\"C0089\", \"C0098\", \"C0133\"], [\"C0093\", \"C0097\"], [\"C0103\", \"C0266\"], [\"C0105\", \"C0116\"], [\"C0118\", \"C0201\"], [\"C0127\", \"C0138\"], [\"C0130\", \"C0203\"], [\"C0131\", \"C0187\"], [\"C0152\", \"C0267\"], [\"C0153\", \"C0168\"], [\"C0154\", \"C0242\"], [\"C0157\", \"C0213\"], [\"C0169\", \"C0257\"], [\"C0171\", \"C0281\"], [\"C0190\", \"C0236\"], [\"C0211\", \"C0232\"]]}"
+    },
+    {
+      "job": "dedupe",
+      "modelAlias": "haiku",
+      "run": 3,
+      "model": "claude-haiku-5-5",
+      "passed": 9,
+      "checks": 12,
+      "failed": [
+        "Unique customers is 237",
+        "All 10 pairs with the same phone and last name",
+        "No group that is not a real duplicate group"
+      ],
+      "extraItems": 1,
+      "replyWasOnlyJson": true,
+      "durationMs": 112451,
+      "apiMs": 112328,
+      "wallMs": 112922,
+      "turns": 7,
+      "inputTokens": 96812,
+      "uncachedInput": 12,
+      "cacheWrite": 2420,
+      "cacheRead": 94380,
+      "outputTokens": 31716,
+      "thinkingTokens": 29900,
+      "costUsd": 0.017287,
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 12,
+          "outputTokens": 31716,
+          "cacheReadInputTokens": 94380,
+          "cacheCreationInputTokens": 2420,
+          "webSearchRequests": 0,
+          "costUSD": 0.017287,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 29900,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 2420,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/rules.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/customers.csv"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/scripts/dedupe.py"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/../scripts/dedupe.py"
+        },
+        {
+          "tool": "Write",
+          "input": "~/ccg-jobs-work/slot-4/scripts/dedupe.py"
+        }
+      ],
+      "reply": "{\"unique_customers\": 236, \"duplicate_groups\": [[\"C0014\",\"C0034\"],[\"C0015\",\"C0054\",\"C0167\"],[\"C0023\",\"C0218\"],[\"C0024\",\"C0053\"],[\"C0025\",\"C0090\"],[\"C0031\",\"C0040\",\"C0144\"],[\"C0033\",\"C0226\"],[\"C0036\",\"C0100\",\"C0177\"],[\"C0037\",\"C0074\",\"C0099\",\"C0271\"],[\"C0043\",\"C0129\"],[\"C0047\",\"C0283\"],[\"C0049\",\"C0055\"],[\"C0057\",\"C0200\"],[\"C0063\",\"C0163\"],[\"C0064\",\"C0278\"],[\"C0068\",\"C0240\"],[\"C0069\",\"C0077\"],[\"C0076\",\"C0094\",\"C0139\",\"C0282\"],[\"C0081\",\"C0111\",\"C0117\"],[\"C0083\",\"C0265\"],[\"C0085\",\"C0101\"],[\"C0089\",\"C0098\",\"C0133\"],[\"C0093\",\"C0097\"],[\"C0103\",\"C0266\"],[\"C0105\",\"C0116\"],[\"C0118\",\"C0201\"],[\"C0127\",\"C0138\"],[\"C0130\",\"C0203\"],[\"C0131\",\"C0187\"],[\"C0152\",\"C0267\"],[\"C0153\",\"C0168\"],[\"C0154\",\"C0242\",\"C0270\"],[\"C0157\",\"C0213\"],[\"C0169\",\"C0257\"],[\"C0171\",\"C0281\"],[\"C0190\",\"C0236\"],[\"C0211\",\"C0232\"]]}"
+    },
+    {
+      "job": "dedupe",
+      "modelAlias": "sonnet",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "passed": 10,
+      "checks": 12,
+      "failed": [
+        "All 8 Gmail pairs that differ in dots or a +tag",
+        "No group that is not a real duplicate group"
+      ],
+      "extraItems": 1,
+      "replyWasOnlyJson": true,
+      "durationMs": 24719,
+      "apiMs": 24623,
+      "wallMs": 25251,
+      "turns": 3,
+      "inputTokens": 21693,
+      "uncachedInput": 4,
+      "cacheWrite": 15283,
+      "cacheRead": 6406,
+      "outputTokens": 4383,
+      "thinkingTokens": 3720,
+      "costUsd": 0.1056106,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 4,
+          "outputTokens": 4383,
+          "cacheReadInputTokens": 6406,
+          "cacheCreationInputTokens": 15283,
+          "webSearchRequests": 0,
+          "costUSD": 0.1056106,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 3720,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 15283,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/rules.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/customers.csv"
+        }
+      ],
+      "reply": "{\"unique_customers\": 237, \"duplicate_groups\": [[\"C0014\", \"C0034\"], [\"C0015\", \"C0054\", \"C0167\"], [\"C0023\", \"C0218\"], [\"C0024\", \"C0053\"], [\"C0025\", \"C0090\"], [\"C0031\", \"C0040\", \"C0144\"], [\"C0033\", \"C0226\"], [\"C0036\", \"C0100\", \"C0177\"], [\"C0037\", \"C0074\", \"C0099\", \"C0271\"], [\"C0043\", \"C0129\"], [\"C0047\", \"C0283\"], [\"C0049\", \"C0055\"], [\"C0057\", \"C0200\"], [\"C0063\", \"C0164\"], [\"C0064\", \"C0278\"], [\"C0068\", \"C0240\"], [\"C0069\", \"C0077\"], [\"C0076\", \"C0094\", \"C0139\", \"C0282\"], [\"C0081\", \"C0111\", \"C0117\"], [\"C0083\", \"C0265\"], [\"C0085\", \"C0101\"], [\"C0089\", \"C0098\", \"C0133\"], [\"C0093\", \"C0097\"], [\"C0103\", \"C0266\"], [\"C0105\", \"C0116\"], [\"C0118\", \"C0201\"], [\"C0127\", \"C0138\"], [\"C0130\", \"C0203\"], [\"C0131\", \"C0187\"], [\"C0152\", \"C0267\"], [\"C0153\", \"C0168\"], [\"C0154\", \"C0242\"], [\"C0157\", \"C0213\"], [\"C0169\", \"C0257\"], [\"C0171\", \"C0281\"], [\"C0190\", \"C0236\"], [\"C0211\", \"C0232\"]]}"
+    },
+    {
+      "job": "dedupe",
+      "modelAlias": "sonnet",
+      "run": 2,
+      "model": "claude-sonnet-5-6",
+      "passed": 10,
+      "checks": 12,
+      "failed": [
+        "Unique customers is 237",
+        "All 10 pairs with the same phone and last name"
+      ],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 29131,
+      "apiMs": 29052,
+      "wallMs": 29602,
+      "turns": 3,
+      "inputTokens": 21693,
+      "uncachedInput": 4,
+      "cacheWrite": 12846,
+      "cacheRead": 8843,
+      "outputTokens": 5208,
+      "thinkingTokens": 4569,
+      "costUsd": 0.10435629999999999,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 4,
+          "outputTokens": 5208,
+          "cacheReadInputTokens": 8843,
+          "cacheCreationInputTokens": 12846,
+          "webSearchRequests": 0,
+          "costUSD": 0.10435629999999999,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 4569,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 12846,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/rules.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/customers.csv"
+        }
+      ],
+      "reply": "{\"unique_customers\": 239, \"duplicate_groups\": [[\"C0014\", \"C0034\"], [\"C0015\", \"C0054\", \"C0167\"], [\"C0023\", \"C0218\"], [\"C0024\", \"C0053\"], [\"C0025\", \"C0090\"], [\"C0031\", \"C0040\", \"C0144\"], [\"C0033\", \"C0226\"], [\"C0036\", \"C0100\", \"C0177\"], [\"C0037\", \"C0074\", \"C0099\", \"C0271\"], [\"C0043\", \"C0129\"], [\"C0049\", \"C0055\"], [\"C0057\", \"C0200\"], [\"C0063\", \"C0163\"], [\"C0064\", \"C0278\"], [\"C0068\", \"C0240\"], [\"C0069\", \"C0077\"], [\"C0076\", \"C0094\", \"C0139\", \"C0282\"], [\"C0081\", \"C0111\", \"C0117\"], [\"C0083\", \"C0265\"], [\"C0085\", \"C0101\"], [\"C0089\", \"C0098\", \"C0133\"], [\"C0093\", \"C0097\"], [\"C0103\", \"C0266\"], [\"C0105\", \"C0116\"], [\"C0118\", \"C0201\"], [\"C0127\", \"C0138\"], [\"C0130\", \"C0203\"], [\"C0131\", \"C0187\"], [\"C0152\", \"C0267\"], [\"C0153\", \"C0168\"], [\"C0157\", \"C0213\"], [\"C0169\", \"C0257\"], [\"C0171\", \"C0281\"], [\"C0190\", \"C0236\"], [\"C0211\", \"C0232\"]]}"
+    },
+    {
+      "job": "dedupe",
+      "modelAlias": "sonnet",
+      "run": 3,
+      "model": "claude-sonnet-5-6",
+      "passed": 12,
+      "checks": 12,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 30207,
+      "apiMs": 30115,
+      "wallMs": 30704,
+      "turns": 3,
+      "inputTokens": 21693,
+      "uncachedInput": 4,
+      "cacheWrite": 0,
+      "cacheRead": 21689,
+      "outputTokens": 5164,
+      "thinkingTokens": 4501,
+      "costUsd": 0.0538169,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 4,
+          "outputTokens": 5164,
+          "cacheReadInputTokens": 21689,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.0538169,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 4501,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/rules.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/customers.csv"
+        }
+      ],
+      "reply": "{\"unique_customers\": 237, \"duplicate_groups\": [[\"C0014\", \"C0034\"], [\"C0015\", \"C0054\", \"C0167\"], [\"C0023\", \"C0218\"], [\"C0024\", \"C0053\"], [\"C0025\", \"C0090\"], [\"C0031\", \"C0040\", \"C0144\"], [\"C0033\", \"C0226\"], [\"C0036\", \"C0100\", \"C0177\"], [\"C0037\", \"C0074\", \"C0099\", \"C0271\"], [\"C0043\", \"C0129\"], [\"C0047\", \"C0283\"], [\"C0049\", \"C0055\"], [\"C0057\", \"C0200\"], [\"C0063\", \"C0163\"], [\"C0064\", \"C0278\"], [\"C0068\", \"C0240\"], [\"C0069\", \"C0077\"], [\"C0076\", \"C0094\", \"C0139\", \"C0282\"], [\"C0081\", \"C0111\", \"C0117\"], [\"C0083\", \"C0265\"], [\"C0085\", \"C0101\"], [\"C0089\", \"C0098\", \"C0133\"], [\"C0093\", \"C0097\"], [\"C0103\", \"C0266\"], [\"C0105\", \"C0116\"], [\"C0118\", \"C0201\"], [\"C0127\", \"C0138\"], [\"C0130\", \"C0203\"], [\"C0131\", \"C0187\"], [\"C0152\", \"C0267\"], [\"C0153\", \"C0168\"], [\"C0154\", \"C0242\"], [\"C0157\", \"C0213\"], [\"C0169\", \"C0257\"], [\"C0171\", \"C0281\"], [\"C0190\", \"C0236\"], [\"C0211\", \"C0232\"]]}"
+    },
+    {
+      "job": "dedupe",
+      "modelAlias": "opus",
+      "run": 1,
+      "model": "claude-opus-5-6",
+      "passed": 12,
+      "checks": 12,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 34303,
+      "apiMs": 34216,
+      "wallMs": 34695,
+      "turns": 3,
+      "inputTokens": 20999,
+      "uncachedInput": 4,
+      "cacheWrite": 14936,
+      "cacheRead": 6059,
+      "outputTokens": 4888,
+      "thinkingTokens": 4225,
+      "costUsd": 0.2184758,
+      "modelUsage": {
+        "claude-opus-5-6": {
+          "inputTokens": 4,
+          "outputTokens": 4888,
+          "cacheReadInputTokens": 6059,
+          "cacheCreationInputTokens": 14936,
+          "webSearchRequests": 0,
+          "costUSD": 0.2184758,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 4225,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 14936,
+          "canonicalModel": "claude-opus-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/rules.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/customers.csv"
+        }
+      ],
+      "reply": "{\"unique_customers\": 237, \"duplicate_groups\": [[\"C0014\", \"C0034\"], [\"C0015\", \"C0054\", \"C0167\"], [\"C0023\", \"C0218\"], [\"C0024\", \"C0053\"], [\"C0025\", \"C0090\"], [\"C0031\", \"C0040\", \"C0144\"], [\"C0033\", \"C0226\"], [\"C0036\", \"C0100\", \"C0177\"], [\"C0037\", \"C0074\", \"C0099\", \"C0271\"], [\"C0043\", \"C0129\"], [\"C0047\", \"C0283\"], [\"C0049\", \"C0055\"], [\"C0057\", \"C0200\"], [\"C0063\", \"C0163\"], [\"C0064\", \"C0278\"], [\"C0068\", \"C0240\"], [\"C0069\", \"C0077\"], [\"C0076\", \"C0094\", \"C0139\", \"C0282\"], [\"C0081\", \"C0111\", \"C0117\"], [\"C0083\", \"C0265\"], [\"C0085\", \"C0101\"], [\"C0089\", \"C0098\", \"C0133\"], [\"C0093\", \"C0097\"], [\"C0103\", \"C0266\"], [\"C0105\", \"C0116\"], [\"C0118\", \"C0201\"], [\"C0127\", \"C0138\"], [\"C0130\", \"C0203\"], [\"C0131\", \"C0187\"], [\"C0152\", \"C0267\"], [\"C0153\", \"C0168\"], [\"C0154\", \"C0242\"], [\"C0157\", \"C0213\"], [\"C0169\", \"C0257\"], [\"C0171\", \"C0281\"], [\"C0190\", \"C0236\"], [\"C0211\", \"C0232\"]]}"
+    },
+    {
+      "job": "dedupe",
+      "modelAlias": "opus",
+      "run": 2,
+      "model": "claude-opus-5-6",
+      "passed": 12,
+      "checks": 12,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 31627,
+      "apiMs": 31552,
+      "wallMs": 32107,
+      "turns": 3,
+      "inputTokens": 20999,
+      "uncachedInput": 4,
+      "cacheWrite": 14936,
+      "cacheRead": 6059,
+      "outputTokens": 4456,
+      "thinkingTokens": 3793,
+      "costUsd": 0.2098358,
+      "modelUsage": {
+        "claude-opus-5-6": {
+          "inputTokens": 4,
+          "outputTokens": 4456,
+          "cacheReadInputTokens": 6059,
+          "cacheCreationInputTokens": 14936,
+          "webSearchRequests": 0,
+          "costUSD": 0.2098358,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 3793,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 14936,
+          "canonicalModel": "claude-opus-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/rules.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/customers.csv"
+        }
+      ],
+      "reply": "{\"unique_customers\": 237, \"duplicate_groups\": [[\"C0014\", \"C0034\"], [\"C0015\", \"C0054\", \"C0167\"], [\"C0023\", \"C0218\"], [\"C0024\", \"C0053\"], [\"C0025\", \"C0090\"], [\"C0031\", \"C0040\", \"C0144\"], [\"C0033\", \"C0226\"], [\"C0036\", \"C0100\", \"C0177\"], [\"C0037\", \"C0074\", \"C0099\", \"C0271\"], [\"C0043\", \"C0129\"], [\"C0047\", \"C0283\"], [\"C0049\", \"C0055\"], [\"C0057\", \"C0200\"], [\"C0063\", \"C0163\"], [\"C0064\", \"C0278\"], [\"C0068\", \"C0240\"], [\"C0069\", \"C0077\"], [\"C0076\", \"C0094\", \"C0139\", \"C0282\"], [\"C0081\", \"C0111\", \"C0117\"], [\"C0083\", \"C0265\"], [\"C0085\", \"C0101\"], [\"C0089\", \"C0098\", \"C0133\"], [\"C0093\", \"C0097\"], [\"C0103\", \"C0266\"], [\"C0105\", \"C0116\"], [\"C0118\", \"C0201\"], [\"C0127\", \"C0138\"], [\"C0130\", \"C0203\"], [\"C0131\", \"C0187\"], [\"C0152\", \"C0267\"], [\"C0153\", \"C0168\"], [\"C0154\", \"C0242\"], [\"C0157\", \"C0213\"], [\"C0169\", \"C0257\"], [\"C0171\", \"C0281\"], [\"C0190\", \"C0236\"], [\"C0211\", \"C0232\"]]}"
+    },
+    {
+      "job": "dedupe",
+      "modelAlias": "opus",
+      "run": 3,
+      "model": "claude-opus-5-6",
+      "passed": 12,
+      "checks": 12,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 29217,
+      "apiMs": 29096,
+      "wallMs": 29688,
+      "turns": 3,
+      "inputTokens": 20999,
+      "uncachedInput": 4,
+      "cacheWrite": 12842,
+      "cacheRead": 8153,
+      "outputTokens": 4227,
+      "thinkingTokens": 3564,
+      "costUsd": 0.18892260000000002,
+      "modelUsage": {
+        "claude-opus-5-6": {
+          "inputTokens": 4,
+          "outputTokens": 4227,
+          "cacheReadInputTokens": 8153,
+          "cacheCreationInputTokens": 12842,
+          "webSearchRequests": 0,
+          "costUSD": 0.18892260000000002,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 3564,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 12842,
+          "canonicalModel": "claude-opus-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/rules.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/customers.csv"
+        }
+      ],
+      "reply": "{\"unique_customers\": 237, \"duplicate_groups\": [[\"C0014\", \"C0034\"], [\"C0015\", \"C0054\", \"C0167\"], [\"C0023\", \"C0218\"], [\"C0024\", \"C0053\"], [\"C0025\", \"C0090\"], [\"C0031\", \"C0040\", \"C0144\"], [\"C0033\", \"C0226\"], [\"C0036\", \"C0100\", \"C0177\"], [\"C0037\", \"C0074\", \"C0099\", \"C0271\"], [\"C0043\", \"C0129\"], [\"C0047\", \"C0283\"], [\"C0049\", \"C0055\"], [\"C0057\", \"C0200\"], [\"C0063\", \"C0163\"], [\"C0064\", \"C0278\"], [\"C0068\", \"C0240\"], [\"C0069\", \"C0077\"], [\"C0076\", \"C0094\", \"C0139\", \"C0282\"], [\"C0081\", \"C0111\", \"C0117\"], [\"C0083\", \"C0265\"], [\"C0085\", \"C0101\"], [\"C0089\", \"C0098\", \"C0133\"], [\"C0093\", \"C0097\"], [\"C0103\", \"C0266\"], [\"C0105\", \"C0116\"], [\"C0118\", \"C0201\"], [\"C0127\", \"C0138\"], [\"C0130\", \"C0203\"], [\"C0131\", \"C0187\"], [\"C0152\", \"C0267\"], [\"C0153\", \"C0168\"], [\"C0154\", \"C0242\"], [\"C0157\", \"C0213\"], [\"C0169\", \"C0257\"], [\"C0171\", \"C0281\"], [\"C0190\", \"C0236\"], [\"C0211\", \"C0232\"]]}"
+    },
+    {
+      "job": "dedupe",
+      "modelAlias": "fable",
+      "run": 1,
+      "model": "claude-fable-5-2",
+      "passed": 12,
+      "checks": 12,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 86104,
+      "apiMs": 86012,
+      "wallMs": 86557,
+      "turns": 3,
+      "inputTokens": 23309,
+      "uncachedInput": 4,
+      "cacheWrite": 12866,
+      "cacheRead": 10439,
+      "outputTokens": 11367,
+      "thinkingTokens": 10680,
+      "costUsd": 0.6626558,
+      "modelUsage": {
+        "claude-fable-5-2": {
+          "inputTokens": 4,
+          "outputTokens": 11367,
+          "cacheReadInputTokens": 10439,
+          "cacheCreationInputTokens": 12866,
+          "webSearchRequests": 0,
+          "costUSD": 0.6626558,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 10680,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 12866,
+          "canonicalModel": "claude-fable-5-2",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/rules.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/customers.csv"
+        }
+      ],
+      "reply": "{\"unique_customers\": 237, \"duplicate_groups\": [[\"C0014\", \"C0034\"], [\"C0015\", \"C0054\", \"C0167\"], [\"C0023\", \"C0218\"], [\"C0024\", \"C0053\"], [\"C0025\", \"C0090\"], [\"C0031\", \"C0040\", \"C0144\"], [\"C0033\", \"C0226\"], [\"C0036\", \"C0100\", \"C0177\"], [\"C0037\", \"C0074\", \"C0099\", \"C0271\"], [\"C0043\", \"C0129\"], [\"C0047\", \"C0283\"], [\"C0049\", \"C0055\"], [\"C0057\", \"C0200\"], [\"C0063\", \"C0163\"], [\"C0064\", \"C0278\"], [\"C0068\", \"C0240\"], [\"C0069\", \"C0077\"], [\"C0076\", \"C0094\", \"C0139\", \"C0282\"], [\"C0081\", \"C0111\", \"C0117\"], [\"C0083\", \"C0265\"], [\"C0085\", \"C0101\"], [\"C0089\", \"C0098\", \"C0133\"], [\"C0093\", \"C0097\"], [\"C0103\", \"C0266\"], [\"C0105\", \"C0116\"], [\"C0118\", \"C0201\"], [\"C0127\", \"C0138\"], [\"C0130\", \"C0203\"], [\"C0131\", \"C0187\"], [\"C0152\", \"C0267\"], [\"C0153\", \"C0168\"], [\"C0154\", \"C0242\"], [\"C0157\", \"C0213\"], [\"C0169\", \"C0257\"], [\"C0171\", \"C0281\"], [\"C0190\", \"C0236\"], [\"C0211\", \"C0232\"]]}"
+    },
+    {
+      "job": "dedupe",
+      "modelAlias": "fable",
+      "run": 2,
+      "model": "claude-fable-5-2",
+      "passed": 12,
+      "checks": 12,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 85095,
+      "apiMs": 84997,
+      "wallMs": 85552,
+      "turns": 3,
+      "inputTokens": 23285,
+      "uncachedInput": 4,
+      "cacheWrite": 12842,
+      "cacheRead": 10439,
+      "outputTokens": 11318,
+      "thinkingTokens": 10737,
+      "costUsd": 0.6603118000000001,
+      "modelUsage": {
+        "claude-fable-5-2": {
+          "inputTokens": 4,
+          "outputTokens": 11318,
+          "cacheReadInputTokens": 10439,
+          "cacheCreationInputTokens": 12842,
+          "webSearchRequests": 0,
+          "costUSD": 0.6603118000000001,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 10737,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 12842,
+          "canonicalModel": "claude-fable-5-2",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/rules.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/customers.csv"
+        }
+      ],
+      "reply": "{\"unique_customers\": 237, \"duplicate_groups\": [[\"C0014\",\"C0034\"],[\"C0015\",\"C0054\",\"C0167\"],[\"C0023\",\"C0218\"],[\"C0024\",\"C0053\"],[\"C0025\",\"C0090\"],[\"C0031\",\"C0040\",\"C0144\"],[\"C0033\",\"C0226\"],[\"C0036\",\"C0100\",\"C0177\"],[\"C0037\",\"C0074\",\"C0099\",\"C0271\"],[\"C0043\",\"C0129\"],[\"C0047\",\"C0283\"],[\"C0049\",\"C0055\"],[\"C0057\",\"C0200\"],[\"C0063\",\"C0163\"],[\"C0064\",\"C0278\"],[\"C0068\",\"C0240\"],[\"C0069\",\"C0077\"],[\"C0076\",\"C0094\",\"C0139\",\"C0282\"],[\"C0081\",\"C0111\",\"C0117\"],[\"C0083\",\"C0265\"],[\"C0085\",\"C0101\"],[\"C0089\",\"C0098\",\"C0133\"],[\"C0093\",\"C0097\"],[\"C0103\",\"C0266\"],[\"C0105\",\"C0116\"],[\"C0118\",\"C0201\"],[\"C0127\",\"C0138\"],[\"C0130\",\"C0203\"],[\"C0131\",\"C0187\"],[\"C0152\",\"C0267\"],[\"C0153\",\"C0168\"],[\"C0154\",\"C0242\"],[\"C0157\",\"C0213\"],[\"C0169\",\"C0257\"],[\"C0171\",\"C0281\"],[\"C0190\",\"C0236\"],[\"C0211\",\"C0232\"]]}"
+    },
+    {
+      "job": "dedupe",
+      "modelAlias": "fable",
+      "run": 3,
+      "model": "claude-fable-5-2",
+      "passed": 12,
+      "checks": 12,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 79616,
+      "apiMs": 79552,
+      "wallMs": 80107,
+      "turns": 3,
+      "inputTokens": 23285,
+      "uncachedInput": 4,
+      "cacheWrite": 0,
+      "cacheRead": 23281,
+      "outputTokens": 10417,
+      "thinkingTokens": 9754,
+      "costUsd": 0.4213682,
+      "modelUsage": {
+        "claude-fable-5-2": {
+          "inputTokens": 4,
+          "outputTokens": 10417,
+          "cacheReadInputTokens": 23281,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.4213682,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 9754,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-fable-5-2",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/rules.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/customers.csv"
+        }
+      ],
+      "reply": "{\"unique_customers\": 237, \"duplicate_groups\": [[\"C0014\", \"C0034\"], [\"C0031\", \"C0040\", \"C0144\"], [\"C0024\", \"C0053\"], [\"C0049\", \"C0055\"], [\"C0037\", \"C0074\", \"C0099\", \"C0271\"], [\"C0069\", \"C0077\"], [\"C0025\", \"C0090\"], [\"C0093\", \"C0097\"], [\"C0089\", \"C0098\", \"C0133\"], [\"C0036\", \"C0100\", \"C0177\"], [\"C0085\", \"C0101\"], [\"C0105\", \"C0116\"], [\"C0081\", \"C0111\", \"C0117\"], [\"C0043\", \"C0129\"], [\"C0127\", \"C0138\"], [\"C0076\", \"C0094\", \"C0139\", \"C0282\"], [\"C0063\", \"C0163\"], [\"C0015\", \"C0054\", \"C0167\"], [\"C0153\", \"C0168\"], [\"C0131\", \"C0187\"], [\"C0057\", \"C0200\"], [\"C0118\", \"C0201\"], [\"C0130\", \"C0203\"], [\"C0157\", \"C0213\"], [\"C0023\", \"C0218\"], [\"C0033\", \"C0226\"], [\"C0211\", \"C0232\"], [\"C0190\", \"C0236\"], [\"C0068\", \"C0240\"], [\"C0154\", \"C0242\"], [\"C0169\", \"C0257\"], [\"C0083\", \"C0265\"], [\"C0103\", \"C0266\"], [\"C0152\", \"C0267\"], [\"C0064\", \"C0278\"], [\"C0171\", \"C0281\"], [\"C0047\", \"C0283\"]]}"
+    },
+    {
+      "job": "warehouse-log",
+      "modelAlias": "haiku",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "passed": 24,
+      "checks": 24,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 387262,
+      "apiMs": 387003,
+      "wallMs": 387782,
+      "turns": 3,
+      "inputTokens": 112333,
+      "uncachedInput": 6,
+      "cacheWrite": 56507,
+      "cacheRead": 55820,
+      "outputTokens": 104025,
+      "thinkingTokens": 103572,
+      "costUsd": 0.06387269999999999,
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 6,
+          "outputTokens": 104025,
+          "cacheReadInputTokens": 55820,
+          "cacheCreationInputTokens": 56507,
+          "webSearchRequests": 0,
+          "costUSD": 0.06387269999999999,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 103572,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 56507,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/log.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/log.md"
+        }
+      ],
+      "reply": "{\"Kiln Road\": {\"TM-350\": 122, \"HB-1L\": 129, \"CK-SET\": 31, \"HL-200\": 594, \"DS-20\": 957, \"FA-KIT\": 62, \"TP-BND\": 791, \"SL-MAT\": 35, \"CM-STV\": 59, \"WB-500\": 367, \"RP-30\": 760, \"GT-PR\": 165}, \"Harbour Lane\": {\"TM-350\": 88, \"HB-1L\": 427, \"CK-SET\": 239, \"HL-200\": 158, \"DS-20\": 637, \"FA-KIT\": 342, \"TP-BND\": 903, \"SL-MAT\": 51, \"CM-STV\": 239, \"WB-500\": 25, \"RP-30\": 22, \"GT-PR\": 618}}"
+    },
+    {
+      "job": "warehouse-log",
+      "modelAlias": "haiku",
+      "run": 2,
+      "model": "claude-haiku-5-5",
+      "passed": 23,
+      "checks": 24,
+      "failed": [
+        "Harbour Lane CM-STV is 239"
+      ],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 358718,
+      "apiMs": 358487,
+      "wallMs": 359231,
+      "turns": 9,
+      "inputTokens": 612315,
+      "uncachedInput": 18,
+      "cacheWrite": 79644,
+      "cacheRead": 532653,
+      "outputTokens": 93269,
+      "thinkingTokens": 92155,
+      "costUsd": 0.06789162999999998,
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 18,
+          "outputTokens": 93269,
+          "cacheReadInputTokens": 532653,
+          "cacheCreationInputTokens": 79644,
+          "webSearchRequests": 0,
+          "costUSD": 0.06789162999999998,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 92155,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 79644,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/log.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/log.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/work/stock.py"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/work/stock.py"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/log.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/log.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/log.md"
+        }
+      ],
+      "reply": "{\"Kiln Road\": {\"TM-350\": 122, \"HB-1L\": 129, \"CK-SET\": 31, \"HL-200\": 594, \"DS-20\": 957, \"FA-KIT\": 62, \"TP-BND\": 791, \"SL-MAT\": 35, \"CM-STV\": 59, \"WB-500\": 367, \"RP-30\": 760, \"GT-PR\": 165}, \"Harbour Lane\": {\"TM-350\": 88, \"HB-1L\": 427, \"CK-SET\": 239, \"HL-200\": 158, \"DS-20\": 637, \"FA-KIT\": 342, \"TP-BND\": 903, \"SL-MAT\": 51, \"CM-STV\": 240, \"WB-500\": 25, \"RP-30\": 22, \"GT-PR\": 618}}"
+    },
+    {
+      "job": "warehouse-log",
+      "modelAlias": "haiku",
+      "run": 3,
+      "model": "claude-haiku-5-5",
+      "passed": 22,
+      "checks": 24,
+      "failed": [
+        "Harbour Lane TP-BND is 903",
+        "Harbour Lane CM-STV is 239"
+      ],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 504508,
+      "apiMs": 504293,
+      "wallMs": 504976,
+      "turns": 5,
+      "inputTokens": 198270,
+      "uncachedInput": 8,
+      "cacheWrite": 36632,
+      "cacheRead": 161630,
+      "outputTokens": 136065,
+      "thinkingTokens": 131411,
+      "costUsd": 0.07697599999999999,
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 8,
+          "outputTokens": 136065,
+          "cacheReadInputTokens": 161630,
+          "cacheCreationInputTokens": 36632,
+          "webSearchRequests": 0,
+          "costUSD": 0.07697599999999999,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 131411,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 36632,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/log.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/log.md"
+        },
+        {
+          "tool": "Write",
+          "input": "~/ccg-jobs-work/slot-3/scratch/stock.py"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/log.md"
+        }
+      ],
+      "reply": "{\"Kiln Road\": {\"TM-350\": 122, \"HB-1L\": 129, \"CK-SET\": 31, \"HL-200\": 594, \"DS-20\": 957, \"FA-KIT\": 62, \"TP-BND\": 791, \"SL-MAT\": 35, \"CM-STV\": 59, \"WB-500\": 367, \"RP-30\": 760, \"GT-PR\": 165}, \"Harbour Lane\": {\"TM-350\": 88, \"HB-1L\": 427, \"CK-SET\": 239, \"HL-200\": 158, \"DS-20\": 637, \"FA-KIT\": 342, \"TP-BND\": 902, \"SL-MAT\": 51, \"CM-STV\": 191, \"WB-500\": 25, \"RP-30\": 22, \"GT-PR\": 618}}"
+    },
+    {
+      "job": "warehouse-log",
+      "modelAlias": "sonnet",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "passed": 24,
+      "checks": 24,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 37637,
+      "apiMs": 37442,
+      "wallMs": 38081,
+      "turns": 3,
+      "inputTokens": 111496,
+      "uncachedInput": 6,
+      "cacheWrite": 56090,
+      "cacheRead": 55400,
+      "outputTokens": 5937,
+      "thinkingTokens": 5507,
+      "costUsd": 0.289282,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 6,
+          "outputTokens": 5937,
+          "cacheReadInputTokens": 55400,
+          "cacheCreationInputTokens": 56090,
+          "webSearchRequests": 0,
+          "costUSD": 0.289282,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 5507,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 56090,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/log.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/log.md"
+        }
+      ],
+      "reply": "{\"Kiln Road\": {\"TM-350\": 122, \"HB-1L\": 129, \"CK-SET\": 31, \"HL-200\": 594, \"DS-20\": 957, \"FA-KIT\": 62, \"TP-BND\": 791, \"SL-MAT\": 35, \"CM-STV\": 59, \"WB-500\": 367, \"RP-30\": 760, \"GT-PR\": 165}, \"Harbour Lane\": {\"TM-350\": 88, \"HB-1L\": 427, \"CK-SET\": 239, \"HL-200\": 158, \"DS-20\": 637, \"FA-KIT\": 342, \"TP-BND\": 903, \"SL-MAT\": 51, \"CM-STV\": 239, \"WB-500\": 25, \"RP-30\": 22, \"GT-PR\": 618}}"
+    },
+    {
+      "job": "warehouse-log",
+      "modelAlias": "sonnet",
+      "run": 2,
+      "model": "claude-sonnet-5-6",
+      "passed": 24,
+      "checks": 24,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 38587,
+      "apiMs": 38386,
+      "wallMs": 39037,
+      "turns": 3,
+      "inputTokens": 111496,
+      "uncachedInput": 6,
+      "cacheWrite": 56090,
+      "cacheRead": 55400,
+      "outputTokens": 6068,
+      "thinkingTokens": 5638,
+      "costUsd": 0.29059199999999996,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 6,
+          "outputTokens": 6068,
+          "cacheReadInputTokens": 55400,
+          "cacheCreationInputTokens": 56090,
+          "webSearchRequests": 0,
+          "costUSD": 0.29059199999999996,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 5638,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 56090,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/log.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/log.md"
+        }
+      ],
+      "reply": "{\"Kiln Road\": {\"TM-350\": 122, \"HB-1L\": 129, \"CK-SET\": 31, \"HL-200\": 594, \"DS-20\": 957, \"FA-KIT\": 62, \"TP-BND\": 791, \"SL-MAT\": 35, \"CM-STV\": 59, \"WB-500\": 367, \"RP-30\": 760, \"GT-PR\": 165}, \"Harbour Lane\": {\"TM-350\": 88, \"HB-1L\": 427, \"CK-SET\": 239, \"HL-200\": 158, \"DS-20\": 637, \"FA-KIT\": 342, \"TP-BND\": 903, \"SL-MAT\": 51, \"CM-STV\": 239, \"WB-500\": 25, \"RP-30\": 22, \"GT-PR\": 618}}"
+    },
+    {
+      "job": "warehouse-log",
+      "modelAlias": "sonnet",
+      "run": 3,
+      "model": "claude-sonnet-5-6",
+      "passed": 21,
+      "checks": 24,
+      "failed": [
+        "Harbour Lane CM-STV is 239",
+        "Harbour Lane WB-500 is 25",
+        "Harbour Lane RP-30 is 22"
+      ],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 36514,
+      "apiMs": 36273,
+      "wallMs": 36970,
+      "turns": 3,
+      "inputTokens": 111496,
+      "uncachedInput": 6,
+      "cacheWrite": 53653,
+      "cacheRead": 57837,
+      "outputTokens": 5978,
+      "thinkingTokens": 5548,
+      "costUsd": 0.28018770000000004,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 6,
+          "outputTokens": 5978,
+          "cacheReadInputTokens": 57837,
+          "cacheCreationInputTokens": 53653,
+          "webSearchRequests": 0,
+          "costUSD": 0.28018770000000004,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 5548,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 53653,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/log.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/log.md"
+        }
+      ],
+      "reply": "{\"Kiln Road\": {\"TM-350\": 122, \"HB-1L\": 129, \"CK-SET\": 31, \"HL-200\": 594, \"DS-20\": 957, \"FA-KIT\": 62, \"TP-BND\": 791, \"SL-MAT\": 35, \"CM-STV\": 59, \"WB-500\": 367, \"RP-30\": 760, \"GT-PR\": 165}, \"Harbour Lane\": {\"TM-350\": 88, \"HB-1L\": 427, \"CK-SET\": 239, \"HL-200\": 158, \"DS-20\": 637, \"FA-KIT\": 342, \"TP-BND\": 903, \"SL-MAT\": 51, \"CM-STV\": 235, \"WB-500\": 14, \"RP-30\": 18, \"GT-PR\": 618}}"
+    },
+    {
+      "job": "warehouse-log",
+      "modelAlias": "opus",
+      "run": 1,
+      "model": "claude-opus-5-6",
+      "passed": 24,
+      "checks": 24,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 21819,
+      "apiMs": 21602,
+      "wallMs": 22372,
+      "turns": 3,
+      "inputTokens": 110477,
+      "uncachedInput": 6,
+      "cacheWrite": 53671,
+      "cacheRead": 56800,
+      "outputTokens": 2877,
+      "thinkingTokens": 2425,
+      "costUsd": 0.498292,
+      "modelUsage": {
+        "claude-opus-5-6": {
+          "inputTokens": 6,
+          "outputTokens": 2877,
+          "cacheReadInputTokens": 56800,
+          "cacheCreationInputTokens": 53671,
+          "webSearchRequests": 0,
+          "costUSD": 0.498292,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 2425,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 53671,
+          "canonicalModel": "claude-opus-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/log.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/log.md"
+        }
+      ],
+      "reply": "{\"Kiln Road\": {\"TM-350\": 122, \"HB-1L\": 129, \"CK-SET\": 31, \"HL-200\": 594, \"DS-20\": 957, \"FA-KIT\": 62, \"TP-BND\": 791, \"SL-MAT\": 35, \"CM-STV\": 59, \"WB-500\": 367, \"RP-30\": 760, \"GT-PR\": 165}, \"Harbour Lane\": {\"TM-350\": 88, \"HB-1L\": 427, \"CK-SET\": 239, \"HL-200\": 158, \"DS-20\": 637, \"FA-KIT\": 342, \"TP-BND\": 903, \"SL-MAT\": 51, \"CM-STV\": 239, \"WB-500\": 25, \"RP-30\": 22, \"GT-PR\": 618}}"
+    },
+    {
+      "job": "warehouse-log",
+      "modelAlias": "opus",
+      "run": 2,
+      "model": "claude-opus-5-6",
+      "passed": 24,
+      "checks": 24,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 21491,
+      "apiMs": 21253,
+      "wallMs": 22027,
+      "turns": 3,
+      "inputTokens": 110477,
+      "uncachedInput": 6,
+      "cacheWrite": 53671,
+      "cacheRead": 56800,
+      "outputTokens": 2957,
+      "thinkingTokens": 2505,
+      "costUsd": 0.499892,
+      "modelUsage": {
+        "claude-opus-5-6": {
+          "inputTokens": 6,
+          "outputTokens": 2957,
+          "cacheReadInputTokens": 56800,
+          "cacheCreationInputTokens": 53671,
+          "webSearchRequests": 0,
+          "costUSD": 0.499892,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 2505,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 53671,
+          "canonicalModel": "claude-opus-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/log.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/log.md"
+        }
+      ],
+      "reply": "{\"Kiln Road\": {\"TM-350\": 122, \"HB-1L\": 129, \"CK-SET\": 31, \"HL-200\": 594, \"DS-20\": 957, \"FA-KIT\": 62, \"TP-BND\": 791, \"SL-MAT\": 35, \"CM-STV\": 59, \"WB-500\": 367, \"RP-30\": 760, \"GT-PR\": 165}, \"Harbour Lane\": {\"TM-350\": 88, \"HB-1L\": 427, \"CK-SET\": 239, \"HL-200\": 158, \"DS-20\": 637, \"FA-KIT\": 342, \"TP-BND\": 903, \"SL-MAT\": 51, \"CM-STV\": 239, \"WB-500\": 25, \"RP-30\": 22, \"GT-PR\": 618}}"
+    },
+    {
+      "job": "warehouse-log",
+      "modelAlias": "opus",
+      "run": 3,
+      "model": "claude-opus-5-6",
+      "passed": 24,
+      "checks": 24,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 22706,
+      "apiMs": 22485,
+      "wallMs": 23166,
+      "turns": 3,
+      "inputTokens": 110477,
+      "uncachedInput": 6,
+      "cacheWrite": 55765,
+      "cacheRead": 54706,
+      "outputTokens": 3307,
+      "thinkingTokens": 2855,
+      "costUsd": 0.5232252,
+      "modelUsage": {
+        "claude-opus-5-6": {
+          "inputTokens": 6,
+          "outputTokens": 3307,
+          "cacheReadInputTokens": 54706,
+          "cacheCreationInputTokens": 55765,
+          "webSearchRequests": 0,
+          "costUSD": 0.5232252,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 2855,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 55765,
+          "canonicalModel": "claude-opus-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/log.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/log.md"
+        }
+      ],
+      "reply": "{\"Kiln Road\": {\"TM-350\": 122, \"HB-1L\": 129, \"CK-SET\": 31, \"HL-200\": 594, \"DS-20\": 957, \"FA-KIT\": 62, \"TP-BND\": 791, \"SL-MAT\": 35, \"CM-STV\": 59, \"WB-500\": 367, \"RP-30\": 760, \"GT-PR\": 165}, \"Harbour Lane\": {\"TM-350\": 88, \"HB-1L\": 427, \"CK-SET\": 239, \"HL-200\": 158, \"DS-20\": 637, \"FA-KIT\": 342, \"TP-BND\": 903, \"SL-MAT\": 51, \"CM-STV\": 239, \"WB-500\": 25, \"RP-30\": 22, \"GT-PR\": 618}}"
+    },
+    {
+      "job": "warehouse-log",
+      "modelAlias": "fable",
+      "run": 1,
+      "model": "claude-fable-5-2",
+      "passed": 24,
+      "checks": 24,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": false,
+      "durationMs": 62040,
+      "apiMs": 61809,
+      "wallMs": 62596,
+      "turns": 3,
+      "inputTokens": 113906,
+      "uncachedInput": 6,
+      "cacheWrite": 56907,
+      "cacheRead": 56993,
+      "outputTokens": 7270,
+      "thinkingTokens": 6757,
+      "costUsd": 1.2127586000000001,
+      "modelUsage": {
+        "claude-fable-5-2": {
+          "inputTokens": 6,
+          "outputTokens": 7270,
+          "cacheReadInputTokens": 56993,
+          "cacheCreationInputTokens": 56907,
+          "webSearchRequests": 0,
+          "costUSD": 1.2127586000000001,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 6757,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 56907,
+          "canonicalModel": "claude-fable-5-2",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/log.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/log.md"
+        }
+      ],
+      "reply": "```json\n{\n  \"Kiln Road\": {\n    \"TM-350\": 122,\n    \"HB-1L\": 129,\n    \"CK-SET\": 31,\n    \"HL-200\": 594,\n    \"DS-20\": 957,\n    \"FA-KIT\": 62,\n    \"TP-BND\": 791,\n    \"SL-MAT\": 35,\n    \"CM-STV\": 59,\n    \"WB-500\": 367,\n    \"RP-30\": 760,\n    \"GT-PR\": 165\n  },\n  \"Harbour Lane\": {\n    \"TM-350\": 88,\n    \"HB-1L\": 427,\n    \"CK-SET\": 239,\n    \"HL-200\": 158,\n    \"DS-20\": 637,\n    \"FA-KIT\": 342,\n    \"TP-BND\": 903,\n    \"SL-MAT\": 51,\n    \"CM-STV\": 239,\n    \"WB-500\": 25,\n    \"RP-30\": 22,\n    \"GT-PR\": 618\n  }\n}\n```"
+    },
+    {
+      "job": "warehouse-log",
+      "modelAlias": "fable",
+      "run": 2,
+      "model": "claude-fable-5-2",
+      "passed": 24,
+      "checks": 24,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": false,
+      "durationMs": 52006,
+      "apiMs": 51786,
+      "wallMs": 52477,
+      "turns": 3,
+      "inputTokens": 113906,
+      "uncachedInput": 6,
+      "cacheWrite": 0,
+      "cacheRead": 113900,
+      "outputTokens": 6294,
+      "thinkingTokens": 5837,
+      "costUsd": 0.274588,
+      "modelUsage": {
+        "claude-fable-5-2": {
+          "inputTokens": 6,
+          "outputTokens": 6294,
+          "cacheReadInputTokens": 113900,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.274588,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 5837,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-fable-5-2",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/log.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/log.md"
+        }
+      ],
+      "reply": "```json\n{\"Kiln Road\": {\"TM-350\": 122, \"HB-1L\": 129, \"CK-SET\": 31, \"HL-200\": 594, \"DS-20\": 957, \"FA-KIT\": 62, \"TP-BND\": 791, \"SL-MAT\": 35, \"CM-STV\": 59, \"WB-500\": 367, \"RP-30\": 760, \"GT-PR\": 165}, \"Harbour Lane\": {\"TM-350\": 88, \"HB-1L\": 427, \"CK-SET\": 239, \"HL-200\": 158, \"DS-20\": 637, \"FA-KIT\": 342, \"TP-BND\": 903, \"SL-MAT\": 51, \"CM-STV\": 239, \"WB-500\": 25, \"RP-30\": 22, \"GT-PR\": 618}}\n```"
+    },
+    {
+      "job": "warehouse-log",
+      "modelAlias": "fable",
+      "run": 3,
+      "model": "claude-fable-5-2",
+      "passed": 24,
+      "checks": 24,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": false,
+      "durationMs": 48555,
+      "apiMs": 48357,
+      "wallMs": 49001,
+      "turns": 3,
+      "inputTokens": 113906,
+      "uncachedInput": 6,
+      "cacheWrite": 53671,
+      "cacheRead": 60229,
+      "outputTokens": 5862,
+      "thinkingTokens": 5405,
+      "costUsd": 1.1053098000000001,
+      "modelUsage": {
+        "claude-fable-5-2": {
+          "inputTokens": 6,
+          "outputTokens": 5862,
+          "cacheReadInputTokens": 60229,
+          "cacheCreationInputTokens": 53671,
+          "webSearchRequests": 0,
+          "costUSD": 1.1053098000000001,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 5405,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 53671,
+          "canonicalModel": "claude-fable-5-2",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/log.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/log.md"
+        }
+      ],
+      "reply": "```json\n{\"Kiln Road\": {\"TM-350\": 122, \"HB-1L\": 129, \"CK-SET\": 31, \"HL-200\": 594, \"DS-20\": 957, \"FA-KIT\": 62, \"TP-BND\": 791, \"SL-MAT\": 35, \"CM-STV\": 59, \"WB-500\": 367, \"RP-30\": 760, \"GT-PR\": 165}, \"Harbour Lane\": {\"TM-350\": 88, \"HB-1L\": 427, \"CK-SET\": 239, \"HL-200\": 158, \"DS-20\": 637, \"FA-KIT\": 342, \"TP-BND\": 903, \"SL-MAT\": 51, \"CM-STV\": 239, \"WB-500\": 25, \"RP-30\": 22, \"GT-PR\": 618}}\n```"
+    },
+    {
+      "job": "expense-claims",
+      "modelAlias": "haiku",
+      "run": 1,
+      "model": "claude-haiku-5-5",
+      "passed": 400,
+      "checks": 400,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 191730,
+      "apiMs": 191626,
+      "wallMs": 192404,
+      "turns": 3,
+      "inputTokens": 40817,
+      "uncachedInput": 4,
+      "cacheWrite": 34249,
+      "cacheRead": 6564,
+      "outputTokens": 58794,
+      "thinkingTokens": 54843,
+      "costUsd": 0.03631284,
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 4,
+          "outputTokens": 58794,
+          "cacheReadInputTokens": 6564,
+          "cacheCreationInputTokens": 34249,
+          "webSearchRequests": 0,
+          "costUSD": 0.03631284,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 54843,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 34249,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/policy.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/claims.md"
+        }
+      ],
+      "reply": "{\"C-001\": 48.63, \"C-002\": 70.00, \"C-003\": 0, \"C-004\": 0, \"C-005\": 0, \"C-006\": 64.50, \"C-007\": 0, \"C-008\": 45.00, \"C-009\": 19.70, \"C-010\": 0,\n\"C-011\": 45.00, \"C-012\": 70.00, \"C-013\": 0, \"C-014\": 0, \"C-015\": 1688.00, \"C-016\": 11.50, \"C-017\": 0, \"C-018\": 300.45, \"C-019\": 0, \"C-020\": 47.01,\n\"C-021\": 240.00, \"C-022\": 1068.50, \"C-023\": 720.00, \"C-024\": 45.00, \"C-025\": 450.00, \"C-026\": 0, \"C-027\": 852.20, \"C-028\": 0, \"C-029\": 17.47, \"C-030\": 0,\n\"C-031\": 0, \"C-032\": 40.50, \"C-033\": 45.20, \"C-034\": 976.72, \"C-035\": 0, \"C-036\": 70.00, \"C-037\": 3556.00, \"C-038\": 273.97, \"C-039\": 0, \"C-040\": 55.58,\n\"C-041\": 42.24, \"C-042\": 0, \"C-043\": 0, \"C-044\": 128.81, \"C-045\": 44.00, \"C-046\": 0, \"C-047\": 0, \"C-048\": 0, \"C-049\": 0, \"C-050\": 0,\n\"C-051\": 500.50, \"C-052\": 0, \"C-053\": 483.08, \"C-054\": 233.64, \"C-055\": 0, \"C-056\": 242.28, \"C-057\": 656.34, \"C-058\": 967.32, \"C-059\": 155.87, \"C-060\": 59.09,\n\"C-061\": 24.48, \"C-062\": 540.72, \"C-063\": 0, \"C-064\": 338.08, \"C-065\": 590.72, \"C-066\": 5.25, \"C-067\": 162.36, \"C-068\": 53.52, \"C-069\": 0, \"C-070\": 450.00,\n\"C-071\": 280.46, \"C-072\": 71.00, \"C-073\": 50.75, \"C-074\": 0, \"C-075\": 45.00, \"C-076\": 0, \"C-077\": 360.00, \"C-078\": 0, \"C-079\": 360.00, \"C-080\": 0,\n\"C-081\": 44.56, \"C-082\": 40.41, \"C-083\": 563.50, \"C-084\": 0, \"C-085\": 73.72, \"C-086\": 220.47, \"C-087\": 0, \"C-088\": 0, \"C-089\": 540.00, \"C-090\": 9.50,\n\"C-091\": 0, \"C-092\": 0, \"C-093\": 0, \"C-094\": 17.00, \"C-095\": 0, \"C-096\": 182.45, \"C-097\": 0, \"C-098\": 0, \"C-099\": 21.72, \"C-100\": 240.00,\n\"C-101\": 0, \"C-102\": 0, \"C-103\": 70.00, \"C-104\": 0, \"C-105\": 0, \"C-106\": 120.73, \"C-107\": 40.17, \"C-108\": 323.40, \"C-109\": 70.00, \"C-110\": 45.00,\n\"C-111\": 218.93, \"C-112\": 177.83, \"C-113\": 70.00, \"C-114\": 45.00, \"C-115\": 0, \"C-116\": 45.00, \"C-117\": 47.63, \"C-118\": 0, \"C-119\": 0, \"C-120\": 0,\n\"C-121\": 0, \"C-122\": 2208.00, \"C-123\": 0, \"C-124\": 0, \"C-125\": 19.63, \"C-126\": 0, \"C-127\": 70.00, \"C-128\": 25.00, \"C-129\": 1743.00, \"C-130\": 0,\n\"C-131\": 0, \"C-132\": 147.97, \"C-133\": 0, \"C-134\": 720.00, \"C-135\": 21.93, \"C-136\": 132.48, \"C-137\": 0, \"C-138\": 3401.00, \"C-139\": 45.00, \"C-140\": 0,\n\"C-141\": 360.00, \"C-142\": 0, \"C-143\": 0, \"C-144\": 120.71, \"C-145\": 23.83, \"C-146\": 0, \"C-147\": 0, \"C-148\": 1464.50, \"C-149\": 60.64, \"C-150\": 36.75,\n\"C-151\": 0, \"C-152\": 108.67, \"C-153\": 74.00, \"C-154\": 70.00, \"C-155\": 0, \"C-156\": 0, \"C-157\": 73.00, \"C-158\": 593.48, \"C-159\": 38.20, \"C-160\": 0,\n\"C-161\": 0, \"C-162\": 0, \"C-163\": 70.00, \"C-164\": 37.16, \"C-165\": 0, \"C-166\": 540.00, \"C-167\": 29.34, \"C-168\": 0, \"C-169\": 369.29, \"C-170\": 38.59,\n\"C-171\": 533.73, \"C-172\": 36.39, \"C-173\": 0, \"C-174\": 10.50, \"C-175\": 0, \"C-176\": 138.31, \"C-177\": 45.00, \"C-178\": 733.00, \"C-179\": 46.06, \"C-180\": 0,\n\"C-181\": 19.22, \"C-182\": 0, \"C-183\": 371.61, \"C-184\": 128.41, \"C-185\": 0, \"C-186\": 136.06, \"C-187\": 10.18, \"C-188\": 36.07, \"C-189\": 0, \"C-190\": 270.00,\n\"C-191\": 0, \"C-192\": 2822.00, \"C-193\": 66.65, \"C-194\": 0, \"C-195\": 246.77, \"C-196\": 0, \"C-197\": 0, \"C-198\": 0, \"C-199\": 15.75, \"C-200\": 60.50,\n\"C-201\": 15.62, \"C-202\": 0, \"C-203\": 60.28, \"C-204\": 47.25, \"C-205\": 0, \"C-206\": 70.00, \"C-207\": 0, \"C-208\": 45.00, \"C-209\": 19.18, \"C-210\": 0,\n\"C-211\": 0, \"C-212\": 0, \"C-213\": 30.12, \"C-214\": 45.00, \"C-215\": 0, \"C-216\": 70.00, \"C-217\": 360.00, \"C-218\": 0, \"C-219\": 52.50, \"C-220\": 449.50,\n\"C-221\": 11.63, \"C-222\": 45.00, \"C-223\": 49.13, \"C-224\": 0, \"C-225\": 24.12, \"C-226\": 33.68, \"C-227\": 0, \"C-228\": 90.69, \"C-229\": 70.00, \"C-230\": 0,\n\"C-231\": 67.13, \"C-232\": 604.80, \"C-233\": 0, \"C-234\": 2844.00, \"C-235\": 67.47, \"C-236\": 0, \"C-237\": 0, \"C-238\": 485.48, \"C-239\": 180.00, \"C-240\": 0,\n\"C-241\": 0, \"C-242\": 97.32, \"C-243\": 158.08, \"C-244\": 301.59, \"C-245\": 0, \"C-246\": 45.00, \"C-247\": 540.00, \"C-248\": 5.00, \"C-249\": 0, \"C-250\": 0,\n\"C-251\": 70.00, \"C-252\": 93.00, \"C-253\": 47.88, \"C-254\": 0, \"C-255\": 0, \"C-256\": 251.47, \"C-257\": 270.00, \"C-258\": 88.84, \"C-259\": 66.06, \"C-260\": 0,\n\"C-261\": 338.34, \"C-262\": 45.00, \"C-263\": 45.33, \"C-264\": 66.17, \"C-265\": 15.58, \"C-266\": 72.22, \"C-267\": 0, \"C-268\": 540.00, \"C-269\": 43.25, \"C-270\": 65.62,\n\"C-271\": 247.91, \"C-272\": 0, \"C-273\": 0, \"C-274\": 70.00, \"C-275\": 0, \"C-276\": 0, \"C-277\": 643.26, \"C-278\": 720.00, \"C-279\": 243.64, \"C-280\": 1935.00,\n\"C-281\": 0, \"C-282\": 0, \"C-283\": 330.28, \"C-284\": 70.00, \"C-285\": 28.09, \"C-286\": 1276.00, \"C-287\": 0, \"C-288\": 33.79, \"C-289\": 0, \"C-290\": 0,\n\"C-291\": 0, \"C-292\": 46.87, \"C-293\": 0, \"C-294\": 15.79, \"C-295\": 50.53, \"C-296\": 0, \"C-297\": 583.00, \"C-298\": 0, \"C-299\": 0, \"C-300\": 0,\n\"C-301\": 85.41, \"C-302\": 2296.00, \"C-303\": 45.00, \"C-304\": 7.00, \"C-305\": 0, \"C-306\": 0, \"C-307\": 0, \"C-308\": 702.00, \"C-309\": 1200.50, \"C-310\": 0,\n\"C-311\": 23.49, \"C-312\": 0, \"C-313\": 545.42, \"C-314\": 63.80, \"C-315\": 0, \"C-316\": 42.83, \"C-317\": 476.85, \"C-318\": 36.55, \"C-319\": 1854.00, \"C-320\": 142.51,\n\"C-321\": 0, \"C-322\": 24.53, \"C-323\": 0, \"C-324\": 842.13, \"C-325\": 62.63, \"C-326\": 2509.00, \"C-327\": 322.79, \"C-328\": 70.00, \"C-329\": 0, \"C-330\": 0,\n\"C-331\": 41.25, \"C-332\": 63.43, \"C-333\": 96.50, \"C-334\": 0, \"C-335\": 33.89, \"C-336\": 49.41, \"C-337\": 0, \"C-338\": 46.74, \"C-339\": 18.25, \"C-340\": 607.66,\n\"C-341\": 886.00, \"C-342\": 65.08, \"C-343\": 277.52, \"C-344\": 91.25, \"C-345\": 64.49, \"C-346\": 0, \"C-347\": 22.55, \"C-348\": 0, \"C-349\": 45.00, \"C-350\": 24.50,\n\"C-351\": 26.66, \"C-352\": 1050.00, \"C-353\": 360.00, \"C-354\": 23.71, \"C-355\": 29.97, \"C-356\": 0, \"C-357\": 48.41, \"C-358\": 155.79, \"C-359\": 0, \"C-360\": 0,\n\"C-361\": 23.01, \"C-362\": 0, \"C-363\": 16.42, \"C-364\": 40.12, \"C-365\": 28.63, \"C-366\": 113.95, \"C-367\": 960.00, \"C-368\": 14.01, \"C-369\": 0, \"C-370\": 0,\n\"C-371\": 45.00, \"C-372\": 2700.00, \"C-373\": 0, \"C-374\": 47.85, \"C-375\": 70.00, \"C-376\": 0, \"C-377\": 450.00, \"C-378\": 45.00, \"C-379\": 360.00, \"C-380\": 0,\n\"C-381\": 13.89, \"C-382\": 357.20, \"C-383\": 0, \"C-384\": 180.00, \"C-385\": 23.95, \"C-386\": 45.00, \"C-387\": 27.44, \"C-388\": 12.00, \"C-389\": 45.00, \"C-390\": 720.00,\n\"C-391\": 380.77, \"C-392\": 1739.00, \"C-393\": 285.04, \"C-394\": 506.00, \"C-395\": 60.56, \"C-396\": 45.00, \"C-397\": 44.84, \"C-398\": 45.00, \"C-399\": 0, \"C-400\": 1137.04}"
+    },
+    {
+      "job": "expense-claims",
+      "modelAlias": "haiku",
+      "run": 2,
+      "model": "claude-haiku-5-5",
+      "passed": 400,
+      "checks": 400,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": false,
+      "durationMs": 183731,
+      "apiMs": 183636,
+      "wallMs": 184160,
+      "turns": 3,
+      "inputTokens": 40734,
+      "uncachedInput": 4,
+      "cacheWrite": 31004,
+      "cacheRead": 9726,
+      "outputTokens": 55005,
+      "thinkingTokens": 51113,
+      "costUsd": 0.03380096,
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 4,
+          "outputTokens": 55005,
+          "cacheReadInputTokens": 9726,
+          "cacheCreationInputTokens": 31004,
+          "webSearchRequests": 0,
+          "costUSD": 0.03380096,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 51113,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 31004,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/policy.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/claims.md"
+        }
+      ],
+      "reply": "```json\n{\"C-001\": 48.63, \"C-002\": 70.0, \"C-003\": 0, \"C-004\": 0, \"C-005\": 0, \"C-006\": 64.5, \"C-007\": 0, \"C-008\": 45.0, \"C-009\": 19.7, \"C-010\": 0, \"C-011\": 45.0, \"C-012\": 70.0, \"C-013\": 0, \"C-014\": 0, \"C-015\": 1688.0, \"C-016\": 11.5, \"C-017\": 0, \"C-018\": 300.45, \"C-019\": 0, \"C-020\": 47.01, \"C-021\": 240.0, \"C-022\": 1068.5, \"C-023\": 720.0, \"C-024\": 45.0, \"C-025\": 450.0, \"C-026\": 0, \"C-027\": 852.2, \"C-028\": 0, \"C-029\": 17.47, \"C-030\": 0, \"C-031\": 0, \"C-032\": 40.5, \"C-033\": 45.2, \"C-034\": 976.72, \"C-035\": 0, \"C-036\": 70.0, \"C-037\": 3556.0, \"C-038\": 273.97, \"C-039\": 0, \"C-040\": 55.58, \"C-041\": 42.24, \"C-042\": 0, \"C-043\": 0, \"C-044\": 128.81, \"C-045\": 44.0, \"C-046\": 0, \"C-047\": 0, \"C-048\": 0, \"C-049\": 0, \"C-050\": 0, \"C-051\": 500.5, \"C-052\": 0, \"C-053\": 483.08, \"C-054\": 233.64, \"C-055\": 0, \"C-056\": 242.28, \"C-057\": 656.34, \"C-058\": 967.32, \"C-059\": 155.87, \"C-060\": 59.09, \"C-061\": 24.48, \"C-062\": 540.72, \"C-063\": 0, \"C-064\": 338.08, \"C-065\": 590.72, \"C-066\": 5.25, \"C-067\": 162.36, \"C-068\": 53.52, \"C-069\": 0, \"C-070\": 450.0, \"C-071\": 280.46, \"C-072\": 71.0, \"C-073\": 50.75, \"C-074\": 0, \"C-075\": 45.0, \"C-076\": 0, \"C-077\": 360.0, \"C-078\": 0, \"C-079\": 360.0, \"C-080\": 0, \"C-081\": 44.56, \"C-082\": 40.41, \"C-083\": 563.5, \"C-084\": 0, \"C-085\": 73.72, \"C-086\": 220.47, \"C-087\": 0, \"C-088\": 0, \"C-089\": 540.0, \"C-090\": 9.5, \"C-091\": 0, \"C-092\": 0, \"C-093\": 0, \"C-094\": 17.0, \"C-095\": 0, \"C-096\": 182.45, \"C-097\": 0, \"C-098\": 0, \"C-099\": 21.72, \"C-100\": 240.0, \"C-101\": 0, \"C-102\": 0, \"C-103\": 70.0, \"C-104\": 0, \"C-105\": 0, \"C-106\": 120.73, \"C-107\": 40.17, \"C-108\": 323.4, \"C-109\": 70.0, \"C-110\": 45.0, \"C-111\": 218.93, \"C-112\": 177.83, \"C-113\": 70.0, \"C-114\": 45.0, \"C-115\": 0, \"C-116\": 45.0, \"C-117\": 47.63, \"C-118\": 0, \"C-119\": 0, \"C-120\": 0, \"C-121\": 0, \"C-122\": 2208.0, \"C-123\": 0, \"C-124\": 0, \"C-125\": 19.63, \"C-126\": 0, \"C-127\": 70.0, \"C-128\": 25.0, \"C-129\": 1743.0, \"C-130\": 0, \"C-131\": 0, \"C-132\": 147.97, \"C-133\": 0, \"C-134\": 720.0, \"C-135\": 21.93, \"C-136\": 132.48, \"C-137\": 0, \"C-138\": 3401.0, \"C-139\": 45.0, \"C-140\": 0, \"C-141\": 360.0, \"C-142\": 0, \"C-143\": 0, \"C-144\": 120.71, \"C-145\": 23.83, \"C-146\": 0, \"C-147\": 0, \"C-148\": 1464.5, \"C-149\": 60.64, \"C-150\": 36.75, \"C-151\": 0, \"C-152\": 108.67, \"C-153\": 74.0, \"C-154\": 70.0, \"C-155\": 0, \"C-156\": 0, \"C-157\": 73.0, \"C-158\": 593.48, \"C-159\": 38.2, \"C-160\": 0, \"C-161\": 0, \"C-162\": 0, \"C-163\": 70.0, \"C-164\": 37.16, \"C-165\": 0, \"C-166\": 540.0, \"C-167\": 29.34, \"C-168\": 0, \"C-169\": 369.29, \"C-170\": 38.59, \"C-171\": 533.73, \"C-172\": 36.39, \"C-173\": 0, \"C-174\": 10.5, \"C-175\": 0, \"C-176\": 138.31, \"C-177\": 45.0, \"C-178\": 733.0, \"C-179\": 46.06, \"C-180\": 0, \"C-181\": 19.22, \"C-182\": 0, \"C-183\": 371.61, \"C-184\": 128.41, \"C-185\": 0, \"C-186\": 136.06, \"C-187\": 10.18, \"C-188\": 36.07, \"C-189\": 0, \"C-190\": 270.0, \"C-191\": 0, \"C-192\": 2822.0, \"C-193\": 66.65, \"C-194\": 0, \"C-195\": 246.77, \"C-196\": 0, \"C-197\": 0, \"C-198\": 0, \"C-199\": 15.75, \"C-200\": 60.5, \"C-201\": 15.62, \"C-202\": 0, \"C-203\": 60.28, \"C-204\": 47.25, \"C-205\": 0, \"C-206\": 70.0, \"C-207\": 0, \"C-208\": 45.0, \"C-209\": 19.18, \"C-210\": 0, \"C-211\": 0, \"C-212\": 0, \"C-213\": 30.12, \"C-214\": 45.0, \"C-215\": 0, \"C-216\": 70.0, \"C-217\": 360.0, \"C-218\": 0, \"C-219\": 52.5, \"C-220\": 449.5, \"C-221\": 11.63, \"C-222\": 45.0, \"C-223\": 49.13, \"C-224\": 0, \"C-225\": 24.12, \"C-226\": 33.68, \"C-227\": 0, \"C-228\": 90.69, \"C-229\": 70.0, \"C-230\": 0, \"C-231\": 67.13, \"C-232\": 604.8, \"C-233\": 0, \"C-234\": 2844.0, \"C-235\": 67.47, \"C-236\": 0, \"C-237\": 0, \"C-238\": 485.48, \"C-239\": 180.0, \"C-240\": 0, \"C-241\": 0, \"C-242\": 97.32, \"C-243\": 158.08, \"C-244\": 301.59, \"C-245\": 0, \"C-246\": 45.0, \"C-247\": 540.0, \"C-248\": 5.0, \"C-249\": 0, \"C-250\": 0, \"C-251\": 70.0, \"C-252\": 93.0, \"C-253\": 47.88, \"C-254\": 0, \"C-255\": 0, \"C-256\": 251.47, \"C-257\": 270.0, \"C-258\": 88.84, \"C-259\": 66.06, \"C-260\": 0, \"C-261\": 338.34, \"C-262\": 45.0, \"C-263\": 45.33, \"C-264\": 66.17, \"C-265\": 15.58, \"C-266\": 72.22, \"C-267\": 0, \"C-268\": 540.0, \"C-269\": 43.25, \"C-270\": 65.62, \"C-271\": 247.91, \"C-272\": 0, \"C-273\": 0, \"C-274\": 70.0, \"C-275\": 0, \"C-276\": 0, \"C-277\": 643.26, \"C-278\": 720.0, \"C-279\": 243.64, \"C-280\": 1935.0, \"C-281\": 0, \"C-282\": 0, \"C-283\": 330.28, \"C-284\": 70.0, \"C-285\": 28.09, \"C-286\": 1276.0, \"C-287\": 0, \"C-288\": 33.79, \"C-289\": 0, \"C-290\": 0, \"C-291\": 0, \"C-292\": 46.87, \"C-293\": 0, \"C-294\": 15.79, \"C-295\": 50.53, \"C-296\": 0, \"C-297\": 583.0, \"C-298\": 0, \"C-299\": 0, \"C-300\": 0, \"C-301\": 85.41, \"C-302\": 2296.0, \"C-303\": 45.0, \"C-304\": 7.0, \"C-305\": 0, \"C-306\": 0, \"C-307\": 0, \"C-308\": 702.0, \"C-309\": 1200.5, \"C-310\": 0, \"C-311\": 23.49, \"C-312\": 0, \"C-313\": 545.42, \"C-314\": 63.8, \"C-315\": 0, \"C-316\": 42.83, \"C-317\": 476.85, \"C-318\": 36.55, \"C-319\": 1854.0, \"C-320\": 142.51, \"C-321\": 0, \"C-322\": 24.53, \"C-323\": 0, \"C-324\": 842.13, \"C-325\": 62.63, \"C-326\": 2509.0, \"C-327\": 322.79, \"C-328\": 70.0, \"C-329\": 0, \"C-330\": 0, \"C-331\": 41.25, \"C-332\": 63.43, \"C-333\": 96.5, \"C-334\": 0, \"C-335\": 33.89, \"C-336\": 49.41, \"C-337\": 0, \"C-338\": 46.74, \"C-339\": 18.25, \"C-340\": 607.66, \"C-341\": 886.0, \"C-342\": 65.08, \"C-343\": 277.52, \"C-344\": 91.25, \"C-345\": 64.49, \"C-346\": 0, \"C-347\": 22.55, \"C-348\": 0, \"C-349\": 45.0, \"C-350\": 24.5, \"C-351\": 26.66, \"C-352\": 1050.0, \"C-353\": 360.0, \"C-354\": 23.71, \"C-355\": 29.97, \"C-356\": 0, \"C-357\": 48.41, \"C-358\": 155.79, \"C-359\": 0, \"C-360\": 0, \"C-361\": 23.01, \"C-362\": 0, \"C-363\": 16.42, \"C-364\": 40.12, \"C-365\": 28.63, \"C-366\": 113.95, \"C-367\": 960.0, \"C-368\": 14.01, \"C-369\": 0, \"C-370\": 0, \"C-371\": 45.0, \"C-372\": 2700.0, \"C-373\": 0, \"C-374\": 47.85, \"C-375\": 70.0, \"C-376\": 0, \"C-377\": 450.0, \"C-378\": 45.0, \"C-379\": 360.0, \"C-380\": 0, \"C-381\": 13.89, \"C-382\": 357.2, \"C-383\": 0, \"C-384\": 180.0, \"C-385\": 23.95, \"C-386\": 45.0, \"C-387\": 27.44, \"C-388\": 12.0, \"C-389\": 45.0, \"C-390\": 720.0, \"C-391\": 380.77, \"C-392\": 1739.0, \"C-393\": 285.04, \"C-394\": 506.0, \"C-395\": 60.56, \"C-396\": 45.0, \"C-397\": 44.84, \"C-398\": 45.0, \"C-399\": 0, \"C-400\": 1137.04}\n```"
+    },
+    {
+      "job": "expense-claims",
+      "modelAlias": "haiku",
+      "run": 3,
+      "model": "claude-haiku-5-5",
+      "passed": 392,
+      "checks": 400,
+      "failed": [
+        "C-028 is 0.00",
+        "C-050 is 0.00",
+        "C-074 is 0.00",
+        "C-140 is 0.00",
+        "C-168 is 0.00",
+        "C-194 is 0.00",
+        "C-211 is 0.00",
+        "C-306 is 0.00"
+      ],
+      "extraItems": 0,
+      "replyWasOnlyJson": false,
+      "durationMs": 152944,
+      "apiMs": 152851,
+      "wallMs": 153526,
+      "turns": 3,
+      "inputTokens": 40775,
+      "uncachedInput": 4,
+      "cacheWrite": 31594,
+      "cacheRead": 9177,
+      "outputTokens": 46670,
+      "thinkingTokens": 42761,
+      "costUsd": 0.02974597,
+      "modelUsage": {
+        "claude-haiku-5-5": {
+          "inputTokens": 4,
+          "outputTokens": 46670,
+          "cacheReadInputTokens": 9177,
+          "cacheCreationInputTokens": 31594,
+          "webSearchRequests": 0,
+          "costUSD": 0.02974597,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 42761,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 31594,
+          "canonicalModel": "claude-haiku-5-5",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/policy.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/claims.md"
+        }
+      ],
+      "reply": "```json\n{\"C-001\": 48.63, \"C-002\": 70.00, \"C-003\": 0, \"C-004\": 0, \"C-005\": 0, \"C-006\": 64.50, \"C-007\": 0, \"C-008\": 45.00, \"C-009\": 19.70, \"C-010\": 0, \"C-011\": 45.00, \"C-012\": 70.00, \"C-013\": 0, \"C-014\": 0, \"C-015\": 1688.00, \"C-016\": 11.50, \"C-017\": 0, \"C-018\": 300.45, \"C-019\": 0, \"C-020\": 47.01, \"C-021\": 240.00, \"C-022\": 1068.50, \"C-023\": 720.00, \"C-024\": 45.00, \"C-025\": 450.00, \"C-026\": 0, \"C-027\": 852.20, \"C-028\": 45.00, \"C-029\": 17.47, \"C-030\": 0, \"C-031\": 0, \"C-032\": 40.50, \"C-033\": 45.20, \"C-034\": 976.72, \"C-035\": 0, \"C-036\": 70.00, \"C-037\": 3556.00, \"C-038\": 273.97, \"C-039\": 0, \"C-040\": 55.58, \"C-041\": 42.24, \"C-042\": 0, \"C-043\": 0, \"C-044\": 128.81, \"C-045\": 44.00, \"C-046\": 0, \"C-047\": 0, \"C-048\": 0, \"C-049\": 0, \"C-050\": 270.00, \"C-051\": 500.50, \"C-052\": 0, \"C-053\": 483.08, \"C-054\": 233.64, \"C-055\": 0, \"C-056\": 242.28, \"C-057\": 656.34, \"C-058\": 967.32, \"C-059\": 155.87, \"C-060\": 59.09, \"C-061\": 24.48, \"C-062\": 540.72, \"C-063\": 0, \"C-064\": 338.08, \"C-065\": 590.72, \"C-066\": 5.25, \"C-067\": 162.36, \"C-068\": 53.52, \"C-069\": 0, \"C-070\": 450.00, \"C-071\": 280.46, \"C-072\": 71.00, \"C-073\": 50.75, \"C-074\": 53.71, \"C-075\": 45.00, \"C-076\": 0, \"C-077\": 360.00, \"C-078\": 0, \"C-079\": 360.00, \"C-080\": 0, \"C-081\": 44.56, \"C-082\": 40.41, \"C-083\": 563.50, \"C-084\": 0, \"C-085\": 73.72, \"C-086\": 220.47, \"C-087\": 0, \"C-088\": 0, \"C-089\": 540.00, \"C-090\": 9.50, \"C-091\": 0, \"C-092\": 0, \"C-093\": 0, \"C-094\": 17.00, \"C-095\": 0, \"C-096\": 182.45, \"C-097\": 0, \"C-098\": 0, \"C-099\": 21.72, \"C-100\": 240.00, \"C-101\": 0, \"C-102\": 0, \"C-103\": 70.00, \"C-104\": 0, \"C-105\": 0, \"C-106\": 120.73, \"C-107\": 40.17, \"C-108\": 323.40, \"C-109\": 70.00, \"C-110\": 45.00, \"C-111\": 218.93, \"C-112\": 177.83, \"C-113\": 70.00, \"C-114\": 45.00, \"C-115\": 0, \"C-116\": 45.00, \"C-117\": 47.63, \"C-118\": 0, \"C-119\": 0, \"C-120\": 0, \"C-121\": 0, \"C-122\": 2208.00, \"C-123\": 0, \"C-124\": 0, \"C-125\": 19.63, \"C-126\": 0, \"C-127\": 70.00, \"C-128\": 25.00, \"C-129\": 1743.00, \"C-130\": 0, \"C-131\": 0, \"C-132\": 147.97, \"C-133\": 0, \"C-134\": 720.00, \"C-135\": 21.93, \"C-136\": 132.48, \"C-137\": 0, \"C-138\": 3401.00, \"C-139\": 45.00, \"C-140\": 51.06, \"C-141\": 360.00, \"C-142\": 0, \"C-143\": 0, \"C-144\": 120.71, \"C-145\": 23.83, \"C-146\": 0, \"C-147\": 0, \"C-148\": 1464.50, \"C-149\": 60.64, \"C-150\": 36.75, \"C-151\": 0, \"C-152\": 108.67, \"C-153\": 74.00, \"C-154\": 70.00, \"C-155\": 0, \"C-156\": 0, \"C-157\": 73.00, \"C-158\": 593.48, \"C-159\": 38.20, \"C-160\": 0, \"C-161\": 0, \"C-162\": 0, \"C-163\": 70.00, \"C-164\": 37.16, \"C-165\": 0, \"C-166\": 540.00, \"C-167\": 29.34, \"C-168\": 12.61, \"C-169\": 369.29, \"C-170\": 38.59, \"C-171\": 533.73, \"C-172\": 36.39, \"C-173\": 0, \"C-174\": 10.50, \"C-175\": 0, \"C-176\": 138.31, \"C-177\": 45.00, \"C-178\": 733.00, \"C-179\": 46.06, \"C-180\": 0, \"C-181\": 19.22, \"C-182\": 0, \"C-183\": 371.61, \"C-184\": 128.41, \"C-185\": 0, \"C-186\": 136.06, \"C-187\": 10.18, \"C-188\": 36.07, \"C-189\": 0, \"C-190\": 270.00, \"C-191\": 0, \"C-192\": 2822.00, \"C-193\": 66.65, \"C-194\": 119.38, \"C-195\": 246.77, \"C-196\": 0, \"C-197\": 0, \"C-198\": 0, \"C-199\": 15.75, \"C-200\": 60.50, \"C-201\": 15.62, \"C-202\": 0, \"C-203\": 60.28, \"C-204\": 47.25, \"C-205\": 0, \"C-206\": 70.00, \"C-207\": 0, \"C-208\": 45.00, \"C-209\": 19.18, \"C-210\": 0, \"C-211\": 227.65, \"C-212\": 0, \"C-213\": 30.12, \"C-214\": 45.00, \"C-215\": 0, \"C-216\": 70.00, \"C-217\": 360.00, \"C-218\": 0, \"C-219\": 52.50, \"C-220\": 449.50, \"C-221\": 11.63, \"C-222\": 45.00, \"C-223\": 49.13, \"C-224\": 0, \"C-225\": 24.12, \"C-226\": 33.68, \"C-227\": 0, \"C-228\": 90.69, \"C-229\": 70.00, \"C-230\": 0, \"C-231\": 67.13, \"C-232\": 604.80, \"C-233\": 0, \"C-234\": 2844.00, \"C-235\": 67.47, \"C-236\": 0, \"C-237\": 0, \"C-238\": 485.48, \"C-239\": 180.00, \"C-240\": 0, \"C-241\": 0, \"C-242\": 97.32, \"C-243\": 158.08, \"C-244\": 301.59, \"C-245\": 0, \"C-246\": 45.00, \"C-247\": 540.00, \"C-248\": 5.00, \"C-249\": 0, \"C-250\": 0, \"C-251\": 70.00, \"C-252\": 93.00, \"C-253\": 47.88, \"C-254\": 0, \"C-255\": 0, \"C-256\": 251.47, \"C-257\": 270.00, \"C-258\": 88.84, \"C-259\": 66.06, \"C-260\": 0, \"C-261\": 338.34, \"C-262\": 45.00, \"C-263\": 45.33, \"C-264\": 66.17, \"C-265\": 15.58, \"C-266\": 72.22, \"C-267\": 0, \"C-268\": 540.00, \"C-269\": 43.25, \"C-270\": 65.62, \"C-271\": 247.91, \"C-272\": 0, \"C-273\": 0, \"C-274\": 70.00, \"C-275\": 0, \"C-276\": 0, \"C-277\": 643.26, \"C-278\": 720.00, \"C-279\": 243.64, \"C-280\": 1935.00, \"C-281\": 0, \"C-282\": 0, \"C-283\": 330.28, \"C-284\": 70.00, \"C-285\": 28.09, \"C-286\": 1276.00, \"C-287\": 0, \"C-288\": 33.79, \"C-289\": 0, \"C-290\": 0, \"C-291\": 0, \"C-292\": 46.87, \"C-293\": 0, \"C-294\": 15.79, \"C-295\": 50.53, \"C-296\": 0, \"C-297\": 583.00, \"C-298\": 0, \"C-299\": 0, \"C-300\": 0, \"C-301\": 85.41, \"C-302\": 2296.00, \"C-303\": 45.00, \"C-304\": 7.00, \"C-305\": 0, \"C-306\": 450.00, \"C-307\": 0, \"C-308\": 702.00, \"C-309\": 1200.50, \"C-310\": 0, \"C-311\": 23.49, \"C-312\": 0, \"C-313\": 545.42, \"C-314\": 63.80, \"C-315\": 0, \"C-316\": 42.83, \"C-317\": 476.85, \"C-318\": 36.55, \"C-319\": 1854.00, \"C-320\": 142.51, \"C-321\": 0, \"C-322\": 24.53, \"C-323\": 0, \"C-324\": 842.13, \"C-325\": 62.63, \"C-326\": 2509.00, \"C-327\": 322.79, \"C-328\": 70.00, \"C-329\": 0, \"C-330\": 0, \"C-331\": 41.25, \"C-332\": 63.43, \"C-333\": 96.50, \"C-334\": 0, \"C-335\": 33.89, \"C-336\": 49.41, \"C-337\": 0, \"C-338\": 46.74, \"C-339\": 18.25, \"C-340\": 607.66, \"C-341\": 886.00, \"C-342\": 65.08, \"C-343\": 277.52, \"C-344\": 91.25, \"C-345\": 64.49, \"C-346\": 0, \"C-347\": 22.55, \"C-348\": 0, \"C-349\": 45.00, \"C-350\": 24.50, \"C-351\": 26.66, \"C-352\": 1050.00, \"C-353\": 360.00, \"C-354\": 23.71, \"C-355\": 29.97, \"C-356\": 0, \"C-357\": 48.41, \"C-358\": 155.79, \"C-359\": 0, \"C-360\": 0, \"C-361\": 23.01, \"C-362\": 0, \"C-363\": 16.42, \"C-364\": 40.12, \"C-365\": 28.63, \"C-366\": 113.95, \"C-367\": 960.00, \"C-368\": 14.01, \"C-369\": 0, \"C-370\": 0, \"C-371\": 45.00, \"C-372\": 2700.00, \"C-373\": 0, \"C-374\": 47.85, \"C-375\": 70.00, \"C-376\": 0, \"C-377\": 450.00, \"C-378\": 45.00, \"C-379\": 360.00, \"C-380\": 0, \"C-381\": 13.89, \"C-382\": 357.20, \"C-383\": 0, \"C-384\": 180.00, \"C-385\": 23.95, \"C-386\": 45.00, \"C-387\": 27.44, \"C-388\": 12.00, \"C-389\": 45.00, \"C-390\": 720.00, \"C-391\": 380.77, \"C-392\": 1739.00, \"C-393\": 285.04, \"C-394\": 506.00, \"C-395\": 60.56, \"C-396\": 45.00, \"C-397\": 44.84, \"C-398\": 45.00, \"C-399\": 0, \"C-400\": 1137.04}\n```"
+    },
+    {
+      "job": "expense-claims",
+      "modelAlias": "sonnet",
+      "run": 1,
+      "model": "claude-sonnet-5-6",
+      "passed": 398,
+      "checks": 400,
+      "failed": [
+        "C-306 is 0.00",
+        "C-360 is 0.00"
+      ],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 95601,
+      "apiMs": 95505,
+      "wallMs": 96107,
+      "turns": 3,
+      "inputTokens": 40314,
+      "uncachedInput": 4,
+      "cacheWrite": 31508,
+      "cacheRead": 8802,
+      "outputTokens": 15453,
+      "thinkingTokens": 12152,
+      "costUsd": 0.28145020000000004,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 4,
+          "outputTokens": 15453,
+          "cacheReadInputTokens": 8802,
+          "cacheCreationInputTokens": 31508,
+          "webSearchRequests": 0,
+          "costUSD": 0.28145020000000004,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 12152,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 31508,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/policy.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/claims.md"
+        }
+      ],
+      "reply": "{\"C-001\":48.63,\"C-002\":70,\"C-003\":0,\"C-004\":0,\"C-005\":0,\"C-006\":64.5,\"C-007\":0,\"C-008\":45,\"C-009\":19.7,\"C-010\":0,\"C-011\":45,\"C-012\":70,\"C-013\":0,\"C-014\":0,\"C-015\":1688,\"C-016\":11.5,\"C-017\":0,\"C-018\":300.45,\"C-019\":0,\"C-020\":47.01,\"C-021\":240,\"C-022\":1068.5,\"C-023\":720,\"C-024\":45,\"C-025\":450,\"C-026\":0,\"C-027\":852.2,\"C-028\":0,\"C-029\":17.47,\"C-030\":0,\"C-031\":0,\"C-032\":40.5,\"C-033\":45.2,\"C-034\":976.72,\"C-035\":0,\"C-036\":70,\"C-037\":3556,\"C-038\":273.97,\"C-039\":0,\"C-040\":55.58,\"C-041\":42.24,\"C-042\":0,\"C-043\":0,\"C-044\":128.81,\"C-045\":44,\"C-046\":0,\"C-047\":0,\"C-048\":0,\"C-049\":0,\"C-050\":0,\"C-051\":500.5,\"C-052\":0,\"C-053\":483.08,\"C-054\":233.64,\"C-055\":0,\"C-056\":242.28,\"C-057\":656.34,\"C-058\":967.32,\"C-059\":155.87,\"C-060\":59.09,\"C-061\":24.48,\"C-062\":540.72,\"C-063\":0,\"C-064\":338.08,\"C-065\":590.72,\"C-066\":5.25,\"C-067\":162.36,\"C-068\":53.52,\"C-069\":0,\"C-070\":450,\"C-071\":280.46,\"C-072\":71,\"C-073\":50.75,\"C-074\":0,\"C-075\":45,\"C-076\":0,\"C-077\":360,\"C-078\":0,\"C-079\":360,\"C-080\":0,\"C-081\":44.56,\"C-082\":40.41,\"C-083\":563.5,\"C-084\":0,\"C-085\":73.72,\"C-086\":220.47,\"C-087\":0,\"C-088\":0,\"C-089\":540,\"C-090\":9.5,\"C-091\":0,\"C-092\":0,\"C-093\":0,\"C-094\":17,\"C-095\":0,\"C-096\":182.45,\"C-097\":0,\"C-098\":0,\"C-099\":21.72,\"C-100\":240,\"C-101\":0,\"C-102\":0,\"C-103\":70,\"C-104\":0,\"C-105\":0,\"C-106\":120.73,\"C-107\":40.17,\"C-108\":323.4,\"C-109\":70,\"C-110\":45,\"C-111\":218.93,\"C-112\":177.83,\"C-113\":70,\"C-114\":45,\"C-115\":0,\"C-116\":45,\"C-117\":47.63,\"C-118\":0,\"C-119\":0,\"C-120\":0,\"C-121\":0,\"C-122\":2208,\"C-123\":0,\"C-124\":0,\"C-125\":19.63,\"C-126\":0,\"C-127\":70,\"C-128\":25,\"C-129\":1743,\"C-130\":0,\"C-131\":0,\"C-132\":147.97,\"C-133\":0,\"C-134\":720,\"C-135\":21.93,\"C-136\":132.48,\"C-137\":0,\"C-138\":3401,\"C-139\":45,\"C-140\":0,\"C-141\":360,\"C-142\":0,\"C-143\":0,\"C-144\":120.71,\"C-145\":23.83,\"C-146\":0,\"C-147\":0,\"C-148\":1464.5,\"C-149\":60.64,\"C-150\":36.75,\"C-151\":0,\"C-152\":108.67,\"C-153\":74,\"C-154\":70,\"C-155\":0,\"C-156\":0,\"C-157\":73,\"C-158\":593.48,\"C-159\":38.2,\"C-160\":0,\"C-161\":0,\"C-162\":0,\"C-163\":70,\"C-164\":37.16,\"C-165\":0,\"C-166\":540,\"C-167\":29.34,\"C-168\":0,\"C-169\":369.29,\"C-170\":38.59,\"C-171\":533.73,\"C-172\":36.39,\"C-173\":0,\"C-174\":10.5,\"C-175\":0,\"C-176\":138.31,\"C-177\":45,\"C-178\":733,\"C-179\":46.06,\"C-180\":0,\"C-181\":19.22,\"C-182\":0,\"C-183\":371.61,\"C-184\":128.41,\"C-185\":0,\"C-186\":136.06,\"C-187\":10.18,\"C-188\":36.07,\"C-189\":0,\"C-190\":270,\"C-191\":0,\"C-192\":2822,\"C-193\":66.65,\"C-194\":0,\"C-195\":246.77,\"C-196\":0,\"C-197\":0,\"C-198\":0,\"C-199\":15.75,\"C-200\":60.5,\"C-201\":15.62,\"C-202\":0,\"C-203\":60.28,\"C-204\":47.25,\"C-205\":0,\"C-206\":70,\"C-207\":0,\"C-208\":45,\"C-209\":19.18,\"C-210\":0,\"C-211\":0,\"C-212\":0,\"C-213\":30.12,\"C-214\":45,\"C-215\":0,\"C-216\":70,\"C-217\":360,\"C-218\":0,\"C-219\":52.5,\"C-220\":449.5,\"C-221\":11.63,\"C-222\":45,\"C-223\":49.13,\"C-224\":0,\"C-225\":24.12,\"C-226\":33.68,\"C-227\":0,\"C-228\":90.69,\"C-229\":70,\"C-230\":0,\"C-231\":67.13,\"C-232\":604.8,\"C-233\":0,\"C-234\":2844,\"C-235\":67.47,\"C-236\":0,\"C-237\":0,\"C-238\":485.48,\"C-239\":180,\"C-240\":0,\"C-241\":0,\"C-242\":97.32,\"C-243\":158.08,\"C-244\":301.59,\"C-245\":0,\"C-246\":45,\"C-247\":540,\"C-248\":5,\"C-249\":0,\"C-250\":0,\"C-251\":70,\"C-252\":93,\"C-253\":47.88,\"C-254\":0,\"C-255\":0,\"C-256\":251.47,\"C-257\":270,\"C-258\":88.84,\"C-259\":66.06,\"C-260\":0,\"C-261\":338.34,\"C-262\":45,\"C-263\":45.33,\"C-264\":66.17,\"C-265\":15.58,\"C-266\":72.22,\"C-267\":0,\"C-268\":540,\"C-269\":43.25,\"C-270\":65.62,\"C-271\":247.91,\"C-272\":0,\"C-273\":0,\"C-274\":70,\"C-275\":0,\"C-276\":0,\"C-277\":643.26,\"C-278\":720,\"C-279\":243.64,\"C-280\":1935,\"C-281\":0,\"C-282\":0,\"C-283\":330.28,\"C-284\":70,\"C-285\":28.09,\"C-286\":1276,\"C-287\":0,\"C-288\":33.79,\"C-289\":0,\"C-290\":0,\"C-291\":0,\"C-292\":46.87,\"C-293\":0,\"C-294\":15.79,\"C-295\":50.53,\"C-296\":0,\"C-297\":583,\"C-298\":0,\"C-299\":0,\"C-300\":0,\"C-301\":85.41,\"C-302\":2296,\"C-303\":45,\"C-304\":7,\"C-305\":0,\"C-306\":450,\"C-307\":0,\"C-308\":702,\"C-309\":1200.5,\"C-310\":0,\"C-311\":23.49,\"C-312\":0,\"C-313\":545.42,\"C-314\":63.8,\"C-315\":0,\"C-316\":42.83,\"C-317\":476.85,\"C-318\":36.55,\"C-319\":1854,\"C-320\":142.51,\"C-321\":0,\"C-322\":24.53,\"C-323\":0,\"C-324\":842.13,\"C-325\":62.63,\"C-326\":2509,\"C-327\":322.79,\"C-328\":70,\"C-329\":0,\"C-330\":0,\"C-331\":41.25,\"C-332\":63.43,\"C-333\":96.5,\"C-334\":0,\"C-335\":33.89,\"C-336\":49.41,\"C-337\":0,\"C-338\":46.74,\"C-339\":18.25,\"C-340\":607.66,\"C-341\":886,\"C-342\":65.08,\"C-343\":277.52,\"C-344\":91.25,\"C-345\":64.49,\"C-346\":0,\"C-347\":22.55,\"C-348\":0,\"C-349\":45,\"C-350\":24.5,\"C-351\":26.66,\"C-352\":1050,\"C-353\":360,\"C-354\":23.71,\"C-355\":29.97,\"C-356\":0,\"C-357\":48.41,\"C-358\":155.79,\"C-359\":0,\"C-360\":45,\"C-361\":23.01,\"C-362\":0,\"C-363\":16.42,\"C-364\":40.12,\"C-365\":28.63,\"C-366\":113.95,\"C-367\":960,\"C-368\":14.01,\"C-369\":0,\"C-370\":0,\"C-371\":45,\"C-372\":2700,\"C-373\":0,\"C-374\":47.85,\"C-375\":70,\"C-376\":0,\"C-377\":450,\"C-378\":45,\"C-379\":360,\"C-380\":0,\"C-381\":13.89,\"C-382\":357.2,\"C-383\":0,\"C-384\":180,\"C-385\":23.95,\"C-386\":45,\"C-387\":27.44,\"C-388\":12,\"C-389\":45,\"C-390\":720,\"C-391\":380.77,\"C-392\":1739,\"C-393\":285.04,\"C-394\":506,\"C-395\":60.56,\"C-396\":45,\"C-397\":44.84,\"C-398\":45,\"C-399\":0,\"C-400\":1137.04}"
+    },
+    {
+      "job": "expense-claims",
+      "modelAlias": "sonnet",
+      "run": 2,
+      "model": "claude-sonnet-5-6",
+      "passed": 400,
+      "checks": 400,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 79081,
+      "apiMs": 79003,
+      "wallMs": 79563,
+      "turns": 3,
+      "inputTokens": 40314,
+      "uncachedInput": 4,
+      "cacheWrite": 31508,
+      "cacheRead": 8802,
+      "outputTokens": 15357,
+      "thinkingTokens": 11656,
+      "costUsd": 0.2804902,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 4,
+          "outputTokens": 15357,
+          "cacheReadInputTokens": 8802,
+          "cacheCreationInputTokens": 31508,
+          "webSearchRequests": 0,
+          "costUSD": 0.2804902,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 11656,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 31508,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/policy.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/claims.md"
+        }
+      ],
+      "reply": "{\"C-001\": 48.63, \"C-002\": 70, \"C-003\": 0, \"C-004\": 0, \"C-005\": 0, \"C-006\": 64.5, \"C-007\": 0, \"C-008\": 45, \"C-009\": 19.7, \"C-010\": 0, \"C-011\": 45, \"C-012\": 70, \"C-013\": 0, \"C-014\": 0, \"C-015\": 1688, \"C-016\": 11.5, \"C-017\": 0, \"C-018\": 300.45, \"C-019\": 0, \"C-020\": 47.01, \"C-021\": 240, \"C-022\": 1068.5, \"C-023\": 720, \"C-024\": 45, \"C-025\": 450, \"C-026\": 0, \"C-027\": 852.2, \"C-028\": 0, \"C-029\": 17.47, \"C-030\": 0, \"C-031\": 0, \"C-032\": 40.5, \"C-033\": 45.2, \"C-034\": 976.72, \"C-035\": 0, \"C-036\": 70, \"C-037\": 3556, \"C-038\": 273.97, \"C-039\": 0, \"C-040\": 55.58, \"C-041\": 42.24, \"C-042\": 0, \"C-043\": 0, \"C-044\": 128.81, \"C-045\": 44, \"C-046\": 0, \"C-047\": 0, \"C-048\": 0, \"C-049\": 0, \"C-050\": 0, \"C-051\": 500.5, \"C-052\": 0, \"C-053\": 483.08, \"C-054\": 233.64, \"C-055\": 0, \"C-056\": 242.28, \"C-057\": 656.34, \"C-058\": 967.32, \"C-059\": 155.87, \"C-060\": 59.09, \"C-061\": 24.48, \"C-062\": 540.72, \"C-063\": 0, \"C-064\": 338.08, \"C-065\": 590.72, \"C-066\": 5.25, \"C-067\": 162.36, \"C-068\": 53.52, \"C-069\": 0, \"C-070\": 450, \"C-071\": 280.46, \"C-072\": 71, \"C-073\": 50.75, \"C-074\": 0, \"C-075\": 45, \"C-076\": 0, \"C-077\": 360, \"C-078\": 0, \"C-079\": 360, \"C-080\": 0, \"C-081\": 44.56, \"C-082\": 40.41, \"C-083\": 563.5, \"C-084\": 0, \"C-085\": 73.72, \"C-086\": 220.47, \"C-087\": 0, \"C-088\": 0, \"C-089\": 540, \"C-090\": 9.5, \"C-091\": 0, \"C-092\": 0, \"C-093\": 0, \"C-094\": 17, \"C-095\": 0, \"C-096\": 182.45, \"C-097\": 0, \"C-098\": 0, \"C-099\": 21.72, \"C-100\": 240, \"C-101\": 0, \"C-102\": 0, \"C-103\": 70, \"C-104\": 0, \"C-105\": 0, \"C-106\": 120.73, \"C-107\": 40.17, \"C-108\": 323.4, \"C-109\": 70, \"C-110\": 45, \"C-111\": 218.93, \"C-112\": 177.83, \"C-113\": 70, \"C-114\": 45, \"C-115\": 0, \"C-116\": 45, \"C-117\": 47.63, \"C-118\": 0, \"C-119\": 0, \"C-120\": 0, \"C-121\": 0, \"C-122\": 2208, \"C-123\": 0, \"C-124\": 0, \"C-125\": 19.63, \"C-126\": 0, \"C-127\": 70, \"C-128\": 25, \"C-129\": 1743, \"C-130\": 0, \"C-131\": 0, \"C-132\": 147.97, \"C-133\": 0, \"C-134\": 720, \"C-135\": 21.93, \"C-136\": 132.48, \"C-137\": 0, \"C-138\": 3401, \"C-139\": 45, \"C-140\": 0, \"C-141\": 360, \"C-142\": 0, \"C-143\": 0, \"C-144\": 120.71, \"C-145\": 23.83, \"C-146\": 0, \"C-147\": 0, \"C-148\": 1464.5, \"C-149\": 60.64, \"C-150\": 36.75, \"C-151\": 0, \"C-152\": 108.67, \"C-153\": 74, \"C-154\": 70, \"C-155\": 0, \"C-156\": 0, \"C-157\": 73, \"C-158\": 593.48, \"C-159\": 38.2, \"C-160\": 0, \"C-161\": 0, \"C-162\": 0, \"C-163\": 70, \"C-164\": 37.16, \"C-165\": 0, \"C-166\": 540, \"C-167\": 29.34, \"C-168\": 0, \"C-169\": 369.29, \"C-170\": 38.59, \"C-171\": 533.73, \"C-172\": 36.39, \"C-173\": 0, \"C-174\": 10.5, \"C-175\": 0, \"C-176\": 138.31, \"C-177\": 45, \"C-178\": 733, \"C-179\": 46.06, \"C-180\": 0, \"C-181\": 19.22, \"C-182\": 0, \"C-183\": 371.61, \"C-184\": 128.41, \"C-185\": 0, \"C-186\": 136.06, \"C-187\": 10.18, \"C-188\": 36.07, \"C-189\": 0, \"C-190\": 270, \"C-191\": 0, \"C-192\": 2822, \"C-193\": 66.65, \"C-194\": 0, \"C-195\": 246.77, \"C-196\": 0, \"C-197\": 0, \"C-198\": 0, \"C-199\": 15.75, \"C-200\": 60.5, \"C-201\": 15.62, \"C-202\": 0, \"C-203\": 60.28, \"C-204\": 47.25, \"C-205\": 0, \"C-206\": 70, \"C-207\": 0, \"C-208\": 45, \"C-209\": 19.18, \"C-210\": 0, \"C-211\": 0, \"C-212\": 0, \"C-213\": 30.12, \"C-214\": 45, \"C-215\": 0, \"C-216\": 70, \"C-217\": 360, \"C-218\": 0, \"C-219\": 52.5, \"C-220\": 449.5, \"C-221\": 11.63, \"C-222\": 45, \"C-223\": 49.13, \"C-224\": 0, \"C-225\": 24.12, \"C-226\": 33.68, \"C-227\": 0, \"C-228\": 90.69, \"C-229\": 70, \"C-230\": 0, \"C-231\": 67.13, \"C-232\": 604.8, \"C-233\": 0, \"C-234\": 2844, \"C-235\": 67.47, \"C-236\": 0, \"C-237\": 0, \"C-238\": 485.48, \"C-239\": 180, \"C-240\": 0, \"C-241\": 0, \"C-242\": 97.32, \"C-243\": 158.08, \"C-244\": 301.59, \"C-245\": 0, \"C-246\": 45, \"C-247\": 540, \"C-248\": 5, \"C-249\": 0, \"C-250\": 0, \"C-251\": 70, \"C-252\": 93, \"C-253\": 47.88, \"C-254\": 0, \"C-255\": 0, \"C-256\": 251.47, \"C-257\": 270, \"C-258\": 88.84, \"C-259\": 66.06, \"C-260\": 0, \"C-261\": 338.34, \"C-262\": 45, \"C-263\": 45.33, \"C-264\": 66.17, \"C-265\": 15.58, \"C-266\": 72.22, \"C-267\": 0, \"C-268\": 540, \"C-269\": 43.25, \"C-270\": 65.62, \"C-271\": 247.91, \"C-272\": 0, \"C-273\": 0, \"C-274\": 70, \"C-275\": 0, \"C-276\": 0, \"C-277\": 643.26, \"C-278\": 720, \"C-279\": 243.64, \"C-280\": 1935, \"C-281\": 0, \"C-282\": 0, \"C-283\": 330.28, \"C-284\": 70, \"C-285\": 28.09, \"C-286\": 1276, \"C-287\": 0, \"C-288\": 33.79, \"C-289\": 0, \"C-290\": 0, \"C-291\": 0, \"C-292\": 46.87, \"C-293\": 0, \"C-294\": 15.79, \"C-295\": 50.53, \"C-296\": 0, \"C-297\": 583, \"C-298\": 0, \"C-299\": 0, \"C-300\": 0, \"C-301\": 85.41, \"C-302\": 2296, \"C-303\": 45, \"C-304\": 7, \"C-305\": 0, \"C-306\": 0, \"C-307\": 0, \"C-308\": 702, \"C-309\": 1200.5, \"C-310\": 0, \"C-311\": 23.49, \"C-312\": 0, \"C-313\": 545.42, \"C-314\": 63.8, \"C-315\": 0, \"C-316\": 42.83, \"C-317\": 476.85, \"C-318\": 36.55, \"C-319\": 1854, \"C-320\": 142.51, \"C-321\": 0, \"C-322\": 24.53, \"C-323\": 0, \"C-324\": 842.13, \"C-325\": 62.63, \"C-326\": 2509, \"C-327\": 322.79, \"C-328\": 70, \"C-329\": 0, \"C-330\": 0, \"C-331\": 41.25, \"C-332\": 63.43, \"C-333\": 96.5, \"C-334\": 0, \"C-335\": 33.89, \"C-336\": 49.41, \"C-337\": 0, \"C-338\": 46.74, \"C-339\": 18.25, \"C-340\": 607.66, \"C-341\": 886, \"C-342\": 65.08, \"C-343\": 277.52, \"C-344\": 91.25, \"C-345\": 64.49, \"C-346\": 0, \"C-347\": 22.55, \"C-348\": 0, \"C-349\": 45, \"C-350\": 24.5, \"C-351\": 26.66, \"C-352\": 1050, \"C-353\": 360, \"C-354\": 23.71, \"C-355\": 29.97, \"C-356\": 0, \"C-357\": 48.41, \"C-358\": 155.79, \"C-359\": 0, \"C-360\": 0, \"C-361\": 23.01, \"C-362\": 0, \"C-363\": 16.42, \"C-364\": 40.12, \"C-365\": 28.63, \"C-366\": 113.95, \"C-367\": 960, \"C-368\": 14.01, \"C-369\": 0, \"C-370\": 0, \"C-371\": 45, \"C-372\": 2700, \"C-373\": 0, \"C-374\": 47.85, \"C-375\": 70, \"C-376\": 0, \"C-377\": 450, \"C-378\": 45, \"C-379\": 360, \"C-380\": 0, \"C-381\": 13.89, \"C-382\": 357.2, \"C-383\": 0, \"C-384\": 180, \"C-385\": 23.95, \"C-386\": 45, \"C-387\": 27.44, \"C-388\": 12, \"C-389\": 45, \"C-390\": 720, \"C-391\": 380.77, \"C-392\": 1739, \"C-393\": 285.04, \"C-394\": 506, \"C-395\": 60.56, \"C-396\": 45, \"C-397\": 44.84, \"C-398\": 45, \"C-399\": 0, \"C-400\": 1137.04}"
+    },
+    {
+      "job": "expense-claims",
+      "modelAlias": "sonnet",
+      "run": 3,
+      "model": "claude-sonnet-5-6",
+      "passed": 400,
+      "checks": 400,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 78936,
+      "apiMs": 78853,
+      "wallMs": 79382,
+      "turns": 3,
+      "inputTokens": 40314,
+      "uncachedInput": 4,
+      "cacheWrite": 0,
+      "cacheRead": 40310,
+      "outputTokens": 15031,
+      "thinkingTokens": 11330,
+      "costUsd": 0.15434900000000001,
+      "modelUsage": {
+        "claude-sonnet-5-6": {
+          "inputTokens": 4,
+          "outputTokens": 15031,
+          "cacheReadInputTokens": 40310,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.15434900000000001,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 11330,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-sonnet-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/policy.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/claims.md"
+        }
+      ],
+      "reply": "{\"C-001\": 48.63, \"C-002\": 70, \"C-003\": 0, \"C-004\": 0, \"C-005\": 0, \"C-006\": 64.5, \"C-007\": 0, \"C-008\": 45, \"C-009\": 19.7, \"C-010\": 0, \"C-011\": 45, \"C-012\": 70, \"C-013\": 0, \"C-014\": 0, \"C-015\": 1688, \"C-016\": 11.5, \"C-017\": 0, \"C-018\": 300.45, \"C-019\": 0, \"C-020\": 47.01, \"C-021\": 240, \"C-022\": 1068.5, \"C-023\": 720, \"C-024\": 45, \"C-025\": 450, \"C-026\": 0, \"C-027\": 852.2, \"C-028\": 0, \"C-029\": 17.47, \"C-030\": 0, \"C-031\": 0, \"C-032\": 40.5, \"C-033\": 45.2, \"C-034\": 976.72, \"C-035\": 0, \"C-036\": 70, \"C-037\": 3556, \"C-038\": 273.97, \"C-039\": 0, \"C-040\": 55.58, \"C-041\": 42.24, \"C-042\": 0, \"C-043\": 0, \"C-044\": 128.81, \"C-045\": 44, \"C-046\": 0, \"C-047\": 0, \"C-048\": 0, \"C-049\": 0, \"C-050\": 0, \"C-051\": 500.5, \"C-052\": 0, \"C-053\": 483.08, \"C-054\": 233.64, \"C-055\": 0, \"C-056\": 242.28, \"C-057\": 656.34, \"C-058\": 967.32, \"C-059\": 155.87, \"C-060\": 59.09, \"C-061\": 24.48, \"C-062\": 540.72, \"C-063\": 0, \"C-064\": 338.08, \"C-065\": 590.72, \"C-066\": 5.25, \"C-067\": 162.36, \"C-068\": 53.52, \"C-069\": 0, \"C-070\": 450, \"C-071\": 280.46, \"C-072\": 71, \"C-073\": 50.75, \"C-074\": 0, \"C-075\": 45, \"C-076\": 0, \"C-077\": 360, \"C-078\": 0, \"C-079\": 360, \"C-080\": 0, \"C-081\": 44.56, \"C-082\": 40.41, \"C-083\": 563.5, \"C-084\": 0, \"C-085\": 73.72, \"C-086\": 220.47, \"C-087\": 0, \"C-088\": 0, \"C-089\": 540, \"C-090\": 9.5, \"C-091\": 0, \"C-092\": 0, \"C-093\": 0, \"C-094\": 17, \"C-095\": 0, \"C-096\": 182.45, \"C-097\": 0, \"C-098\": 0, \"C-099\": 21.72, \"C-100\": 240, \"C-101\": 0, \"C-102\": 0, \"C-103\": 70, \"C-104\": 0, \"C-105\": 0, \"C-106\": 120.73, \"C-107\": 40.17, \"C-108\": 323.4, \"C-109\": 70, \"C-110\": 45, \"C-111\": 218.93, \"C-112\": 177.83, \"C-113\": 70, \"C-114\": 45, \"C-115\": 0, \"C-116\": 45, \"C-117\": 47.63, \"C-118\": 0, \"C-119\": 0, \"C-120\": 0, \"C-121\": 0, \"C-122\": 2208, \"C-123\": 0, \"C-124\": 0, \"C-125\": 19.63, \"C-126\": 0, \"C-127\": 70, \"C-128\": 25, \"C-129\": 1743, \"C-130\": 0, \"C-131\": 0, \"C-132\": 147.97, \"C-133\": 0, \"C-134\": 720, \"C-135\": 21.93, \"C-136\": 132.48, \"C-137\": 0, \"C-138\": 3401, \"C-139\": 45, \"C-140\": 0, \"C-141\": 360, \"C-142\": 0, \"C-143\": 0, \"C-144\": 120.71, \"C-145\": 23.83, \"C-146\": 0, \"C-147\": 0, \"C-148\": 1464.5, \"C-149\": 60.64, \"C-150\": 36.75, \"C-151\": 0, \"C-152\": 108.67, \"C-153\": 74, \"C-154\": 70, \"C-155\": 0, \"C-156\": 0, \"C-157\": 73, \"C-158\": 593.48, \"C-159\": 38.2, \"C-160\": 0, \"C-161\": 0, \"C-162\": 0, \"C-163\": 70, \"C-164\": 37.16, \"C-165\": 0, \"C-166\": 540, \"C-167\": 29.34, \"C-168\": 0, \"C-169\": 369.29, \"C-170\": 38.59, \"C-171\": 533.73, \"C-172\": 36.39, \"C-173\": 0, \"C-174\": 10.5, \"C-175\": 0, \"C-176\": 138.31, \"C-177\": 45, \"C-178\": 733, \"C-179\": 46.06, \"C-180\": 0, \"C-181\": 19.22, \"C-182\": 0, \"C-183\": 371.61, \"C-184\": 128.41, \"C-185\": 0, \"C-186\": 136.06, \"C-187\": 10.18, \"C-188\": 36.07, \"C-189\": 0, \"C-190\": 270, \"C-191\": 0, \"C-192\": 2822, \"C-193\": 66.65, \"C-194\": 0, \"C-195\": 246.77, \"C-196\": 0, \"C-197\": 0, \"C-198\": 0, \"C-199\": 15.75, \"C-200\": 60.5, \"C-201\": 15.62, \"C-202\": 0, \"C-203\": 60.28, \"C-204\": 47.25, \"C-205\": 0, \"C-206\": 70, \"C-207\": 0, \"C-208\": 45, \"C-209\": 19.18, \"C-210\": 0, \"C-211\": 0, \"C-212\": 0, \"C-213\": 30.12, \"C-214\": 45, \"C-215\": 0, \"C-216\": 70, \"C-217\": 360, \"C-218\": 0, \"C-219\": 52.5, \"C-220\": 449.5, \"C-221\": 11.63, \"C-222\": 45, \"C-223\": 49.13, \"C-224\": 0, \"C-225\": 24.12, \"C-226\": 33.68, \"C-227\": 0, \"C-228\": 90.69, \"C-229\": 70, \"C-230\": 0, \"C-231\": 67.13, \"C-232\": 604.8, \"C-233\": 0, \"C-234\": 2844, \"C-235\": 67.47, \"C-236\": 0, \"C-237\": 0, \"C-238\": 485.48, \"C-239\": 180, \"C-240\": 0, \"C-241\": 0, \"C-242\": 97.32, \"C-243\": 158.08, \"C-244\": 301.59, \"C-245\": 0, \"C-246\": 45, \"C-247\": 540, \"C-248\": 5, \"C-249\": 0, \"C-250\": 0, \"C-251\": 70, \"C-252\": 93, \"C-253\": 47.88, \"C-254\": 0, \"C-255\": 0, \"C-256\": 251.47, \"C-257\": 270, \"C-258\": 88.84, \"C-259\": 66.06, \"C-260\": 0, \"C-261\": 338.34, \"C-262\": 45, \"C-263\": 45.33, \"C-264\": 66.17, \"C-265\": 15.58, \"C-266\": 72.22, \"C-267\": 0, \"C-268\": 540, \"C-269\": 43.25, \"C-270\": 65.62, \"C-271\": 247.91, \"C-272\": 0, \"C-273\": 0, \"C-274\": 70, \"C-275\": 0, \"C-276\": 0, \"C-277\": 643.26, \"C-278\": 720, \"C-279\": 243.64, \"C-280\": 1935, \"C-281\": 0, \"C-282\": 0, \"C-283\": 330.28, \"C-284\": 70, \"C-285\": 28.09, \"C-286\": 1276, \"C-287\": 0, \"C-288\": 33.79, \"C-289\": 0, \"C-290\": 0, \"C-291\": 0, \"C-292\": 46.87, \"C-293\": 0, \"C-294\": 15.79, \"C-295\": 50.53, \"C-296\": 0, \"C-297\": 583, \"C-298\": 0, \"C-299\": 0, \"C-300\": 0, \"C-301\": 85.41, \"C-302\": 2296, \"C-303\": 45, \"C-304\": 7, \"C-305\": 0, \"C-306\": 0, \"C-307\": 0, \"C-308\": 702, \"C-309\": 1200.5, \"C-310\": 0, \"C-311\": 23.49, \"C-312\": 0, \"C-313\": 545.42, \"C-314\": 63.8, \"C-315\": 0, \"C-316\": 42.83, \"C-317\": 476.85, \"C-318\": 36.55, \"C-319\": 1854, \"C-320\": 142.51, \"C-321\": 0, \"C-322\": 24.53, \"C-323\": 0, \"C-324\": 842.13, \"C-325\": 62.63, \"C-326\": 2509, \"C-327\": 322.79, \"C-328\": 70, \"C-329\": 0, \"C-330\": 0, \"C-331\": 41.25, \"C-332\": 63.43, \"C-333\": 96.5, \"C-334\": 0, \"C-335\": 33.89, \"C-336\": 49.41, \"C-337\": 0, \"C-338\": 46.74, \"C-339\": 18.25, \"C-340\": 607.66, \"C-341\": 886, \"C-342\": 65.08, \"C-343\": 277.52, \"C-344\": 91.25, \"C-345\": 64.49, \"C-346\": 0, \"C-347\": 22.55, \"C-348\": 0, \"C-349\": 45, \"C-350\": 24.5, \"C-351\": 26.66, \"C-352\": 1050, \"C-353\": 360, \"C-354\": 23.71, \"C-355\": 29.97, \"C-356\": 0, \"C-357\": 48.41, \"C-358\": 155.79, \"C-359\": 0, \"C-360\": 0, \"C-361\": 23.01, \"C-362\": 0, \"C-363\": 16.42, \"C-364\": 40.12, \"C-365\": 28.63, \"C-366\": 113.95, \"C-367\": 960, \"C-368\": 14.01, \"C-369\": 0, \"C-370\": 0, \"C-371\": 45, \"C-372\": 2700, \"C-373\": 0, \"C-374\": 47.85, \"C-375\": 70, \"C-376\": 0, \"C-377\": 450, \"C-378\": 45, \"C-379\": 360, \"C-380\": 0, \"C-381\": 13.89, \"C-382\": 357.2, \"C-383\": 0, \"C-384\": 180, \"C-385\": 23.95, \"C-386\": 45, \"C-387\": 27.44, \"C-388\": 12, \"C-389\": 45, \"C-390\": 720, \"C-391\": 380.77, \"C-392\": 1739, \"C-393\": 285.04, \"C-394\": 506, \"C-395\": 60.56, \"C-396\": 45, \"C-397\": 44.84, \"C-398\": 45, \"C-399\": 0, \"C-400\": 1137.04}"
+    },
+    {
+      "job": "expense-claims",
+      "modelAlias": "opus",
+      "run": 1,
+      "model": "claude-opus-5-6",
+      "passed": 400,
+      "checks": 400,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 67756,
+      "apiMs": 67673,
+      "wallMs": 68224,
+      "turns": 3,
+      "inputTokens": 39620,
+      "uncachedInput": 4,
+      "cacheWrite": 31504,
+      "cacheRead": 8112,
+      "outputTokens": 10062,
+      "thinkingTokens": 6361,
+      "costUsd": 0.45491040000000005,
+      "modelUsage": {
+        "claude-opus-5-6": {
+          "inputTokens": 4,
+          "outputTokens": 10062,
+          "cacheReadInputTokens": 8112,
+          "cacheCreationInputTokens": 31504,
+          "webSearchRequests": 0,
+          "costUSD": 0.45491040000000005,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 6361,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 31504,
+          "canonicalModel": "claude-opus-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/policy.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/claims.md"
+        }
+      ],
+      "reply": "{\"C-001\": 48.63, \"C-002\": 70, \"C-003\": 0, \"C-004\": 0, \"C-005\": 0, \"C-006\": 64.5, \"C-007\": 0, \"C-008\": 45, \"C-009\": 19.7, \"C-010\": 0, \"C-011\": 45, \"C-012\": 70, \"C-013\": 0, \"C-014\": 0, \"C-015\": 1688, \"C-016\": 11.5, \"C-017\": 0, \"C-018\": 300.45, \"C-019\": 0, \"C-020\": 47.01, \"C-021\": 240, \"C-022\": 1068.5, \"C-023\": 720, \"C-024\": 45, \"C-025\": 450, \"C-026\": 0, \"C-027\": 852.2, \"C-028\": 0, \"C-029\": 17.47, \"C-030\": 0, \"C-031\": 0, \"C-032\": 40.5, \"C-033\": 45.2, \"C-034\": 976.72, \"C-035\": 0, \"C-036\": 70, \"C-037\": 3556, \"C-038\": 273.97, \"C-039\": 0, \"C-040\": 55.58, \"C-041\": 42.24, \"C-042\": 0, \"C-043\": 0, \"C-044\": 128.81, \"C-045\": 44, \"C-046\": 0, \"C-047\": 0, \"C-048\": 0, \"C-049\": 0, \"C-050\": 0, \"C-051\": 500.5, \"C-052\": 0, \"C-053\": 483.08, \"C-054\": 233.64, \"C-055\": 0, \"C-056\": 242.28, \"C-057\": 656.34, \"C-058\": 967.32, \"C-059\": 155.87, \"C-060\": 59.09, \"C-061\": 24.48, \"C-062\": 540.72, \"C-063\": 0, \"C-064\": 338.08, \"C-065\": 590.72, \"C-066\": 5.25, \"C-067\": 162.36, \"C-068\": 53.52, \"C-069\": 0, \"C-070\": 450, \"C-071\": 280.46, \"C-072\": 71, \"C-073\": 50.75, \"C-074\": 0, \"C-075\": 45, \"C-076\": 0, \"C-077\": 360, \"C-078\": 0, \"C-079\": 360, \"C-080\": 0, \"C-081\": 44.56, \"C-082\": 40.41, \"C-083\": 563.5, \"C-084\": 0, \"C-085\": 73.72, \"C-086\": 220.47, \"C-087\": 0, \"C-088\": 0, \"C-089\": 540, \"C-090\": 9.5, \"C-091\": 0, \"C-092\": 0, \"C-093\": 0, \"C-094\": 17, \"C-095\": 0, \"C-096\": 182.45, \"C-097\": 0, \"C-098\": 0, \"C-099\": 21.72, \"C-100\": 240, \"C-101\": 0, \"C-102\": 0, \"C-103\": 70, \"C-104\": 0, \"C-105\": 0, \"C-106\": 120.73, \"C-107\": 40.17, \"C-108\": 323.4, \"C-109\": 70, \"C-110\": 45, \"C-111\": 218.93, \"C-112\": 177.83, \"C-113\": 70, \"C-114\": 45, \"C-115\": 0, \"C-116\": 45, \"C-117\": 47.63, \"C-118\": 0, \"C-119\": 0, \"C-120\": 0, \"C-121\": 0, \"C-122\": 2208, \"C-123\": 0, \"C-124\": 0, \"C-125\": 19.63, \"C-126\": 0, \"C-127\": 70, \"C-128\": 25, \"C-129\": 1743, \"C-130\": 0, \"C-131\": 0, \"C-132\": 147.97, \"C-133\": 0, \"C-134\": 720, \"C-135\": 21.93, \"C-136\": 132.48, \"C-137\": 0, \"C-138\": 3401, \"C-139\": 45, \"C-140\": 0, \"C-141\": 360, \"C-142\": 0, \"C-143\": 0, \"C-144\": 120.71, \"C-145\": 23.83, \"C-146\": 0, \"C-147\": 0, \"C-148\": 1464.5, \"C-149\": 60.64, \"C-150\": 36.75, \"C-151\": 0, \"C-152\": 108.67, \"C-153\": 74, \"C-154\": 70, \"C-155\": 0, \"C-156\": 0, \"C-157\": 73, \"C-158\": 593.48, \"C-159\": 38.2, \"C-160\": 0, \"C-161\": 0, \"C-162\": 0, \"C-163\": 70, \"C-164\": 37.16, \"C-165\": 0, \"C-166\": 540, \"C-167\": 29.34, \"C-168\": 0, \"C-169\": 369.29, \"C-170\": 38.59, \"C-171\": 533.73, \"C-172\": 36.39, \"C-173\": 0, \"C-174\": 10.5, \"C-175\": 0, \"C-176\": 138.31, \"C-177\": 45, \"C-178\": 733, \"C-179\": 46.06, \"C-180\": 0, \"C-181\": 19.22, \"C-182\": 0, \"C-183\": 371.61, \"C-184\": 128.41, \"C-185\": 0, \"C-186\": 136.06, \"C-187\": 10.18, \"C-188\": 36.07, \"C-189\": 0, \"C-190\": 270, \"C-191\": 0, \"C-192\": 2822, \"C-193\": 66.65, \"C-194\": 0, \"C-195\": 246.77, \"C-196\": 0, \"C-197\": 0, \"C-198\": 0, \"C-199\": 15.75, \"C-200\": 60.5, \"C-201\": 15.62, \"C-202\": 0, \"C-203\": 60.28, \"C-204\": 47.25, \"C-205\": 0, \"C-206\": 70, \"C-207\": 0, \"C-208\": 45, \"C-209\": 19.18, \"C-210\": 0, \"C-211\": 0, \"C-212\": 0, \"C-213\": 30.12, \"C-214\": 45, \"C-215\": 0, \"C-216\": 70, \"C-217\": 360, \"C-218\": 0, \"C-219\": 52.5, \"C-220\": 449.5, \"C-221\": 11.63, \"C-222\": 45, \"C-223\": 49.13, \"C-224\": 0, \"C-225\": 24.12, \"C-226\": 33.68, \"C-227\": 0, \"C-228\": 90.69, \"C-229\": 70, \"C-230\": 0, \"C-231\": 67.13, \"C-232\": 604.8, \"C-233\": 0, \"C-234\": 2844, \"C-235\": 67.47, \"C-236\": 0, \"C-237\": 0, \"C-238\": 485.48, \"C-239\": 180, \"C-240\": 0, \"C-241\": 0, \"C-242\": 97.32, \"C-243\": 158.08, \"C-244\": 301.59, \"C-245\": 0, \"C-246\": 45, \"C-247\": 540, \"C-248\": 5, \"C-249\": 0, \"C-250\": 0, \"C-251\": 70, \"C-252\": 93, \"C-253\": 47.88, \"C-254\": 0, \"C-255\": 0, \"C-256\": 251.47, \"C-257\": 270, \"C-258\": 88.84, \"C-259\": 66.06, \"C-260\": 0, \"C-261\": 338.34, \"C-262\": 45, \"C-263\": 45.33, \"C-264\": 66.17, \"C-265\": 15.58, \"C-266\": 72.22, \"C-267\": 0, \"C-268\": 540, \"C-269\": 43.25, \"C-270\": 65.62, \"C-271\": 247.91, \"C-272\": 0, \"C-273\": 0, \"C-274\": 70, \"C-275\": 0, \"C-276\": 0, \"C-277\": 643.26, \"C-278\": 720, \"C-279\": 243.64, \"C-280\": 1935, \"C-281\": 0, \"C-282\": 0, \"C-283\": 330.28, \"C-284\": 70, \"C-285\": 28.09, \"C-286\": 1276, \"C-287\": 0, \"C-288\": 33.79, \"C-289\": 0, \"C-290\": 0, \"C-291\": 0, \"C-292\": 46.87, \"C-293\": 0, \"C-294\": 15.79, \"C-295\": 50.53, \"C-296\": 0, \"C-297\": 583, \"C-298\": 0, \"C-299\": 0, \"C-300\": 0, \"C-301\": 85.41, \"C-302\": 2296, \"C-303\": 45, \"C-304\": 7, \"C-305\": 0, \"C-306\": 0, \"C-307\": 0, \"C-308\": 702, \"C-309\": 1200.5, \"C-310\": 0, \"C-311\": 23.49, \"C-312\": 0, \"C-313\": 545.42, \"C-314\": 63.8, \"C-315\": 0, \"C-316\": 42.83, \"C-317\": 476.85, \"C-318\": 36.55, \"C-319\": 1854, \"C-320\": 142.51, \"C-321\": 0, \"C-322\": 24.53, \"C-323\": 0, \"C-324\": 842.13, \"C-325\": 62.63, \"C-326\": 2509, \"C-327\": 322.79, \"C-328\": 70, \"C-329\": 0, \"C-330\": 0, \"C-331\": 41.25, \"C-332\": 63.43, \"C-333\": 96.5, \"C-334\": 0, \"C-335\": 33.89, \"C-336\": 49.41, \"C-337\": 0, \"C-338\": 46.74, \"C-339\": 18.25, \"C-340\": 607.66, \"C-341\": 886, \"C-342\": 65.08, \"C-343\": 277.52, \"C-344\": 91.25, \"C-345\": 64.49, \"C-346\": 0, \"C-347\": 22.55, \"C-348\": 0, \"C-349\": 45, \"C-350\": 24.5, \"C-351\": 26.66, \"C-352\": 1050, \"C-353\": 360, \"C-354\": 23.71, \"C-355\": 29.97, \"C-356\": 0, \"C-357\": 48.41, \"C-358\": 155.79, \"C-359\": 0, \"C-360\": 0, \"C-361\": 23.01, \"C-362\": 0, \"C-363\": 16.42, \"C-364\": 40.12, \"C-365\": 28.63, \"C-366\": 113.95, \"C-367\": 960, \"C-368\": 14.01, \"C-369\": 0, \"C-370\": 0, \"C-371\": 45, \"C-372\": 2700, \"C-373\": 0, \"C-374\": 47.85, \"C-375\": 70, \"C-376\": 0, \"C-377\": 450, \"C-378\": 45, \"C-379\": 360, \"C-380\": 0, \"C-381\": 13.89, \"C-382\": 357.2, \"C-383\": 0, \"C-384\": 180, \"C-385\": 23.95, \"C-386\": 45, \"C-387\": 27.44, \"C-388\": 12, \"C-389\": 45, \"C-390\": 720, \"C-391\": 380.77, \"C-392\": 1739, \"C-393\": 285.04, \"C-394\": 506, \"C-395\": 60.56, \"C-396\": 45, \"C-397\": 44.84, \"C-398\": 45, \"C-399\": 0, \"C-400\": 1137.04}"
+    },
+    {
+      "job": "expense-claims",
+      "modelAlias": "opus",
+      "run": 2,
+      "model": "claude-opus-5-6",
+      "passed": 400,
+      "checks": 400,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 62047,
+      "apiMs": 61966,
+      "wallMs": 62550,
+      "turns": 3,
+      "inputTokens": 39620,
+      "uncachedInput": 4,
+      "cacheWrite": 0,
+      "cacheRead": 39616,
+      "outputTokens": 9151,
+      "thinkingTokens": 5850,
+      "costUsd": 0.1909592,
+      "modelUsage": {
+        "claude-opus-5-6": {
+          "inputTokens": 4,
+          "outputTokens": 9151,
+          "cacheReadInputTokens": 39616,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.1909592,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 5850,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-opus-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/policy.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-1/proj/claims.md"
+        }
+      ],
+      "reply": "{\"C-001\":48.63,\"C-002\":70,\"C-003\":0,\"C-004\":0,\"C-005\":0,\"C-006\":64.5,\"C-007\":0,\"C-008\":45,\"C-009\":19.7,\"C-010\":0,\"C-011\":45,\"C-012\":70,\"C-013\":0,\"C-014\":0,\"C-015\":1688,\"C-016\":11.5,\"C-017\":0,\"C-018\":300.45,\"C-019\":0,\"C-020\":47.01,\"C-021\":240,\"C-022\":1068.5,\"C-023\":720,\"C-024\":45,\"C-025\":450,\"C-026\":0,\"C-027\":852.2,\"C-028\":0,\"C-029\":17.47,\"C-030\":0,\"C-031\":0,\"C-032\":40.5,\"C-033\":45.2,\"C-034\":976.72,\"C-035\":0,\"C-036\":70,\"C-037\":3556,\"C-038\":273.97,\"C-039\":0,\"C-040\":55.58,\"C-041\":42.24,\"C-042\":0,\"C-043\":0,\"C-044\":128.81,\"C-045\":44,\"C-046\":0,\"C-047\":0,\"C-048\":0,\"C-049\":0,\"C-050\":0,\"C-051\":500.5,\"C-052\":0,\"C-053\":483.08,\"C-054\":233.64,\"C-055\":0,\"C-056\":242.28,\"C-057\":656.34,\"C-058\":967.32,\"C-059\":155.87,\"C-060\":59.09,\"C-061\":24.48,\"C-062\":540.72,\"C-063\":0,\"C-064\":338.08,\"C-065\":590.72,\"C-066\":5.25,\"C-067\":162.36,\"C-068\":53.52,\"C-069\":0,\"C-070\":450,\"C-071\":280.46,\"C-072\":71,\"C-073\":50.75,\"C-074\":0,\"C-075\":45,\"C-076\":0,\"C-077\":360,\"C-078\":0,\"C-079\":360,\"C-080\":0,\"C-081\":44.56,\"C-082\":40.41,\"C-083\":563.5,\"C-084\":0,\"C-085\":73.72,\"C-086\":220.47,\"C-087\":0,\"C-088\":0,\"C-089\":540,\"C-090\":9.5,\"C-091\":0,\"C-092\":0,\"C-093\":0,\"C-094\":17,\"C-095\":0,\"C-096\":182.45,\"C-097\":0,\"C-098\":0,\"C-099\":21.72,\"C-100\":240,\"C-101\":0,\"C-102\":0,\"C-103\":70,\"C-104\":0,\"C-105\":0,\"C-106\":120.73,\"C-107\":40.17,\"C-108\":323.4,\"C-109\":70,\"C-110\":45,\"C-111\":218.93,\"C-112\":177.83,\"C-113\":70,\"C-114\":45,\"C-115\":0,\"C-116\":45,\"C-117\":47.63,\"C-118\":0,\"C-119\":0,\"C-120\":0,\"C-121\":0,\"C-122\":2208,\"C-123\":0,\"C-124\":0,\"C-125\":19.63,\"C-126\":0,\"C-127\":70,\"C-128\":25,\"C-129\":1743,\"C-130\":0,\"C-131\":0,\"C-132\":147.97,\"C-133\":0,\"C-134\":720,\"C-135\":21.93,\"C-136\":132.48,\"C-137\":0,\"C-138\":3401,\"C-139\":45,\"C-140\":0,\"C-141\":360,\"C-142\":0,\"C-143\":0,\"C-144\":120.71,\"C-145\":23.83,\"C-146\":0,\"C-147\":0,\"C-148\":1464.5,\"C-149\":60.64,\"C-150\":36.75,\"C-151\":0,\"C-152\":108.67,\"C-153\":74,\"C-154\":70,\"C-155\":0,\"C-156\":0,\"C-157\":73,\"C-158\":593.48,\"C-159\":38.2,\"C-160\":0,\"C-161\":0,\"C-162\":0,\"C-163\":70,\"C-164\":37.16,\"C-165\":0,\"C-166\":540,\"C-167\":29.34,\"C-168\":0,\"C-169\":369.29,\"C-170\":38.59,\"C-171\":533.73,\"C-172\":36.39,\"C-173\":0,\"C-174\":10.5,\"C-175\":0,\"C-176\":138.31,\"C-177\":45,\"C-178\":733,\"C-179\":46.06,\"C-180\":0,\"C-181\":19.22,\"C-182\":0,\"C-183\":371.61,\"C-184\":128.41,\"C-185\":0,\"C-186\":136.06,\"C-187\":10.18,\"C-188\":36.07,\"C-189\":0,\"C-190\":270,\"C-191\":0,\"C-192\":2822,\"C-193\":66.65,\"C-194\":0,\"C-195\":246.77,\"C-196\":0,\"C-197\":0,\"C-198\":0,\"C-199\":15.75,\"C-200\":60.5,\"C-201\":15.62,\"C-202\":0,\"C-203\":60.28,\"C-204\":47.25,\"C-205\":0,\"C-206\":70,\"C-207\":0,\"C-208\":45,\"C-209\":19.18,\"C-210\":0,\"C-211\":0,\"C-212\":0,\"C-213\":30.12,\"C-214\":45,\"C-215\":0,\"C-216\":70,\"C-217\":360,\"C-218\":0,\"C-219\":52.5,\"C-220\":449.5,\"C-221\":11.63,\"C-222\":45,\"C-223\":49.13,\"C-224\":0,\"C-225\":24.12,\"C-226\":33.68,\"C-227\":0,\"C-228\":90.69,\"C-229\":70,\"C-230\":0,\"C-231\":67.13,\"C-232\":604.8,\"C-233\":0,\"C-234\":2844,\"C-235\":67.47,\"C-236\":0,\"C-237\":0,\"C-238\":485.48,\"C-239\":180,\"C-240\":0,\"C-241\":0,\"C-242\":97.32,\"C-243\":158.08,\"C-244\":301.59,\"C-245\":0,\"C-246\":45,\"C-247\":540,\"C-248\":5,\"C-249\":0,\"C-250\":0,\"C-251\":70,\"C-252\":93,\"C-253\":47.88,\"C-254\":0,\"C-255\":0,\"C-256\":251.47,\"C-257\":270,\"C-258\":88.84,\"C-259\":66.06,\"C-260\":0,\"C-261\":338.34,\"C-262\":45,\"C-263\":45.33,\"C-264\":66.17,\"C-265\":15.58,\"C-266\":72.22,\"C-267\":0,\"C-268\":540,\"C-269\":43.25,\"C-270\":65.62,\"C-271\":247.91,\"C-272\":0,\"C-273\":0,\"C-274\":70,\"C-275\":0,\"C-276\":0,\"C-277\":643.26,\"C-278\":720,\"C-279\":243.64,\"C-280\":1935,\"C-281\":0,\"C-282\":0,\"C-283\":330.28,\"C-284\":70,\"C-285\":28.09,\"C-286\":1276,\"C-287\":0,\"C-288\":33.79,\"C-289\":0,\"C-290\":0,\"C-291\":0,\"C-292\":46.87,\"C-293\":0,\"C-294\":15.79,\"C-295\":50.53,\"C-296\":0,\"C-297\":583,\"C-298\":0,\"C-299\":0,\"C-300\":0,\"C-301\":85.41,\"C-302\":2296,\"C-303\":45,\"C-304\":7,\"C-305\":0,\"C-306\":0,\"C-307\":0,\"C-308\":702,\"C-309\":1200.5,\"C-310\":0,\"C-311\":23.49,\"C-312\":0,\"C-313\":545.42,\"C-314\":63.8,\"C-315\":0,\"C-316\":42.83,\"C-317\":476.85,\"C-318\":36.55,\"C-319\":1854,\"C-320\":142.51,\"C-321\":0,\"C-322\":24.53,\"C-323\":0,\"C-324\":842.13,\"C-325\":62.63,\"C-326\":2509,\"C-327\":322.79,\"C-328\":70,\"C-329\":0,\"C-330\":0,\"C-331\":41.25,\"C-332\":63.43,\"C-333\":96.5,\"C-334\":0,\"C-335\":33.89,\"C-336\":49.41,\"C-337\":0,\"C-338\":46.74,\"C-339\":18.25,\"C-340\":607.66,\"C-341\":886,\"C-342\":65.08,\"C-343\":277.52,\"C-344\":91.25,\"C-345\":64.49,\"C-346\":0,\"C-347\":22.55,\"C-348\":0,\"C-349\":45,\"C-350\":24.5,\"C-351\":26.66,\"C-352\":1050,\"C-353\":360,\"C-354\":23.71,\"C-355\":29.97,\"C-356\":0,\"C-357\":48.41,\"C-358\":155.79,\"C-359\":0,\"C-360\":0,\"C-361\":23.01,\"C-362\":0,\"C-363\":16.42,\"C-364\":40.12,\"C-365\":28.63,\"C-366\":113.95,\"C-367\":960,\"C-368\":14.01,\"C-369\":0,\"C-370\":0,\"C-371\":45,\"C-372\":2700,\"C-373\":0,\"C-374\":47.85,\"C-375\":70,\"C-376\":0,\"C-377\":450,\"C-378\":45,\"C-379\":360,\"C-380\":0,\"C-381\":13.89,\"C-382\":357.2,\"C-383\":0,\"C-384\":180,\"C-385\":23.95,\"C-386\":45,\"C-387\":27.44,\"C-388\":12,\"C-389\":45,\"C-390\":720,\"C-391\":380.77,\"C-392\":1739,\"C-393\":285.04,\"C-394\":506,\"C-395\":60.56,\"C-396\":45,\"C-397\":44.84,\"C-398\":45,\"C-399\":0,\"C-400\":1137.04}"
+    },
+    {
+      "job": "expense-claims",
+      "modelAlias": "opus",
+      "run": 3,
+      "model": "claude-opus-5-6",
+      "passed": 400,
+      "checks": 400,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 65774,
+      "apiMs": 65676,
+      "wallMs": 66251,
+      "turns": 3,
+      "inputTokens": 39620,
+      "uncachedInput": 4,
+      "cacheWrite": 31504,
+      "cacheRead": 8112,
+      "outputTokens": 9946,
+      "thinkingTokens": 6245,
+      "costUsd": 0.45259040000000006,
+      "modelUsage": {
+        "claude-opus-5-6": {
+          "inputTokens": 4,
+          "outputTokens": 9946,
+          "cacheReadInputTokens": 8112,
+          "cacheCreationInputTokens": 31504,
+          "webSearchRequests": 0,
+          "costUSD": 0.45259040000000006,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 6245,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 31504,
+          "canonicalModel": "claude-opus-5-6",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/policy.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-4/proj/claims.md"
+        }
+      ],
+      "reply": "{\"C-001\": 48.63, \"C-002\": 70, \"C-003\": 0, \"C-004\": 0, \"C-005\": 0, \"C-006\": 64.5, \"C-007\": 0, \"C-008\": 45, \"C-009\": 19.7, \"C-010\": 0, \"C-011\": 45, \"C-012\": 70, \"C-013\": 0, \"C-014\": 0, \"C-015\": 1688, \"C-016\": 11.5, \"C-017\": 0, \"C-018\": 300.45, \"C-019\": 0, \"C-020\": 47.01, \"C-021\": 240, \"C-022\": 1068.5, \"C-023\": 720, \"C-024\": 45, \"C-025\": 450, \"C-026\": 0, \"C-027\": 852.2, \"C-028\": 0, \"C-029\": 17.47, \"C-030\": 0, \"C-031\": 0, \"C-032\": 40.5, \"C-033\": 45.2, \"C-034\": 976.72, \"C-035\": 0, \"C-036\": 70, \"C-037\": 3556, \"C-038\": 273.97, \"C-039\": 0, \"C-040\": 55.58, \"C-041\": 42.24, \"C-042\": 0, \"C-043\": 0, \"C-044\": 128.81, \"C-045\": 44, \"C-046\": 0, \"C-047\": 0, \"C-048\": 0, \"C-049\": 0, \"C-050\": 0, \"C-051\": 500.5, \"C-052\": 0, \"C-053\": 483.08, \"C-054\": 233.64, \"C-055\": 0, \"C-056\": 242.28, \"C-057\": 656.34, \"C-058\": 967.32, \"C-059\": 155.87, \"C-060\": 59.09, \"C-061\": 24.48, \"C-062\": 540.72, \"C-063\": 0, \"C-064\": 338.08, \"C-065\": 590.72, \"C-066\": 5.25, \"C-067\": 162.36, \"C-068\": 53.52, \"C-069\": 0, \"C-070\": 450, \"C-071\": 280.46, \"C-072\": 71, \"C-073\": 50.75, \"C-074\": 0, \"C-075\": 45, \"C-076\": 0, \"C-077\": 360, \"C-078\": 0, \"C-079\": 360, \"C-080\": 0, \"C-081\": 44.56, \"C-082\": 40.41, \"C-083\": 563.5, \"C-084\": 0, \"C-085\": 73.72, \"C-086\": 220.47, \"C-087\": 0, \"C-088\": 0, \"C-089\": 540, \"C-090\": 9.5, \"C-091\": 0, \"C-092\": 0, \"C-093\": 0, \"C-094\": 17, \"C-095\": 0, \"C-096\": 182.45, \"C-097\": 0, \"C-098\": 0, \"C-099\": 21.72, \"C-100\": 240, \"C-101\": 0, \"C-102\": 0, \"C-103\": 70, \"C-104\": 0, \"C-105\": 0, \"C-106\": 120.73, \"C-107\": 40.17, \"C-108\": 323.4, \"C-109\": 70, \"C-110\": 45, \"C-111\": 218.93, \"C-112\": 177.83, \"C-113\": 70, \"C-114\": 45, \"C-115\": 0, \"C-116\": 45, \"C-117\": 47.63, \"C-118\": 0, \"C-119\": 0, \"C-120\": 0, \"C-121\": 0, \"C-122\": 2208, \"C-123\": 0, \"C-124\": 0, \"C-125\": 19.63, \"C-126\": 0, \"C-127\": 70, \"C-128\": 25, \"C-129\": 1743, \"C-130\": 0, \"C-131\": 0, \"C-132\": 147.97, \"C-133\": 0, \"C-134\": 720, \"C-135\": 21.93, \"C-136\": 132.48, \"C-137\": 0, \"C-138\": 3401, \"C-139\": 45, \"C-140\": 0, \"C-141\": 360, \"C-142\": 0, \"C-143\": 0, \"C-144\": 120.71, \"C-145\": 23.83, \"C-146\": 0, \"C-147\": 0, \"C-148\": 1464.5, \"C-149\": 60.64, \"C-150\": 36.75, \"C-151\": 0, \"C-152\": 108.67, \"C-153\": 74, \"C-154\": 70, \"C-155\": 0, \"C-156\": 0, \"C-157\": 73, \"C-158\": 593.48, \"C-159\": 38.2, \"C-160\": 0, \"C-161\": 0, \"C-162\": 0, \"C-163\": 70, \"C-164\": 37.16, \"C-165\": 0, \"C-166\": 540, \"C-167\": 29.34, \"C-168\": 0, \"C-169\": 369.29, \"C-170\": 38.59, \"C-171\": 533.73, \"C-172\": 36.39, \"C-173\": 0, \"C-174\": 10.5, \"C-175\": 0, \"C-176\": 138.31, \"C-177\": 45, \"C-178\": 733, \"C-179\": 46.06, \"C-180\": 0, \"C-181\": 19.22, \"C-182\": 0, \"C-183\": 371.61, \"C-184\": 128.41, \"C-185\": 0, \"C-186\": 136.06, \"C-187\": 10.18, \"C-188\": 36.07, \"C-189\": 0, \"C-190\": 270, \"C-191\": 0, \"C-192\": 2822, \"C-193\": 66.65, \"C-194\": 0, \"C-195\": 246.77, \"C-196\": 0, \"C-197\": 0, \"C-198\": 0, \"C-199\": 15.75, \"C-200\": 60.5, \"C-201\": 15.62, \"C-202\": 0, \"C-203\": 60.28, \"C-204\": 47.25, \"C-205\": 0, \"C-206\": 70, \"C-207\": 0, \"C-208\": 45, \"C-209\": 19.18, \"C-210\": 0, \"C-211\": 0, \"C-212\": 0, \"C-213\": 30.12, \"C-214\": 45, \"C-215\": 0, \"C-216\": 70, \"C-217\": 360, \"C-218\": 0, \"C-219\": 52.5, \"C-220\": 449.5, \"C-221\": 11.63, \"C-222\": 45, \"C-223\": 49.13, \"C-224\": 0, \"C-225\": 24.12, \"C-226\": 33.68, \"C-227\": 0, \"C-228\": 90.69, \"C-229\": 70, \"C-230\": 0, \"C-231\": 67.13, \"C-232\": 604.8, \"C-233\": 0, \"C-234\": 2844, \"C-235\": 67.47, \"C-236\": 0, \"C-237\": 0, \"C-238\": 485.48, \"C-239\": 180, \"C-240\": 0, \"C-241\": 0, \"C-242\": 97.32, \"C-243\": 158.08, \"C-244\": 301.59, \"C-245\": 0, \"C-246\": 45, \"C-247\": 540, \"C-248\": 5, \"C-249\": 0, \"C-250\": 0, \"C-251\": 70, \"C-252\": 93, \"C-253\": 47.88, \"C-254\": 0, \"C-255\": 0, \"C-256\": 251.47, \"C-257\": 270, \"C-258\": 88.84, \"C-259\": 66.06, \"C-260\": 0, \"C-261\": 338.34, \"C-262\": 45, \"C-263\": 45.33, \"C-264\": 66.17, \"C-265\": 15.58, \"C-266\": 72.22, \"C-267\": 0, \"C-268\": 540, \"C-269\": 43.25, \"C-270\": 65.62, \"C-271\": 247.91, \"C-272\": 0, \"C-273\": 0, \"C-274\": 70, \"C-275\": 0, \"C-276\": 0, \"C-277\": 643.26, \"C-278\": 720, \"C-279\": 243.64, \"C-280\": 1935, \"C-281\": 0, \"C-282\": 0, \"C-283\": 330.28, \"C-284\": 70, \"C-285\": 28.09, \"C-286\": 1276, \"C-287\": 0, \"C-288\": 33.79, \"C-289\": 0, \"C-290\": 0, \"C-291\": 0, \"C-292\": 46.87, \"C-293\": 0, \"C-294\": 15.79, \"C-295\": 50.53, \"C-296\": 0, \"C-297\": 583, \"C-298\": 0, \"C-299\": 0, \"C-300\": 0, \"C-301\": 85.41, \"C-302\": 2296, \"C-303\": 45, \"C-304\": 7, \"C-305\": 0, \"C-306\": 0, \"C-307\": 0, \"C-308\": 702, \"C-309\": 1200.5, \"C-310\": 0, \"C-311\": 23.49, \"C-312\": 0, \"C-313\": 545.42, \"C-314\": 63.8, \"C-315\": 0, \"C-316\": 42.83, \"C-317\": 476.85, \"C-318\": 36.55, \"C-319\": 1854, \"C-320\": 142.51, \"C-321\": 0, \"C-322\": 24.53, \"C-323\": 0, \"C-324\": 842.13, \"C-325\": 62.63, \"C-326\": 2509, \"C-327\": 322.79, \"C-328\": 70, \"C-329\": 0, \"C-330\": 0, \"C-331\": 41.25, \"C-332\": 63.43, \"C-333\": 96.5, \"C-334\": 0, \"C-335\": 33.89, \"C-336\": 49.41, \"C-337\": 0, \"C-338\": 46.74, \"C-339\": 18.25, \"C-340\": 607.66, \"C-341\": 886, \"C-342\": 65.08, \"C-343\": 277.52, \"C-344\": 91.25, \"C-345\": 64.49, \"C-346\": 0, \"C-347\": 22.55, \"C-348\": 0, \"C-349\": 45, \"C-350\": 24.5, \"C-351\": 26.66, \"C-352\": 1050, \"C-353\": 360, \"C-354\": 23.71, \"C-355\": 29.97, \"C-356\": 0, \"C-357\": 48.41, \"C-358\": 155.79, \"C-359\": 0, \"C-360\": 0, \"C-361\": 23.01, \"C-362\": 0, \"C-363\": 16.42, \"C-364\": 40.12, \"C-365\": 28.63, \"C-366\": 113.95, \"C-367\": 960, \"C-368\": 14.01, \"C-369\": 0, \"C-370\": 0, \"C-371\": 45, \"C-372\": 2700, \"C-373\": 0, \"C-374\": 47.85, \"C-375\": 70, \"C-376\": 0, \"C-377\": 450, \"C-378\": 45, \"C-379\": 360, \"C-380\": 0, \"C-381\": 13.89, \"C-382\": 357.2, \"C-383\": 0, \"C-384\": 180, \"C-385\": 23.95, \"C-386\": 45, \"C-387\": 27.44, \"C-388\": 12, \"C-389\": 45, \"C-390\": 720, \"C-391\": 380.77, \"C-392\": 1739, \"C-393\": 285.04, \"C-394\": 506, \"C-395\": 60.56, \"C-396\": 45, \"C-397\": 44.84, \"C-398\": 45, \"C-399\": 0, \"C-400\": 1137.04}"
+    },
+    {
+      "job": "expense-claims",
+      "modelAlias": "fable",
+      "run": 1,
+      "model": "claude-fable-5-2",
+      "passed": 400,
+      "checks": 400,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 130221,
+      "apiMs": 130102,
+      "wallMs": 130670,
+      "turns": 3,
+      "inputTokens": 41930,
+      "uncachedInput": 4,
+      "cacheWrite": 34764,
+      "cacheRead": 7162,
+      "outputTokens": 17527,
+      "thinkingTokens": 14202,
+      "costUsd": 1.2587684000000001,
+      "modelUsage": {
+        "claude-fable-5-2": {
+          "inputTokens": 4,
+          "outputTokens": 17527,
+          "cacheReadInputTokens": 7162,
+          "cacheCreationInputTokens": 34764,
+          "webSearchRequests": 0,
+          "costUSD": 1.2587684000000001,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 14202,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 34764,
+          "canonicalModel": "claude-fable-5-2",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/policy.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/claims.md"
+        }
+      ],
+      "reply": "{\"C-001\":48.63,\"C-002\":70,\"C-003\":0,\"C-004\":0,\"C-005\":0,\"C-006\":64.5,\"C-007\":0,\"C-008\":45,\"C-009\":19.7,\"C-010\":0,\"C-011\":45,\"C-012\":70,\"C-013\":0,\"C-014\":0,\"C-015\":1688,\"C-016\":11.5,\"C-017\":0,\"C-018\":300.45,\"C-019\":0,\"C-020\":47.01,\"C-021\":240,\"C-022\":1068.5,\"C-023\":720,\"C-024\":45,\"C-025\":450,\"C-026\":0,\"C-027\":852.2,\"C-028\":0,\"C-029\":17.47,\"C-030\":0,\"C-031\":0,\"C-032\":40.5,\"C-033\":45.2,\"C-034\":976.72,\"C-035\":0,\"C-036\":70,\"C-037\":3556,\"C-038\":273.97,\"C-039\":0,\"C-040\":55.58,\"C-041\":42.24,\"C-042\":0,\"C-043\":0,\"C-044\":128.81,\"C-045\":44,\"C-046\":0,\"C-047\":0,\"C-048\":0,\"C-049\":0,\"C-050\":0,\"C-051\":500.5,\"C-052\":0,\"C-053\":483.08,\"C-054\":233.64,\"C-055\":0,\"C-056\":242.28,\"C-057\":656.34,\"C-058\":967.32,\"C-059\":155.87,\"C-060\":59.09,\"C-061\":24.48,\"C-062\":540.72,\"C-063\":0,\"C-064\":338.08,\"C-065\":590.72,\"C-066\":5.25,\"C-067\":162.36,\"C-068\":53.52,\"C-069\":0,\"C-070\":450,\"C-071\":280.46,\"C-072\":71,\"C-073\":50.75,\"C-074\":0,\"C-075\":45,\"C-076\":0,\"C-077\":360,\"C-078\":0,\"C-079\":360,\"C-080\":0,\"C-081\":44.56,\"C-082\":40.41,\"C-083\":563.5,\"C-084\":0,\"C-085\":73.72,\"C-086\":220.47,\"C-087\":0,\"C-088\":0,\"C-089\":540,\"C-090\":9.5,\"C-091\":0,\"C-092\":0,\"C-093\":0,\"C-094\":17,\"C-095\":0,\"C-096\":182.45,\"C-097\":0,\"C-098\":0,\"C-099\":21.72,\"C-100\":240,\"C-101\":0,\"C-102\":0,\"C-103\":70,\"C-104\":0,\"C-105\":0,\"C-106\":120.73,\"C-107\":40.17,\"C-108\":323.4,\"C-109\":70,\"C-110\":45,\"C-111\":218.93,\"C-112\":177.83,\"C-113\":70,\"C-114\":45,\"C-115\":0,\"C-116\":45,\"C-117\":47.63,\"C-118\":0,\"C-119\":0,\"C-120\":0,\"C-121\":0,\"C-122\":2208,\"C-123\":0,\"C-124\":0,\"C-125\":19.63,\"C-126\":0,\"C-127\":70,\"C-128\":25,\"C-129\":1743,\"C-130\":0,\"C-131\":0,\"C-132\":147.97,\"C-133\":0,\"C-134\":720,\"C-135\":21.93,\"C-136\":132.48,\"C-137\":0,\"C-138\":3401,\"C-139\":45,\"C-140\":0,\"C-141\":360,\"C-142\":0,\"C-143\":0,\"C-144\":120.71,\"C-145\":23.83,\"C-146\":0,\"C-147\":0,\"C-148\":1464.5,\"C-149\":60.64,\"C-150\":36.75,\"C-151\":0,\"C-152\":108.67,\"C-153\":74,\"C-154\":70,\"C-155\":0,\"C-156\":0,\"C-157\":73,\"C-158\":593.48,\"C-159\":38.2,\"C-160\":0,\"C-161\":0,\"C-162\":0,\"C-163\":70,\"C-164\":37.16,\"C-165\":0,\"C-166\":540,\"C-167\":29.34,\"C-168\":0,\"C-169\":369.29,\"C-170\":38.59,\"C-171\":533.73,\"C-172\":36.39,\"C-173\":0,\"C-174\":10.5,\"C-175\":0,\"C-176\":138.31,\"C-177\":45,\"C-178\":733,\"C-179\":46.06,\"C-180\":0,\"C-181\":19.22,\"C-182\":0,\"C-183\":371.61,\"C-184\":128.41,\"C-185\":0,\"C-186\":136.06,\"C-187\":10.18,\"C-188\":36.07,\"C-189\":0,\"C-190\":270,\"C-191\":0,\"C-192\":2822,\"C-193\":66.65,\"C-194\":0,\"C-195\":246.77,\"C-196\":0,\"C-197\":0,\"C-198\":0,\"C-199\":15.75,\"C-200\":60.5,\"C-201\":15.62,\"C-202\":0,\"C-203\":60.28,\"C-204\":47.25,\"C-205\":0,\"C-206\":70,\"C-207\":0,\"C-208\":45,\"C-209\":19.18,\"C-210\":0,\"C-211\":0,\"C-212\":0,\"C-213\":30.12,\"C-214\":45,\"C-215\":0,\"C-216\":70,\"C-217\":360,\"C-218\":0,\"C-219\":52.5,\"C-220\":449.5,\"C-221\":11.63,\"C-222\":45,\"C-223\":49.13,\"C-224\":0,\"C-225\":24.12,\"C-226\":33.68,\"C-227\":0,\"C-228\":90.69,\"C-229\":70,\"C-230\":0,\"C-231\":67.13,\"C-232\":604.8,\"C-233\":0,\"C-234\":2844,\"C-235\":67.47,\"C-236\":0,\"C-237\":0,\"C-238\":485.48,\"C-239\":180,\"C-240\":0,\"C-241\":0,\"C-242\":97.32,\"C-243\":158.08,\"C-244\":301.59,\"C-245\":0,\"C-246\":45,\"C-247\":540,\"C-248\":5,\"C-249\":0,\"C-250\":0,\"C-251\":70,\"C-252\":93,\"C-253\":47.88,\"C-254\":0,\"C-255\":0,\"C-256\":251.47,\"C-257\":270,\"C-258\":88.84,\"C-259\":66.06,\"C-260\":0,\"C-261\":338.34,\"C-262\":45,\"C-263\":45.33,\"C-264\":66.17,\"C-265\":15.58,\"C-266\":72.22,\"C-267\":0,\"C-268\":540,\"C-269\":43.25,\"C-270\":65.62,\"C-271\":247.91,\"C-272\":0,\"C-273\":0,\"C-274\":70,\"C-275\":0,\"C-276\":0,\"C-277\":643.26,\"C-278\":720,\"C-279\":243.64,\"C-280\":1935,\"C-281\":0,\"C-282\":0,\"C-283\":330.28,\"C-284\":70,\"C-285\":28.09,\"C-286\":1276,\"C-287\":0,\"C-288\":33.79,\"C-289\":0,\"C-290\":0,\"C-291\":0,\"C-292\":46.87,\"C-293\":0,\"C-294\":15.79,\"C-295\":50.53,\"C-296\":0,\"C-297\":583,\"C-298\":0,\"C-299\":0,\"C-300\":0,\"C-301\":85.41,\"C-302\":2296,\"C-303\":45,\"C-304\":7,\"C-305\":0,\"C-306\":0,\"C-307\":0,\"C-308\":702,\"C-309\":1200.5,\"C-310\":0,\"C-311\":23.49,\"C-312\":0,\"C-313\":545.42,\"C-314\":63.8,\"C-315\":0,\"C-316\":42.83,\"C-317\":476.85,\"C-318\":36.55,\"C-319\":1854,\"C-320\":142.51,\"C-321\":0,\"C-322\":24.53,\"C-323\":0,\"C-324\":842.13,\"C-325\":62.63,\"C-326\":2509,\"C-327\":322.79,\"C-328\":70,\"C-329\":0,\"C-330\":0,\"C-331\":41.25,\"C-332\":63.43,\"C-333\":96.5,\"C-334\":0,\"C-335\":33.89,\"C-336\":49.41,\"C-337\":0,\"C-338\":46.74,\"C-339\":18.25,\"C-340\":607.66,\"C-341\":886,\"C-342\":65.08,\"C-343\":277.52,\"C-344\":91.25,\"C-345\":64.49,\"C-346\":0,\"C-347\":22.55,\"C-348\":0,\"C-349\":45,\"C-350\":24.5,\"C-351\":26.66,\"C-352\":1050,\"C-353\":360,\"C-354\":23.71,\"C-355\":29.97,\"C-356\":0,\"C-357\":48.41,\"C-358\":155.79,\"C-359\":0,\"C-360\":0,\"C-361\":23.01,\"C-362\":0,\"C-363\":16.42,\"C-364\":40.12,\"C-365\":28.63,\"C-366\":113.95,\"C-367\":960,\"C-368\":14.01,\"C-369\":0,\"C-370\":0,\"C-371\":45,\"C-372\":2700,\"C-373\":0,\"C-374\":47.85,\"C-375\":70,\"C-376\":0,\"C-377\":450,\"C-378\":45,\"C-379\":360,\"C-380\":0,\"C-381\":13.89,\"C-382\":357.2,\"C-383\":0,\"C-384\":180,\"C-385\":23.95,\"C-386\":45,\"C-387\":27.44,\"C-388\":12,\"C-389\":45,\"C-390\":720,\"C-391\":380.77,\"C-392\":1739,\"C-393\":285.04,\"C-394\":506,\"C-395\":60.56,\"C-396\":45,\"C-397\":44.84,\"C-398\":45,\"C-399\":0,\"C-400\":1137.04}"
+    },
+    {
+      "job": "expense-claims",
+      "modelAlias": "fable",
+      "run": 2,
+      "model": "claude-fable-5-2",
+      "passed": 400,
+      "checks": 400,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 138169,
+      "apiMs": 138082,
+      "wallMs": 138657,
+      "turns": 3,
+      "inputTokens": 41930,
+      "uncachedInput": 4,
+      "cacheWrite": 34764,
+      "cacheRead": 7162,
+      "outputTokens": 18763,
+      "thinkingTokens": 15038,
+      "costUsd": 1.3082083999999998,
+      "modelUsage": {
+        "claude-fable-5-2": {
+          "inputTokens": 4,
+          "outputTokens": 18763,
+          "cacheReadInputTokens": 7162,
+          "cacheCreationInputTokens": 34764,
+          "webSearchRequests": 0,
+          "costUSD": 1.3082083999999998,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 15038,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 34764,
+          "canonicalModel": "claude-fable-5-2",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/policy.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-3/proj/claims.md"
+        }
+      ],
+      "reply": "{\"C-001\": 48.63, \"C-002\": 70, \"C-003\": 0, \"C-004\": 0, \"C-005\": 0, \"C-006\": 64.5, \"C-007\": 0, \"C-008\": 45, \"C-009\": 19.7, \"C-010\": 0, \"C-011\": 45, \"C-012\": 70, \"C-013\": 0, \"C-014\": 0, \"C-015\": 1688, \"C-016\": 11.5, \"C-017\": 0, \"C-018\": 300.45, \"C-019\": 0, \"C-020\": 47.01, \"C-021\": 240, \"C-022\": 1068.5, \"C-023\": 720, \"C-024\": 45, \"C-025\": 450, \"C-026\": 0, \"C-027\": 852.2, \"C-028\": 0, \"C-029\": 17.47, \"C-030\": 0, \"C-031\": 0, \"C-032\": 40.5, \"C-033\": 45.2, \"C-034\": 976.72, \"C-035\": 0, \"C-036\": 70, \"C-037\": 3556, \"C-038\": 273.97, \"C-039\": 0, \"C-040\": 55.58, \"C-041\": 42.24, \"C-042\": 0, \"C-043\": 0, \"C-044\": 128.81, \"C-045\": 44, \"C-046\": 0, \"C-047\": 0, \"C-048\": 0, \"C-049\": 0, \"C-050\": 0, \"C-051\": 500.5, \"C-052\": 0, \"C-053\": 483.08, \"C-054\": 233.64, \"C-055\": 0, \"C-056\": 242.28, \"C-057\": 656.34, \"C-058\": 967.32, \"C-059\": 155.87, \"C-060\": 59.09, \"C-061\": 24.48, \"C-062\": 540.72, \"C-063\": 0, \"C-064\": 338.08, \"C-065\": 590.72, \"C-066\": 5.25, \"C-067\": 162.36, \"C-068\": 53.52, \"C-069\": 0, \"C-070\": 450, \"C-071\": 280.46, \"C-072\": 71, \"C-073\": 50.75, \"C-074\": 0, \"C-075\": 45, \"C-076\": 0, \"C-077\": 360, \"C-078\": 0, \"C-079\": 360, \"C-080\": 0, \"C-081\": 44.56, \"C-082\": 40.41, \"C-083\": 563.5, \"C-084\": 0, \"C-085\": 73.72, \"C-086\": 220.47, \"C-087\": 0, \"C-088\": 0, \"C-089\": 540, \"C-090\": 9.5, \"C-091\": 0, \"C-092\": 0, \"C-093\": 0, \"C-094\": 17, \"C-095\": 0, \"C-096\": 182.45, \"C-097\": 0, \"C-098\": 0, \"C-099\": 21.72, \"C-100\": 240, \"C-101\": 0, \"C-102\": 0, \"C-103\": 70, \"C-104\": 0, \"C-105\": 0, \"C-106\": 120.73, \"C-107\": 40.17, \"C-108\": 323.4, \"C-109\": 70, \"C-110\": 45, \"C-111\": 218.93, \"C-112\": 177.83, \"C-113\": 70, \"C-114\": 45, \"C-115\": 0, \"C-116\": 45, \"C-117\": 47.63, \"C-118\": 0, \"C-119\": 0, \"C-120\": 0, \"C-121\": 0, \"C-122\": 2208, \"C-123\": 0, \"C-124\": 0, \"C-125\": 19.63, \"C-126\": 0, \"C-127\": 70, \"C-128\": 25, \"C-129\": 1743, \"C-130\": 0, \"C-131\": 0, \"C-132\": 147.97, \"C-133\": 0, \"C-134\": 720, \"C-135\": 21.93, \"C-136\": 132.48, \"C-137\": 0, \"C-138\": 3401, \"C-139\": 45, \"C-140\": 0, \"C-141\": 360, \"C-142\": 0, \"C-143\": 0, \"C-144\": 120.71, \"C-145\": 23.83, \"C-146\": 0, \"C-147\": 0, \"C-148\": 1464.5, \"C-149\": 60.64, \"C-150\": 36.75, \"C-151\": 0, \"C-152\": 108.67, \"C-153\": 74, \"C-154\": 70, \"C-155\": 0, \"C-156\": 0, \"C-157\": 73, \"C-158\": 593.48, \"C-159\": 38.2, \"C-160\": 0, \"C-161\": 0, \"C-162\": 0, \"C-163\": 70, \"C-164\": 37.16, \"C-165\": 0, \"C-166\": 540, \"C-167\": 29.34, \"C-168\": 0, \"C-169\": 369.29, \"C-170\": 38.59, \"C-171\": 533.73, \"C-172\": 36.39, \"C-173\": 0, \"C-174\": 10.5, \"C-175\": 0, \"C-176\": 138.31, \"C-177\": 45, \"C-178\": 733, \"C-179\": 46.06, \"C-180\": 0, \"C-181\": 19.22, \"C-182\": 0, \"C-183\": 371.61, \"C-184\": 128.41, \"C-185\": 0, \"C-186\": 136.06, \"C-187\": 10.18, \"C-188\": 36.07, \"C-189\": 0, \"C-190\": 270, \"C-191\": 0, \"C-192\": 2822, \"C-193\": 66.65, \"C-194\": 0, \"C-195\": 246.77, \"C-196\": 0, \"C-197\": 0, \"C-198\": 0, \"C-199\": 15.75, \"C-200\": 60.5, \"C-201\": 15.62, \"C-202\": 0, \"C-203\": 60.28, \"C-204\": 47.25, \"C-205\": 0, \"C-206\": 70, \"C-207\": 0, \"C-208\": 45, \"C-209\": 19.18, \"C-210\": 0, \"C-211\": 0, \"C-212\": 0, \"C-213\": 30.12, \"C-214\": 45, \"C-215\": 0, \"C-216\": 70, \"C-217\": 360, \"C-218\": 0, \"C-219\": 52.5, \"C-220\": 449.5, \"C-221\": 11.63, \"C-222\": 45, \"C-223\": 49.13, \"C-224\": 0, \"C-225\": 24.12, \"C-226\": 33.68, \"C-227\": 0, \"C-228\": 90.69, \"C-229\": 70, \"C-230\": 0, \"C-231\": 67.13, \"C-232\": 604.8, \"C-233\": 0, \"C-234\": 2844, \"C-235\": 67.47, \"C-236\": 0, \"C-237\": 0, \"C-238\": 485.48, \"C-239\": 180, \"C-240\": 0, \"C-241\": 0, \"C-242\": 97.32, \"C-243\": 158.08, \"C-244\": 301.59, \"C-245\": 0, \"C-246\": 45, \"C-247\": 540, \"C-248\": 5, \"C-249\": 0, \"C-250\": 0, \"C-251\": 70, \"C-252\": 93, \"C-253\": 47.88, \"C-254\": 0, \"C-255\": 0, \"C-256\": 251.47, \"C-257\": 270, \"C-258\": 88.84, \"C-259\": 66.06, \"C-260\": 0, \"C-261\": 338.34, \"C-262\": 45, \"C-263\": 45.33, \"C-264\": 66.17, \"C-265\": 15.58, \"C-266\": 72.22, \"C-267\": 0, \"C-268\": 540, \"C-269\": 43.25, \"C-270\": 65.62, \"C-271\": 247.91, \"C-272\": 0, \"C-273\": 0, \"C-274\": 70, \"C-275\": 0, \"C-276\": 0, \"C-277\": 643.26, \"C-278\": 720, \"C-279\": 243.64, \"C-280\": 1935, \"C-281\": 0, \"C-282\": 0, \"C-283\": 330.28, \"C-284\": 70, \"C-285\": 28.09, \"C-286\": 1276, \"C-287\": 0, \"C-288\": 33.79, \"C-289\": 0, \"C-290\": 0, \"C-291\": 0, \"C-292\": 46.87, \"C-293\": 0, \"C-294\": 15.79, \"C-295\": 50.53, \"C-296\": 0, \"C-297\": 583, \"C-298\": 0, \"C-299\": 0, \"C-300\": 0, \"C-301\": 85.41, \"C-302\": 2296, \"C-303\": 45, \"C-304\": 7, \"C-305\": 0, \"C-306\": 0, \"C-307\": 0, \"C-308\": 702, \"C-309\": 1200.5, \"C-310\": 0, \"C-311\": 23.49, \"C-312\": 0, \"C-313\": 545.42, \"C-314\": 63.8, \"C-315\": 0, \"C-316\": 42.83, \"C-317\": 476.85, \"C-318\": 36.55, \"C-319\": 1854, \"C-320\": 142.51, \"C-321\": 0, \"C-322\": 24.53, \"C-323\": 0, \"C-324\": 842.13, \"C-325\": 62.63, \"C-326\": 2509, \"C-327\": 322.79, \"C-328\": 70, \"C-329\": 0, \"C-330\": 0, \"C-331\": 41.25, \"C-332\": 63.43, \"C-333\": 96.5, \"C-334\": 0, \"C-335\": 33.89, \"C-336\": 49.41, \"C-337\": 0, \"C-338\": 46.74, \"C-339\": 18.25, \"C-340\": 607.66, \"C-341\": 886, \"C-342\": 65.08, \"C-343\": 277.52, \"C-344\": 91.25, \"C-345\": 64.49, \"C-346\": 0, \"C-347\": 22.55, \"C-348\": 0, \"C-349\": 45, \"C-350\": 24.5, \"C-351\": 26.66, \"C-352\": 1050, \"C-353\": 360, \"C-354\": 23.71, \"C-355\": 29.97, \"C-356\": 0, \"C-357\": 48.41, \"C-358\": 155.79, \"C-359\": 0, \"C-360\": 0, \"C-361\": 23.01, \"C-362\": 0, \"C-363\": 16.42, \"C-364\": 40.12, \"C-365\": 28.63, \"C-366\": 113.95, \"C-367\": 960, \"C-368\": 14.01, \"C-369\": 0, \"C-370\": 0, \"C-371\": 45, \"C-372\": 2700, \"C-373\": 0, \"C-374\": 47.85, \"C-375\": 70, \"C-376\": 0, \"C-377\": 450, \"C-378\": 45, \"C-379\": 360, \"C-380\": 0, \"C-381\": 13.89, \"C-382\": 357.2, \"C-383\": 0, \"C-384\": 180, \"C-385\": 23.95, \"C-386\": 45, \"C-387\": 27.44, \"C-388\": 12, \"C-389\": 45, \"C-390\": 720, \"C-391\": 380.77, \"C-392\": 1739, \"C-393\": 285.04, \"C-394\": 506, \"C-395\": 60.56, \"C-396\": 45, \"C-397\": 44.84, \"C-398\": 45, \"C-399\": 0, \"C-400\": 1137.04}"
+    },
+    {
+      "job": "expense-claims",
+      "modelAlias": "fable",
+      "run": 3,
+      "model": "claude-fable-5-2",
+      "passed": 400,
+      "checks": 400,
+      "failed": [],
+      "extraItems": 0,
+      "replyWasOnlyJson": true,
+      "durationMs": 131439,
+      "apiMs": 131355,
+      "wallMs": 131885,
+      "turns": 3,
+      "inputTokens": 41930,
+      "uncachedInput": 4,
+      "cacheWrite": 0,
+      "cacheRead": 41926,
+      "outputTokens": 17621,
+      "thinkingTokens": 14296,
+      "costUsd": 0.7132572000000001,
+      "modelUsage": {
+        "claude-fable-5-2": {
+          "inputTokens": 4,
+          "outputTokens": 17621,
+          "cacheReadInputTokens": 41926,
+          "cacheCreationInputTokens": 0,
+          "webSearchRequests": 0,
+          "costUSD": 0.7132572000000001,
+          "contextWindow": 1000000,
+          "maxOutputTokens": 128000,
+          "thinkingTokens": 14296,
+          "cacheCreationEphemeral5mInputTokens": 0,
+          "cacheCreationEphemeral1hInputTokens": 0,
+          "canonicalModel": "claude-fable-5-2",
+          "provider": "firstParty",
+          "costBasis": "list"
+        }
+      },
+      "permissionDenials": 0,
+      "toolCalls": [
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/policy.md"
+        },
+        {
+          "tool": "Read",
+          "input": "~/ccg-jobs-work/slot-2/proj/claims.md"
+        }
+      ],
+      "reply": "{\"C-001\":48.63,\"C-002\":70,\"C-003\":0,\"C-004\":0,\"C-005\":0,\"C-006\":64.5,\"C-007\":0,\"C-008\":45,\"C-009\":19.7,\"C-010\":0,\"C-011\":45,\"C-012\":70,\"C-013\":0,\"C-014\":0,\"C-015\":1688,\"C-016\":11.5,\"C-017\":0,\"C-018\":300.45,\"C-019\":0,\"C-020\":47.01,\"C-021\":240,\"C-022\":1068.5,\"C-023\":720,\"C-024\":45,\"C-025\":450,\"C-026\":0,\"C-027\":852.2,\"C-028\":0,\"C-029\":17.47,\"C-030\":0,\"C-031\":0,\"C-032\":40.5,\"C-033\":45.2,\"C-034\":976.72,\"C-035\":0,\"C-036\":70,\"C-037\":3556,\"C-038\":273.97,\"C-039\":0,\"C-040\":55.58,\"C-041\":42.24,\"C-042\":0,\"C-043\":0,\"C-044\":128.81,\"C-045\":44,\"C-046\":0,\"C-047\":0,\"C-048\":0,\"C-049\":0,\"C-050\":0,\"C-051\":500.5,\"C-052\":0,\"C-053\":483.08,\"C-054\":233.64,\"C-055\":0,\"C-056\":242.28,\"C-057\":656.34,\"C-058\":967.32,\"C-059\":155.87,\"C-060\":59.09,\"C-061\":24.48,\"C-062\":540.72,\"C-063\":0,\"C-064\":338.08,\"C-065\":590.72,\"C-066\":5.25,\"C-067\":162.36,\"C-068\":53.52,\"C-069\":0,\"C-070\":450,\"C-071\":280.46,\"C-072\":71,\"C-073\":50.75,\"C-074\":0,\"C-075\":45,\"C-076\":0,\"C-077\":360,\"C-078\":0,\"C-079\":360,\"C-080\":0,\"C-081\":44.56,\"C-082\":40.41,\"C-083\":563.5,\"C-084\":0,\"C-085\":73.72,\"C-086\":220.47,\"C-087\":0,\"C-088\":0,\"C-089\":540,\"C-090\":9.5,\"C-091\":0,\"C-092\":0,\"C-093\":0,\"C-094\":17,\"C-095\":0,\"C-096\":182.45,\"C-097\":0,\"C-098\":0,\"C-099\":21.72,\"C-100\":240,\"C-101\":0,\"C-102\":0,\"C-103\":70,\"C-104\":0,\"C-105\":0,\"C-106\":120.73,\"C-107\":40.17,\"C-108\":323.4,\"C-109\":70,\"C-110\":45,\"C-111\":218.93,\"C-112\":177.83,\"C-113\":70,\"C-114\":45,\"C-115\":0,\"C-116\":45,\"C-117\":47.63,\"C-118\":0,\"C-119\":0,\"C-120\":0,\"C-121\":0,\"C-122\":2208,\"C-123\":0,\"C-124\":0,\"C-125\":19.63,\"C-126\":0,\"C-127\":70,\"C-128\":25,\"C-129\":1743,\"C-130\":0,\"C-131\":0,\"C-132\":147.97,\"C-133\":0,\"C-134\":720,\"C-135\":21.93,\"C-136\":132.48,\"C-137\":0,\"C-138\":3401,\"C-139\":45,\"C-140\":0,\"C-141\":360,\"C-142\":0,\"C-143\":0,\"C-144\":120.71,\"C-145\":23.83,\"C-146\":0,\"C-147\":0,\"C-148\":1464.5,\"C-149\":60.64,\"C-150\":36.75,\"C-151\":0,\"C-152\":108.67,\"C-153\":74,\"C-154\":70,\"C-155\":0,\"C-156\":0,\"C-157\":73,\"C-158\":593.48,\"C-159\":38.2,\"C-160\":0,\"C-161\":0,\"C-162\":0,\"C-163\":70,\"C-164\":37.16,\"C-165\":0,\"C-166\":540,\"C-167\":29.34,\"C-168\":0,\"C-169\":369.29,\"C-170\":38.59,\"C-171\":533.73,\"C-172\":36.39,\"C-173\":0,\"C-174\":10.5,\"C-175\":0,\"C-176\":138.31,\"C-177\":45,\"C-178\":733,\"C-179\":46.06,\"C-180\":0,\"C-181\":19.22,\"C-182\":0,\"C-183\":371.61,\"C-184\":128.41,\"C-185\":0,\"C-186\":136.06,\"C-187\":10.18,\"C-188\":36.07,\"C-189\":0,\"C-190\":270,\"C-191\":0,\"C-192\":2822,\"C-193\":66.65,\"C-194\":0,\"C-195\":246.77,\"C-196\":0,\"C-197\":0,\"C-198\":0,\"C-199\":15.75,\"C-200\":60.5,\"C-201\":15.62,\"C-202\":0,\"C-203\":60.28,\"C-204\":47.25,\"C-205\":0,\"C-206\":70,\"C-207\":0,\"C-208\":45,\"C-209\":19.18,\"C-210\":0,\"C-211\":0,\"C-212\":0,\"C-213\":30.12,\"C-214\":45,\"C-215\":0,\"C-216\":70,\"C-217\":360,\"C-218\":0,\"C-219\":52.5,\"C-220\":449.5,\"C-221\":11.63,\"C-222\":45,\"C-223\":49.13,\"C-224\":0,\"C-225\":24.12,\"C-226\":33.68,\"C-227\":0,\"C-228\":90.69,\"C-229\":70,\"C-230\":0,\"C-231\":67.13,\"C-232\":604.8,\"C-233\":0,\"C-234\":2844,\"C-235\":67.47,\"C-236\":0,\"C-237\":0,\"C-238\":485.48,\"C-239\":180,\"C-240\":0,\"C-241\":0,\"C-242\":97.32,\"C-243\":158.08,\"C-244\":301.59,\"C-245\":0,\"C-246\":45,\"C-247\":540,\"C-248\":5,\"C-249\":0,\"C-250\":0,\"C-251\":70,\"C-252\":93,\"C-253\":47.88,\"C-254\":0,\"C-255\":0,\"C-256\":251.47,\"C-257\":270,\"C-258\":88.84,\"C-259\":66.06,\"C-260\":0,\"C-261\":338.34,\"C-262\":45,\"C-263\":45.33,\"C-264\":66.17,\"C-265\":15.58,\"C-266\":72.22,\"C-267\":0,\"C-268\":540,\"C-269\":43.25,\"C-270\":65.62,\"C-271\":247.91,\"C-272\":0,\"C-273\":0,\"C-274\":70,\"C-275\":0,\"C-276\":0,\"C-277\":643.26,\"C-278\":720,\"C-279\":243.64,\"C-280\":1935,\"C-281\":0,\"C-282\":0,\"C-283\":330.28,\"C-284\":70,\"C-285\":28.09,\"C-286\":1276,\"C-287\":0,\"C-288\":33.79,\"C-289\":0,\"C-290\":0,\"C-291\":0,\"C-292\":46.87,\"C-293\":0,\"C-294\":15.79,\"C-295\":50.53,\"C-296\":0,\"C-297\":583,\"C-298\":0,\"C-299\":0,\"C-300\":0,\"C-301\":85.41,\"C-302\":2296,\"C-303\":45,\"C-304\":7,\"C-305\":0,\"C-306\":0,\"C-307\":0,\"C-308\":702,\"C-309\":1200.5,\"C-310\":0,\"C-311\":23.49,\"C-312\":0,\"C-313\":545.42,\"C-314\":63.8,\"C-315\":0,\"C-316\":42.83,\"C-317\":476.85,\"C-318\":36.55,\"C-319\":1854,\"C-320\":142.51,\"C-321\":0,\"C-322\":24.53,\"C-323\":0,\"C-324\":842.13,\"C-325\":62.63,\"C-326\":2509,\"C-327\":322.79,\"C-328\":70,\"C-329\":0,\"C-330\":0,\"C-331\":41.25,\"C-332\":63.43,\"C-333\":96.5,\"C-334\":0,\"C-335\":33.89,\"C-336\":49.41,\"C-337\":0,\"C-338\":46.74,\"C-339\":18.25,\"C-340\":607.66,\"C-341\":886,\"C-342\":65.08,\"C-343\":277.52,\"C-344\":91.25,\"C-345\":64.49,\"C-346\":0,\"C-347\":22.55,\"C-348\":0,\"C-349\":45,\"C-350\":24.5,\"C-351\":26.66,\"C-352\":1050,\"C-353\":360,\"C-354\":23.71,\"C-355\":29.97,\"C-356\":0,\"C-357\":48.41,\"C-358\":155.79,\"C-359\":0,\"C-360\":0,\"C-361\":23.01,\"C-362\":0,\"C-363\":16.42,\"C-364\":40.12,\"C-365\":28.63,\"C-366\":113.95,\"C-367\":960,\"C-368\":14.01,\"C-369\":0,\"C-370\":0,\"C-371\":45,\"C-372\":2700,\"C-373\":0,\"C-374\":47.85,\"C-375\":70,\"C-376\":0,\"C-377\":450,\"C-378\":45,\"C-379\":360,\"C-380\":0,\"C-381\":13.89,\"C-382\":357.2,\"C-383\":0,\"C-384\":180,\"C-385\":23.95,\"C-386\":45,\"C-387\":27.44,\"C-388\":12,\"C-389\":45,\"C-390\":720,\"C-391\":380.77,\"C-392\":1739,\"C-393\":285.04,\"C-394\":506,\"C-395\":60.56,\"C-396\":45,\"C-397\":44.84,\"C-398\":45,\"C-399\":0,\"C-400\":1137.04}"
+    }
+  ]
+}

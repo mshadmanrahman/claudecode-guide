@@ -16,7 +16,7 @@ For routine office work with a clear ask, the cheapest Claude model was enough. 
 
 The jobs are the kind this site is about: pull action items from a meeting, total a spreadsheet, answer questions from a handbook, shorten an email, read a stack of invoices, apply policy to edge cases, and reconcile a bank statement. The test ran on 31 December 2026 through Claude Code 2.1.358. The [jobs, answer keys and script](https://github.com/mshadmanrahman/claudecode-guide/tree/main/scripts/model-jobs) and the [raw results](/data/claude-models-office-jobs.json) are public.
 
-This is a small test with a narrow claim. It doesn't rank the models. It shows that on these seven jobs none of them made a mistake, so the extra money bought nothing you could check.
+This is a small test with a narrow claim. It doesn't rank the models. Every model scored 100%, so the test hit its ceiling: it shows that on these seven jobs the extra money bought nothing you could check, and it can't show where the larger models pull ahead. A follow-up with [ten harder jobs](/docs/tests/models-hard-jobs) found where they do.
 
 ## Results by model
 
@@ -97,7 +97,7 @@ To pick a model in Claude Code, type `/model`. For what each model is for, see [
 - **Judgment and taste.** Nothing here asks which of two strategies is better, or whether a paragraph reads well. Those can't be checked with string comparisons, and they are where a larger model is most likely to earn its price.
 - **Long or open-ended work.** The longest input was about 1,000 words. No run took more than about 12 seconds or more than four steps. Multi-hour tasks, large codebases and long documents are a different test.
 - **Coding.** These are office jobs. Other people have published coding comparisons.
-- **A ranking.** When every model scores 100%, the test has hit its ceiling. It can tell you all four clear this bar. It can't tell you which is best.
+- **A ranking.** When every model scores 100%, the test has hit its ceiling. It can tell you all four clear this bar. It can't tell you which is best. The [harder set](/docs/tests/models-hard-jobs) separates them.
 - **Vague prompts.** Every prompt spelled out the output. A one-line ask might separate the models more.
 
 ## How the test ran
@@ -113,10 +113,11 @@ To pick a model in Claude Code, type `/model`. For what each model is for, see [
 - Results: [claude-models-office-jobs.json](/data/claude-models-office-jobs.json). 84 rows, each with the model's full reply, the checks it failed (none), tokens, time and cost.
 - Jobs and script: [scripts/model-jobs](https://github.com/mshadmanrahman/claudecode-guide/tree/main/scripts/model-jobs). One Node file, no dependencies.
 
-If you have an office job where a cheaper model fails and a dearer one passes, [open a pull request](https://github.com/mshadmanrahman/claudecode-guide/pulls) with the files and an answer key. A job that separates the models is the most useful thing this test could gain.
+If you have an office job where a cheaper model fails and a dearer one passes, [open a pull request](https://github.com/mshadmanrahman/claudecode-guide/pulls) with the files and an answer key.
 
 ## Related
 
+- [Ten harder office jobs, where the models differ](/docs/tests/models-hard-jobs)
 - [How many tokens Claude Code uses before you type](/docs/tests/context-overhead)
 - [Model selection](/docs/foundations/model-selection)
 - [Claude Pro vs Max vs Ultra](/docs/comparisons/pro-vs-max)
@@ -143,7 +144,7 @@ If you have an office job where a cheaper model fails and a dearer one passes, [
     {
       question: 'When is a larger Claude model worth paying for?',
       answer:
-        'This test does not measure that. It covers short, clearly specified office jobs. Judgment calls, writing quality, long open-ended tasks and coding were not tested, and those are where a larger model is most likely to earn its price.',
+        'This test does not measure that: it covers short, clearly specified office jobs, and all four models scored 100%. A follow-up with ten harder jobs found the gap. When Claude could only read files and not run code, Opus 5.6 and Fable 5.2 made no mistakes in 12 runs each, Sonnet 5.6 had a mistake in 4 of 12 and Haiku 5.5 in 5 of 12.',
     },
   ]}
 />

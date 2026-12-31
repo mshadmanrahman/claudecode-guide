@@ -7,6 +7,7 @@
  *   node scripts/model-jobs/run.mjs --out public/data/claude-models-office-jobs.json
  *   node scripts/model-jobs/run.mjs --models haiku,sonnet --runs 1 --jobs sales-csv
  *   node scripts/model-jobs/run.mjs --set hard --runs 5 --out public/data/claude-models-hard-jobs.json
+ *   node scripts/model-jobs/run.mjs --set hard --tools read --jobs warehouse-log,expense-claims
  *
  * Every run starts in an empty HOME and a fresh folder that holds only the
  * job's files, so nothing from your own setup is involved. That empty HOME has
@@ -34,6 +35,8 @@ const RUNS = Number(arg('runs', '3'));
 const ONLY_JOBS = arg('jobs', null)?.split(',');
 // office: the first seven jobs. hard: the harder ten in hard-jobs.mjs.
 const SET = arg('set', 'office');
+// code: Claude may read files and run shell commands. read: Claude may only read files, so it cannot run code.
+const TOOLS = arg('tools', 'code');
 const CONCURRENCY = Number(arg('concurrency', '4'));
 // Not the OS temp folder, and no folder above it may hold a CLAUDE.md.
 const WORK = resolve(arg('work', join(homedir(), 'ccg-jobs-work')));
@@ -313,8 +316,9 @@ async function runOne(job, model, run, slot) {
       '--model', model,
       '--no-session-persistence',
       '--permission-mode', 'dontAsk',
-      '--allowedTools', 'Read', 'Bash', 'Glob', 'Grep',
-      '--disallowedTools', 'WebFetch', 'WebSearch',
+      ...(TOOLS === 'read'
+        ? ['--tools', 'Read', '--allowedTools', 'Read']
+        : ['--allowedTools', 'Read', 'Bash', 'Glob', 'Grep', '--disallowedTools', 'WebFetch', 'WebSearch']),
     ],
     proj,
     home,
@@ -342,6 +346,9 @@ async function runOne(job, model, run, slot) {
         }
   }
   if (!json) return { ...base, error: `exit ${res.code}: ${(res.err || res.out).slice(0, 300)}`, wallMs };
+  // A run that never reached the model (a usage limit, a login problem) is an error, not a wrong answer.
+  if (json.is_error || !json.usage || (json.usage.input_tokens || 0) + (json.usage.cache_creation_input_tokens || 0) + (json.usage.cache_read_input_tokens || 0) === 0)
+    return { ...base, error: String(json.result ?? json.subtype ?? 'no response').slice(0, 300), wallMs };
   const u = json.usage || {};
   const { value, clean } = extractJson(json.result);
   const { checks, extra } = job.score(value);
@@ -408,10 +415,11 @@ const report = {
   claudeCodeVersion: version,
   platform: `${process.platform} ${process.arch}`,
   set: SET,
+  tools: TOOLS,
   runsPerCell: RUNS,
   concurrency: CONCURRENCY,
   settings:
-    'claude -p <prompt> --output-format stream-json --verbose --model <alias> --permission-mode dontAsk --allowedTools Read Bash Glob Grep --disallowedTools WebFetch WebSearch; default effort; empty HOME; folder holds only the job files',
+    `claude -p <prompt> --output-format stream-json --verbose --model <alias> --permission-mode dontAsk ${TOOLS === 'read' ? '--tools Read --allowedTools Read' : '--allowedTools Read Bash Glob Grep --disallowedTools WebFetch WebSearch'}; default effort; empty HOME; folder holds only the job files`,
   jobs: jobs.map((j) => ({ id: j.id, title: j.title, files: j.files, prompt: j.prompt })),
   fixtures: Object.fromEntries(jobs.map((j) => [j.id, readdirSync(join(FIX, j.dir ?? j.id))])),
   results,
