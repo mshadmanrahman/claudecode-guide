@@ -3049,3 +3049,65 @@ figure.ccg-code button:focus-visible {
   background: var(--glass);
   border: 1px solid var(--line);
 }
+
+/* ── /docs index: each section opens on its own landscape, pages on rules ── */
+.di-sec {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem 0 2.5rem;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 1024px) {
+  .di-sec {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem;
+    padding: 2.5rem 0 3.5rem;
+  }
+}
+.di-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  min-width: 0;
+}
+/* The plate: a strip of the section's engraving that fades into the page. */
+.di-plate {
+  position: relative;
+  aspect-ratio: 5 / 2;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent), linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 62%, transparent), linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+.di-plate img {
+  object-position: center 58%;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.di-sec:hover .di-plate img {
+  transform: scale(1.04);
+}
+.di-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-top: 0.8125rem;
+  padding-bottom: 0.8125rem;
+}
+.di-row:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: -2px;
+}
+.di-row--more {
+  color: var(--muted);
+}
+.di-row--more:hover {
+  color: var(--acc);
+}
+@media (prefers-reduced-motion: reduce) {
+  .di-plate img {
+    transition: none;
+  }
+  .di-sec:hover .di-plate img {
+    transform: none;
+  }
+}

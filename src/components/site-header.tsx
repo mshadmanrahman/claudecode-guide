@@ -228,7 +228,7 @@ export function SiteHeader() {
         <header className="site-bar glass flex h-14 items-center justify-between rounded-xl pl-4 pr-2 text-[var(--ink)] md:h-[60px] md:pl-5 md:pr-3">
           <Link
             href={isBn ? "/bn" : "/"}
-            className={`flex items-center gap-2.5 whitespace-nowrap rounded-md text-body font-semibold tracking-[-0.01em] ${focusRing}`}
+            className={`flex items-center gap-2.5 whitespace-nowrap rounded-md text-body font-semibold tracking-[-0.01em] max-[379px]:gap-2 max-[379px]:text-ui ${focusRing}`}
           >
             <Logo />
             Claude Code Guide
@@ -333,10 +333,10 @@ export function SiteHeader() {
               </button>
             )}
             {/* Icon only between 768px and 1024px, where the bar is tightest */}
-            <ThemeToggle className="md:[&>span]:hidden lg:[&>span]:inline" />
+            <ThemeToggle className="max-lg:w-10 max-lg:px-0 max-lg:[&>span]:hidden" />
             <Link
               href="/start"
-              className={`btn-secondary hidden h-10 items-center whitespace-nowrap px-4 text-sm font-medium sm:flex ${focusRing}`}
+              className={`btn-secondary hidden h-10 items-center whitespace-nowrap px-4 text-sm font-medium sm:flex md:hidden lg:flex ${focusRing}`}
             >
               {tr("Start here")}
             </Link>

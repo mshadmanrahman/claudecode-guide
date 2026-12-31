@@ -305,6 +305,7 @@ Plain, high-contrast type on frosted panels. The terminal cards stay literal, be
 - **Ink needs a ground.** `mix-blend-mode` on `.engr-ink` only works when the nearest isolated ancestor has a background, so every layout wrapper that sets `isolate` also sets `bg-[var(--bg)]`. Small icons add `.engr-icon`, which lifts the scan's off-white to pure white.
 - **Theme sweep** (`theme-toggle.tsx`, `.theme-sweep`). The new theme is revealed through a circle that grows from the toggle (View Transitions). Browsers without it, and reduced motion, get the plain switch.
 - **Reading line** (`.site-bar::after`). A 1px violet line under the header fills as the page scrolls, CSS only (`animation-timeline: scroll()`).
+- **Docs index** (`section-index.tsx`, `.di-*`). Each section opens on a strip of the landscape that also closes its pages in the footer, then a mono section number, the name, and its pages on a ruled list. The old centered hero, uppercase eyebrow and line-art cards are gone.
 - **Header search.** A raised control next to the theme toggle opens the Fumadocs search dialog; `/` opens it from anywhere outside a text field.
 
 ### Don't:
