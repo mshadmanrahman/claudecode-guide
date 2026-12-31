@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { ArrowRight } from "lucide-react";
 import { FieldNotes } from "@/components/home/field-notes";
 import { getLatestPosts, SUBSTACK_NAME } from "@/lib/substack";
 import { AuthorPhoto } from "@/components/author-photo";
@@ -139,7 +140,7 @@ function CardIcon({ href, size }: { href: string; size: number }) {
       alt=""
       width={size}
       height={size}
-      className="engr-ink -ml-1 object-contain"
+      className="engr-ink engr-icon -ml-1 object-contain"
     />
   );
 }
@@ -265,7 +266,7 @@ export default async function HomePage() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`glass hm-card flex flex-col gap-2.5 rounded-xl p-6 ${focusRing}`}
+                className={`paper hm-card flex flex-col gap-2.5 rounded-xl p-6 ${focusRing}`}
               >
                 {src ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -299,18 +300,36 @@ export default async function HomePage() {
           sub="For developers and anyone who works in Claude Code. CLAUDE.md is the page most read."
           more={{ href: "/docs", label: "All docs" }}
         />
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-          {DOCS.map((doc) => (
-            <Link
-              key={doc.href}
-              href={doc.href}
-              className={`glass hm-card flex min-h-[150px] flex-col gap-2.5 rounded-xl p-6 ${focusRing}`}
-            >
-              <CardIcon href={doc.href} size={56} />
-              <span className="text-title font-semibold leading-[1.15] tracking-[-0.02em]">{doc.title}</span>
-              <span className="text-ui leading-normal text-[var(--muted)]">{doc.blurb}</span>
-            </Link>
-          ))}
+        <div className="grid gap-3.5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
+          <Link
+            href={DOCS[0].href}
+            className={`paper hm-card flex flex-col items-start gap-3 rounded-xl p-6 md:p-8 ${focusRing}`}
+          >
+            <CardIcon href={DOCS[0].href} size={112} />
+            <span className="ccg-pill">Most read</span>
+            <span className="text-headline font-semibold leading-[1.1] tracking-[-0.035em]">{DOCS[0].title}</span>
+            <span className="max-w-[44ch] text-body leading-normal text-[var(--muted)]">{DOCS[0].blurb}</span>
+            <span className="mt-auto flex items-center gap-1.5 pt-3 text-ui font-medium text-[var(--acc)]">
+              Read the guide
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </span>
+          </Link>
+          <ul className="ruled m-0 list-none p-0">
+            {DOCS.slice(1).map((doc) => (
+              <li key={doc.href}>
+                <Link href={doc.href} className={`ruled-row ${focusRing}`}>
+                  <span className="ruled-icon">
+                    <CardIcon href={doc.href} size={48} />
+                  </span>
+                  <span className="flex min-w-0 flex-col gap-0.5">
+                    <span className="text-lead font-semibold leading-snug tracking-[-0.015em]">{doc.title}</span>
+                    <span className="text-ui leading-normal text-[var(--muted)]">{doc.blurb}</span>
+                  </span>
+                  <ArrowRight className="ruled-arrow h-4 w-4" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -325,7 +344,7 @@ export default async function HomePage() {
             <Link
               key={item.href}
               href={item.href}
-              className={`glass hm-card flex flex-col gap-2.5 rounded-xl p-6 md:p-8 ${focusRing}`}
+              className={`paper hm-card flex flex-col gap-2.5 rounded-xl p-6 md:p-8 ${focusRing}`}
             >
               <CardIcon href={item.href} size={72} />
               <span className="text-2xl font-semibold leading-[1.15] tracking-[-0.02em]">{item.title}</span>
@@ -339,7 +358,7 @@ export default async function HomePage() {
       <section className="mx-auto mt-16 max-w-[1440px] px-4 md:px-16">
         <Link
           href={ESSAY_HREF}
-          className={`glass hm-card flex flex-col overflow-hidden rounded-xl md:flex-row ${focusRing}`}
+          className={`paper hm-card flex flex-col overflow-hidden rounded-xl md:flex-row ${focusRing}`}
         >
           <span className="relative block aspect-[16/9] w-full md:aspect-auto md:min-h-[320px] md:w-1/2">
             <Image

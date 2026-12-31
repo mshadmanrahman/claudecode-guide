@@ -2965,3 +2965,87 @@ figure.ccg-code button:focus-visible {
 ::selection {
   background: color-mix(in srgb, var(--acc) 22%, transparent);
 }
+
+/* ── Ruled list: rows on hairlines, like the contents page of a field guide.
+   The same marker and arrow as the home desk rail. ── */
+.ruled {
+  border-top: 1px solid var(--line);
+}
+.ruled-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 0.75rem 0.875rem 0.875rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  transition: background-color 0.25s;
+}
+.ruled-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  bottom: -1px;
+  width: 2px;
+  background: var(--acc);
+  transform: scaleY(0);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ruled-row:hover,
+.ruled-row:focus-visible {
+  background: var(--chip);
+}
+.ruled-row:hover::before,
+.ruled-row:focus-visible::before {
+  transform: none;
+}
+.ruled-icon {
+  display: flex;
+  flex: none;
+  width: 48px;
+  justify-content: center;
+}
+.ruled-icon img {
+  margin: 0;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ruled-row:hover .ruled-icon img {
+  transform: scale(1.1) rotate(-3deg);
+}
+.ruled-arrow {
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ruled-row:hover .ruled-arrow {
+  color: var(--acc);
+  transform: translateX(3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ruled-row,
+  .ruled-row::before,
+  .ruled-icon img,
+  .ruled-arrow {
+    transition: none;
+  }
+}
+
+/* Small engraved icons: lift the scan's off-white to pure white so the paper
+   vanishes under multiply (and under screen once inverted in dark). */
+.engr-icon {
+  filter: brightness(1.05) contrast(1.08);
+}
+.dark .engr-icon {
+  filter: brightness(1.05) contrast(1.08) invert(1) brightness(0.75);
+}
+
+/* Paper: the glass fill and line without the backdrop blur, for cards that sit
+   on the plain page and hold engraved ink. A blurred backdrop stops the ink
+   from blending into its own card. */
+.paper {
+  background: var(--glass);
+  border: 1px solid var(--line);
+}
