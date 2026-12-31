@@ -1,0 +1,238 @@
+---
+title: "Claude Code নাকি ChatGPT"
+seoTitle: "Claude Code নাকি ChatGPT: কোনটার জন্য টাকা দেবেন?"
+description: "ChatGPT একটা chat app, যার ভেতরে Codex আছে। Claude Code একটা agent, যে আপনার project folder-এ কাজ করে। যাচাই করা দাম, limit আর model, আর $20-এর কোন plan নেবেন।"
+targetKeyword: "claude code vs chatgpt"
+comparisonEntities:
+  - "Claude Code"
+  - "ChatGPT"
+relatedLinks:
+  - title: "Claude, ChatGPT নাকি Gemini: আপনার কাজে কোনটা?"
+    href: "/bn/docs/comparisons/claude-vs-chatgpt-vs-gemini"
+    description: "যাঁরা code লেখেন না, তাঁদের জন্য সহজ গাইড।"
+  - title: "Claude নাকি Claude Code"
+    href: "/bn/docs/comparisons/vs-claude-web"
+    description: "Chatbot Claude আর agent Claude Code-এর পার্থক্য।"
+  - title: "Claude Code কী?"
+    href: "/bn/docs/foundations/what-is-claude-code"
+    description: "Claude Code-এ যাঁরা নতুন, তাঁদের জন্য পুরো explainer।"
+  - title: "কোন Claude interface ব্যবহার করবেন?"
+    href: "/bn/docs/foundations/which-interface"
+    description: "Terminal, desktop app, web app, নাকি IDE extension।"
+  - title: "Claude Pro, Max নাকি Ultra"
+    href: "/bn/docs/comparisons/pro-vs-max"
+    description: "আপনার কাজের জন্য ঠিক plan-টা বেছে নিন।"
+checkedOn: "2026-12-31"
+sources:
+  - title: "ChatGPT plans and pricing"
+    url: "https://chatgpt.com/pricing/"
+  - title: "Codex pricing by ChatGPT plan (OpenAI)"
+    url: "https://learn.chatgpt.com/docs/pricing"
+  - title: "Codex and ChatGPT desktop documentation export: Computer Use, scheduled tasks, memories"
+    url: "https://learn.chatgpt.com/docs/llms-full.txt"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Claude Code overview"
+    url: "https://code.claude.com/docs/en/overview"
+  - title: "Claude Code model configuration"
+    url: "https://code.claude.com/docs/en/model-config"
+  - title: "Claude Code computer use"
+    url: "https://code.claude.com/docs/en/computer-use"
+  - title: "Can Claude produce images?"
+    url: "https://support.claude.com/en/articles/9002504-can-claude-produce-images"
+sourceHash: "40f7100e87679dda"
+translatedAt: "2026-12-31"
+---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+ChatGPT একটা chat app: আপনি জিজ্ঞেস করেন, সে লেখা আর ছবিতে উত্তর দেয়, আর লেখালেখি, brainstorming ও চট করে কিছু বুঝিয়ে দেওয়ায় সে ভালো। Claude Code একটা agent, যে আপনার project পড়ে, file লেখে আর command নিজেই চালায়। বেশিরভাগ মানুষ যে plan কেনেন (ChatGPT Plus, Claude Pro), দুটোরই দাম মাসে $20। উত্তর আর ছবি চাইলে ChatGPT-র জন্য টাকা দিন। Claude-এর model দিয়ে আসল একটা project-এর ভেতরে কিছু বানাতে চাইলে Claude Pro নিন, যার মধ্যে Claude Code আছে। ChatGPT-র সঙ্গেও তার নিজের agent, Codex আছে, আর Claude Code-এর সঙ্গে ন্যায্য তুলনা হয় ওটারই।
+
+## এক নজরে Claude Code আর ChatGPT
+
+প্রতিটা ঘর December 31, 2026-এ OpenAI আর Anthropic-এর নিজেদের page-এর সঙ্গে মিলিয়ে দেখা, যেগুলোর তালিকা Sources-এ আছে।
+
+| | Claude Code | ChatGPT (Codex সহ) |
+|---|---|---|
+| **দাম** | Free plan নেই। Claude Pro $20/মাস (বছরের জন্য একবারে $200 দিলে $17/মাস), Max $100, Ultra $200 | Free $0, Go $8 (বিজ্ঞাপন দেখাতে পারে), Plus $20, Pro মাসে $100, $200 বা $500 |
+| **কোথায় চলে** | Terminal, VS Code আর JetBrains extension, desktop app, web-এ claude.ai/code, iOS আর Android-এর Claude app | Web, desktop আর mobile app। Codex-এর সঙ্গে একটা CLI আর একটা IDE extension যোগ হয় |
+| **কোন কাজে সবচেয়ে ভালো** | একটা project folder-এর ভেতরে জিনিস বানানো আর বদলানো: অনেক file, command, test | চটজলদি উত্তর, লেখালেখি, ছবি বানানো, আর একটাই plan যার মধ্যে একটা coding agent-ও আছে |
+| **Limit** | একটা ৫ ঘণ্টার limit আর একটা সাপ্তাহিক limit। Max-এ Pro-এর 5x usage, Ultra-তে Pro-এর 10x সাপ্তাহিক, আর verified account-এ ৫ ঘণ্টার limit নেই | Free-তে upload, ছবি আর deep research সীমিত। Free আর Go-তে Codex সীমিত। Plus-এ Codex-এর ৫ ঘণ্টার একটা বরাদ্দ আছে, Pro-তে এখন নেই |
+| **Model** | Opus 5.6 (default), Sonnet 5.6, Haiku 5.5 আর Fable 5.2। Pro-তে Fable-এর দাম usage credits দিয়ে দিতে হয় | Free আর Go: GPT-6.1 Terra আর GPT-6 Luna। Plus-এ যোগ হয় GPT-6.3 Astra। Pro-তে যোগ হয় একটা Pro model |
+| **ছবি বানায়** | Photo বা illustration না। শুধু diagram আর chart | হ্যাঁ, সব plan-এ (Free-তে সীমিত) |
+
+দাম US dollar-এ, tax ছাড়া। ChatGPT-র dollar-এর অঙ্কগুলো OpenAI-এর Codex pricing page থেকে নেওয়া। বাংলাদেশ থেকে Claude-এর plan-এর টাকা কীভাবে দেবেন, তা আছে [দাম আর payment-এর page](/bn/pricing)-এ।
+
+## কোনটার জন্য টাকা দেবেন
+
+| আপনি চান | যেটা নেবেন | মাসিক খরচ |
+|---|---|---|
+| উত্তর, লেখায় সাহায্য আর কয়েকটা ছবি | ChatGPT Free বা Go | $0 বা $8 |
+| টাকা দেওয়ার আগে একটা coding agent চেষ্টা করে দেখতে | Free-তে ChatGPT desktop app-এর Codex | $0, সীমিত, আর OpenAI বলছে এটা ধাপে ধাপে চালু হচ্ছে |
+| এক bill-এ ChatGPT আর একটা coding agent | ChatGPT Plus (desktop, web আর mobile-এ Codex সহ) | $20 |
+| Claude-এর model-এ চলা একটা agent | Claude Pro (Claude Code সহ) | $20 |
+| Chat-এর জন্য ChatGPT আর বানানোর জন্য Claude Code | ChatGPT Plus আর Claude Pro | $40 |
+
+আপনার আসল প্রশ্ন যদি হয় এক coding agent বনাম আরেকটা, তাহলে পড়ুন [Claude Code vs Codex](/docs/comparisons/vs-codex) (ইংরেজিতে)। আপনি code না লিখলে আর জানতে চাইলে কোন chat app আপনার কাজে মানায়, পড়ুন [Claude, ChatGPT নাকি Gemini](/bn/docs/comparisons/claude-vs-chatgpt-vs-gemini)।
+
+## এটা আরেকটা chatbot না
+
+আপনি ChatGPT ব্যবহার করেছেন। হয়তো Plus-এর টাকাও দেন। Twitter-এ দেখেছেন মানুষ "Claude Code" দিয়ে আস্ত app বানিয়ে ফেলছে, আর ভাবছেন এটা কি শুধু অন্য নামের আরেকটা chatbot।
+
+পার্থক্যটা হলো কাজটা কোথায় হয়।
+
+**ChatGPT** একটা chatbot, যার সঙ্গে আপনি browser-এ বা তার desktop আর mobile app-এ কথা বলেন। প্রশ্ন করুন, উত্তর পান, একটা ছবি বানান। লেখালেখি, brainstorming আর চট করে কিছু বুঝে নেওয়ার জন্য দারুণ। Code-এর জন্য OpenAI-এর নিজের agent আছে, Codex।
+
+**Claude Code** একটা AI agent, যা আপনার কম্পিউটারে চলে। এটা আপনার file পড়ে, code লেখে, command চালায়, শূন্য থেকে project বানায়, test চালায়, আর জিনিস deploy করে। আপনি বলেন কী চান। কাজটা সে করে।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'আমার জন্য একটা personal portfolio website বানিয়ে দিন' },
+  { kind: 'thinking', verb: 'Planning', ms: 1000 },
+  { kind: 'tool', name: 'Write', arg: 'index.html', result: 'Wrote 86 lines to index.html' },
+  { kind: 'tool', name: 'Write', arg: 'styles.css', result: 'Wrote 142 lines to styles.css' },
+  { kind: 'tool', name: 'Write', arg: 'script.js', result: 'Wrote 24 lines to script.js' },
+  { kind: 'tool', name: 'Bash', arg: 'npx vercel --yes', result: 'Production: https://your-site.vercel.app [18s]' },
+  { kind: 'say', text: 'আপনার portfolio এখন live: https://your-site.vercel.app\nএটা responsive, আর dark mode আছে।' },
+]} />
+
+ChatGPT-র chat-এ একই কথা বললে সাধারণত পাবেন code, যা নিজে copy করে file-এ বসাতে হয়। তার Plus আর Pro plan-এ ChatGPT Sites দিয়ে সাধারণ একটা site publish-ও করা যায়। Claude Code file-গুলো লেখে আপনার নিজের folder-এ, আর site-টা online-এ তোলে আপনার বেছে নেওয়া জায়গায়।
+
+## আসল পার্থক্য
+
+| | ChatGPT | Claude Code |
+|---|---|---|
+| **এটা কী** | Web, desktop আর mobile-এর chatbot | আপনার কম্পিউটারের AI agent |
+| **কোথায় চলে** | OpenAI-এর server-এ, আর desktop app দিয়ে আপনার কম্পিউটারের file-এ | আপনার কম্পিউটারে, অথবা web আর phone-এ (claude.ai/code আর Claude app) |
+| **কী দেখতে পায়** | আপনি যা paste বা upload করেন, আর যে app connect করেন | আপনার পুরো project, file আর terminal |
+| **Output** | লেখা আর ছবি, আর Plus থেকে agentic action দিয়ে file | আসল file, আসল command, আসল ফল |
+| **Memory** | আগের chat মনে রাখে (ChatGPT memory) | `CLAUDE.md` আর auto memory, যে নোট Claude নিজেই লেখে |
+| **Code চালাতে পারে?** | Sandbox-এ, অথবা Codex দিয়ে আপনার কম্পিউটারে | হ্যাঁ, সরাসরি আপনার কম্পিউটারে |
+| **File edit করতে পারে?** | Codex দিয়ে, যা সব ChatGPT plan-এ আছে (Free আর Go-তে সীমিত) | হ্যাঁ, আপনার project-এর যেকোনো file |
+| **Deploy করতে পারে?** | হ্যাঁ, ChatGPT Sites দিয়ে সাধারণ site (Plus আর Pro) | হ্যাঁ, আপনার deploy command চালিয়ে (Vercel, Railway ইত্যাদি) |
+| **আপনার tool ব্যবহার করতে পারে?** | Slack, GitHub আর Figma-র মতো tool-এর plugin, আর app ও file জুড়ে agentic action (Plus থেকে) | MCP server: GitHub, Slack, Jira, database আর আরও অনেক কিছু |
+| **আপনার screen দেখতে পারে?** | হ্যাঁ, macOS আর Windows-এর desktop app-এ Computer Use, যেসব অঞ্চলে চালু আছে | হ্যাঁ, Pro, Max আর Ultra-তে computer use: terminal-এ macOS, desktop app-এ macOS বা Windows |
+| **Scheduled task** | হ্যাঁ, Go থেকে | হ্যাঁ, desktop app-এ আর cloud-এ |
+| **দাম** | $20/মাস (Plus) | $20/মাস (Pro): দাম এক, product আলাদা |
+
+2026-এ একটা জিনিস বদলেছে: এখন সব ChatGPT plan-এ Codex আছে। এটা OpenAI-এর coding agent, যা সত্যিই আপনার কম্পিউটারে চলে আর file edit করে। ওপরের সারিগুলো chat app ChatGPT-র তুলনা। Agent-এর সঙ্গে agent-এর তুলনার জন্য দেখুন [Claude Code vs Codex](/docs/comparisons/vs-codex)।
+
+## যেখানে ChatGPT সত্যিই ভালো
+
+খোলাখুলি বললে, এমন আসল পরিস্থিতি আছে যেখানে ChatGPT জেতে।
+
+**Browse করার সময় চটজলদি প্রশ্ন।** আপনি জানতে চান `Array.prototype.reduce` কী করে। ChatGPT একটা tab-এ বা app-এ খোলাই আছে, ১০ সেকেন্ড, শেষ। Claude Code বড় কাজের জন্য।
+
+**লেখালেখি আর brainstorming।** Blog post, email, marketing copy, যেকোনো কিছুর প্রথম draft। এখানে ChatGPT চমৎকার, আর এর জন্য file-এ হাত দিতে পারে এমন agent লাগে না।
+
+**ছবি বানানো।** ChatGPT-তে ছবি বানানোর ব্যবস্থা ভেতরেই আছে। Claude Code ছবি বানায় না।
+
+**Phone-এ চটজলদি chat।** ChatGPT-র mobile app দ্রুত কথা চালাচালির জন্য বানানো। Claude Code-ও phone আর web-এ চলে (Claude app, claude.ai/code আর Remote Control), কিন্তু এটা বানানো project-এর কাজ ঘিরে, চটজলদি প্রশ্নের জন্য না।
+
+**হালকা ব্যবহার।** আপনি সপ্তাহে হাতে গোনা কয়েকটা প্রশ্ন করলে agent লাগবে না। তার জন্য ChatGPT সত্যিই যথেষ্ট।
+
+**বিনা খরচে শুরু করা।** ChatGPT-র একটা free plan আছে, আর তাতে desktop app-এ সীমিত Codex-ও আছে। Claude-এরও free chat plan আছে, কিন্তু Claude Code তাতে নেই।
+
+## যেখানে Claude Code ভালো (শুধু ভালো না, অন্য স্তরের)
+
+**যেকোনো কিছু বানানো।** Website, app, automation, script। Claude Code আপনার কম্পিউটারে আসল file তৈরি করে আর সেগুলো deploy করতে পারে। ChatGPT-র chat দেয় copy-paste করার মতো code, যদি না আপনি Codex-এ যান। আমি Claude Code দিয়ে ২০ মিনিটে আস্ত landing page বানিয়েছি। ChatGPT দিয়ে একই কাজে copy-paste আর debugging মিলিয়ে এক ঘণ্টা লাগত।
+
+**আগে থেকে থাকা project-এ কাজ করা।** Claude Code আপনার codebase পড়ে, tech stack বোঝে, আর CLAUDE.md ও auto memory দিয়ে এক session থেকে আরেক session-এ আপনার preference মনে রাখে। ChatGPT-তেও memory আর project আছে। পার্থক্য হলো, Claude Code কাজ করে project folder-এর ভেতরেই, প্রতিটা file আর আপনার terminal হাতের নাগালে রেখে।
+
+**নিজের workflow automate করা।** Custom skill, hook, MCP integration। "প্রতিদিন সকালে আমার calendar দেখুন, Slack দেখুন, আর একটা briefing বানিয়ে দিন।" ChatGPT-ও scheduled task চালাতে পারে, $8-এর Go plan থেকে। Claude Code-এর পার্থক্য হলো, একই run আপনার project-এর file পড়তে আর বদলাতে পারে, command চালাতে পারে, আর hook ও permission থাকে আপনার নিয়ন্ত্রণে।
+
+**Debugging।** Claude Code আপনার error log পড়ে, stack ধরে খোঁজে, git-এর সাম্প্রতিক পরিবর্তন দেখে, আর context সহ একটা সমাধান দেয়। ChatGPT-র chat app-এ আপনি সাধারণত error message copy করেন আর নিজের setup বুঝিয়ে বলেন।
+
+**Codebase-এ কয়েক ধাপের কাজ।** ChatGPT app আর file জুড়ে agentic action নিতে পারে, আর code-এর জন্য সব plan-এ Codex আছে। Claude Code আপনার project-এর অনেক file আর command জুড়ে plan করে, কাজ করে, যাচাই করে আর আবার শুধরে নেয়, একটানা একটা ধারায়।
+
+## ChatGPT থেকে আসার পথ
+
+আপনি ChatGPT ব্যবহার করেন আর Claude Code চেষ্টা করতে চান? তাহলে:
+
+1. **এখনই ChatGPT বাতিল করবেন না।** চটজলদি প্রশ্ন আর লেখালেখির জন্য রেখে দিন। বানানোর জন্য Claude Code ব্যবহার করুন।
+2. **Claude Pro নিন (মাসে $20)।** Free Claude plan-এ Claude Code নেই। বাংলাদেশ থেকে payment-এর উপায় আছে [দামের page](/bn/pricing)-এ।
+3. **Desktop app বা web app দিয়ে শুরু করুন** (claude.ai/code)। Terminal লাগে না।
+4. **একটা আসল কাজ করে দেখুন।** [Ship a Landing Page](/bn/tutorials/ship-a-landing-page) tutorial-এ ৩০ মিনিট লাগে, আর পার্থক্যটা সঙ্গে সঙ্গে চোখে পড়ে।
+5. **একটা CLAUDE.md লিখুন।** এই file-ই Claude Code-কে আপনার নিজের মতো করে তোলে। [৫ মিনিটের tutorial এখানে](/bn/tutorials/your-first-claude-md)।
+6. **[Journey Map](/journey) ধরে এগোন।** Persona হিসেবে "ChatGPT User" বেছে নিন। প্রতিটা ধাপ আপনার জন্যই সাজানো।
+
+## দুটোই কি ব্যবহার করা যায়?
+
+হ্যাঁ। অনেকেই করেন, আমিও।
+
+চটজলদি প্রশ্ন, লেখালেখি, brainstorming আর ছবি বানানোর জন্য ChatGPT। বানানো, deploy করা, automate করা আর আসল project-এর ভেতরে কাজ করার জন্য Claude Code। দুটো আলাদা কাজের জন্য আলাদা tool। প্রশ্নটা তাই "কোনটা" না। প্রশ্ন হলো, এই নির্দিষ্ট কাজটার জন্য কোনটা।
+
+## শেষ কথা
+
+ChatGPT কথা বলায় ভালো। Claude Code বানানোয় ভালো।
+
+উত্তর চাইলে ChatGPT ব্যবহার করুন। হাতে ফল চাইলে Claude Code। এটুকুই।
+
+## Claude Code আর ChatGPT নিয়ে প্রশ্ন
+
+<FaqSchema
+  items={[
+    {
+      question: 'Claude Code কি ChatGPT-র চেয়ে ভালো?',
+      answer:
+        'কিছু বানানোর জন্য, হ্যাঁ: Claude Code আসল file লেখে, command চালায় আর আপনার project-এর ভেতরে কাজ করে। চটজলদি প্রশ্ন, লেখালেখি, brainstorming আর ছবি বানানোর জন্য ChatGPT বেশি মানানসই।',
+    },
+    {
+      question: 'ChatGPT আর Claude Code-এর মধ্যে পার্থক্য কী?',
+      answer:
+        'ChatGPT একটা chat app: আপনি যা paste, upload বা connect করেন তা থেকে উত্তর দেয়, আর ছবি বানাতে পারে। Claude Code একটা agent, যে আপনার পুরো project আর terminal দেখতে পায় আর কাজটা নিজেই করে। OpenAI-এর নিজের agent, Codex, ChatGPT-র plan-গুলোতে আছে।',
+    },
+    {
+      question: 'Claude Code কি ChatGPT-র মতো free?',
+      answer:
+        'না। ChatGPT-র একটা free plan আছে, আর তাতে desktop app-এ সীমিত Codex ব্যবহার করা যায়। Claude Code-এর জন্য লাগে একটা paid Claude plan, যার শুরু মাসে $20-এর Pro দিয়ে, অথবা একটা API key।',
+    },
+    {
+      question: 'ChatGPT Plus নেব, নাকি Claude Pro?',
+      answer:
+        'দুটোরই দাম মাসে $20। আপনি বেশিরভাগ সময় chat করলে, লিখলে আর ছবি বানালে, আর সঙ্গে Codex চাইলে ChatGPT Plus নিন। Claude-এর model-এ Claude Code আপনার project-এর ভেতরে কাজ করুক চাইলে Claude Pro নিন।',
+    },
+    {
+      question: 'ChatGPT আর Claude Code কি একসঙ্গে ব্যবহার করা যায়?',
+      answer:
+        'হ্যাঁ, আর অনেকেই করেন। চটজলদি প্রশ্ন, লেখালেখি আর brainstorming-এর জন্য ChatGPT, আর বানানো, automate করা ও আসল project-এর ভেতরে কাজ করার জন্য Claude Code ব্যবহার করুন।',
+    },
+    {
+      question: 'Claude Code-এ আসতে হলে কি ChatGPT বাতিল করতে হবে?',
+      answer:
+        'না। চটজলদি প্রশ্ন আর লেখালেখির জন্য ChatGPT রেখে দিন, আর একটা আসল কাজে Claude Code চেষ্টা করে দেখুন। Desktop app বা claude.ai/code-এর web app দিয়ে শুরু করুন, তাহলে terminal লাগবে না।',
+    },
+    {
+      question: 'ChatGPT কি Claude Code-এর মতো আমার কম্পিউটারের file edit করতে পারে?',
+      answer:
+        'Code-এর জন্য Codex ব্যবহার করুন, যা OpenAI-এর coding agent। এটা সব ChatGPT plan-এ আছে, Free আর Go-তে সীমিত ব্যবহারে, আর আপনার কম্পিউটারের file edit করে। Claude Code vs Codex page-এ দুটো agent-এর তুলনা আছে।',
+    },
+  ]}
+/>
+
+### Claude Code কি ChatGPT-র চেয়ে ভালো?
+
+কিছু বানানোর জন্য, হ্যাঁ: Claude Code আসল file লেখে, command চালায় আর আপনার project-এর ভেতরে কাজ করে। চটজলদি প্রশ্ন, লেখালেখি, brainstorming আর ছবি বানানোর জন্য ChatGPT বেশি মানানসই।
+
+### ChatGPT আর Claude Code-এর মধ্যে পার্থক্য কী?
+
+ChatGPT একটা chat app: আপনি যা paste, upload বা connect করেন তা থেকে উত্তর দেয়, আর ছবি বানাতে পারে। Claude Code একটা agent, যে আপনার পুরো project আর terminal দেখতে পায় আর কাজটা নিজেই করে। OpenAI-এর নিজের agent, Codex, ChatGPT-র plan-গুলোতে আছে।
+
+### Claude Code কি ChatGPT-র মতো free?
+
+না। ChatGPT-র একটা free plan আছে, আর তাতে desktop app-এ সীমিত Codex ব্যবহার করা যায়। Claude Code-এর জন্য লাগে একটা paid Claude plan, যার শুরু মাসে $20-এর Pro দিয়ে, অথবা একটা API key।
+
+### ChatGPT Plus নেব, নাকি Claude Pro?
+
+দুটোরই দাম মাসে $20। আপনি বেশিরভাগ সময় chat করলে, লিখলে আর ছবি বানালে, আর সঙ্গে Codex চাইলে ChatGPT Plus নিন। Claude-এর model-এ Claude Code আপনার project-এর ভেতরে কাজ করুক চাইলে Claude Pro নিন।
+
+### ChatGPT আর Claude Code কি একসঙ্গে ব্যবহার করা যায়?
+
+হ্যাঁ, আর অনেকেই করেন। চটজলদি প্রশ্ন, লেখালেখি আর brainstorming-এর জন্য ChatGPT, আর বানানো, automate করা ও আসল project-এর ভেতরে কাজ করার জন্য Claude Code ব্যবহার করুন।
+
+### Claude Code-এ আসতে হলে কি ChatGPT বাতিল করতে হবে?
+
+না। চটজলদি প্রশ্ন আর লেখালেখির জন্য ChatGPT রেখে দিন, আর একটা আসল কাজে Claude Code চেষ্টা করে দেখুন। Desktop app বা claude.ai/code-এর web app দিয়ে শুরু করুন, তাহলে terminal লাগবে না।
+
+### ChatGPT কি Claude Code-এর মতো আমার কম্পিউটারের file edit করতে পারে?
+
+Code-এর জন্য Codex ব্যবহার করুন, যা OpenAI-এর coding agent। এটা সব ChatGPT plan-এ আছে, Free আর Go-তে সীমিত ব্যবহারে, আর আপনার কম্পিউটারের file edit করে। [Claude Code vs Codex](/docs/comparisons/vs-codex) page-এ দুটো agent-এর তুলনা আছে।

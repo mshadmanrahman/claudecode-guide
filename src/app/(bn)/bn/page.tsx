@@ -592,6 +592,46 @@ export default function BengaliGuidePage() {
               </div>
               <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
             </Link>
+            <Link
+              href="/bn/docs/comparisons/vs-chatgpt"
+              className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
+            >
+              <div>
+                <p className="font-medium text-fd-foreground">Claude Code নাকি ChatGPT</p>
+                <p className="text-sm text-fd-muted-foreground">$20-এর কোন plan নেবেন</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/bn/docs/foundations/usage-limits"
+              className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
+            >
+              <div>
+                <p className="font-medium text-fd-foreground">Usage limit শেষ হলে</p>
+                <p className="text-sm text-fd-muted-foreground">কখন reset হয়, আর কী করবেন</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/bn/docs/foundations/plan-mode"
+              className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
+            >
+              <div>
+                <p className="font-medium text-fd-foreground">Plan mode</p>
+                <p className="text-sm text-fd-muted-foreground">বানানোর আগে plan দেখে নিন</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/bn/docs/foundations/troubleshooting"
+              className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
+            >
+              <div>
+                <p className="font-medium text-fd-foreground">সমস্যা আর সমাধান</p>
+                <p className="text-sm text-fd-muted-foreground">আপনার error-টা খুঁজে নিন</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
+            </Link>
           </div>
 
           <div className="mt-10 rounded-xl border border-fd-border bg-[var(--code)] p-6 text-center">

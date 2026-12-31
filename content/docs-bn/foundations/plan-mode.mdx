@@ -1,0 +1,226 @@
+---
+title: "Plan mode: বানানোর আগে ভেবে নিন"
+seoTitle: "Claude Code plan mode: চালু করা, approve করা, বের হওয়া"
+description: "Shift+Tab চাপুন বা /plan লিখুন, Claude Code কিছু edit করার আগে একটা plan লিখবে। Plan কীভাবে approve বা edit করবেন, plan mode থেকে কীভাবে বের হবেন, আর কীভাবে এটাকে default করবেন।"
+checkedOn: "2026-12-31"
+sources:
+  - title: "Choose a permission mode (plan mode)"
+    url: "https://code.claude.com/docs/en/permission-modes"
+  - title: "Model configuration (effort, opusplan)"
+    url: "https://code.claude.com/docs/en/model-config"
+  - title: "Manage costs effectively"
+    url: "https://code.claude.com/docs/en/costs"
+  - title: "Commands"
+    url: "https://code.claude.com/docs/en/commands"
+  - title: "Settings reference"
+    url: "https://code.claude.com/docs/en/settings-reference"
+sourceHash: "0b9ae8f7d9735514"
+translatedAt: "2026-12-31"
+---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+Plan mode-এ Claude Code কিছু edit করার আগে আপনার project পড়ে আর একটা plan লেখে। Terminal-এ `Shift+Tab` চাপতে থাকুন যতক্ষণ না status bar-এ `⏸ plan mode on` দেখায়, অথবা একটা prompt শুরু করুন `/plan` দিয়ে। Plan তৈরি হলে আপনি সেটা approve করবেন, বদল চেয়ে ফেরত পাঠাবেন, অথবা `Ctrl+G` চেপে নিজেই edit করবেন।
+
+একটা সতর্কতা শুরুতেই: plan mode Claude-এর file edit করার tool-গুলো আটকে রাখে, কিন্তু planning-এর সময় চলা কোনো shell command তবুও আপনার file বদলাতে পারে। বিস্তারিত আছে [plan করার সময় Claude কী কী করতে পারে](#what-claude-can-do-while-it-plans) অংশে।
+
+## Claude Code-এ সবচেয়ে দামি ভুল হলো, কী করতে হবে তা না মিলিয়েই তাকে code শুরু করতে দেওয়া।
+
+আপনি বড় একটা prompt পাঠালেন। Claude Code সঙ্গে সঙ্গে শুরু করে দিল। তিনটা file হয়ে যাওয়ার পর বুঝলেন, সে ভুল পথ বেছেছে। এখন আপনি token খরচ করছেন এমন কাজ মুছতে, যা শুরুই হওয়ার কথা ছিল না। আমি এটা যতবার করেছি, স্বীকার করতে লজ্জা লাগে।
+
+Plan mode এই সমস্যাটা মেটায়। Claude Code আগে পুরো পথটা বলে নেয়, আপনি দেখেন, দরকার হলে শুধরে দেন, তারপর সে কাজ করে।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'auth-টা refactor করে session-এর বদলে JWT ব্যবহার করুন' },
+  { kind: 'thinking', verb: 'Planning', ms: 1000 },
+  { kind: 'tool', name: 'Grep', arg: 'req.session', result: 'Found 8 files' },
+  { kind: 'tool', name: 'Read', arg: 'src/middleware/auth.ts', result: 'Read 96 lines' },
+  { kind: 'tool', name: 'Write', arg: 'lib/jwt.ts', result: 'Wrote 74 lines to lib/jwt.ts' },
+  { kind: 'say', text: '১ নম্বর ধাপ শেষ: access আর refresh token-এর জোড়া এখন lib/jwt.ts-এ।\nএরপর refresh endpoint, আপনার যোগ করা rate limiting সহ।' },
+]} />
+
+Write-এর আগে Claude পাঁচ ধাপের একটা plan দেখিয়েছিল আর কিছুই বদলায়নি। আপনি তাতে rate limiting যোগ করেছেন। Plan ছাড়া একই কাজ চালানোয় ৮টা file edit হয়েছিল আর ১২টা test ভেঙেছিল।
+
+## Plan mode কীভাবে চালু করবেন
+
+| কোথায় | কীভাবে |
+|---|---|
+| Terminal, session চলার সময় | `Shift+Tab` চাপতে থাকুন যতক্ষণ না status bar-এ `⏸ plan mode on` দেখায় |
+| Terminal, একটা prompt-এর জন্য | Prompt শুরু করুন `/plan` দিয়ে, যেমন `/plan fix the auth bug` |
+| Terminal, একদম শুরু থেকে | `claude --permission-mode plan` দিয়ে চালু করুন |
+| VS Code extension | Prompt box-এর নিচের mode indicator-এ click করে **Plan** বেছে নিন |
+| Desktop app (Code tab) | Prompt box-এর নিচের সারির mode selector ব্যবহার করুন |
+| claude.ai/code | Prompt box-এ **+** click করুন, তারপর **Permission mode** |
+
+মুখস্থ রাখার মতো হলো **Shift+Tab**। এটা permission mode-গুলোর মধ্যে ঘোরে: Manual, accept edits, তারপর plan। নতুন terminal session শুরু হয় auto mode-এ (v2.1.283 থেকে), আর সেখান থেকে প্রথম চাপে যায় Manual-এ। তাই plan mode তিন চাপ দূরে। কতবার চাপলেন তা না গুনে status bar দেখুন।
+
+**কথায় বলা আর mode চালু করা এক জিনিস না।** আপনি prompt-এ লিখতে পারেন "আগে plan করুন, এখনই edit করবেন না", অথবা আপনার [CLAUDE.md](/bn/docs/foundations/claude-md)-তে যোগ করতে পারেন `Always plan before implementing changes that touch more than 2 files`। Claude সাধারণত মানবে। কিন্তু ওটা একটা নির্দেশ, mode না। কোনো কিছু edit আটকায় না, আর approve করার কোনো prompt-ও আসে না। সত্যিকারের বেড়া চাইলে আসল mode-টাই ব্যবহার করুন।
+
+<Callout type="warn" title="চওড়া fullscreen terminal-এ /plan মানে plan mode না-ও হতে পারে">
+v2.1.346 থেকে `/plan` তার বদলে plan-টা একটা sidebar-এ খুলতে পারে। এটা দেখবেন শুধু তখন, যখন session শুরু হয় fullscreen mode-এ, অন্তত ১১০ column চওড়া terminal-এ। ওই session-এ আপনি আগের permission mode-এই থাকেন। তাই সেই mode edit করতে দিলে Claude plan করার সময়ও file edit করতে পারে, আর `Shift+Tab` plan mode বাদ দিয়ে যায়।
+
+একটা session-এর জন্য plan mode ফিরে পেতে `claude --permission-mode plan` দিয়ে শুরু করুন। পাকাপাকি ফিরে পেতে `/plugin` চালান, **Built-in** tab-এ `cc-plugin-plan` খুঁজে সেটা disable করুন। Source: Anthropic-এর [permission modes page](https://code.claude.com/docs/en/permission-modes#plan-in-a-sidebar), December 31, 2026-এ পড়া।
+</Callout>
+
+## Plan করার সময় Claude কী কী করতে পারে [#what-claude-can-do-while-it-plans]
+
+Plan mode-এ Claude file পড়ে, ঘুরে দেখার জন্য shell command চালায়, আর একটা plan লেখে। তার file tool দিয়ে edit সাধারণত আটকে থাকে, যতক্ষণ না আপনি edit-টা বা plan-টা approve করেন।
+
+ফাঁকটা হলো shell command। Planning-এর সময় চলা একটা command আপনার file বদলাতে পারে, আর সেটার কী হবে তা নির্ভর করে আপনার session-এর ওপর:
+
+- **Auto mode পাওয়া গেলে**: একটা classifier আপনার হয়ে প্রতিটা shell command দেখে নেয়। আপনি কোনো prompt পান না। এটা `useAutoModeDuringPlan` setting, default-ভাবে চালু।
+- **Auto mode না থাকলে, বা ওই setting বন্ধ থাকলে**: আগে থেকে ঠিক করা শুধু-পড়ার command-গুলোর বাইরের যেকোনো command আগে আপনার অনুমতি চায়।
+- **Session শুরুর সময় bypass permissions পাওয়া গেলে**: planning-এর command কোনো review আর prompt ছাড়াই চলতে পারে।
+
+শুধু-পড়ার বাইরের প্রতিটা planning command-এ prompt চাইলে user settings-এ `"useAutoModeDuringPlan": false` দিন, অথবা `/config`-এ **Use auto mode during plan** বন্ধ করুন। এর পেছনের mode আর rule বোঝানো আছে [permission-এর গাইডে](/bn/docs/foundations/permissions)।
+
+<Callout type="info" title="February 16, 2027-এ বদলাচ্ছে">
+February 16, 2027 থেকে, Claude Code v2.1.348 বা তার পরের version-এ, তিন ধরনের session-এ plan করার সময় classifier-এর review-এর জায়গায় permission prompt আসতে পারে: Amazon Bedrock-এর মতো cloud provider বা Claude apps gateway-তে, feature-flag fetching বন্ধ থাকলে, অথবা VS Code-এ telemetry বন্ধ থাকলে। Classifier যে shell command-গুলো দেখে নিত, সেগুলো তখন আপনাকে approve করতে বলা হবে।
+</Callout>
+
+## Plan দেখে approve করা
+
+Plan তৈরি হলে Claude সেটা দেখায় আর জিজ্ঞেস করে কীভাবে এগোবে:
+
+| Option | কী করে |
+|---|---|
+| **Yes, and use auto mode** | Plan approve করে আর auto mode-এ কাজ শুরু করে। আপনার session-এ auto mode না থাকলে এখানে লেখা থাকে **Yes, auto-accept edits**। |
+| **Yes, manually approve edits** | Plan approve করে। প্রতিটা edit আপনি একটা একটা করে দেখেন। |
+| **No, keep planning** | Plan mode-এই থাকে। Claude-কে বলুন কী বদলাতে হবে। |
+
+Plan approve করলে plan mode শেষ হয়। আপনি যে option বেছেছেন, session সেই mode-এ চলে যায়, আর Claude edit শুরু করে।
+
+এই prompt-এ তিনটা জিনিস জেনে রাখার মতো:
+
+1. **Plan নিজে edit করুন।** `Ctrl+G` চাপলে plan-টা আপনার default text editor-এ খোলে। বদলান, save করুন, বন্ধ করুন, Claude আপনার version ধরেই কাজ করবে।
+2. **এখানে Shift+Tab চাপবেন না।** Approve-এর prompt-এ `Shift+Tab` চাপলে plan approve হয়ে যায়। পিছিয়ে আসতে চাইলে আগে `Esc` চাপুন।
+3. **Planning-এর context মুছে ফেলুন।** Planning-এ অনেক context খরচ হতে পারে। Settings-এ `"showClearContextOnPlanAccept": true` দিলে menu-র শুরুতে নতুন একটা option আসে, যা plan approve করে, conversation মুছে দেয়, আর শুধু plan-টা নিয়ে কাজ শুরু করে।
+
+## Plan mode থেকে কীভাবে বের হবেন
+
+- **আপনি একটা plan approve করলেন।** তাতেই plan mode নিজে থেকে শেষ হয়।
+- **Approve-এর কোনো prompt খোলা নেই।** `Shift+Tab` চেপে পরের mode-এ যান।
+- **Approve-এর prompt খোলা আছে।** আগে `Esc`, তারপর `Shift+Tab`।
+
+VS Code, desktop app আর claude.ai/code-এ, যে জায়গা থেকে plan mode চালু করেছিলেন সেখান থেকেই অন্য mode বেছে নিন।
+
+## Plan mode-কে default করা
+
+একটা project-এর terminal session-এর জন্য `.claude/settings.json`-এ `defaultMode`-কে `plan` করুন:
+
+```json
+{
+  "permissions": {
+    "defaultMode": "plan"
+  }
+}
+```
+
+আপনার কম্পিউটারের প্রতিটা terminal session plan mode-এ শুরু করতে একই block রাখুন `~/.claude/settings.json`-এ। VS Code extension শুরুর mode-এর জন্য project settings পড়ে না। সেখানে আপনার VS Code user settings-এ `claudeCode.initialPermissionMode`-কে `plan` করুন।
+
+## কখন plan mode কাজে লাগে
+
+**অনেক file জুড়ে refactor।** ৩টা বা তার বেশি file-এ হাত পড়ে এমন যেকোনো কিছু। আপনার চোখ এড়িয়ে যেত এমন নির্ভরতার শিকল plan-এ ধরা পড়ে, এক লাইন লেখার আগেই।
+
+**Architecture-এর সিদ্ধান্ত।** "এখানে Server Component নেব, নাকি Client Component?" কোনটায় কী লাভ-ক্ষতি, তা Claude-কে plan-এ ভেবে বের করতে দিন। তারপর আপনি সিদ্ধান্ত নিন। তারপর সে code লিখুক।
+
+**অচেনা codebase।** নতুন project-এ প্রথম সপ্তাহ? Plan mode-এ Claude Code কিছু লেখার আগে থাকা code পড়তে আর বুঝতে বাধ্য হয়। শুধু এটাই আমাকে লজ্জায় পড়ার মতো কয়েকটা PR থেকে বাঁচিয়েছে।
+
+**জটিল feature।** নতুন authentication flow, payment integration, database migration। যেখানে ৫টা বা তার বেশি অংশ একসঙ্গে নড়ে, সেখানে একটা plan থাকা উচিত।
+
+## কখন plan mode বাদ দেবেন
+
+সবকিছুর জন্য plan লাগে না। সহজ কাজে বেশি ভাবলে শুধু ঝামেলা বাড়ে।
+
+**ছোটখাটো edit।** "header component-এর typo-টা ঠিক করুন।" সোজা করে ফেলুন।
+
+**এক file-এর পরিবর্তন।** "এই button-এ একটা loading spinner যোগ করুন।" Plan লাগে না।
+
+**সহজ প্রশ্ন।** "এই function-টা কী করে?" এখানে plan mode কিছুই যোগ করে না, আক্ষরিক অর্থেই কিছু না।
+
+**এক লাইনের fix।** "primary color বদলে blue-600 করুন।" করে ফেলুন।
+
+মোটা দাগের নিয়ম: ৩ ধাপের কম হলে plan বাদ দিন।
+
+## Plan mode-এ কি token বাঁচে?
+
+Anthropic কোনো সংখ্যা প্রকাশ করে না, তাই কোথাও কোনো percentage দেখলে সেটাকে আন্দাজ হিসেবেই ধরুন। তাদের [cost guide](https://code.claude.com/docs/en/costs) যা বলে তা হলো, জটিল কাজে plan mode শুরুর দিকটা ভুল হলে যে দামি কাজ আবার করতে হয়, সেটা ঠেকায়।
+
+Plan mode একটা বাড়তি ধাপ যোগ করে, তাই মনে হয় খরচ বাড়ার কথা। Planning-এ token খরচ হয়ও: plan লেখার আগে Claude file পড়ে আর ভাবে। ছোট কাজে এর পুরোটাই বাড়তি খরচ, আর সে কারণেই ওপরের নিয়ম বলছে বাদ দিতে।
+
+বড় কাজে হিসাবটা উল্টে যায়। ভুল পথ মানে Claude code লিখল, আপনি বাতিল করলেন, সে আবার লিখল, আর ব্যর্থ চেষ্টার পুরোটা তখনো context-এ পড়ে আছে, যা সে প্রতি turn-এ আবার পড়ে। Plan ছোট হয়। একটা plan পড়ে "না, আগে থেকে থাকা queue-টাই ব্যবহার করুন" বলার খরচ তিনটা file হয়ে যাওয়ার পর সেটা টের পাওয়ার চেয়ে অনেক কম।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'আমাদের REST endpoint-গুলো tRPC-তে migrate করুন' },
+  { kind: 'thinking', verb: 'Planning', ms: 900 },
+  { kind: 'tool', name: 'Glob', arg: 'src/app/api/**/route.ts', result: 'Found 14 files' },
+  { kind: 'tool', name: 'Write', arg: 'src/server/trpc.ts', result: 'Wrote 42 lines to src/server/trpc.ts' },
+  { kind: 'say', text: 'Phase 1 শেষ: tRPC router আর context তৈরি।\nPhase 2-তে users, posts আর comments-এর GET endpoint-গুলো বদলাবে।' },
+]} />
+
+Glob-এর পর Claude পাঁচটা phase সাজিয়ে দেখিয়েছিল আর অপেক্ষা করেছিল, যতক্ষণ না আপনি বললেন "phase 1 দিয়ে শুরু করুন।"
+
+## Plan mode আর extended thinking একসঙ্গে
+
+Plan mode চালু থাকলে আর effort level বেশি হলে (`/effort high` বা `xhigh`) Claude Code একটা file ছোঁয়ার আগেই তার সবচেয়ে গভীর চিন্তাটা করে নেয়। Opus 5.6-এ thinking সব সময় চালু থাকে, তাই নিয়ন্ত্রণ করে effort, `Option+T` toggle না। সে ভেবে দেখে edge case, বিকল্প পথ, আর এমন সম্ভাব্য সমস্যা যা নিয়ে আপনি জিজ্ঞেস করার কথাও ভাবেননি।
+
+জটিল architecture-এর কাজে এই জুটির জন্য খরচ করা প্রতিটা বাড়তি token উসুল হয়। বাকি সবকিছুতে শুধু plan mode-ই যথেষ্ট।
+
+এর সঙ্গে যায় এমন দুটো shortcut:
+
+- **Prompt-এ `ultrathink`** লিখলে শুধু ওই এক turn-এ আরও গভীর চিন্তা চাওয়া হয়, আপনার effort setting না বদলে। "think hard"-এর মতো অন্য কথাগুলো সাধারণ লেখা হিসেবেই পড়া হয়।
+- **`/model opusplan`** দিলে plan mode-এ থাকার সময় Opus চলে, আর Claude কাজ শুরু করলে Sonnet-এ চলে যায়। Planning-এর জন্য দেন Opus-এর দাম, বাকিটার জন্য Sonnet-এর।
+
+Effort level-এর পুরোটা আছে [thinking modes](/docs/patterns/thinking-modes)-এ, আর model-এর দিকটা আছে [কোন model ব্যবহার করব](/bn/docs/foundations/model-selection)-এ।
+
+## Plan mode নিয়ে প্রশ্ন
+
+<FaqSchema
+  items={[
+    {
+      question: 'Claude Code-এ plan mode কীভাবে চালু করব?',
+      answer:
+        'Terminal-এ Shift+Tab চাপতে থাকুন যতক্ষণ না status bar-এ "plan mode on" দেখায়, অথবা prompt শুরু করুন /plan দিয়ে। Plan mode-এ session শুরু করতে claude --permission-mode plan চালান। VS Code, desktop app আর claude.ai/code-এ prompt box-এর পাশের permission mode control থেকে Plan বেছে নিন।',
+    },
+    {
+      question: 'Claude Code-এ plan mode থেকে কীভাবে বের হব?',
+      answer:
+        'একটা plan approve করলেই plan mode নিজে থেকে শেষ হয়। Approve না করে বের হতে চাইলে, approve-এর কোনো prompt খোলা না থাকা অবস্থায় Shift+Tab চাপুন। Approve-এর prompt খোলা থাকলে আগে Esc চাপুন, কারণ ওই prompt-এ Shift+Tab চাপলে plan approve হয়ে যায়।',
+    },
+    {
+      question: 'Plan mode-এ থাকা অবস্থায় Claude Code কি file বদলাতে পারে?',
+      answer:
+        'আপনি plan বা edit approve না করা পর্যন্ত তার file edit করার tool-গুলো সাধারণত আটকে থাকে। Shell command আলাদা: planning-এর সময় চলা একটা command file বদলাতে পারে। Auto mode পাওয়া গেলে একটা classifier ওই command-গুলো দেখে নেয়। না হলে শুধু-পড়ার বাইরের command আগে আপনাকে জিজ্ঞেস করে।',
+    },
+    {
+      question: 'Claude শুরু করার আগে plan কীভাবে edit করব?',
+      answer:
+        'Approve-এর prompt-এ Ctrl+G চাপুন, plan-টা আপনার default text editor-এ খুলবে। বদলে save করুন। অথবা "No, keep planning" বেছে নিয়ে Claude-কে বলুন কী বদলাতে হবে।',
+    },
+    {
+      question: 'Plan mode-কে কীভাবে default করব?',
+      answer:
+        'একটা project-এর জন্য .claude/settings.json-এ, অথবা প্রতিটা terminal session-এর জন্য ~/.claude/settings.json-এ permissions.defaultMode-কে "plan" করুন। VS Code-এ আপনার user settings-এ claudeCode.initialPermissionMode-কে plan করুন।',
+    },
+  ]}
+/>
+
+### Claude Code-এ plan mode কীভাবে চালু করব?
+
+Terminal-এ `Shift+Tab` চাপতে থাকুন যতক্ষণ না status bar-এ `⏸ plan mode on` দেখায়, অথবা prompt শুরু করুন `/plan` দিয়ে। Plan mode-এ session শুরু করতে `claude --permission-mode plan` চালান। VS Code, desktop app আর claude.ai/code-এ prompt box-এর পাশের permission mode control থেকে Plan বেছে নিন।
+
+### Claude Code-এ plan mode থেকে কীভাবে বের হব?
+
+একটা plan approve করলেই plan mode নিজে থেকে শেষ হয়। Approve না করে বের হতে চাইলে, approve-এর কোনো prompt খোলা না থাকা অবস্থায় `Shift+Tab` চাপুন। Approve-এর prompt খোলা থাকলে আগে `Esc` চাপুন, কারণ ওই prompt-এ `Shift+Tab` চাপলে plan approve হয়ে যায়।
+
+### Plan mode-এ থাকা অবস্থায় Claude Code কি file বদলাতে পারে?
+
+আপনি plan বা edit approve না করা পর্যন্ত তার file edit করার tool-গুলো সাধারণত আটকে থাকে। Shell command আলাদা: planning-এর সময় চলা একটা command file বদলাতে পারে। Auto mode পাওয়া গেলে একটা classifier ওই command-গুলো দেখে নেয়। না হলে শুধু-পড়ার বাইরের command আগে আপনাকে জিজ্ঞেস করে।
+
+### Claude শুরু করার আগে plan কীভাবে edit করব?
+
+Approve-এর prompt-এ `Ctrl+G` চাপুন, plan-টা আপনার default text editor-এ খুলবে। বদলে save করুন। অথবা **No, keep planning** বেছে নিয়ে Claude-কে বলুন কী বদলাতে হবে।
+
+### Plan mode-কে কীভাবে default করব?
+
+একটা project-এর জন্য `.claude/settings.json`-এ, অথবা প্রতিটা terminal session-এর জন্য `~/.claude/settings.json`-এ `permissions.defaultMode`-কে `"plan"` করুন। VS Code-এ আপনার user settings-এ `claudeCode.initialPermissionMode`-কে `plan` করুন।
