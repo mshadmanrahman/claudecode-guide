@@ -672,6 +672,56 @@ export default function BengaliGuidePage() {
               </div>
               <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
             </Link>
+            <Link
+              href="/bn/docs/foundations/memory-system"
+              className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
+            >
+              <div>
+                <p className="font-medium text-fd-foreground">Memory system</p>
+                <p className="text-sm text-fd-muted-foreground">এক session থেকে আরেক session-এ কী মনে থাকে</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/bn/docs/foundations/session-lifecycle"
+              className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
+            >
+              <div>
+                <p className="font-medium text-fd-foreground">Session: resume, compact, clear</p>
+                <p className="text-sm text-fd-muted-foreground">কোন command-এর পর কী টিকে থাকে</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/bn/docs/foundations/prompt-caching"
+              className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
+            >
+              <div>
+                <p className="font-medium text-fd-foreground">Prompt caching</p>
+                <p className="text-sm text-fd-muted-foreground">কীসে cache ভাঙে, কীসে টেকে</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/bn/docs/comparisons/vs-copilot"
+              className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
+            >
+              <div>
+                <p className="font-medium text-fd-foreground">Claude Code নাকি GitHub Copilot</p>
+                <p className="text-sm text-fd-muted-foreground">দাম, AI credit আর রায়</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/bn/docs/comparisons/vs-codex"
+              className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
+            >
+              <div>
+                <p className="font-medium text-fd-foreground">Claude Code নাকি Codex</p>
+                <p className="text-sm text-fd-muted-foreground">দাম, model, sandbox আর রায়</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
+            </Link>
           </div>
 
           <div className="mt-10 rounded-xl border border-fd-border bg-[var(--code)] p-6 text-center">

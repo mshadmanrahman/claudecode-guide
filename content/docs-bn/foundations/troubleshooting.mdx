@@ -347,7 +347,7 @@ You've hit your Opus limit · resets 3:45pm
 
 - অন্য কাজে যাওয়ার সময় নতুন session শুরু করুন। প্রতিটা নতুন session দ্রুত চলে।
 - জরুরি তথ্য না হারিয়ে context ছোট করতে `/compact` চালান। লম্বা session-এ আমি প্রতি ৩০-৪০ মিনিটে এটা করি।
-- Session শেষ করার আগে একটা [handoff document](/docs/foundations/session-lifecycle) লিখুন, তারপর পরেরবার নতুন করে শুরু করুন। ফুলে ওঠা পুরোনো session-এর চেয়ে handoff পড়ে শুরু করা session দ্রুত চলে।
+- Session শেষ করার আগে একটা [handoff document](/bn/docs/foundations/session-lifecycle) লিখুন, তারপর পরেরবার নতুন করে শুরু করুন। ফুলে ওঠা পুরোনো session-এর চেয়ে handoff পড়ে শুরু করা session দ্রুত চলে।
 
 নতুন session-ও ধীর হলে আপনার যোগ করা কিছু একটা কারণ হতে পারে। বের হয়ে `claude --safe-mode` দিয়ে শুরু করুন, যা আপনার customization বন্ধ রেখে Claude Code চালু করে। গতি ফিরে এলে বুঝবেন, কারণটা কোনো plugin, MCP server বা hook।
 
@@ -365,7 +365,7 @@ You've hit your Opus limit · resets 3:45pm
 
 **উত্তরের মাঝপথে connection কেটে গেছে।** যতটুকু এসেছে Claude Code তা রেখে দেয়, আর `The response above may be incomplete` দিয়ে শেষ হওয়া একটা লাইন যোগ করে। `continue` লিখে পাঠান।
 
-নতুন session শুরুর আগে Claude Code-কে বলুন সে কী নিয়ে কাজ করছিল তার একটা summary দিতে, যাতে যেখানে থেমেছিলেন সেখান থেকে ধরতে পারেন। আরও ভালো হয় একটা [session lifecycle](/docs/foundations/session-lifecycle) দাঁড় করালে, তখন context নিজে থেকেই পরের session-এ যায়। Context window কী দিয়ে ভরে, তা বোঝানো আছে [context window](/bn/docs/foundations/context-window)-এ।
+নতুন session শুরুর আগে Claude Code-কে বলুন সে কী নিয়ে কাজ করছিল তার একটা summary দিতে, যাতে যেখানে থেমেছিলেন সেখান থেকে ধরতে পারেন। আরও ভালো হয় একটা [session lifecycle](/bn/docs/foundations/session-lifecycle) দাঁড় করালে, তখন context নিজে থেকেই পরের session-এ যায়। Context window কী দিয়ে ভরে, তা বোঝানো আছে [context window](/bn/docs/foundations/context-window)-এ।
 
 ## File আর project-এর সমস্যা
 

@@ -1,0 +1,132 @@
+---
+title: "Claude Code-এর prompt caching: কীসে cache ভাঙে, কীসে টেকে"
+seoTitle: "Claude Code prompt caching: cache-এর মেয়াদ আর কীসে ভাঙে"
+description: "Cache কেন লম্বা Claude Code session সস্তা রাখে: ৫ মিনিট আর ১ ঘণ্টার মেয়াদ, CLAUDE_CODE_PROMPT_CACHE_TTL কীভাবে set করবেন, আর কোন কাজে cache ভাঙে।"
+sourceHash: "073c693ef5f5f2a1"
+translatedAt: "2026-12-31"
+---
+
+## প্রতিটা message-এ পুরো session আবার পাঠানো হয়
+
+এক message থেকে আরেক message-এ model কিছুই মনে রাখে না। তাই আপনি যতবার Enter চাপেন, Claude Code সবকিছু আবার পাঠায়: system prompt, আপনার `CLAUDE.md`, আগের প্রতিটা message আর tool-এর result, আর সবার শেষে আপনার নতুন message।
+
+শুনে খরচের ব্যাপার মনে হয়, আর prompt caching না থাকলে তা-ই হতো। API প্রতিটা request-এর শুরুর অংশ (prefix) মিলিয়ে দেখে, একটু আগে সে যা process করেছে তার সঙ্গে। যতটা মেলে, ততটা cache থেকে পড়া হয় সামান্য দামে, আর পুরো দামে process হয় শুধু নতুন অংশটা।
+
+মিলটা হতে হয় হুবহু, আর ওপর থেকে শুরু করে। Request-এর শুরুর দিকে কিছু বদলালে তার পরের সবকিছু আবার process হয়, বাকিটা একদম এক থাকলেও। File ধরে বা অংশ ধরে আলাদা caching নেই।
+
+<PromptCachePrefixDiagram />
+
+## Cache hit কতটা সস্তা
+
+Claude Opus 5.6 আর Sonnet 5.6-এ, Opus 5.5 আর Sonnet 5.5-এর মতোই, একটা cache hit-এর খরচ স্বাভাবিক input দামের 0.05x। Cache-এ লিখতে স্বাভাবিক input-এর চেয়ে একটু বেশি লাগে। {/* factory:allow-5.5 */}
+
+| Opus 5.6, প্রতি দশ লাখ token-এ | দাম | হিসাবটা কীভাবে আসে |
+|---|---|---|
+| স্বাভাবিক input | $4.00 | মূল দাম |
+| Cache hit | $0.20 | $4 x 0.05 |
+| Cache-এ লেখা, ৫ মিনিটের মেয়াদ | $5.00 | $4 x 1.25 |
+| Cache-এ লেখা, ১ ঘণ্টার মেয়াদ | $8.00 | $4 x 2 |
+
+Sonnet 5.6-এ গুণগুলো একই, শুধু মূল দাম $2, তাই একটা hit-এর খরচ $0.10 ($2 x 0.05)। অন্য model-এ hit-এর জন্য 0.1x ধরা হয়।
+
+Subscription-এ এই দামগুলো আপনি সরাসরি দেখেন না, কিন্তু আপনার plan কত দ্রুত ফুরাবে তা ঠিক হয় এই একই হিসাবে। যে session বারবার cache পায়, লম্বা হলেও সেটাই সস্তা।
+
+## তিনটা স্তর
+
+Claude Code প্রতিটা request এমনভাবে সাজায়, যাতে যে অংশগুলো কম বদলায় সেগুলো আগে থাকে:
+
+| স্তর | কী থাকে | কখন বদলায় |
+|---|---|---|
+| System prompt | মূল instruction, tool-এর সংজ্ঞা | Load হওয়া tool-এর তালিকা বদলালে |
+| Project context | `CLAUDE.md`, auto memory, path ছাড়া rules | Session শুরু হলে, অথবা `/clear` বা `/compact`-এর পর |
+| Conversation | আপনার message, Claude-এর উত্তর, tool-এর result | প্রতিটা turn-এ |
+
+Conversation বদলালে ওপরের দুটো স্তর cache-এই থাকে। System prompt বদলালে তার নিচের সবকিছু বাতিল হয়ে যায়।
+
+## যে কাজে cache ভাঙে
+
+এর প্রতিটার দাম একটা ধীর আর বেশি খরচের turn। তারপর নতুন prefix আবার cache হয়ে যায়।
+
+| কাজ | আসলে কী হয় |
+|---|---|
+| `/model` দিয়ে model বদলানো | প্রতিটা model-এর নিজের আলাদা cache, তাই পরের turn পুরো session আবার পড়ে। Cache গরম থাকতে থাকতে বদলাতে গেলে Claude Code আপনাকে নিশ্চিত করতে বলে। |
+| Effort level বদলানো | বেশিরভাগ model-এ পুরোটা আবার পড়া হয়। Opus 5.5 আর তার পরের, Sonnet 5.5 আর তার পরের, Haiku 5.5, আর Fable 5.1 আর তার পরের model-এ API key বা Claude subscription থাকলে default-এ cache টিকে যায়। Amazon Bedrock আর Google Cloud-এ টেকে Claude Code v2.1.347 থেকে। `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS` set করলে বা আপনার organization-এ HIPAA configuration থাকলে টেকে না। {/* factory:allow-5.5 */} |
+| Fast mode চালু করা | একটা conversation-এ প্রথমবার পুরোটা একবার আবার পড়া হয়, fast mode-এর দামে। Fast আর standard গতির cache আলাদা, তাই পরে যতবার বদলাবেন, অন্য গতিতে যেটুকু এখনো cache হয়নি তা আবার পড়া হবে। |
+| MCP server যোগ করা বা সরানো | সাধারণত কোনো খরচ নেই: tool search default-এ চালু থাকে আর পুরো conversation-এ tool-এর তালিকা স্থির রাখে। Tool search না থাকলে tool যোগ করলে বা সরালে cache ভাঙে। |
+| Plugin চালু করা | Skill, command, agent আর hook-এর বেলায় কোনো খরচ নেই। যে plugin MCP server নিয়ে আসে, তার বেলায় ওপরের MCP-র নিয়ম খাটে। |
+| পুরো একটা tool নিষেধ করা, যেমন `Bash` | Tool search চালু থাকলে কোনো খরচ নেই। `Bash(rm *)`-এর মতো নির্দিষ্ট rule কখনোই cache ছোঁয় না। |
+| `/compact` | ইচ্ছা করেই conversation-এর স্তর ভাঙে, তারপর অনেক ছোট একটা নতুন করে গড়ে। |
+| Screenshot জমতে থাকা | কোনো request ছবির limit পেরোতে গেলে সবচেয়ে পুরোনো গোছাটা বাদ পড়ে, আর বাদ পড়া সবচেয়ে আগের ছবি থেকে শুরু করে session আবার process হয়। |
+| Claude Code upgrade করা | Update-এর পর প্রথম session নতুন cache দিয়ে শুরু হয়। Update বসে পরের বার চালু করার সময়, session-এর মাঝখানে কখনো না। |
+
+<Callout type="tip" title="শুরুর আগেই model আর effort বেছে নিন">
+Cache ভাঙার যে দুটো কাজ সবচেয়ে বেশি আপনার হাতে, তা হলো `/model` আর `/effort`। Session-এর শুরুতেই দুটো ঠিক করে নিন, তারপর কাজের স্বাভাবিক একটা বিরতি না আসা পর্যন্ত আর হাত দেবেন না।
+</Callout>
+
+## যে কাজে cache টেকে
+
+এগুলো conversation-এর শেষে যোগ হয়, অথবা request-এ হাতই দেয় না:
+
+- নিজের repo-র file edit করা। File বদলেছে, এই মর্মে Claude ছোট একটা খবর পায়, আর দরকার হলে আবার পড়ে নেয়।
+- Permission mode বদলানো। ব্যতিক্রম হলো `opusplan` model setting-এর সঙ্গে plan mode, কারণ তাতে model বদলায়।
+- Output style বদলানো।
+- কোনো skill বা slash command চালানো, যদি না তার frontmatter-এ অন্য একটা model-এর নাম থাকে।
+- `/recap`, যা আপনার history না বদলে একটা summary যোগ করে।
+- `/rewind`, যা এমন একটা prefix-এ ফিরে যায় যা আগে থেকেই cache-এ আছে।
+- Subagent শুরু করা। সে নিজের cache নিজে গড়ে, আপনারটায় হাত দেয় না।
+
+<Callout type="warn" title="Session-এর মাঝে CLAUDE.md বদলালে cache টেকে, কিন্তু কিছুই হয় না">
+আপনার project root-এর আর user-এর `CLAUDE.md` পড়া হয় একবারই, session শুরুর সময়। মাঝপথে বদলালে Claude পুরোনো version ধরেই কাজ চালিয়ে যায়। নতুন লেখা load হয় পরের `/clear`, `/compact` বা restart-এ। ব্যতিক্রম হলো ভেতরের folder-এর `CLAUDE.md` আর path ধরে বাঁধা rules: এগুলো দরকার পড়লে load হয়, তাই load হওয়ার আগে করা বদল ধরা পড়ে।
+</Callout>
+
+## Cache কতক্ষণ থাকে
+
+কিছুক্ষণ কোনো কাজ না হলে cache-এ রাখা prefix-এর মেয়াদ শেষ হয়ে যায়, আর প্রতিটা hit ঘড়িটা আবার শূন্য থেকে শুরু করে। API-তে দুটো মেয়াদ আছে: ৫ মিনিট আর ১ ঘণ্টা। ১ ঘণ্টারটায় লিখতে খরচ বেশি, আর লাভ হয় তখন, যখন আপনি উঠে গিয়ে আবার ফিরে আসেন।
+
+| Request | Claude subscription, plan-এর usage-এর ভেতরে | API key, cloud provider বা usage credits |
+|---|---|---|
+| আপনার মূল conversation | ১ ঘণ্টা | ৫ মিনিট |
+| Subagent, compaction, session-এর title | ৫ মিনিট (কয়েকটা সহায়ক request ১ ঘণ্টা পায়) | ৫ মিনিট |
+
+লম্বা চা-বিরতির পর প্রথম message ধীর লাগে এ জন্যই: cache-এর মেয়াদ শেষ, আর পুরো session আবার process হচ্ছে।
+
+মেয়াদ নিজে বেছে নিতে `CLAUDE_CODE_PROMPT_CACHE_TTL`-কে `5m` বা `1h` করুন (অথবা `promptCacheTtl` setting ব্যবহার করুন)। Subagent-এর জন্য আলাদা নিয়ন্ত্রণ আছে: `CLAUDE_CODE_SUBAGENT_PROMPT_CACHE_TTL`। দুটোর জন্যই Claude Code 2.1.242 বা পরের version লাগে। API key ব্যবহার করলে, যে session আপনি ফেলে রেখে উঠে যান তার জন্য `1h` চেষ্টা করে দেখুন।
+
+## /compact কখন সস্তা, কখন না
+
+Cache গরম থাকলে `/compact` আপনার session cache থেকে পড়ে, আর তার বেশিরভাগ সময় যায় summary লিখতে। Cache-এর মেয়াদের চেয়ে লম্বা বিরতির পর পড়ার মতো কিছু থাকে না, তাই summary-র request পুরো history পুরো দামে process করে। এ জন্যই সদ্য resume করা পুরোনো session compact করাটাই সবচেয়ে দামি।
+
+এ থেকে দুটো অভ্যাস দাঁড়ায়:
+
+- `/compact` চালান দুই কাজের ফাঁকে, যখন আপনি কাজের মধ্যেই আছেন। কোনো কিছুর মাঝখানে auto-compaction শুরু হওয়ার অপেক্ষায় থাকবেন না।
+- ভুল পথ ছেড়ে আসতে চাইলে `/rewind` ব্যবহার করুন। এটা ফিরে যায় এমন prefix-এ যা আগে থেকেই cache-এ আছে, আর compaction গড়ে একদম নতুন একটা।
+
+## নিজের hit rate দেখুন
+
+### Mac app-এ
+
+Prompt box-এ `/usage` লিখুন। একটা Usage card খোলে, আর তার **This session** অংশে session-এর খরচের পাশে **Cache hit** শতাংশ হিসেবে দেখায়। Session যত এগোয়, সংখ্যাটা যদি তত কমতে থাকে, তাহলে আপনার prefix-এ কিছু একটা বারবার বদলাচ্ছে। ওপরের cache ভাঙার table-টাই মিলিয়ে দেখার তালিকা।
+
+Card-এর Breakdown অংশে session-এর cache read আর cache write token-ও লেখা থাকে, তাই কতটা আবার ব্যবহার হলো আর কতটা নতুন করে লেখা হলো, দুটোই দেখতে পান।
+
+### Terminal থেকে
+
+`/usage` চালান। প্রথম উত্তরের পর Session অংশে একটা **Prompt cache (main)** লাইন দেখায়: hit-এর অনুপাত, কতবার cache পাওয়া যায়নি, cache এই মুহূর্তে গরম কি না, আর Claude Code বুঝতে পারলে শেষবার cache না পাওয়ার সম্ভাব্য কারণ (যেমন tool-এর সংজ্ঞা বদলেছে)।
+
+Hit-এর অনুপাতের লাইনটার জন্য 2.1.251 বা পরের version লাগে, আর সম্ভাব্য কারণের লেখার জন্য 2.1.260। Turn-এর পর turn cache write বেশি থাকলে আপনার prefix-এ কিছু একটা বারবার বদলাচ্ছে। ওপরের cache ভাঙার table-টাই মিলিয়ে দেখার তালিকা।
+
+### Advanced: cache-এর মেয়াদ নিশ্চিত করা
+
+এটা scripting-এর জন্য। Mac app-এ শুধু হাতে ধরে কাজ করা যায়, ওতে `-p` বা `--output-format`-এর সমান কিছু নেই। `claude -p "hello" --output-format json` চালিয়ে `usage.cache_creation` দেখুন। এক ঘণ্টার লেখা দেখায় `ephemeral_1h_input_tokens` নামে, আর পাঁচ মিনিটের লেখা `ephemeral_5m_input_tokens` নামে।
+
+## Caching বন্ধ করা
+
+এটা প্রায় কখনোই দরকার পড়ে না। এটা debugging-এর একটা switch। `DISABLE_PROMPT_CACHING=1` সব model-এর জন্য caching বন্ধ করে, আর model-এর পরিবার ধরে আলাদা version-ও আছে (`DISABLE_PROMPT_CACHING_OPUS`, `_SONNET`, `_HAIKU`, `_FABLE`)। স্বাভাবিক কাজে caching চালুই রাখুন।
+
+## আরও পড়ুন
+
+- [Context window](/bn/docs/foundations/context-window): window কী দিয়ে ভরে, আর `/compact` কখন কাজে লাগে
+- [খরচ কমানো](/bn/docs/foundations/cost-optimization): caching ছাড়া টাকা আর কোথায় যায়
+- [Environment variables](/docs/foundations/environment-variables) (ইংরেজিতে): ওপরের TTL variable-গুলো কীভাবে set করবেন
+
+সূত্র: Anthropic-এর [Claude Code-এর prompt caching page](https://code.claude.com/docs/en/prompt-caching), December 31, 2026-এ যাচাই করা, আর [API-র দামের table](https://platform.claude.com/docs/en/build-with-claude/prompt-caching), October 8, 2026-এ যাচাই করা।

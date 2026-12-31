@@ -1,0 +1,245 @@
+---
+title: "Claude Code-এর memory system"
+seoTitle: "Claude Code memory: এক session থেকে আরেক session-এ কী মনে রাখে"
+description: "Claude Code প্রতিটা session নতুন করে শুরু করে, তারপর আপনার CLAUDE.md, rules আর auto memory load করে। কী load হয়, কোন file কোথায় থাকে, limit কত, আর /memory।"
+checkedOn: "2026-12-31"
+sources:
+  - title: "How Claude remembers your project"
+    url: "https://code.claude.com/docs/en/memory"
+  - title: "Explore the context window"
+    url: "https://code.claude.com/docs/en/context-window"
+  - title: "Explore the .claude directory"
+    url: "https://code.claude.com/docs/en/claude-directory"
+  - title: "Debug your configuration"
+    url: "https://code.claude.com/docs/en/debug-your-config"
+  - title: "Claude Code commands"
+    url: "https://code.claude.com/docs/en/commands"
+sourceHash: "558443a82b276c63"
+translatedAt: "2026-12-31"
+---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+Claude Code আপনার আগের conversation মনে রাখে না। প্রতিটা session শুরু হয় একটা খালি context window নিয়ে। যা থেকে যায়, তা থাকে disk-এ: আপনার লেখা `CLAUDE.md` file, `.claude/rules/`-এ রাখা আপনার rules, আর auto memory, মানে Claude নিজের জন্য `~/.claude/projects/<project>/memory/`-তে যে নোট লিখে রাখে। Session শুরু হলে এর সবটাই নিজে থেকে load হয়। File-গুলো দেখতে আর বদলাতে `/memory` চালান, আর কোনগুলো load হয়েছে দেখতে `/context all`।
+
+আপনি যদি conversation-টাই ফেরত চান, সেটা আলাদা feature: `claude --continue` সেটা আবার খোলে। দেখুন [session lifecycle](/bn/docs/foundations/session-lifecycle)।
+
+## Memory কেন দরকার
+
+প্রতিবার নতুন session শুরু করলে Claude Code একদম শূন্য থেকে শুরু করে। Memory না থাকলে প্রতিটা conversation-এর প্রথম কয়েক মিনিট যায় আবার বোঝাতে: আপনি কে, কী নিয়ে কাজ করছেন, আর কাজটা কীভাবে হলে আপনার পছন্দ।
+
+Memory system এই ঝামেলা মেটায়। এতে Claude Code গোছানো একটা উপায় পায়, যাতে সে এক session থেকে আরেক session-এ আপনাকে, আপনার project আর আপনার পছন্দ মনে রাখতে পারে।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'Sarah-র সঙ্গে আমার 1:1-এর প্রস্তুতি করে দিন' },
+  { kind: 'thinking', verb: 'Recalling', ms: 900 },
+  { kind: 'tool', name: 'Grep', arg: 'Sarah', result: 'Found 4 files' },
+  { kind: 'say', text: 'Sarah-র সঙ্গে দুটো বিষয় খোলা আছে: API review আর Q4 roadmap।\nআপনার লেখার নিয়ম মেনে agenda-তে কোনো em dash রাখিনি।' },
+]} />
+
+একটা উদাহরণ: Claude Sarah-কে নিয়ে জমানো নোট খুঁজে বের করে, আর লেখার এমন একটা নিয়ম মানে যা এই session-এ কেউ আবার বলেনি।
+
+## দুটো memory system
+
+Claude Code-এ দুটো memory system আছে, আর দুটো একসঙ্গে কাজ করে।
+
+| | CLAUDE.md file | Auto memory |
+|---|---|---|
+| **কে লেখে** | আপনি | Claude |
+| **কী থাকে** | Instruction আর নিয়ম | Claude যা শিখেছে: আপনার পছন্দ, আপনার শুধরে দেওয়া ভুল, project-এর খবর |
+| **কতদূর খাটে** | Project, user বা পুরো organization | একটা repository, তার সব git worktree মিলিয়ে |
+| **কতটা load হয়** | পুরোটা, প্রতিটা session-এ | Auto memory চালু থাকলে `MEMORY.md`-র প্রথম 200 লাইন বা 25KB |
+| **দলের সঙ্গে ভাগ হয়?** | হ্যাঁ, commit করলে | না। এটা থাকে আপনার home folder-এ, repo-র বাইরে |
+
+দুটোই context, জোর করে মানানোর ব্যবস্থা না। Claude এগুলো পড়ে আর মেনে চলার চেষ্টা করে, তবু মাঝে মাঝে সরে যেতে পারে। যে নিয়ম কোনোভাবেই ভাঙা চলবে না, তার জায়গা [PreToolUse hook](/docs/patterns/hooks) (ইংরেজিতে) বা একটা permission rule, memory file না।
+
+### 1. CLAUDE.md (আপনি লেখেন)
+
+CLAUDE.md file হলো Claude-এর জন্য আপনার লেখা instruction। এতে থাকে আপনার project, আপনার পছন্দ আর আপনার নিয়ম। এতে কী লিখবেন তা নিয়ে আলাদা গাইড আছে: [CLAUDE.md: কী রাখবেন, কী বাদ দেবেন](/bn/docs/foundations/claude-md)।
+
+### 2. Auto memory (Claude লেখে)
+
+Auto memory মানে Claude নিজের জন্য নোট লিখে রাখছে। আপনি তার ভুল শুধরে দিলে, বা সে এমন কিছু শিখলে যা code পড়ে বোঝা সম্ভব ছিল না, সে তা পরের বারের জন্য জমিয়ে রাখতে পারে। **Local session-এ এটা default-এই চালু থাকে।** Claude প্রতিটা session-এ কিছু জমায় না। ভবিষ্যতের conversation-এ কী কাজে লাগবে, সে নিজে ঠিক করে।
+
+আপনি সরাসরিও বলতে পারেন। বলুন "remember that the API tests need a local Redis", Claude সেটা auto memory-তে জমাবে। বলুন "add this to CLAUDE.md", তখন সেটা যাবে সেই file-এ, যা আপনার দল ভাগ করে নেয়।
+
+Session-এ "Saved 2 memories" বা "Recalled 2 memories" দেখলে বুঝবেন auto memory লেখা বা পড়া হচ্ছে।
+
+### Config তাহলে কী?
+
+Config file (`.claude/settings.json`) memory থেকে আলাদা। এগুলো technical setting ঠিক করে: কোন tool চালানো যাবে, কোন model পছন্দ, আর [permission](/bn/docs/foundations/permissions)। Memory হলো জানা তথ্য। Config হলো ভেতরের কলকবজা।
+
+## Session শুরু হলে কী কী load হয়
+
+এটাই পুরো তালিকা, সবচেয়ে বড় পরিসর থেকে সবচেয়ে নির্দিষ্ট পর্যন্ত। বড় পরিসরের file আগে load হয়, তাই context-এ project-এর instruction আসে user-এর instruction-এর পরে। File-গুলো একটার সঙ্গে আরেকটা যোগ হয়। কোনোটা অন্যটাকে বাতিল করে না।
+
+| কী | কোথায় থাকে | কে দেখে | কখন load হয় |
+|---|---|---|---|
+| Managed policy CLAUDE.md | macOS: `/Library/Application Support/ClaudeCode/CLAUDE.md`। Linux আর WSL: `/etc/claude-code/CLAUDE.md`। Windows: `C:\Program Files\ClaudeCode\CLAUDE.md` | Organization-এর সবাই | Session-এর শুরুতে |
+| User CLAUDE.md | `~/.claude/CLAUDE.md` | শুধু আপনি, সব project-এ | Session-এর শুরুতে |
+| User rules | `~/.claude/rules/*.md` | শুধু আপনি, সব project-এ | Session-এর শুরুতে (project rules-এর আগে) |
+| Project CLAUDE.md | `./CLAUDE.md` বা `./.claude/CLAUDE.md`, আর যে folder থেকে শুরু করেছেন তার ওপরের folder-গুলোতে থাকা যেকোনোটা | আপনার দল, git দিয়ে | Session-এর শুরুতে |
+| Local CLAUDE.md | `./CLAUDE.local.md` (`.gitignore`-এ যোগ করে দিন) | শুধু আপনি, এই project-এ | Session-এর শুরুতে, পাশের `CLAUDE.md`-র ঠিক পরে |
+| `paths` ছাড়া project rules | `.claude/rules/*.md` | আপনার দল, git দিয়ে | Session-এর শুরুতে |
+| Auto memory-র index | `~/.claude/projects/<project>/memory/MEMORY.md` | শুধু আপনি, এই repository-তে | Session-এর শুরুতে, প্রথম 200 লাইন বা 25KB |
+| `paths` frontmatter সহ rules | `.claude/rules/*.md` বা `~/.claude/rules/*.md` | ওপরের মতোই | পরে, যখন Claude মিলে যাওয়া কোনো file পড়ে বা edit করে |
+| Subdirectory-র CLAUDE.md | যেমন `api/tests/CLAUDE.md` | আপনার দল, git দিয়ে | পরে, যখন Claude ওই folder-এর কোনো file পড়ে বা edit করে |
+| Auto memory-র topic file | `~/.claude/projects/<project>/memory/*.md` | শুধু আপনি, এই repository-তে | পরে, যখন Claude মনে করে তার একটা লাগবে |
+
+চারটা খুঁটিনাটিতে অনেকে হোঁচট খান:
+
+- **কোন folder থেকে শুরু করছেন, সেটা জরুরি।** Claude Code `CLAUDE.md` আর `CLAUDE.local.md` load করে আপনি যে folder-এ শুরু করেন সেখান থেকে আর তার ওপরের folder-গুলো থেকে। নিচের folder-এর file অপেক্ষা করে, যতক্ষণ না Claude সেখানকার কোনো file ছোঁয়।
+- **`@path` import-ও শুরুতেই load হয়।** CLAUDE.md-তে `@docs/git-instructions.md`-এর মতো একটা লাইন থাকলে ওই file-টা session-এর শুরুতেই টেনে আনা হয়, চার ধাপ গভীর পর্যন্ত। Import লম্বা file গুছিয়ে রাখে। খরচ কমায় না।
+- **`AGENTS.md` বদলি হিসেবে চলে।** Repository-তে `AGENTS.md` থাকলে, আর আপনার কাজের folder-এ বা তার ওপরে কোনো `CLAUDE.md` বা `CLAUDE.local.md` না থাকলে, Claude Code ওই `AGENTS.md`-কেই project-এর instruction হিসেবে পড়ে। এর জন্য v2.1.277 বা পরের version লাগে।
+- **`--add-dir` দিয়ে যোগ করা folder বাদ পড়ে।** `--add-dir` দিয়ে যোগ করা directory-র CLAUDE.md file load হয় না, যদি না আপনি `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1` set করেন।
+
+## কী load হয়েছে কীভাবে দেখবেন
+
+1. নিজের project-এ একটা নতুন session শুরু করুন।
+2. `/context all` চালান। **Memory files**-এর নিচে দেখুন। শুরুতে যে CLAUDE.md আর rules file load হয়েছে, সেগুলো সেখানে লেখা থাকে।
+3. কোনো file ওই তালিকায় না থাকলে Claude সেটা দেখতে পাচ্ছে না। ওপরের table-এর সঙ্গে মিলিয়ে দেখুন। Subdirectory-র `CLAUDE.md` কখনোই সেখানে আসে না, কারণ সেটা পরে load হয়। যখন load হয়, terminal-এ তার path সহ একটা `Loaded` লাইন দেখা যায়।
+4. যেকোনো file খুলে ঠিক করতে `/memory` চালান।
+
+কোন instruction file কখন আর কেন load হচ্ছে তার চলতি log চাইলে `InstructionsLoaded` [hook](/docs/patterns/hooks) ব্যবহার করুন (ইংরেজিতে)।
+
+## /memory command
+
+Memory-র সবকিছু এক জায়গায় দেখার জায়গা হলো `/memory` command। এটা চালিয়ে আপনি পারেন:
+
+- **প্রতিটা memory file কোথায় আছে দেখতে**: user আর project, দুই পরিসরের CLAUDE.md, CLAUDE.local.md আর অন্য memory file, এমনকি যেগুলো এখনো তৈরিই হয়নি (আসলে কোনগুলো load হয়েছে তা দেখায় `/context all`)
+- **Auto memory চালু বা বন্ধ করতে**। এই toggle `~/.claude/settings.json`-এ আপনার user setting-এ `autoMemoryEnabled` লিখে রাখে
+- **Claude কী জমিয়েছে ঘুরে দেখতে**: **Open auto-memory folder** বেছে নিয়ে file-গুলো পড়ুন, বদলান বা মুছে ফেলুন
+- **Editor-এ file খুলতে**: যেকোনো file বেছে নিলে সেটা edit করা যায়। যেটা এখনো নেই সেটা বাছলে আগে সেটা তৈরি হয়
+
+Memory ব্যবহার করতে `/memory` চালানোর দরকার নেই। এটা নিজে থেকেই load হয়। এই command তখনকার জন্য, যখন আপনি দেখতে, চালু-বন্ধ করতে বা বদলাতে চান।
+
+## Auto memory কীভাবে জমা থাকে
+
+Auto memory থাকে `~/.claude/projects/<project>/memory/`-তে। `<project>` অংশটা আসে git repository থেকে, তাই একটা repo-র সব worktree আর subfolder একটাই memory folder ভাগ করে নেয়। Git repo-র বাইরে project-এর root ব্যবহার হয়।
+
+| File | কাজ | কখন load হয়? |
+|------|---------|-------------|
+| `MEMORY.md` | Index। প্রতিটা memory-র জন্য একটা লাইন। | Session-এর শুরুতে **নিজে থেকে** (প্রথম 200 লাইন বা 25KB, যেটা আগে আসে) |
+| Topic file (`user_role.md`, `feedback_testing.md` ইত্যাদি) | প্রতিটায় একটা memory | **দরকার পড়লে**, যখন Claude তার সাধারণ file tool দিয়ে একটা পড়ে |
+
+প্রতিটা topic file সাদামাটা Markdown। এর frontmatter-এ একটা `type` লেখা থাকে, আর Claude file-টা লিখলে একটা `modified` timestamp-ও থাকে, যা থেকে বোঝা যায় তথ্যটা কত টাটকা। এই file-গুলোর যেকোনোটা আপনি যখন খুশি বদলাতে বা মুছতে পারেন।
+
+Claude চার রকম memory জমায়, আর কোন file কোন রকমের তা বলে `type` field:
+
+| Type | কী থাকে | উদাহরণ |
+|---|---|---|
+| `user` | আপনার কাজ, দক্ষতা আর কাজের পছন্দ | "একটা EdTech কোম্পানির Senior PM। লম্বা লেখার চেয়ে bullet point পছন্দ করেন।" |
+| `feedback` | আপনি যে ভুল শুধরে দিয়েছেন আর যে পদ্ধতিতে সায় দিয়েছেন | "সমাধান হিসেবে lint rule চেপে দেবেন না, সমাধানটা নতুন করে ভাবুন" |
+| `project` | চলতি কাজ, deadline আর এমন সিদ্ধান্ত যা Claude code বা git history থেকে পায় না | "Auth নতুন করে লেখা হচ্ছে compliance-এর জন্য, tech debt-এর জন্য না" |
+| `reference` | Project-এর বাইরের জিনিস কোথায় পাওয়া যায় | "Pipeline-এর bug রাখা হয় issue tracker-এর INGEST project-এ" |
+
+Codebase দেখে যা বের করা যায়, যেমন architecture, file path বা debugging-এর সমাধান, Claude তা জমায় না। আপনার CLAUDE.md file-এ আগে থেকে যা লেখা আছে, তা-ও জমায় না।
+
+পুরোনো transcript-এর সঙ্গে memory file মুছে যায় না। Claude Code নির্দিষ্ট সময় পর (default-এ ৩০ দিন) session-এর transcript মুছে ফেলে, কিন্তু memory folder-এ হাত দেয় না, যতক্ষণ না আপনি বা Claude সেটা বদলান।
+
+### Auto memory বন্ধ করা, বা অন্য জায়গায় সরানো
+
+- **সব জায়গায়:** `/memory` চালিয়ে toggle ব্যবহার করুন, অথবা `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` set করুন।
+- **একটা project-এ:** ওই project-এর settings file-এ `"autoMemoryEnabled": false` যোগ করুন।
+- **অন্য folder-এ:** `settings.json`-এ `autoMemoryDirectory`-তে একটা absolute path দিন, অথবা `~/` দিয়ে শুরু হওয়া একটা path।
+
+একটা সতর্কতা: background session-এ, বা অন্য একটা Claude Code session যে session শুরু করেছে তাতে, toggle দিয়ে auto memory বন্ধ করা যায় কিন্তু আবার চালু করা যায় না। চালু করুন এমন session থেকে, যা আপনি নিজে terminal-এ শুরু করেছেন।
+
+## যে limit-গুলো জেনে রাখা ভালো
+
+| Limit | সংখ্যা | পেরোলে কী হয় |
+|---|---|---|
+| CLAUDE.md-র দৈর্ঘ্য | লক্ষ্য রাখুন প্রতি file-এ 200 লাইনের নিচে | কিছু ভাঙে না। লম্বা file বেশি context খায়, আর Claude সেটা কম নির্ভরযোগ্যভাবে মানে |
+| CLAUDE.md-র file size | 4 MiB | Claude Code file-টা বাদ দেয় |
+| `MEMORY.md` index | 200 লাইন বা 25KB, যেটা আগে আসে | Limit-এর পরের সবকিছু পরের load-এ বাদ পড়ে |
+| `@path` import | চার ধাপ গভীর | এর চেয়ে গভীর import পড়া হয় না |
+| শুরুতে load হওয়া বড় file-এর warning | 200K context window-তে প্রতি file-এ 40,000 character | `/status` একটা warning দেখায় |
+| দরকার পড়লে load হওয়া file (subdirectory-র CLAUDE.md, path ধরে বাঁধা rules) | 200K window-তে 40,000 character, এখনকার model-এ 1M window-তে 150,000 | Claude file-এর শুধু শুরুটা পায়, সঙ্গে বাকিটা পড়ে নেওয়ার একটা নোট |
+
+যে file-গুলো সবসময় load হয় সেগুলো যদি বাড়তেই থাকে, তাহলে ছেঁটে লাভ নেই, গড়নটাই বদলাতে হবে। যে instruction codebase-এর একটা অংশেই লাগে, সেগুলো path ধরে বাঁধা rules-এ সরান, কাজের ধাপগুলো সরান [skill](/docs/patterns/skills)-এ, আর ওপরের file ছোট রাখার জন্য দেখুন [memory router pattern](/docs/foundations/memory-router) (দুটোই ইংরেজিতে)।
+
+## /compact আর /clear-এর পর কী টেকে
+
+Memory file থাকে disk-এ, তাই দুটো command-এর কোনোটাই এগুলো ছোঁয় না। `/compact`-এর পর Claude Code project root-এর CLAUDE.md, `paths` ছাড়া rules আর auto memory disk থেকে আবার load করে। Path ধরে বাঁধা rules আর subdirectory-র CLAUDE.md আবার load হয় পরের বার, যখন Claude মিলে যাওয়া কোনো file ছোঁয়। যে instruction আপনি শুধু chat-এ লিখেছিলেন, summary বানানোর সময় সেটা হারিয়ে যেতে পারে, তাই সেটা টিকিয়ে রাখতে চাইলে CLAUDE.md-তে লিখুন। আরও আছে [session lifecycle](/bn/docs/foundations/session-lifecycle)-এ।
+
+## কী জমাবেন না
+
+সবকিছুর জায়গা memory না:
+
+- **Code-এর pattern আর syntax**: Code কীভাবে লিখতে হয়, Claude Code তা আগে থেকেই জানে। "React hook কীভাবে লিখতে হয়" জমালে শুধু জায়গা নষ্ট হয়।
+- **Git history**: সে আপনার git log সরাসরি পড়তে পারে। নকল করে রাখার দরকার নেই।
+- **Debugging-এর সমাধান**: একবারের সমাধান, যা আবার খুব একটা লাগে না। সমাধানটা না, তা থেকে পাওয়া শিক্ষাটা জমান।
+- **সাময়িক তথ্য**: আগামী সপ্তাহে যা কাজে লাগবে না, তা জমাবেন না।
+- **Secret**: API key, token আর password। এই file-গুলো plain text, আর context-এ পড়ে নেওয়া হয়।
+
+মোটা দাগে নিয়মটা এই: জমান সেই জিনিস, যা Claude Code-এর আচরণ বদলায়। যা সে নিজেই খুঁজে নিতে পারে, তা না।
+
+## শুরু করার checklist
+
+সবচেয়ে সহজ শুরু: শুধু Claude Code ব্যবহার করুন। Auto memory default-এই চালু থাকে। কয়েকটা session-এর পর `/memory` চালিয়ে দেখুন সে কী কী ধরে রেখেছে।
+
+আরও এগোতে চান? Auto memory-র ওপর গড়ে তুলুন:
+
+- [ ] `/memory` চালিয়ে দেখুন নিজে থেকে আগেই কী কী জমা হয়েছে
+- [ ] `/init` চালিয়ে নিজের project-এর জন্য একটা `CLAUDE.md` বানান, তারপর যা Claude নিজে খুঁজে পায়নি তা যোগ করুন
+- [ ] যে ব্যক্তিগত পছন্দ Git-এ রাখতে চান না, তার জন্য একটা `CLAUDE.local.md` বানান
+- [ ] নিজের কাজ আর সব project-এর পছন্দ লিখে একটা `~/.claude/CLAUDE.md` যোগ করুন
+- [ ] ভুল শুধরে দেওয়ার পর Claude-কে সেটা মনে রাখতে বলুন
+- [ ] নতুন একটা session-এ `/context all` চালিয়ে নিশ্চিত হোন সবকিছু load হয়েছে
+- [ ] মাঝে মাঝে নিজের `MEMORY.md` index দেখে বাসি লাইনগুলো ছেঁটে ফেলুন
+
+পুরো system একবারে গড়তে হবে না। গোড়ার কাজ auto memory-ই সামলায়। গোছানো পদ্ধতিটা তার ওপর আরও নিখুঁত করে।
+
+Memory বড় হয়ে গেলে, আর তার পাশে বিশেষ কাজের agent আর সময় ধরে চলা job যোগ হলে, ভাবনাটা বদলে যায়: কী জমাবেন থেকে সরে গিয়ে কী context-এর বাইরে রাখবেন। বেড়ে ওঠা system-কে ধারালো রাখার দেয়ালগুলো নিয়ে আছে [subagent context-isolation pattern](/docs/foundations/subagent-context-isolation) (ইংরেজিতে)।
+
+## Claude Code-এর memory নিয়ে প্রশ্ন
+
+<FaqSchema
+  items={[
+    {
+      question: 'Claude Code কি এক session থেকে আরেক session-এ মনে রাখে?',
+      answer:
+        'Conversation-টা না। প্রতিটা session শুরু হয় একটা খালি context window নিয়ে। যা থেকে যায়, তা থাকে disk-এ: আপনার CLAUDE.md file, আপনার rules, আর auto memory, মানে Claude নিজের জন্য যে নোট জমায়। এগুলো session-এর শুরুতে নিজে থেকে load হয়। আগের কোনো conversation ফেরত পেতে claude --continue বা claude --resume চালান।',
+    },
+    {
+      question: 'Claude Code তার memory কোথায় রাখে?',
+      answer:
+        'আপনার লেখা instruction থাকে CLAUDE.md file-এ: একটা project-এর জন্য ./CLAUDE.md বা ./.claude/CLAUDE.md, আপনার সব project-এর জন্য ~/.claude/CLAUDE.md, আর একটা project-এ নিজের ব্যক্তিগত নোটের জন্য ./CLAUDE.local.md। Claude যে auto memory লেখে, তা থাকে ~/.claude/projects/<project>/memory/-তে, একটা MEMORY.md index আর প্রতিটা memory-র জন্য একটা করে file নিয়ে।',
+    },
+    {
+      question: 'Claude Code কী মনে রেখেছে, কীভাবে দেখব?',
+      answer:
+        'Session-এ /memory চালালে প্রতিটা memory file-এর তালিকা পাবেন, editor-এ খুলতে পারবেন, আর auto memory folder ঘুরে দেখতে পারবেন। /context all চালিয়ে Memory files-এর নিচে দেখুন, এই session-এ কোন file-গুলো load হয়েছে।',
+    },
+    {
+      question: 'Claude Code-এ auto memory কীভাবে বন্ধ করব?',
+      answer:
+        '/memory চালিয়ে auto memory-র toggle ব্যবহার করুন। এটা আপনার user setting-এ autoMemoryEnabled লিখে রাখে। একটা project-এর settings file-এ autoMemoryEnabled-কে false করেও বন্ধ করা যায়, অথবা environment variable CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 set করে।',
+    },
+    {
+      question: 'CLAUDE.md বা MEMORY.md-র কি কোনো size limit আছে?',
+      answer:
+        'Session-এর শুরুতে auto memory-র MEMORY.md index-এর শুধু প্রথম 200 লাইন বা 25KB load হয়। CLAUDE.md পুরোটাই load হয়, আর Anthropic প্রতিটা file 200 লাইনের নিচে রাখতে বলে, কারণ লম্বা file বেশি context খায় আর কম নির্ভরযোগ্যভাবে মানা হয়। 4 MiB-র বড় CLAUDE.md Claude Code বাদ দেয়।',
+    },
+  ]}
+/>
+
+### Claude Code কি এক session থেকে আরেক session-এ মনে রাখে?
+
+Conversation-টা না। প্রতিটা session শুরু হয় একটা খালি context window নিয়ে। যা থেকে যায়, তা থাকে disk-এ: আপনার CLAUDE.md file, আপনার rules, আর auto memory, মানে Claude নিজের জন্য যে নোট জমায়। এগুলো session-এর শুরুতে নিজে থেকে load হয়। আগের কোনো conversation ফেরত পেতে `claude --continue` বা `claude --resume` চালান।
+
+### Claude Code তার memory কোথায় রাখে?
+
+আপনার লেখা instruction থাকে CLAUDE.md file-এ: একটা project-এর জন্য `./CLAUDE.md` বা `./.claude/CLAUDE.md`, আপনার সব project-এর জন্য `~/.claude/CLAUDE.md`, আর একটা project-এ নিজের ব্যক্তিগত নোটের জন্য `./CLAUDE.local.md`। Claude যে auto memory লেখে, তা থাকে `~/.claude/projects/<project>/memory/`-তে, একটা `MEMORY.md` index আর প্রতিটা memory-র জন্য একটা করে file নিয়ে।
+
+### Claude Code কী মনে রেখেছে, কীভাবে দেখব?
+
+Session-এ `/memory` চালালে প্রতিটা memory file-এর তালিকা পাবেন, editor-এ খুলতে পারবেন, আর auto memory folder ঘুরে দেখতে পারবেন। `/context all` চালিয়ে **Memory files**-এর নিচে দেখুন, এই session-এ কোন file-গুলো load হয়েছে।
+
+### Claude Code-এ auto memory কীভাবে বন্ধ করব?
+
+`/memory` চালিয়ে auto memory-র toggle ব্যবহার করুন। এটা আপনার user setting-এ `autoMemoryEnabled` লিখে রাখে। একটা project-এর settings file-এ `autoMemoryEnabled`-কে `false` করেও বন্ধ করা যায়, অথবা environment variable `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1` set করে।
+
+### CLAUDE.md বা MEMORY.md-র কি কোনো size limit আছে?
+
+Session-এর শুরুতে auto memory-র `MEMORY.md` index-এর শুধু প্রথম 200 লাইন বা 25KB load হয়। CLAUDE.md পুরোটাই load হয়, আর Anthropic প্রতিটা file 200 লাইনের নিচে রাখতে বলে, কারণ লম্বা file বেশি context খায় আর কম নির্ভরযোগ্যভাবে মানা হয়। 4 MiB-র বড় CLAUDE.md Claude Code বাদ দেয়।
