@@ -35,6 +35,25 @@ await verify(3491, async ({ base, check, visitor, fits }) => {
     }
   }
 
+  // The home page desk: pick a job, the prompt changes, fill a blank, copy it.
+  for (const [who, v, pick] of [
+    ["Computer", desk, (p) => p.getByRole("tab", { name: /^Marketers/ })],
+    ["Phone", phone, (p) => p.getByRole("button", { name: "Marketers", exact: true })],
+  ]) {
+    await check(`${who}: home page desk, pick marketers, fill a blank, copy the prompt`, async () => {
+      const p = v.page;
+      await p.goto(base);
+      await pick(p).click();
+      const panel = p.locator("#jd-panel");
+      await panel.getByText("A prompt for marketers").waitFor();
+      must(await panel.locator('a[href="/for-marketers"]').isVisible(), "the desk does not link to the marketer guides");
+      await panel.getByLabel(/^Fill in /).first().fill("verify bakery");
+      await panel.getByRole("button", { name: /copy prompt/i }).click();
+      const text = await p.evaluate(() => navigator.clipboard.readText());
+      must(text.includes("verify bakery") && text.includes("LinkedIn"), "the desk copied the wrong prompt, or lost what the reader typed");
+    });
+  }
+
   const bn = async (p, hub) => {
     await p.goto(`${base}/bn`);
     await p.locator(`main a[href="/bn/${hub}"]:visible`).first().click();

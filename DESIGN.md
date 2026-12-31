@@ -297,6 +297,16 @@ Plain, high-contrast type on frosted panels. The terminal cards stay literal, be
 - **Do** give every interactive element the 2px violet focus outline at 2px offset.
 - **Do** name the caveat in copy rather than smoothing it over.
 
+### Home desk, ruled lists and the theme sweep (added 2026-12-31)
+
+- **The desk** (`src/components/home/job-desk.tsx`, `.jd-*` in `globals.css`, copy in `src/data/job-desk.ts`). The home page hero does what the tagline says on the first screen. A ruled rail lists the ten jobs; hovering, focusing or clicking one swaps the framed engraving to that job's room and sets a prompt card on it, with violet fields to fill in and a Copy button. Each rail row also holds a plain link to the job's page, and phones keep the job cards as links and switch prompts with a chip row. The art leans a few pixels away from the pointer. One prompt per job, written to the "goal, material, limits, check" shape; add a job only when its page exists.
+- **Ruled list** (`.ruled`, `.ruled-row`). Rows on hairlines with an engraved icon, a title, a blurb and an arrow, like the contents page of a field guide. Hover fills the row with Violet Chip, slides a 2px violet marker in at the left edge and moves the arrow 3px. Use it in place of a grid of identical cards when the items are a list to scan. The desk rail uses the same marker and arrow.
+- **Paper** (`.paper`). The glass fill and line without the backdrop blur. Use it for cards on a plain page that hold engraved ink: a blurred backdrop stops the ink from blending into its own card.
+- **Ink needs a ground.** `mix-blend-mode` on `.engr-ink` only works when the nearest isolated ancestor has a background, so every layout wrapper that sets `isolate` also sets `bg-[var(--bg)]`. Small icons add `.engr-icon`, which lifts the scan's off-white to pure white.
+- **Theme sweep** (`theme-toggle.tsx`, `.theme-sweep`). The new theme is revealed through a circle that grows from the toggle (View Transitions). Browsers without it, and reduced motion, get the plain switch.
+- **Reading line** (`.site-bar::after`). A 1px violet line under the header fills as the page scrolls, CSS only (`animation-timeline: scroll()`).
+- **Header search.** A raised control next to the theme toggle opens the Fumadocs search dialog; `/` opens it from anywhere outside a text field.
+
 ### Don't:
 - **Don't** set anything in italics. Emphasis is weight 500.
 - **Don't** add a second background (grid, pattern, gradient, or image) on a page that renders the valley scene. The old `.bg-grid` is legacy on unmigrated pages, not a pattern.

@@ -58,16 +58,25 @@ export function JobDesk() {
     if (loaded.has(active)) setShown(active);
   }, [active, loaded]);
 
+  useEffect(
+    () => () => {
+      if (hoverTimer.current) clearTimeout(hoverTimer.current);
+      cancelAnimationFrame(frame.current);
+    },
+    [],
+  );
+
   // Fetch the other rooms once the page is idle, so the first hover is instant.
   useEffect(() => {
+    // Only where a pointer can hover, and never for a reader who asked to save data.
+    const saver = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (saver || !window.matchMedia("(hover: hover)").matches) return;
     const warm = () => setWanted(new Set(ENTRIES.map((_, i) => i)));
     const idle = window.requestIdleCallback?.(warm, { timeout: 4000 });
     const fallback = idle === undefined ? window.setTimeout(warm, 2500) : undefined;
     return () => {
       if (idle !== undefined) window.cancelIdleCallback?.(idle);
       if (fallback !== undefined) window.clearTimeout(fallback);
-      if (hoverTimer.current) clearTimeout(hoverTimer.current);
-      cancelAnimationFrame(frame.current);
     };
   }, []);
 
@@ -182,7 +191,7 @@ export function JobDesk() {
                 alt=""
                 fill
                 sizes="(min-width: 1440px) 960px, (min-width: 768px) 68vw, 100vw"
-                quality={90}
+                quality={80}
                 priority={i === 0}
                 onLoad={() => setLoaded((prev) => (prev.has(i) ? prev : new Set(prev).add(i)))}
                 data-on={i === shown}
