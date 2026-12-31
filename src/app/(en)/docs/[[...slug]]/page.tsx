@@ -249,9 +249,9 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
 
   if (!params.slug || params.slug.length === 0) {
     return {
-      title: "Claude Code Docs and Guides",
+      title: { absolute: seoTitle("Claude Code Docs in Plain English: Setup, CLAUDE.md, MCP", "Claude Code Guide") },
       description:
-        "Claude Code docs in plain English: setup, CLAUDE.md, memory, skills, hooks, MCP servers, thinking modes, and honest comparisons with Cursor and Copilot.",
+        "The unofficial Claude Code guide. Plain-English docs with real examples for setup, CLAUDE.md, memory, skills, hooks and MCP, plus honest comparisons with Cursor and Copilot.",
       alternates: { canonical: "https://claudecodeguide.dev/docs" },
       openGraph: { images: [ogImage("docs", "Documentation")] },
     };
