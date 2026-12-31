@@ -4847,18 +4847,22 @@ Check: [how I will judge it; list anything you are unsure about]`,
   "what-is-safe-to-paste": {
     title: "What Is Safe to Paste into Claude?",
     slug: "what-is-safe-to-paste",
-    duration: "8 min",
+    duration: "10 min",
     difficulty: "beginner",
     availableRoutes: ["app"],
     description:
-      "What never to paste into Claude, what to remove first, and where the privacy settings are. Based on Anthropic's own privacy pages, checked December 2026.",
+      "A safe, ask first, never list for pasting into Claude, plus whether chats train the model, how long they are kept and where the settings are. Checked Dec 2026.",
     intro:
-      "Paste work you would be comfortable sending to an outside service your employer already approved. Never paste passwords, card or bank numbers, or private details about other people. Before you paste anything else, remove names and identifying details, and check two settings: whether your chats can be used to train models, and whether a chat is shared.\n\nThis page explains what Anthropic's privacy pages say for personal plans (Free, Pro, Max and Ultra), checked on December 17, 2026. It is not legal advice. If your school, company or clients have their own rules, those come first.",
+      "Safe to paste: your own drafts and notes, public information, and work material after you remove names and identifying details.\n\nAsk first: anything that belongs to your employer, school or clients, such as contracts, client files, student or patient records, unreleased plans and company code. Your organization decides this, not Anthropic.\n\nNever paste: passwords, API keys and login codes, card, bank and government ID numbers, or private details about other people such as health, pay or disciplinary records.\n\nDo chats train the model? On personal plans (Free, Pro, Max and Ultra) only if the \"Help improve our AI models\" setting is on, plus chats flagged for safety review and chats you rate with a thumbs up or down. On Team, Enterprise and the API, not by default. A deleted chat is removed from Anthropic's systems within 30 days. The steps below give the details, each with a link to Anthropic's own page.\n\nThis page explains what Anthropic's privacy and support pages say, checked on December 31, 2026. It is not legal advice. If your school, company or clients have their own rules, those come first.",
     steps: [
       {
         title: "Never paste these",
         description:
-          "Some things should never go into any chat tool: passwords, API keys and login codes; card, bank and account numbers; government ID numbers; health, salary or disciplinary details about another person; and anything a contract or your employer says must stay inside. If Claude needs to know a password exists, say \"[password]\" instead.",
+          "Some things should never go into any chat tool: passwords, API keys and login codes; card, bank and account numbers; government ID numbers; health, salary or disciplinary details about another person; and anything a contract or your employer says must stay inside. Anthropic's own help page gives a similar list: it recommends caution with financial information, health records, passwords and confidential documents. If Claude needs to know a password exists, say \"[password]\" instead.",
+        link: {
+          label: "Anthropic: who can view my conversations?",
+          href: "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations",
+        },
         appDemo: {
           steps: [
             {
@@ -4892,27 +4896,54 @@ Check: [how I will judge it; list anything you are unsure about]`,
         },
       },
       {
-        title: "Check the model training setting",
+        title: "Personal plans: check the model training setting",
         description:
-          "On personal plans you choose whether your chats and coding sessions can be used to improve Claude. Open Settings, then Privacy, and find the model improvement toggle (Anthropic's help page calls it \"Help improve our AI models\"). If it is off, new chats are not used for future training. Chats that safety systems flag can still be reviewed. Incognito chats are not used for training even when the setting is on.",
+          "On Free, Pro, Max and Ultra you choose whether your chats and coding sessions can be used to improve Claude. Open Settings, then Privacy (claude.ai/settings/data-privacy-controls), and find the \"Help improve our AI models\" toggle. On the phone app it is in the same place: your name, Settings, Privacy. If it is off, new chats are not used for future training. Data already used in training that has started stays in it. Chats that safety systems flag can still be used to improve safety systems. Content Claude reads through a connector, such as Google Drive, is not used for training unless it was copied into the chat.",
         link: {
           label: "Anthropic: how to change your model improvement setting",
           href: "https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings",
         },
       },
       {
-        title: "Know how long chats are kept",
+        title: "Team, Enterprise and API: not used for training by default",
         description:
-          "When you delete a chat, it leaves your history right away and is deleted from Anthropic's systems within 30 days. If you allow training, de-identified data can be kept for up to 5 years in training pipelines. Chats flagged for breaking the usage policy can be kept longer. Thumbs up and down feedback is stored with the conversation for 5 years, so avoid rating chats that hold sensitive material.",
+          "Work plans and the API are commercial products with different rules. Anthropic says that by default it will not use inputs or outputs from its commercial products to train its models. There are two exceptions: feedback you send on purpose, such as a thumbs up or down, and programs your organization has opted in to. Owners of Team and Enterprise plans can turn feedback off for everyone in Organization settings, under Data and Privacy. There is no personal training toggle to find on a work account.",
+        link: {
+          label: "Anthropic: is my data used for model training? (commercial)",
+          href: "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training",
+        },
+      },
+      {
+        title: "Know how long chats are kept on personal plans",
+        description:
+          "A chat stays in your history until you delete it. When you delete it, it leaves your history right away and is deleted from Anthropic's systems within 30 days. If you allow training, de-identified data can be kept for up to 5 years in training pipelines. If a chat is flagged for breaking the usage policy, its inputs and outputs can be kept for up to 2 years and the safety scores for up to 7 years. When you give a thumbs up or down, the whole conversation is stored for up to 5 years and may be used for training, so avoid rating chats that hold sensitive material.",
         link: {
           label: "Anthropic: how long do you store my data?",
           href: "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data",
         },
       },
       {
+        title: "Know how long work and API data is kept",
+        description:
+          "On Team and Enterprise, chats are kept so they stay in your history, and a chat you delete is removed from Anthropic's systems within 30 days. On Enterprise, an owner can set a custom retention period of 30 days or more in Organization settings, under Data and Privacy. Without one, data is kept until it is deleted. On the API, inputs and outputs are deleted automatically within 30 days unless a different agreement or a policy or legal reason applies. The same 2 year and 7 year periods apply to flagged chats, and feedback is kept for 5 years.",
+        link: {
+          label: "Anthropic: how long do you store my organization's data?",
+          href: "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
+        },
+      },
+      {
+        title: "Use an incognito chat for a one-off question",
+        description:
+          "An incognito chat is not saved to your history or to Claude's memory, and it is not used for training even when the training setting is on. Click the ghost icon at the top right of a new chat, outside a project. It is on every plan. It is not a secret channel: incognito chats are still kept for 30 days for safety, and on Team and Enterprise they are included in the data exports that account owners can run. The never-paste list still applies.",
+        link: {
+          label: "Anthropic: use incognito chats",
+          href: "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+        },
+      },
+      {
         title: "Be careful with shared chats",
         description:
-          "Chats are private until you share them. A public share link lets anyone with the link see the messages sent before you shared, including artifacts. Attached files are not included in the shared snapshot. You can see and turn off every shared chat in Settings, then Privacy, under Shared chats.",
+          "Chats are private until you share them. A public share link lets anyone with the link see a snapshot of the messages sent before you shared, including artifacts. Messages you send later stay private unless you update the shared chat. Attached files are not included in the snapshot. To see and turn off every shared chat, open Settings, then Privacy, and choose Manage next to Shared chats. On Team and Enterprise, members cannot share publicly and by default can share only inside the organization.",
         link: {
           label: "Anthropic: share and unshare chats",
           href: "https://privacy.claude.com/en/articles/10593882-share-and-unshare-chats",
@@ -4921,7 +4952,7 @@ Check: [how I will judge it; list anything you are unsure about]`,
       {
         title: "Work accounts follow your organization's rules",
         description:
-          "Team and Enterprise plans are commercial products with their own terms, and your admin controls settings such as sharing and data retention. If you use Claude through work, ask your IT or data protection contact what is allowed.",
+          "This is the ask-first part. On Team and Enterprise, your admin controls settings such as sharing, feedback and data retention, and account owners can export the organization's chats. Anthropic's rules say what Anthropic does with the data. They do not say what your employer, school or client allows you to paste. If you use Claude through work, ask your IT or data protection contact what is allowed, and ask before you use a personal account for work material.",
         appDemo: {
           steps: [
             {

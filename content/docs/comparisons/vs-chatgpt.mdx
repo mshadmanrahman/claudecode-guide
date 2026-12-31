@@ -1,6 +1,7 @@
 ---
 title: Claude Code vs ChatGPT
-description: "ChatGPT is a chat app that also makes files and pictures. Claude Code works inside your project folder. Prices, limits and which one to pick."
+seoTitle: "Claude Code vs ChatGPT: Which One Should You Pay For?"
+description: "ChatGPT is a chat app with Codex inside. Claude Code is an agent in your project folder. Checked prices, limits and models, and which $20 plan to pick."
 targetKeyword: "claude code vs chatgpt"
 comparisonEntities:
   - "Claude Code"
@@ -21,11 +22,56 @@ relatedLinks:
   - title: "Claude Pro vs Max vs API"
     href: "/docs/comparisons/pro-vs-max"
     description: "Pick the right plan for your workflow."
+checkedOn: "2026-12-31"
+sources:
+  - title: "ChatGPT plans and pricing"
+    url: "https://chatgpt.com/pricing/"
+  - title: "Codex pricing by ChatGPT plan (OpenAI)"
+    url: "https://learn.chatgpt.com/docs/pricing"
+  - title: "Codex and ChatGPT desktop documentation export: Computer Use, scheduled tasks, memories"
+    url: "https://learn.chatgpt.com/docs/llms-full.txt"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Claude Code overview"
+    url: "https://code.claude.com/docs/en/overview"
+  - title: "Claude Code model configuration"
+    url: "https://code.claude.com/docs/en/model-config"
+  - title: "Claude Code computer use"
+    url: "https://code.claude.com/docs/en/computer-use"
+  - title: "Can Claude produce images?"
+    url: "https://support.claude.com/en/articles/9002504-can-claude-produce-images"
 ---
 
 import { FaqSchema } from '@/components/faq-schema';
 
-ChatGPT is a chat app: you ask, it answers in text, and it's good at writing, brainstorming and quick explanations. Claude Code is an agent that runs on your computer, reads your project, and writes the files and runs the commands itself. If you want answers, use ChatGPT. If you want something built, use Claude Code.
+ChatGPT is a chat app: you ask, it answers in text and pictures, and it's good at writing, brainstorming and quick explanations. Claude Code is an agent that reads your project, writes the files and runs the commands itself. Both cost $20 a month at the plan most people buy (ChatGPT Plus, Claude Pro). If you want answers and images, pay for ChatGPT. If you want something built inside a real project on Claude's models, pay for Claude Pro, which includes Claude Code. ChatGPT also includes its own agent, Codex, and that is the fair match for Claude Code.
+
+## Claude Code vs ChatGPT at a glance
+
+Every cell was checked on December 31, 2026 against OpenAI's and Anthropic's own pages, listed under Sources.
+
+| | Claude Code | ChatGPT (with Codex) |
+|---|---|---|
+| **Price** | No free plan. Claude Pro $20/month ($17/month if you pay $200 for the year), Max $100, Ultra $200 | Free $0, Go $8 (may show ads), Plus $20, Pro at $100, $200 or $500 a month |
+| **Where it runs** | Terminal, VS Code and JetBrains extensions, desktop app, the web at claude.ai/code, the Claude app on iOS and Android | Web, desktop and mobile apps. Codex adds a CLI and an IDE extension |
+| **Best at** | Building and changing things inside a project folder: many files, commands, tests | Quick answers, writing, image creation, and one plan that also includes a coding agent |
+| **Limits** | A 5-hour limit and a weekly limit. Max is 5x Pro usage, Ultra is 10x Pro weekly with no 5-hour limit for verified accounts | Free is limited on uploads, images and deep research. Codex is limited on Free and Go. Plus has a 5-hour Codex allowance, Pro currently has none |
+| **Models** | Opus 5.6 (the default), Sonnet 5.6, Haiku 5.5 and Fable 5.2. On Pro, Fable is paid with usage credits | Free and Go: GPT-6.1 Terra and GPT-6 Luna. Plus adds GPT-6.3 Astra. Pro adds a Pro model |
+| **Makes images** | No photos or illustrations. Diagrams and charts only | Yes, on every plan (limited on Free) |
+
+Prices are in US dollars before tax. The ChatGPT dollar figures come from OpenAI's Codex pricing page.
+
+## What to pay for
+
+| You want | Pay for | Monthly cost |
+|---|---|---|
+| Answers, writing help and a few pictures | ChatGPT Free or Go | $0 or $8 |
+| To try a coding agent before paying | Codex in the ChatGPT desktop app on Free | $0, limited, and OpenAI says it is subject to rollout |
+| ChatGPT plus a coding agent on one bill | ChatGPT Plus (includes Codex on desktop, web and mobile) | $20 |
+| An agent on Claude's models | Claude Pro (includes Claude Code) | $20 |
+| ChatGPT for chat and Claude Code for building | ChatGPT Plus and Claude Pro | $40 |
+
+If your real question is one coding agent against the other, read [Claude Code vs Codex](/docs/comparisons/vs-codex). If you don't write code and want to know which chat app fits your job, read [Claude vs ChatGPT vs Gemini](/docs/comparisons/claude-vs-chatgpt-vs-gemini).
 
 ## Not Another Chatbot
 
@@ -47,7 +93,7 @@ The difference is where the work happens.
   { kind: 'say', text: 'Your portfolio is live at https://your-site.vercel.app.\nIt is responsive and has a dark mode.' },
 ]} />
 
-Ask in a ChatGPT chat and you usually get code to copy into files yourself. Its paid plans can also publish a simple site through ChatGPT Sites. Claude Code writes the files in your own folder and puts the site online where you choose.
+Ask in a ChatGPT chat and you usually get code to copy into files yourself. Its Plus and Pro plans can also publish a simple site through ChatGPT Sites. Claude Code writes the files in your own folder and puts the site online where you choose.
 
 ## The Real Difference
 
@@ -55,17 +101,18 @@ Ask in a ChatGPT chat and you usually get code to copy into files yourself. Its 
 |---|---|---|
 | **What it is** | Chatbot on the web, desktop and mobile | AI agent on your computer |
 | **Where it runs** | OpenAI's servers, plus files on your computer through the desktop app | Your machine, or the web and your phone (claude.ai/code and the Claude app) |
-| **What it sees** | What you paste or upload, plus apps you connect (like Gmail) | Your entire project, files, and terminal |
-| **Output** | Text and pictures, plus documents and spreadsheets in the desktop app | Real files, real commands, real results |
-| **Memory** | Remembers past chats (ChatGPT memory) | Persistent (remembers you across sessions) |
+| **What it sees** | What you paste or upload, plus apps you connect | Your entire project, files, and terminal |
+| **Output** | Text and pictures, plus files through agentic actions on Plus and up | Real files, real commands, real results |
+| **Memory** | Remembers past chats (ChatGPT memory) | `CLAUDE.md` plus auto memory, notes Claude writes itself |
 | **Can it run code?** | In a sandbox, or on your machine through Codex | Yes, directly on your machine |
-| **Can it edit files?** | Through Codex, included in every ChatGPT plan | Yes, any file in your project |
-| **Can it deploy?** | Yes, simple sites through ChatGPT Sites | Yes, to Vercel, Railway, etc. |
-| **Can it use your tools?** | Plugins, plus agentic actions across apps and files (Plus and up) | MCP: GitHub, Slack, Jira, databases, 20+ tools |
-| **Can it see your screen?** | Yes, through Computer Use on macOS and Windows in supported regions | Yes (Computer Use, since March 2026) |
+| **Can it edit files?** | Through Codex, included in every ChatGPT plan (limited on Free and Go) | Yes, any file in your project |
+| **Can it deploy?** | Yes, simple sites through ChatGPT Sites (Plus and Pro) | Yes, by running your deploy command (Vercel, Railway and so on) |
+| **Can it use your tools?** | Plugins for tools like Slack, GitHub and Figma, plus agentic actions across apps and files (Plus and up) | MCP servers: GitHub, Slack, Jira, databases and more |
+| **Can it see your screen?** | Yes, Computer Use in the desktop app on macOS and Windows, in supported regions | Yes, computer use on Pro, Max and Ultra: macOS in the terminal, macOS or Windows in the desktop app |
+| **Scheduled tasks** | Yes, from Go | Yes, in the desktop app and in the cloud |
 | **Price** | $20/mo (Plus) | $20/mo (Pro): same price, different product |
 
-One thing changed in 2026: every ChatGPT plan now includes Codex, OpenAI's coding agent, which does run on your machine and edit files. This page compares ChatGPT the chat app. For the agent-to-agent comparison, see [Claude Code vs Codex](/docs/comparisons/vs-codex).
+One thing changed in 2026: every ChatGPT plan now includes Codex, OpenAI's coding agent, which does run on your machine and edit files. The rows above compare ChatGPT the chat app. For the agent-to-agent comparison, see [Claude Code vs Codex](/docs/comparisons/vs-codex).
 
 ## When ChatGPT Is Actually Better
 
@@ -81,13 +128,15 @@ Frankly speaking, there are real scenarios where ChatGPT wins.
 
 **Casual use.** If you're asking AI a handful of questions per week, you don't need an agent. ChatGPT is genuinely fine for that.
 
+**Starting for free.** ChatGPT has a free plan, and it includes limited Codex in the desktop app. Claude has a free chat plan too, but Claude Code is not in it.
+
 ## When Claude Code Is Better (Different League, Not Just Better)
 
 **Building anything.** Websites, apps, automations, scripts. Claude Code creates actual files on your computer and can deploy them. A ChatGPT chat gives you code to copy and paste, unless you switch to Codex. I've built full landing pages in 20 minutes with Claude Code. With ChatGPT, that same task would take an hour of copy-paste and debugging.
 
 **Working with existing projects.** Claude Code reads your codebase, understands your tech stack, and remembers your preferences across sessions through CLAUDE.md and auto memory. ChatGPT has memory and projects too. The difference is that Claude Code works inside the project folder itself, with every file and your terminal in reach.
 
-**Automating your workflow.** Custom skills, hooks, MCP integrations. "Every morning, pull my calendar, check Slack, and compile a briefing." ChatGPT can run scheduled tasks too, from the $20 Plus plan. Claude Code's difference is that the same run can also read and change your project files and run commands, with hooks and permissions you control.
+**Automating your workflow.** Custom skills, hooks, MCP integrations. "Every morning, pull my calendar, check Slack, and compile a briefing." ChatGPT can run scheduled tasks too, from the $8 Go plan. Claude Code's difference is that the same run can also read and change your project files and run commands, with hooks and permissions you control.
 
 **Debugging.** Claude Code reads your error logs, traces the stack, checks recent git changes, and proposes a fix with context. With the ChatGPT chat app you're usually copying the error message and explaining your setup.
 
@@ -98,10 +147,11 @@ Frankly speaking, there are real scenarios where ChatGPT wins.
 If you're a ChatGPT user ready to try Claude Code:
 
 1. **Don't cancel ChatGPT yet.** Keep it for quick questions and writing. Use Claude Code for building.
-2. **Start with the desktop app or web app** (claude.ai/code). No terminal needed.
-3. **Try one real task.** The [Ship a Landing Page](/tutorials/ship-a-landing-page) tutorial takes 30 minutes and shows you the difference instantly.
-4. **Write a CLAUDE.md.** This is the file that makes Claude Code personal. [5-minute tutorial here](/tutorials/your-first-claude-md).
-5. **Follow the [Journey Map](/journey).** Pick "ChatGPT User" as your persona. Every step is designed for you.
+2. **Get Claude Pro ($20 a month).** The free Claude plan does not include Claude Code.
+3. **Start with the desktop app or web app** (claude.ai/code). No terminal needed.
+4. **Try one real task.** The [Ship a Landing Page](/tutorials/ship-a-landing-page) tutorial takes 30 minutes and shows you the difference instantly.
+5. **Write a CLAUDE.md.** This is the file that makes Claude Code personal. [5-minute tutorial here](/tutorials/your-first-claude-md).
+6. **Follow the [Journey Map](/journey).** Pick "ChatGPT User" as your persona. Every step is designed for you.
 
 ## Can I Use Both?
 
@@ -127,7 +177,17 @@ If you want answers, use ChatGPT. If you want results, use Claude Code. Simple a
     {
       question: 'What is the difference between ChatGPT and Claude Code?',
       answer:
-        'ChatGPT is a chat app: it answers from what you paste, upload or connect, and its desktop app can also create documents. Claude Code is an agent on your computer that sees your whole project and terminal and does the work itself.',
+        'ChatGPT is a chat app: it answers from what you paste, upload or connect, and it can make images. Claude Code is an agent that sees your whole project and terminal and does the work itself. OpenAI\'s own agent, Codex, is included in ChatGPT plans.',
+    },
+    {
+      question: 'Is Claude Code free like ChatGPT?',
+      answer:
+        'No. ChatGPT has a free plan, and it includes limited use of Codex in the desktop app. Claude Code needs a paid Claude plan, starting with Pro at $20 a month, or an API key.',
+    },
+    {
+      question: 'Should I pay for ChatGPT Plus or Claude Pro?',
+      answer:
+        'Both cost $20 a month. Pick ChatGPT Plus if you mostly chat, write and make images, and want Codex included. Pick Claude Pro if you want Claude Code working inside your projects on Claude models.',
     },
     {
       question: 'Can I use ChatGPT and Claude Code together?',
@@ -142,7 +202,7 @@ If you want answers, use ChatGPT. If you want results, use Claude Code. Simple a
     {
       question: 'Can ChatGPT edit files on my computer like Claude Code?',
       answer:
-        'For code, use Codex, OpenAI\'s coding agent. It is included in every ChatGPT plan and edits files on your machine. The Claude Code vs Codex page compares the two agents.',
+        'For code, use Codex, OpenAI\'s coding agent. It is included in every ChatGPT plan, with limited use on Free and Go, and edits files on your machine. The Claude Code vs Codex page compares the two agents.',
     },
   ]}
 />
@@ -153,7 +213,15 @@ For building things, yes: Claude Code writes real files, runs commands and works
 
 ### What is the difference between ChatGPT and Claude Code?
 
-ChatGPT is a chat app: it answers from what you paste, upload or connect, and its desktop app can also create documents. Claude Code is an agent on your computer that sees your whole project and terminal and does the work itself.
+ChatGPT is a chat app: it answers from what you paste, upload or connect, and it can make images. Claude Code is an agent that sees your whole project and terminal and does the work itself. OpenAI's own agent, Codex, is included in ChatGPT plans.
+
+### Is Claude Code free like ChatGPT?
+
+No. ChatGPT has a free plan, and it includes limited use of Codex in the desktop app. Claude Code needs a paid Claude plan, starting with Pro at $20 a month, or an API key.
+
+### Should I pay for ChatGPT Plus or Claude Pro?
+
+Both cost $20 a month. Pick ChatGPT Plus if you mostly chat, write and make images, and want Codex included. Pick Claude Pro if you want Claude Code working inside your projects on Claude models.
 
 ### Can I use ChatGPT and Claude Code together?
 
@@ -165,4 +233,4 @@ No. Keep ChatGPT for quick questions and writing while you try Claude Code on on
 
 ### Can ChatGPT edit files on my computer like Claude Code?
 
-For code, use Codex, OpenAI's coding agent. It is included in every ChatGPT plan and edits files on your machine. The Claude Code vs Codex page compares the two agents.
+For code, use Codex, OpenAI's coding agent. It is included in every ChatGPT plan, with limited use on Free and Go, and edits files on your machine. The Claude Code vs Codex page compares the two agents.

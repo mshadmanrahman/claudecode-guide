@@ -1,91 +1,139 @@
 ---
 title: "Claude Code Context Window: Size, /context and /compact"
-seoTitle: "Claude Code Context Window: 1M Tokens, /context, /compact"
-description: "Opus 5.6, Sonnet 5.6 and Haiku 5.5 all hold 1M tokens. What fills the window, how to read the breakdown with /context, and when /compact is the wrong fix."
-checkedOn: "2026-11-16"
+seoTitle: "Claude Code Context Window: /clear vs /compact, 1M Tokens"
+description: "When to use /clear and when to use /compact in Claude Code, how big the 1M-token window is, why it compacts near 400K, and how to read /context."
+checkedOn: "2026-12-31"
 sources:
+  - title: "Explore the context window"
+    url: "https://code.claude.com/docs/en/context-window"
+  - title: "Model configuration: context window and auto-compaction"
+    url: "https://code.claude.com/docs/en/model-config"
+  - title: "How Claude Code uses prompt caching"
+    url: "https://code.claude.com/docs/en/prompt-caching"
+  - title: "Manage costs effectively"
+    url: "https://code.claude.com/docs/en/costs"
+  - title: "Commands"
+    url: "https://code.claude.com/docs/en/commands"
+  - title: "Checkpointing: rewind and summarize"
+    url: "https://code.claude.com/docs/en/checkpointing"
+  - title: "Settings reference: idleCompaction"
+    url: "https://code.claude.com/docs/en/settings-reference"
   - title: "Models overview"
     url: "https://platform.claude.com/docs/en/models/overview"
-  - title: "Claude Code context window"
-    url: "https://code.claude.com/docs/en/context-window"
-  - title: "Claude Code settings reference"
-    url: "https://code.claude.com/docs/en/settings-reference"
-  - title: "Claude Code changelog"
-    url: "https://code.claude.com/docs/en/changelog"
+  - title: "Pricing"
+    url: "https://platform.claude.com/docs/en/about-claude/pricing"
 ---
 
 import { FaqSchema } from '@/components/faq-schema';
 
+The context window is everything Claude Code can see in one session: your instructions, your messages, the files it read and the command output. Current models (Fable 5.2, Opus 5.6, Sonnet 5.6, Haiku 5.5) hold 1,000,000 tokens, and by default Claude Code summarizes the conversation on its own near 400,000. Run `/context` to see what is filling it, `/clear` to start empty when you switch tasks, and `/compact` to shrink the conversation when you need to keep going on the same task.
+
+## /clear or /compact?
+
+Use `/clear` when the next thing you do does not need the old conversation. Use `/compact` when it does.
+
+| Your situation | Run | What happens |
+|---|---|---|
+| You are switching to unrelated work | `/clear` | A new conversation with empty context. It costs nothing. The old conversation stays in `/resume`. |
+| Same task, but the conversation is long | `/compact` | The conversation is replaced by a summary and you keep working. The summary request reads the whole conversation, so it is a large request. |
+| Same task, and you know what matters | `/compact focus on the auth bug fix` | Same as above, but the summary keeps what you name. |
+| One stretch of the session was noise (a long debugging detour) | `/rewind`, pick a message, then **Summarize from here** or **Summarize up to here** | Only that part is summarized. The rest stays word for word. |
+| You went down a path you want to drop | `/rewind` to an earlier message | The conversation is cut back to that point. |
+| You have a quick side question | `/btw your question` | Claude answers from what is already in context. Nothing is added to the conversation. |
+
+Three details that decide close calls:
+
+- **`/clear` is not a delete.** In the terminal, `/clear oauth-migration` names the conversation you are leaving, and `/resume` brings it back. `/reset` and `/new` are aliases.
+- **`/compact` is cheapest at a natural break while you are working**, and most expensive right after a long pause. The next section explains why.
+- **Both reload your project-root `CLAUDE.md` from disk.** If you edited it mid-session, either command picks up the change.
+
+### Why a pause costs more
+
+Every message re-sends the whole conversation. While you keep working, most of it is read from the prompt cache at a discount. The cache expires after a gap: about one hour on a Claude subscription within your plan's usage, five minutes on an API key, a cloud provider or usage credits. Your first message after a longer gap reprocesses the full context at the normal rate, so it is slower and costs more.
+
+That is also why `/compact` on an old session is the expensive case: with no cache left, the summary request reprocesses the whole history as uncached input. If you come back to a large session after a long break and do not need the history, `/clear` is the cheaper move. The [prompt caching page](/docs/foundations/prompt-caching) has the prices, the lifetimes and how to change them.
+
 ## What Is the Context Window?
 
-Think of it like working memory. Everything in your current session (your messages, Claude's responses, file contents it has read, command outputs) occupies space in this window. When it gets close to full, Claude Code compacts automatically: it clears old tool output first, then summarizes the conversation. Your session keeps going, but the summary is lossy, so details you said early on can get dropped.
+Think of it like working memory. Everything in your current session (your messages, Claude's responses, file contents it has read, command outputs) occupies space in this window. Some of it is there before you type: the system prompt, your `CLAUDE.md`, auto memory, MCP tool names and skill descriptions. When the conversation gets close to the auto-compact window, Claude Code compacts automatically: it replaces the conversation with a summary. Your session keeps going, but the summary is lossy, so detailed instructions from early on can get dropped.
 
 ## How Big Is It?
 
-Depends which model you are on, and the difference is larger than most people expect:
+The current models all hold the same amount:
 
 | Model | Context window | Roughly |
 |---|---|---|
+| Claude Fable 5.2 | 1,000,000 tokens | ~555,000 words |
 | Claude Opus 5.6 | 1,000,000 tokens | ~555,000 words |
 | Claude Sonnet 5.6 | 1,000,000 tokens | ~555,000 words |
 | Claude Haiku 5.5 | 1,000,000 tokens | ~555,000 words |
 
-All three current models hold the same million tokens, so you no longer pick a model for size. Haiku 5.5 has one catch: a prompt over 100,000 tokens costs 5x more per token ($0.50 / $0.10 = 5 on input). On Haiku, a lean context saves money long before the window is full. A million tokens sounds like more than you could ever fill. It still goes faster than you think in agentic work, where Claude reads files, runs commands, and feeds the output back into the loop.
+So you no longer pick a model for size. Two things matter more than the headline number.
+
+**Claude Code compacts near 400K by default, not at 1M.** On current 1M models the default auto-compact window is `auto`, which Anthropic sets to 400K to lower the cost of long sessions. Compaction then runs at about 367K tokens. To use the full window on your current model, run `/autocompact 1M` (compaction then runs at about 967K). `/autocompact 500k` sets any size from 100K up, `/autocompact auto` goes back to the default, and `/autocompact` with no value shows what your session is using. The command needs Claude Code v2.1.221 or later.
+
+**Haiku 5.5 is priced by prompt length.** A prompt over 100,000 tokens costs 5x more per token ($0.50 / $0.10 = 5 on input). On Haiku, a lean context saves money long before the window is full.
+
+A million tokens sounds like more than you could ever fill. It still goes faster than you think in agentic work, where Claude reads files, runs commands, and feeds the output back into the loop.
 
 <ClaudeCodeMock steps={[
   { kind: 'prompt', text: '/context' },
-  { kind: 'output', text: 'claude-opus-5-6 · 780k/1000k tokens (78%)' },
+  { kind: 'output', text: 'claude-opus-5-6 · 340k/1000k tokens (34%)' },
   { kind: 'prompt', text: '/compact' },
   { kind: 'thinking', verb: 'Compacting conversation', ms: 1400 },
   { kind: 'output', text: 'Compacted (ctrl+o to see full summary)' },
   { kind: 'prompt', text: '/context' },
-  { kind: 'output', text: 'claude-opus-5-6 · 350k/1000k tokens (35%)' },
+  { kind: 'output', text: 'claude-opus-5-6 · 45k/1000k tokens (4%)' },
 ]} />
 
-The summary keeps file changes, decisions and the current task, and drops dead ends and verbose output.
+This is an example session. The summary keeps your requests and key code snippets, and drops most of the verbose tool output and back-and-forth.
 
-A rough sense of scale:
+A rough sense of scale. These are the illustrative numbers from Anthropic's own example session, and yours will vary with your `CLAUDE.md`, MCP servers and file sizes:
 
-| Content | Approximate tokens |
+| What enters context | Example tokens |
 |---|---|
-| A typical source file (200-400 lines) | 500-2,000 |
-| A large source file (1,000 lines) | 3,000-5,000 |
-| Reading 50 files in a session | ~50,000 (5% of a 1M window) |
-| A long back-and-forth conversation (30+ exchanges) | 20,000-40,000 |
-| Command output from a failing test suite | 5,000-15,000 |
-| Delegating that 50-file read to a sub-agent instead | ~300-800 (a summary comes back, not the files) |
+| System prompt | 4,200 |
+| Project `CLAUDE.md` | 1,800 |
+| One source file read | 1,100 to 2,400 |
+| `npm test` output | 1,200 |
+| A summary coming back from a sub-agent | 420 (the sub-agent used 9,890 in its own window) |
+| The whole example session before `/compact` | 22,225 |
+| The same session after `/compact` | 10,195 |
 
-A focused single task usually fits fine. A marathon session with multiple tasks, lots of file reading, and long debugging conversations will hit the wall.
+A focused single task usually fits fine. A marathon session with multiple tasks, lots of file reading, and long debugging conversations is the one that reaches compaction.
 
 ## Signs You Are Running Out
 
-You'll notice these before any explicit warning:
+With auto-compaction on, you rarely hit a hard wall. What you notice is the side effects:
 
-- **Responses get less accurate.** Claude Code "forgets" constraints you mentioned earlier or re-reads files it already looked at.
+- **Claude "forgets" a constraint you gave early on.** The session compacted and that detail did not make it into the summary.
 - **It loses track of decisions.** You agreed on an approach 20 messages ago. Now it suggests something different.
-- **Responses get shorter or cut off.** The model is running out of room to generate.
-- **You see context length warnings.** Claude Code will tell you when things are getting large.
+- **You see a compaction notice.** In the terminal, a line that starts with `Compacted while idle, before the prompt cache expired` means it happened while you were away. `Resumed from a summary to save usage` means it happened when you resumed a session.
+- **You see a context or auto-compact warning.** This is not a usage limit. It means the conversation is close to the auto-compact window.
+- **Auto-compaction stops with an error.** If one file or tool output is so large that the context refills right after each summary, Claude Code stops trying after a few attempts instead of looping.
 
 ## How Tokens Work
 
-On the current tokenizer, 1 token is roughly 2.5 characters, and a word averages about 1.8 tokens: Anthropic puts 1M tokens at about 555,000 words. Models before Opus 4.7 fit about 750,000 words in 1M tokens, or 1.3 tokens a word. Code tends to be slightly more token-dense than prose because of syntax, indentation, and special characters.
+On the current tokenizer, 1 token is roughly 2.5 characters, and a word averages about 1.8 tokens: Anthropic puts 1M tokens at about 555,000 words. Models before Opus 4.7 fit about 750,000 words in 1M tokens, or 1.3 tokens a word.
 
-Quick math: a 300-line TypeScript file is about 1,200 tokens. If Claude Code reads 40 files during a session, that's 48,000 tokens just from file content, before counting any conversation.
+You pay for context on every turn, not once. Each request sends the whole conversation again, so a session that has collected three unrelated tasks re-reads all three on every message of the fourth. See [cost optimization](/docs/foundations/cost-optimization) for the rest of the cost picture.
 
 ## The /context Command
 
 Before you decide whether to compact, look at what is actually filling the window. Run `/context`
-in Claude Code and it prints the current breakdown: how much the system prompt takes, how much your
-`CLAUDE.md` and other memory files take, how much the tool definitions take, and how much is left
-for the conversation itself.
+in Claude Code and it shows current usage as a colored grid with a breakdown by category, plus
+suggestions: which tools are context-heavy, whether memory files are bloated, and how close you are
+to capacity. It also lists which `CLAUDE.md` and auto memory files loaded. In fullscreen mode, the
+per-item list is collapsed, and `/context all` expands it.
 
 This is the command most people never find, and it changes what you do next. A session sitting at
 60% is not one problem, it is several possible problems, and they have different fixes:
 
 - **Memory files are the biggest slice.** Your [`CLAUDE.md`](/docs/foundations/claude-md) is too long, or you are loading rule
   files you do not need for this task. Trim the file, do not compact the session.
-- **Tool definitions are the biggest slice.** You have too many MCP servers connected. Disconnect
-  the ones this task does not need.
+- **MCP tools are a big slice.** Tool definitions are deferred by default, so only tool names and
+  server instructions load until Claude uses a tool. If the slice is still large, run `/mcp` and
+  disable the servers this task does not need.
 - **The conversation is the biggest slice.** This is the case `/compact` actually fixes.
 
 Checking first takes five seconds and stops you compacting a session whose real problem is a
@@ -95,27 +143,44 @@ Checking first takes five seconds and stops you compacting a session whose real 
 
 When context gets large, run `/compact`. This summarizes the conversation so far and continues from the summary. Think of it as taking notes from a meeting, then starting a new meeting with only the notes.
 
-You can steer the summary. `/compact focus on the auth bug fix` keeps what you name, instead of what the automatic pass guesses is important. If you're switching to unrelated work, `/clear` is the better tool: it starts clean instead of carrying a summary you don't need.
+You can steer the summary. `/compact focus on the auth bug fix` keeps what you name, instead of what the automatic pass guesses is important. To set what compaction preserves without typing it each time, add a section to your project-root `CLAUDE.md`:
+
+```markdown
+# Compact instructions
+
+When you are using compact, please focus on test output and code changes
+```
+
+If you're switching to unrelated work, `/clear` is the better tool: it starts clean instead of carrying a summary you don't need.
 
 **When to use it:**
-- After completing a task, before starting a new one
+- At a natural break in a long task, before the next big step
 - When you notice Claude Code forgetting earlier context
-- When you get a context length warning
-- Proactively, after any long debugging session
+- When you get a context or auto-compact warning
+- After a long debugging session, if you are staying on the same task
 
-**What it preserves:** Key decisions, file modifications, current state of work.
+**What comes back automatically:**
 
-**What comes back automatically:** your project-root `CLAUDE.md`, auto memory, and up to five of the files Claude read or edited, most recently modified first. A file over 5,000 tokens comes back as a path only.
+| What | After compaction |
+|---|---|
+| System prompt and output style | Still apply |
+| Project-root `CLAUDE.md` and rules without `paths:` | Reloaded from disk |
+| Auto memory | Reloaded from disk |
+| The plan Claude wrote in [plan mode](/docs/foundations/plan-mode) | Reloaded from disk |
+| Skill descriptions | Rebuilt and reloaded (v2.1.304 or later) |
+| Skills you already invoked | Added back up to a token limit, oldest dropped first |
+| Files Claude read or edited | Only the paths of up to five most recently modified files (v2.1.345 or later), so Claude can read them again |
+| Background commands and background sub-agents | Keep running |
 
-**What it loses:** Exact file contents beyond those, detailed error messages, nuanced back-and-forth reasoning. Path-scoped rules and `CLAUDE.md` files in subfolders reload only when Claude works on a matching file again, so put anything that must survive compaction in the project-root `CLAUDE.md`.
+**What it loses:** file contents, detailed error messages, nuanced back-and-forth reasoning, and anything a hook added earlier (it is summarized with the rest). Path-scoped rules and `CLAUDE.md` files in subfolders reload only when Claude works on a matching file again, so put anything that must survive compaction in the project-root `CLAUDE.md`.
 
-**Idle compaction can happen while you're away.** In a terminal session on the one-hour prompt cache, a conversation of 200K tokens or more that sits idle for about 54 minutes gets compacted just before its cache expires, so your next message doesn't pay to reprocess all of it. `CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS` moves that 200K threshold (100,000 is the lowest it goes), and `"idleCompaction": false` in `settings.json` turns it off. Since v2.1.302 there's also an Idle compaction row in `/config`. If you come back to a shorter summary than you expected, this is why. See [prompt caching](/docs/foundations/prompt-caching) for how the one-hour cache works.
+**Idle compaction can happen while you're away.** On the one-hour prompt cache, a conversation of 200,000 tokens or more that sits idle for about an hour gets compacted, so your next message sends a summary instead of the whole conversation. It runs in the terminal, the VS Code chat panel and the desktop app's Code tab, and only while your computer stays awake. `CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS` moves that 200K threshold (100,000 is the lowest it goes), and `"idleCompaction": false` in `settings.json` turns it off (v2.1.290 or later). Since v2.1.302 there's also an Idle compaction row in `/config`. If you come back to a shorter summary than you expected, this is why. See [prompt caching](/docs/foundations/prompt-caching) for how the one-hour cache works.
 
 ## Strategies to Stay Under the Limit
 
 ### 1. One session, one task
 
-Don't let a single session accumulate context from five different tasks. Finish a task, start a new session for the next one. This is the single most effective strategy and most people never do it.
+Don't let a single session accumulate context from five different tasks. Finish a task, then run `/clear` or start a new session for the next one. This is the single most effective strategy and most people never do it.
 
 ### 2. Use handoffs instead of marathon sessions
 
@@ -125,19 +190,19 @@ See the [session lifecycle guide](/docs/foundations/session-lifecycle) for hando
 
 ### 3. Point to files instead of pasting them
 
-Let Claude Code read files on demand. Don't paste file contents into the chat. When you paste, that content stays in the conversation forever. When Claude Code reads a file with its tools, it's more efficient.
+Let Claude Code read files on demand. Don't paste file contents into the chat. A pasted file and a file Claude reads both sit in the conversation until you compact or clear. The difference shows up after compaction: a file on disk can be read again, and a paste survives only as whatever the summary kept.
 
 ### 4. Use sub-agents for research
 
-Sub-agents (via the Task tool) get their own context window. If you need Claude Code to explore a large codebase or research something, offload it to a sub-agent. The main conversation only gets the summary back. Concretely: the 50-file read in the table above costs ~50,000 tokens if it happens in the main thread; delegated to a sub-agent, the main thread only pays for the summary that comes back. This is one wall in a broader approach: see [the subagent context-isolation pattern](/docs/foundations/subagent-context-isolation) for how isolation scales across memory, agents, and cron state.
+Sub-agents (started with the Agent tool, which was called the Task tool before v2.1.63) get their own context window. If you need Claude Code to explore a large codebase or research something, offload it to a sub-agent. The main conversation only gets the summary back. In Anthropic's example session, the sub-agent used 9,890 tokens in its own window and the main thread paid for a 420-token summary. This is one wall in a broader approach: see [the subagent context-isolation pattern](/docs/foundations/subagent-context-isolation) for how isolation scales across memory, agents, and cron state.
 
 ### 5. Be specific in your prompts
 
 Vague prompts cause Claude Code to read more files searching for what you mean. "Fix the auth bug" makes it read every auth-related file. "Fix the token refresh logic in `src/auth/refresh.ts` where expired tokens are not being caught" sends it straight to the right file.
 
-### 6. Use /compact between tasks
+### 6. Use /compact or /clear between tasks
 
-Even within one session, compact between distinct tasks. Finished adding tests? Compact. Now moving to a different feature? Clean slate, prior work summarized.
+Even within one session, don't carry a finished task into the next one. Finished adding tests and moving to a different feature? `/clear` if the new feature does not need the history, `/compact` if it builds on it.
 
 ## The Handoff Strategy
 
@@ -152,76 +217,66 @@ You lose nothing because the handoff captures everything that matters. You gain 
 
 ## A Million Tokens Is a Lot. You Still Need Strategy.
 
-Opus 5.6, Sonnet 5.6 and Haiku 5.5 give you a million tokens of working memory, which is enormous. The strategies above still matter, they just start biting later in a long session rather than sooner. Two things keep them relevant. Every token you carry is a token you pay for on the next turn, so a bloated session costs money on every message, not just once. And on Haiku 5.5, a prompt past 100,000 tokens moves to a price 5x higher per token.
+Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5 give you a million tokens of working memory, which is enormous. The strategies above still matter, they just start biting later in a long session rather than sooner. Two things keep them relevant. Every token you carry is a token you pay for on the next turn, so a bloated session costs money on every message, not just once. And on Haiku 5.5, a prompt past 100,000 tokens moves to a price 5x higher per token.
 
 ## Common questions
 
 <FaqSchema
   items={[
     {
+      question: 'Should I use /clear or /compact in Claude Code?',
+      answer:
+        'Use /clear when you are switching to unrelated work: it starts a new conversation with empty context, costs nothing, and the old conversation stays available in /resume. Use /compact when you are staying on the same task and need the history: it replaces the conversation with a summary. /compact reads the whole conversation to summarize it, so it is a large request, and it costs the most after a long pause when the prompt cache has expired.',
+    },
+    {
       question: 'How big is the Claude Code context window?',
       answer:
-        'It depends on the model. Claude Opus 5.6, Claude Sonnet 5.6 and Claude Haiku 5.5 all hold 1,000,000 tokens, which is roughly 555,000 words. On Haiku 5.5, a prompt over 100,000 tokens costs 5x more per token, so keep Haiku sessions lean.',
+        'Claude Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5 all hold 1,000,000 tokens, which is roughly 555,000 words. By default Claude Code compacts the conversation near 400,000 tokens on these models to lower the cost of long sessions. Run /autocompact 1M to use the full window. On Haiku 5.5, a prompt over 100,000 tokens costs 5x more per token.',
+    },
+    {
+      question: 'Why does my first message after a break cost more?',
+      answer:
+        'Every message re-sends the whole conversation, and it is normally read from the prompt cache at a discount. The cache expires after a gap: about one hour on a Claude subscription within plan usage, five minutes on an API key, a cloud provider or usage credits. The first message after a longer gap reprocesses the full context at the normal rate. If you do not need the history, run /clear before you continue.',
     },
     {
       question: 'What does the /context command do in Claude Code?',
       answer:
-        'It prints a breakdown of what is currently occupying the context window: the system prompt, your CLAUDE.md and other memory files, the tool definitions from any connected MCP servers, and the conversation itself. Run it before you compact. If memory files or tool definitions are the largest slice, compacting will not help, because those reload immediately on the next turn.',
-    },
-    {
-      question: 'How do I summarize the context in Claude Code?',
-      answer:
-        'Run /compact. It replaces the full conversation with a summary that keeps the decisions, the file changes, and the current state of work, then continues from there. It drops exact file contents, detailed error text, and the back and forth reasoning. If Claude needs a specific detail later it re-reads the file.',
-    },
-    {
-      question: 'What is the difference between /context and /compact?',
-      answer:
-        '/context is a diagnosis and changes nothing. /compact is a treatment and rewrites the conversation. Run /context first to see what is actually full, then run /compact only if the conversation itself is the largest slice.',
-    },
-    {
-      question: 'How do I manage context in Claude Code without losing my work?',
-      answer:
-        'Write a handoff before you end a session: what was done, what comes next, and the decisions that were made. Start the next session by reading only that handoff. You keep everything that matters and start again at a full window, which beats compacting a session repeatedly until it degrades.',
+        'It shows what is occupying the context window right now as a colored grid with a breakdown by category, plus suggestions for context-heavy tools and bloated memory files. It changes nothing. Run it before you compact. If CLAUDE.md or other memory files are the largest slice, compacting will not help, because they reload from disk right after.',
     },
     {
       question: 'Why does Claude Code forget things I said earlier?',
       answer:
-        'The window got full and Claude Code compacted it, so earlier details now live only in a summary, or the window is so full that accuracy is slipping. The symptoms come before any warning: answers get less accurate, constraints you set earlier stop being honored, and files already read get read again. Run /context to confirm, then compact with a focus or start a fresh session with a handoff.',
-    },
-    {
-      question: 'Does a bigger context window mean I can stop worrying about this?',
-      answer:
-        'No, for two reasons. Every token in the window is re-sent and re-billed on every subsequent turn, so a bloated session costs more on each message rather than once. And accuracy drops as the window fills, well before it is completely full.',
+        'The conversation was compacted, so earlier details now live only in a summary, and detailed instructions from early in a session can be lost. Compaction runs automatically near the auto-compact window (about 400,000 tokens by default on current models) and can also run when a large session sits idle for about an hour. Put rules that must survive in the project-root CLAUDE.md, which is reloaded from disk after every compaction.',
     },
   ]}
 />
 
+### Should I use /clear or /compact?
+
+`/clear` when you are switching to unrelated work: empty context, no cost, and the old conversation
+stays in `/resume`. `/compact` when you are staying on the same task and need the history. It is a
+large request, and it costs the most after a long pause.
+
 ### How big is the Claude Code context window?
 
-Opus 5.6, Sonnet 5.6 and Haiku 5.5 all hold 1,000,000 tokens, roughly 555,000 words. On Haiku 5.5, a
-prompt over 100,000 tokens costs 5x more per token, so keep Haiku sessions lean.
+Fable 5.2, Opus 5.6, Sonnet 5.6 and Haiku 5.5 all hold 1,000,000 tokens, roughly 555,000 words. By
+default Claude Code compacts near 400,000 tokens on these models. Run `/autocompact 1M` to use the
+full window. On Haiku 5.5, a prompt over 100,000 tokens costs 5x more per token.
+
+### Why does my first message after a break cost more?
+
+The prompt cache expired, so the whole conversation is reprocessed at the normal rate instead of the
+cached one. The cache lasts about one hour on a subscription within plan usage and five minutes on an
+API key, a cloud provider or usage credits. If you do not need the history, `/clear` first. Details
+are on the [prompt caching page](/docs/foundations/prompt-caching).
 
 ### What does the /context command do?
 
-It shows you what is filling the window right now, broken down by system prompt, memory files, tool
-definitions and conversation. It changes nothing. Run it before compacting, because if your
-`CLAUDE.md` is the problem then compacting buys you about one turn.
-
-### How do I summarize the context?
-
-`/compact`. It keeps decisions, file changes and current state, and drops the verbose middle.
-
-### What is the difference between /context and /compact?
-
-`/context` is the diagnosis, `/compact` is the treatment. Checking first stops you treating the
-wrong thing.
+It shows you what is filling the window right now, by category, with suggestions. It changes
+nothing. Run it before compacting, because if your `CLAUDE.md` is the problem, it reloads from disk
+right after and you have gained very little.
 
 ### Why does Claude Code forget things I said earlier?
 
-The window filled and Claude Code compacted it, so early details now live only in a summary. You
-notice it as drifting accuracy before you ever see a warning.
-
-### Does a bigger window mean I can stop worrying?
-
-No. You re-send and re-pay for the whole window on every turn, and accuracy starts sliding well
-before the window is actually full.
+The conversation was compacted, so early details now live only in a summary. Put rules that must
+survive in the project-root `CLAUDE.md`, which is reloaded from disk after every compaction.

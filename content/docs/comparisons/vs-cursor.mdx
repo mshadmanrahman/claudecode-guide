@@ -1,6 +1,7 @@
 ---
 title: "Claude Code vs Cursor (now Grok Build)"
-description: "Cursor is now Grok Build, with agents, a CLI and cloud agents. How it compares with Claude Code on workflow, models and price."
+seoTitle: "Claude Code vs Cursor (Grok Build): Price and Verdict"
+description: "Cursor is now Grok Build. Verdict first, then a checked table of prices, models, limits and where each runs, and when Claude Code is the better pick."
 targetKeyword: "claude code vs cursor"
 comparisonEntities:
   - "Claude Code"
@@ -18,15 +19,48 @@ relatedLinks:
   - title: "Which Claude Interface Should You Use?"
     href: "/docs/foundations/which-interface"
     description: "Clarify when terminal, desktop, and web interfaces fit your workflow."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Grok pricing (The X Subscription, includes Grok Build)"
+    url: "https://grok.com/pricing"
+  - title: "Grok Build product page"
+    url: "https://grok.com/product/build"
+  - title: "Grok Build: Models and pricing"
+    url: "https://docs.grok.com/build/agents-window/models-and-pricing"
+  - title: "Grok Build: Legacy plans"
+    url: "https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans"
+  - title: "Grok Build: Rules"
+    url: "https://docs.grok.com/build/agents-window/rules"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Claude Code overview"
+    url: "https://code.claude.com/docs/en/overview"
+  - title: "Claude Code model configuration"
+    url: "https://code.claude.com/docs/en/model-config"
 ---
 
 import { FaqSchema } from '@/components/faq-schema';
 
-Cursor is now called Grok Build, and it is no longer just an editor that finishes your lines. It has agents, a CLI, projects, automations and cloud agents, so it now overlaps with Claude Code a lot. Pick Claude Code if you want Claude's models with `CLAUDE.md`, hooks, skills and MCP built around them. Pick Grok Build if you want its editor and a cheaper way in, and you don't need Claude's models.
+Cursor is now called Grok Build, and cursor.com/pricing redirects to Grok's pricing page. Pick Claude Code ($20 a month on Claude Pro) if you want Claude's models with usage included in the plan. Pick Grok Build if you want a free plan or an $8 start, Tab completion in its own desktop app, and you are happy on Grok's models: Claude models there need the $30 Premium plan and are billed on top at API list price.
+
+## Claude Code vs Grok Build at a glance
+
+Every cell was checked on December 31, 2026 against the vendor pages listed under Sources.
+
+| | Claude Code | Grok Build (formerly Cursor) |
+|---|---|---|
+| **Price** | No free plan. Pro $20/month ($17/month if you pay $200 for the year), Max $100, Ultra $200. Team seats $20 or $100 a month billed annually, or pay per token with an API key | Free $0, Plus $8, Premium $30, Super $100, Ultra $200 a month. One subscription also covers Grok chat and X benefits |
+| **Where it runs** | Terminal, VS Code and JetBrains extensions, desktop app, the web at claude.ai/code, the Claude app on iOS and Android | Desktop app with an editor surface and Tab completion, a terminal UI, cloud agents, iOS and Android apps, Slack and Teams |
+| **Best at** | Claude's models with usage included, working next to the editor you already use | A cheap way in, Tab completion, and cloud agents that each get their own virtual machine |
+| **Limits** | A 5-hour limit and a weekly limit. Max is 5x Pro usage, Ultra is 10x Pro weekly with no 5-hour limit for verified accounts | One weekly pool shared with Grok chat. Premium is 4x Plus usage, Super 15x, Ultra 50x. Extra usage is paid from prepaid credit |
+| **Models** | Opus 5.6 (the default), Sonnet 5.6, Haiku 5.5 and Fable 5.2. On Pro, Fable is paid with usage credits | Grok 4.7, 4.6, 4.5 and Composer 2.5 are included. Claude, GPT and Gemini models need Premium or higher and are billed at API list price |
+| **Project instructions** | `CLAUDE.md`, or `AGENTS.md` when the repo has no `CLAUDE.md` | `.cursor/rules` and `AGENTS.md`. The terminal UI also reads `.grok/rules` and `.claude/rules` |
+
+Two caveats on the Grok Build column. Cloud agents, automations and Bugbot code review start at Premium ($30), not Plus. And Plus runs Grok Build's own models only.
 
 ## What changed
 
-Cursor started as an AI code editor, a fork of VS Code, known for tab completion and inline edits. It is now Grok Build (formerly Cursor). The product grew past the editor: it has agents that work across a project, a command-line tool, projects, automations, and cloud agents that keep running while you do something else. If you still pay for an old Cursor plan, it keeps working.
+Cursor started as an AI code editor, a fork of VS Code, known for tab completion and inline edits. It is now Grok Build (formerly Cursor). The product grew past the editor: it has agents that work across a project, a command-line tool, projects, automations, and cloud agents that keep running while you do something else. If you still pay for an old Cursor plan, it keeps working. Grok's docs say legacy plans "keep working as they are" and that switching to the new subscription is optional and permanent.
 
 That changes the old question on this page. It used to be "autocomplete or agent?" Now both tools are agents. The real differences are the models, the setup around the agent, and the price.
 
@@ -45,29 +79,23 @@ That changes the old question on this page. It used to be "autocomplete or agent
   { kind: 'say', text: 'Signup now checks the email in the form and in the API route.\n3 new tests, all passing.' },
 ]} />
 
-## The Quick Breakdown
+## What is the same in both
 
-| | Claude Code | Grok Build (formerly Cursor) |
-|---|---|---|
-| **Where it runs** | Terminal, desktop app, web, IDE extensions, phone | Its own editor, a CLI, cloud agents |
-| **What it does** | Plans, builds, tests, verifies | Agents, projects, automations, plus editor features |
-| **Models** | Claude only (Opus 5.6, Sonnet 5.6, Haiku 5.5) | Claude models need Premium or higher, billed at API price |
-| **Project setup** | `CLAUDE.md`, hooks, skills, subagents, MCP servers | Its own settings and automations |
-| **Lowest paid plan** | Pro, $20/month | Plus, $8/month (there is also a free plan) |
+Do not pick on these, because both tools have them: a plan mode, hooks, skills, subagents, MCP servers, a rules file you check into the repo, and agents that run in the cloud. Grok Build even reads `AGENTS.md`, and so does Claude Code when a repo has no `CLAUDE.md`, so one instruction file can serve both. On the Claude side, start with [CLAUDE.md](/docs/foundations/claude-md), [hooks](/docs/patterns/hooks) and [skills](/docs/patterns/skills).
 
 ## Where Grok Build wins
 
-**An editor at the center.** It grew out of Cursor's editor, so you can read and approve changes line by line in the place you write code. Claude Code shows diffs in its desktop app and IDE extensions, but the editor is not the center of the product.
+**An editor at the center.** It grew out of Cursor's editor, so you can read and approve changes line by line in the place you write code, with Tab completion while you type. Claude Code shows diffs in its desktop app and IDE extensions, but the editor is not the center of the product, and Anthropic's docs list no Tab completion for it.
 
-**A cheaper way in.** There is a free plan, and Plus costs $8 a month. Claude Code needs Claude Pro at $20 a month or a paid API account.
+**A cheaper way in.** There is a free plan with limited agent requests, and Plus costs $8 a month. Claude Code needs Claude Pro at $20 a month or a paid API account.
+
+**More models in one place.** On Premium and higher you can switch between Grok, Claude, GPT and Gemini models in one tool. Claude Code runs Claude's models.
 
 **Nothing to relearn if you used Cursor.** Old Cursor plans keep working, and the editor is the one you already know.
 
 ## Where Claude Code wins
 
-**Claude's models without API billing.** On Grok Build, Claude models need Premium ($30/month) or higher and are billed at API price. On a Claude plan, your Claude Code work draws from the usage your subscription already includes.
-
-**Planning before building.** Claude Code has a plan mode. It outlines what it's going to do, you approve or redirect, then it executes.
+**Claude's models without API billing.** On Grok Build, Claude models need Premium ($30/month) or higher and are billed at API list price from prepaid credit. On a Claude plan, your Claude Code work draws from the usage your subscription already includes. The exception is Fable 5.2 on Pro, which is paid with usage credits. Max includes it for up to half your weekly limit.
 
 **Workflow automation.** Hooks, skills, slash commands, subagents. I built a setup where every commit triggers a security review and every morning produces a project briefing. Grok Build now has automations too, so compare the two on a real task from your own workflow.
 
@@ -77,24 +105,33 @@ That changes the old question on this page. It used to be "autocomplete or agent
 
 ## The Price Comparison
 
-Grok Build plans next to Claude plans (prices checked December 2026).
+Grok Build plans next to Claude plans (prices checked December 31, 2026, before tax).
 
 | Plan | Cost | Claude models? |
 |---|---|---|
 | **Grok Build Free** | $0 | No |
 | **Grok Build Plus** | $8/month | No |
-| **Grok Build Premium** | $30/month | Yes, billed at API price |
-| **Grok Build Super** | $100/month | Yes, billed at API price |
-| **Grok Build Ultra** | $200/month | Yes, billed at API price |
-| **Claude Pro** | $20/month | Yes, usage included |
+| **Grok Build Premium** | $30/month | Yes, billed at API list price |
+| **Grok Build Super** | $100/month | Yes, billed at API list price |
+| **Grok Build Ultra** | $200/month | Yes, billed at API list price |
+| **Claude Pro** | $20/month, or $200 a year | Yes, usage included |
 | **Claude Max** | $100/month | Yes, 5x Pro usage |
 | **Claude Ultra** | $200/month | Yes, 10x Pro weekly usage, no 5-hour limit for verified accounts |
 
-If you don't need Claude's models, Grok Build is cheaper to start. If you do, compare Grok Build Premium at $30 plus API-priced Claude usage with Claude Pro at $20 with usage included.
+If you don't need Claude's models, Grok Build is cheaper to start. If you do, compare Grok Build Premium at $30 plus API-priced Claude usage with Claude Pro at $20 with usage included. For the Claude side in detail, see [Claude Pro vs Max vs API](/docs/comparisons/pro-vs-max).
 
 ## Can You Use Both?
 
 Yes. Claude Code runs in any terminal, so it works next to Grok Build's editor without any conflict. Some people keep the editor for reading and tweaking code by hand, and hand bigger requests to Claude Code: "add tests for this module," "refactor the API layer," "figure out why this endpoint is slow."
+
+To try it next to the editor you already have (this needs Claude Pro or higher, or an API key):
+
+1. Open a terminal, for example the one inside your editor.
+2. Install Claude Code. On macOS, Linux or WSL, run `curl -fsSL https://claude.ai/install.sh | bash`.
+3. Go to your project folder with `cd your-project`, then run `claude`.
+4. Log in when it asks, then give it one real task from this week.
+
+Other install options, including Windows, are on the [installation page](/docs/foundations/installation).
 
 ## My Honest Take
 
@@ -113,22 +150,27 @@ If you're a PM, manager, or non-developer, start with Claude Code. It runs in th
     {
       question: 'Is Cursor still called Cursor?',
       answer:
-        'No. Cursor is now Grok Build. It has agents, a CLI, projects, automations and cloud agents, and old Cursor plans keep working.',
+        'No. Cursor is now Grok Build, and cursor.com/pricing redirects to the Grok pricing page. It has agents, a terminal UI, projects, automations and cloud agents, and old Cursor plans keep working.',
     },
     {
       question: 'Is Claude Code better than Cursor (Grok Build)?',
       answer:
-        'It depends on what you need. Grok Build is cheaper to start and keeps an editor at the center. Claude Code is the better fit if you want Claude models with usage included in your plan and a setup built on CLAUDE.md, hooks, skills and MCP.',
+        'It depends on what you need. Grok Build is cheaper to start, with a free plan and an $8 Plus plan, and keeps an editor with Tab completion at the center. Claude Code is the better fit if you want Claude models with usage included in a $20 plan and a setup built on CLAUDE.md, hooks, skills and MCP.',
+    },
+    {
+      question: 'How much does Grok Build cost compared with Claude Code?',
+      answer:
+        'Grok Build has a free plan, then Plus at $8, Premium at $30, Super at $100 and Ultra at $200 a month. Claude Code has no free plan. It comes with Claude Pro at $20 a month, Max at $100 and Ultra at $200, or you can pay per token with an API key.',
     },
     {
       question: 'Can I use Claude models in Grok Build?',
       answer:
-        'Yes, on Premium ($30/month) or higher. Claude usage there is billed at API price. On a Claude plan, Claude Code usage is included in your subscription.',
+        'Yes, on Premium ($30/month) or higher. Claude usage there is billed at API list price from prepaid credit, on top of the plan. On a Claude plan, Claude Code usage is included in your subscription.',
     },
     {
       question: 'Can I use Grok Build and Claude Code together?',
       answer:
-        'Yes. Claude Code runs in any terminal, so it works next to the Grok Build editor. The two do not conflict.',
+        'Yes. Claude Code runs in any terminal, so it works next to the Grok Build editor. Both can read an AGENTS.md file, so one instruction file can serve both tools.',
     },
     {
       question: 'Do I have to switch editors to use Claude Code?',
@@ -140,19 +182,23 @@ If you're a PM, manager, or non-developer, start with Claude Code. It runs in th
 
 ### Is Cursor still called Cursor?
 
-No. Cursor is now Grok Build. It has agents, a CLI, projects, automations and cloud agents, and old Cursor plans keep working.
+No. Cursor is now Grok Build, and cursor.com/pricing redirects to the Grok pricing page. It has agents, a terminal UI, projects, automations and cloud agents, and old Cursor plans keep working.
 
 ### Is Claude Code better than Cursor (Grok Build)?
 
-It depends on what you need. Grok Build is cheaper to start and keeps an editor at the center. Claude Code is the better fit if you want Claude models with usage included in your plan and a setup built on CLAUDE.md, hooks, skills and MCP.
+It depends on what you need. Grok Build is cheaper to start, with a free plan and an $8 Plus plan, and keeps an editor with Tab completion at the center. Claude Code is the better fit if you want Claude models with usage included in a $20 plan and a setup built on CLAUDE.md, hooks, skills and MCP.
+
+### How much does Grok Build cost compared with Claude Code?
+
+Grok Build has a free plan, then Plus at $8, Premium at $30, Super at $100 and Ultra at $200 a month. Claude Code has no free plan. It comes with Claude Pro at $20 a month, Max at $100 and Ultra at $200, or you can pay per token with an API key.
 
 ### Can I use Claude models in Grok Build?
 
-Yes, on Premium ($30/month) or higher. Claude usage there is billed at API price. On a Claude plan, Claude Code usage is included in your subscription.
+Yes, on Premium ($30/month) or higher. Claude usage there is billed at API list price from prepaid credit, on top of the plan. On a Claude plan, Claude Code usage is included in your subscription.
 
 ### Can I use Grok Build and Claude Code together?
 
-Yes. Claude Code runs in any terminal, so it works next to the Grok Build editor. The two do not conflict.
+Yes. Claude Code runs in any terminal, so it works next to the Grok Build editor. Both can read an AGENTS.md file, so one instruction file can serve both tools.
 
 ### Do I have to switch editors to use Claude Code?
 
