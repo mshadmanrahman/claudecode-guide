@@ -42,7 +42,7 @@ export const TEACHER_GUIDES: Record<string, TeacherGuide> = {
         'After this guide you will have a full lesson plan template that Claude can fill in for any topic you give it.',
     },
     outcomes: [
-      'A complete lesson plan in under 5 minutes',
+      'A complete lesson plan from one prompt',
       'A reusable prompt template you can use for every new lesson',
       'More time for the parts of teaching Claude cannot do',
     ],
@@ -140,7 +140,7 @@ Format as a structured table with: Time | Activity | Teacher does | Students do 
         'After this guide you will have a system for generating varied, quality questions faster than you can type them manually.',
     },
     outcomes: [
-      'A full question bank for any topic in under 5 minutes',
+      'A full question bank for any topic',
       'Mixed question types at the right difficulty level',
       'Questions you can actually use without heavy editing',
     ],
@@ -441,7 +441,7 @@ Student 2: James. Working above expected level. Strengths: sophisticated analysi
       {
         title: 'Copy the draft and personalise before sending',
         description:
-          'Claude writes for a generic parent. You know this family. Two minutes of personalisation makes the email feel like it came from you, not a template.',
+          'Claude writes for a generic parent. You know this family. A little personalisation makes the email feel like it came from you, not a template.',
         list: [
           'Add a specific detail about the student that only you would know',
           'Match the formality level you already use with this family',

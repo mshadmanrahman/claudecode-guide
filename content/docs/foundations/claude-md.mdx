@@ -66,7 +66,7 @@ Want a file to copy first and read the why later? Skip to the [worked example](#
 
 ## The Five Things Your CLAUDE.md Needs
 
-Most people write one section and call it done. That gets you maybe 30% of the value.
+Most people write one section and call it done. That leaves most of the value on the table.
 
 ### 1. Tell it what it's working with
 
@@ -83,7 +83,7 @@ Simple. But you'd be surprised how many people skip this. Without it, Claude Cod
 
 **"I don't know my tech stack."** That's fine. Your tech stack is just the tools and languages your project uses. If you're unsure, run `claude /init` and Claude scans your project files, detects your framework and language, and writes the CLAUDE.md for you. You don't need to know what "Drizzle ORM" means. Just let it figure it out.
 
-> **The real shortcut:** You can delegate almost all of CLAUDE.md setup to Claude. Say: `"Scan my project and create a CLAUDE.md with my tech stack, build commands, and project structure."` Done in 10 seconds. Then add your personal preferences on top.
+> **The real shortcut:** You can delegate almost all of CLAUDE.md setup to Claude. Say: `"Scan my project and create a CLAUDE.md with my tech stack, build commands, and project structure."` Done in one prompt. Then add your personal preferences on top.
 
 For complex workspaces, point to files instead of inlining everything. CLAUDE.md is an index, not a dump.
 
@@ -94,7 +94,7 @@ Read `docs/conventions.md` for coding standards.
 
 ### 2. Define how sessions start and end
 
-This is the most underused section. Also the biggest game-changer.
+This is the most underused section. It is also the one that changes the most.
 
 ```markdown
 ## Session Lifecycle
@@ -209,9 +209,9 @@ Your CLAUDE.md is 2000 lines long. It has your entire coding style guide, all yo
 
 ### Mistake 2: No session lifecycle
 
-You don't define start/end protocols. Every session starts cold. You spend 10 minutes re-explaining what happened yesterday.
+You don't define start/end protocols. Every session starts cold. You spend the first part of each one re-explaining what happened yesterday.
 
-**Fix:** Add the session lifecycle section. Two minutes of investment at the end of each session saves ten at the start of the next. Every single time.
+**Fix:** Add the session lifecycle section. A short handoff at the end of each session saves the re-explaining at the start of the next.
 
 ### Mistake 3: Being vague
 
