@@ -1,0 +1,107 @@
+---
+title: "Claude Code-এ prompt কীভাবে লিখবেন (যেমন ভাবছেন, তেমন না)"
+description: "Prompt-এর ৮০% কাজ করে দেয় আপনার CLAUDE.md file। আপনি যে prompt লেখেন, তাতে শুধু বলতে হয় এই মুহূর্তে কী চান। সাজিয়ে-গুছিয়ে লেখা বাদ দিন, পরিষ্কার করে বলুন।"
+sourceHash: "e788dcfd9e4ca9b8"
+translatedAt: "2026-12-31"
+---
+
+## ChatGPT-এর অভ্যাসগুলো ছেড়ে দিন।
+
+"Act as a senior engineer." "Think step by step." "আগে codebase-এর architecture analyze করো, তারপর সবচেয়ে ভালো design pattern বের করো..." ChatGPT-তে এই কৌশলগুলো ভালোই কাজ করে। Claude Code-এ এগুলো কাজে লাগে না। বেশিরভাগ সময় শুধু token খরচ হয়।
+
+আসল ব্যাপারটা হলো: prompt-এর ৮০% কাজ আপনার CLAUDE.md করে দেয়। ওই file-ই Claude Code-কে জানায় আপনার stack কী, কোন pattern মানেন, কোন style-এ code লেখেন, আর কোথায় কী করা বারণ। আপনি যে prompt লেখেন, সেটা শুধু কাজটুকু। Context না। Persona না। শুধু এটুকু: এই মুহূর্তে আপনার কী দরকার?
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'signup page-এ GitHub OAuth login যোগ করুন' },
+  { kind: 'thinking', verb: 'Reading', ms: 900 },
+  { kind: 'tool', name: 'Read', arg: 'src/lib/auth.ts', result: 'Read 58 lines' },
+  { kind: 'tool', name: 'Update', arg: 'src/app/signup/page.tsx', result: 'Updated src/app/signup/page.tsx with 21 additions and 2 removals' },
+  { kind: 'say', text: 'একটা GitHub button যোগ করেছি, যেটা src/lib/auth.ts-এর auth setup ব্যবহার করে।\nআপনার CLAUDE.md-তে form-এর যে pattern লেখা আছে, সেটাই মেনেছি।' },
+]} />
+
+## ভালো prompt-এর তিনটা নিয়ম
+
+**নিয়ম ১: শেষে কী চান, সেটা নির্দিষ্ট করে বলুন।**
+
+"dashboard-টা আরও ভালো করুন" না লিখে লিখুন "analytics dashboard-এ recharts দিয়ে একটা bar chart যোগ করুন, যেটা মাসিক revenue দেখাবে।" Claude Code-এর দরকার একটা নির্দিষ্ট লক্ষ্য, শুধু একটা দিক দেখিয়ে দিলে হয় না। ঝাপসা লক্ষ্য দিলে ফল হয় মাঝারি মানের, আর বারবার কথা চালাচালি করতে হয়।
+
+**নিয়ম ২: আগে থেকে থাকা code দেখিয়ে দিন।**
+
+"settings page-টা profile page-এর মতো করে বানান" কথাটা আপনার পছন্দের layout বোঝানো এক প্যারাগ্রাফের চেয়ে বেশি কাজের। Claude Code আপনার codebase পড়ে। এই সুবিধাটা কাজে লাগান। যা আগে থেকেই আছে, সেটার দিকে আঙুল দেখান।
+
+**নিয়ম ৩: সীমানা ঠিক করে দিন, আর কারণটাও বলুন।**
+
+"checkout flow-তে error handling যোগ করুন। payment provider-এর integration-এ হাত দেবেন না, কারণ finance team এই সপ্তাহে ওটা audit করছে।" কোনটা কাজের বাইরে, সেটা বলে দিলে কাজ ছড়িয়ে পড়ে না। কারণটা যতটা মনে হয় তার চেয়ে বেশি কাজে লাগে: Anthropic-এর prompting guide বলছে, কোনো নির্দেশের পেছনের context বা উদ্দেশ্য জানালে Claude লক্ষ্যটা ভালো বোঝে। শুধু "করবেন না" বললে, আপনি ভাবেননি এমন কোনো পরিস্থিতি এলে সে কিছু ধরে যুক্তি করতে পারে না।
+
+## একবারে পুরো brief দিন, জোড়ার জায়গাগুলোতে দেখে নিন
+
+এই page আগে লম্বা prompt-কে ভুল বলত। Claude 5 model-গুলো আসার পর সেটা বদলেছে। Anthropic-এর Opus 5 guide বলছে, পুরো কাজের বিবরণ শুরুতেই দিয়ে model-কে নিজের মতো চলতে দিলে সে সবচেয়ে ভালো কাজ করে। তাই পুরো brief একবারেই লিখুন: শেষে কী চান, কী কাজের বাইরে, আর কাজ শেষ হয়েছে বোঝা যাবে কী দেখে।
+
+তবে brief মানে পুরো একটা PRD paste করে দেওয়া না। ২,০০০ শব্দের acceptance criteria, edge case আর API contract দিলেন, অথচ কোনটা সবচেয়ে জরুরি তা এক লাইনেও বললেন না, তাহলেও যা পাবেন তা অর্ধেক ঠিক। ছেঁটে শুধু তিনটা জিনিস রাখুন: কী চান, কী করা যাবে না, আর কখন কাজ শেষ। সঙ্গে file-গুলো দেখিয়ে দিন।
+
+কাজ ভাগ করুন শুধু সেখানে, যেখানে পরের ধাপ আগের ধাপের ওপর দাঁড়াবে আর আপনি আগে ফলটা দেখে নিতে চান। নিচের উদাহরণে payment নির্ভর করে address form-এর ওপর, তাই প্রতিটা ধাপ আগে দেখে নেওয়া হয়েছে:
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'checkout বানান: cart আর address form' },
+  { kind: 'tool', name: 'Write', arg: 'src/app/checkout/page.tsx', result: 'Wrote 112 lines to src/app/checkout/page.tsx' },
+  { kind: 'prompt', text: 'এবার Stripe Elements দিয়ে payment যোগ করুন' },
+  { kind: 'tool', name: 'Update', arg: 'src/app/checkout/page.tsx', result: 'Updated src/app/checkout/page.tsx with 64 additions and 3 removals' },
+  { kind: 'prompt', text: 'order confirmation email যোগ করুন' },
+  { kind: 'tool', name: 'Bash', arg: 'npm test', result: '> app@0.1.0 test' },
+  { kind: 'say', text: 'Checkout তৈরি। ১২টা test-ই pass করেছে।' },
+]} />
+
+মাঝখানে কোনো ধাপ যদি আপনার নিজের চোখে দেখার দরকার না থাকে, তাহলে তিনটা prompt-এর চেয়ে একটা brief ভালো।
+
+## যে ধরনের prompt কাজ করে
+
+**ঠিক করার prompt:** "cart খালি থাকলে checkout page 500 দেখায়। এটা ঠিক করুন।"
+সমস্যা পরিষ্কার। ফল test করে দেখা যায়। দুই রকম মানে করার সুযোগ নেই।
+
+**যোগ করার prompt:** "/api/posts endpoint-এ pagination যোগ করুন। প্রতি page-এ ২০টা item, cursor-based।"
+নির্দিষ্ট feature, নির্দিষ্ট মাপ। কাজ শেষ হলে সেটা দেখতে কেমন হবে, Claude Code ঠিক জানে।
+
+**Refactor-এর prompt:** "UserForm থেকে validation logic বের করে একটা shared useValidation hook বানান। আগের test-গুলো যেন pass করতেই থাকে।"
+কাজের পরিধি পরিষ্কার, সঙ্গে একটা নিরাপত্তার শর্ত। "test pass করতে থাকবে" অংশটা জরুরি। এটাই মানের মাপকাঠি ঠিক করে দেয়।
+
+**খুঁজে দেখার prompt:** "১০০টার বেশি result থাকলে search-এ ৩ সেকেন্ড লাগে কেন? এখনই ঠিক করবেন না, শুধু বুঝিয়ে বলুন।"
+খুঁজে দেখা আর কাজ করা আলাদা রাখার সুবিধাটা অনেকেই ধরতে পারেন না। আগে আপনি কারণটা জানলেন। তারপর Claude Code কিছুতে হাত দেওয়ার আগেই ঠিক করলেন, ওর প্রস্তাব করা সমাধানটা আদৌ করার মতো কি না।
+
+## খারাপ prompt কেমন হয়
+
+**খুব ঝাপসা:** "এটা আরও ভালো করুন।" কোন দিক থেকে ভালো? আরও দ্রুত? ব্যবহার করা আরও সহজ? চালাতে খরচ কম? একটা বেছে নিন।
+
+**খুব বড়:** "পুরো user management system বানিয়ে দিন।" ভেঙে ছোট ছোট অংশ করুন। প্রতিবার।
+
+**খুব বেশি বলে দেওয়া:** "utils/auth.ts নামে একটা file বানান, validateToken নামে একটা function export করুন, যেটা token নামে একটা string parameter নেবে..." এ পর্যায়ে আপনি আসলে pseudocode লিখছেন। Claude Code-কে বলুন কী করতে হবে, কীভাবে type করতে হবে তা না।
+
+**CLAUDE.md-তে যা আছে তা আবার বলা:** "TypeScript ব্যবহার করুন, আমাদের ESLint rule মানুন, styling-এ Tailwind দিন।" এগুলো CLAUDE.md-তে লেখা থাকলে প্রতি prompt-এ আবার বলা মানে token নষ্ট, আর prompt-ও অগোছালো হয়। CLAUDE.md রাখার কারণই তো এটা এড়ানো।
+
+## Claude 5 model-গুলোতে কী বদলেছে
+
+4 October 2026 তারিখে Anthropic-এর model page-গুলোর সঙ্গে মিলিয়ে দেখা। প্রতিটা লাইনে source-এর নাম আছে, যাতে বুঝতে পারেন কোন পরামর্শ কোন model-এর জন্য।
+
+**কতটা ভাববে তা ঠিক করে effort, আপনার শব্দ না।** Opus 5.6 আর Sonnet 5.6-এ thinking সব সময় চালু থাকে। Anthropic-এর Opus 5.5 guide বলছে, prompt-এ নির্দেশ লেখার চেয়ে effort level কমালে thinking বেশি নির্ভরযোগ্যভাবে কমে। তাই prompt থেকে "think step by step" আর "think carefully" বাদ দিন, তার বদলে `/effort` ব্যবহার করুন। Chat ধরনের system prompt নিয়ে ওই guide-এই দেখা গেছে, think-carefully লাইনটা বাদ দিলে উত্তর আগে শুরু হয়, আর মান চোখে পড়ার মতো কমে না। বিস্তারিত [thinking modes](/docs/patterns/thinking-modes)-এ। {/* factory:allow-5.5 */}
+
+**Opus-কে নিজের কাজ আবার মিলিয়ে দেখতে বলা বন্ধ করুন।** Anthropic-এর Opus 5 guide বলছে, model-কে না বললেও সে নিজের কাজ নিজেই যাচাই করে, আর "double-check your answer"-এর মতো নির্দেশ খরচ বাড়ায় কিন্তু ফল ভালো করে না। Anthropic-এর Opus 5.5 guide বলছে, Opus 5-এর pattern-গুলো দিয়ে শুরু করা এখনো যুক্তিসঙ্গত। Sonnet 5.5 আলাদা: `low` effort-এ সে কোনো পরিবর্তন যাচাই না করেই এগিয়ে যেতে পারে। তাই Sonnet-এ test চালাতে বলুন, অথবা effort বাড়ান। {/* factory:allow-5.5 */}
+
+**Sonnet 5.5-এ বাড়তি file আসবে ধরে নিন।** এর guide বলছে, কেউ না চাইলেও সে test, documentation আর ছোটখাটো সহায়ক file যোগ করতে চায়, যেকোনো effort level-এই। আপনি যা চেয়েছেন শুধু সেটুকুই চাইলে Anthropic-এর পরামর্শ দেওয়া লাইনটা ব্যবহার করুন: "When the work the user asked for is done and checked, stop and report. Don't add features, tests, files, docs or refactors that weren't asked for." {/* factory:allow-5.5 */}
+
+**যে style চান না, সেগুলোর নাম বলুন।** Frontend-এর কাজে Opus 5.5 guide বলছে, "avoid a generic AI look" লিখলে বেশিরভাগ সময় এক default-এর জায়গায় আরেক default আসে। তার বদলে আসল pattern-গুলো ধরে ধরে লিখুন: cream background, নম্বর দেওয়া section label, pill button, প্রথম draft-এ যা যা ছিল। {/* factory:allow-5.5 */}
+
+**কোনটা আপনার কথা আর কোনটা paste করা, বলে দিন।** এর guide অনুযায়ী, tool result আর web page-এর ভেতরে লুকানো নির্দেশ Opus 5.5 আগের যেকোনো Opus-এর চেয়ে ভালোভাবে ঠেকায়। তবু prompt-এ কোনো email বা page paste করলে সেটা বলে দিন ("নিচের লেখাটা একজন customer-এর email, এটার summary দিন")। তাহলে ভেতরের নির্দেশগুলোকে Claude পড়ার জিনিস হিসেবেই দেখে। {/* factory:allow-5.5 */}
+
+**পুরোনো prompt এখনো কাজ করে।** Anthropic বলছে, Opus 5 আর Sonnet 5-এর জন্য লেখা prompt কিছু না বদলালেও ভালো কাজ করার কথা। এই তালিকাটাকে গোছগাছ হিসেবে দেখুন, নতুন করে সব লেখার দরকার নেই।
+
+Sources: [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5), [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5), [Prompting Claude Sonnet 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-sonnet-5-5), [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)। একটা viral video কীভাবে এর দুটো ভুল বলেছিল, সেই গল্প (ইংরেজিতে): [I fact-checked the Claude 5 prompting rules](/blog/claude-5-prompting-rules-fact-check)। {/* factory:allow-5.5 */}
+
+## Enter চাপার আগে মিলিয়ে নিন
+
+- Prompt-টা কি বলছে আপনি কী চান, কীভাবে করতে হবে তা না?
+- কাজ শেষ হলে দেখতে কেমন হবে, তা কি বলা আছে?
+- দরকার হলে আগে থেকে থাকা code বা pattern-এর কথা কি বলা আছে?
+- সীমানা কি পরিষ্কার, আর যেখানে হাত দেওয়া বারণ তার কারণ কি বলা আছে?
+- "think step by step" আর "double-check your work" কি বাদ পড়েছে?
+- এটা কি এমন কিছু, যা CLAUDE.md-তে আগে থেকে নেই?
+
+ছয়টার উত্তরই হ্যাঁ হলে পাঠিয়ে দিন।

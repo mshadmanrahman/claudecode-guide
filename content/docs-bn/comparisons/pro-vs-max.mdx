@@ -1,0 +1,164 @@
+---
+title: "Claude Pro, Max নাকি Ultra: কোনটা নেবেন"
+description: "Pro দিয়ে শুরু করুন। ৫ ঘণ্টার limit বারবার থামিয়ে দিলে Max-এ যান। Ultra সারাদিনের লম্বা কাজের জন্য। API হলো product বানানোর জন্য। পুরো হিসাবটা এখানে।"
+targetKeyword: "claude pro vs max"
+comparisonEntities:
+  - "Claude Pro"
+  - "Claude Max"
+  - "Claude Ultra"
+relatedLinks:
+  - title: "Claude-এর দাম, আর বাংলাদেশ থেকে payment"
+    href: "/bn/pricing"
+    description: "কোন plan-এ কী আছে, আর বাংলাদেশ থেকে কীভাবে pay করবেন।"
+  - title: "Claude, ChatGPT নাকি Gemini: আপনার কাজে কোনটা?"
+    href: "/bn/docs/comparisons/claude-vs-chatgpt-vs-gemini"
+    description: "যাঁরা code লেখেন না, তাঁদের জন্য সহজ গাইড।"
+  - title: "Claude Code কী?"
+    href: "/bn/docs/foundations/what-is-claude-code"
+    description: "Claude Code-এ যাঁরা নতুন, তাঁদের জন্য পুরো explainer।"
+sourceHash: "a9c9914f96d819b2"
+translatedAt: "2026-12-31"
+---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+Claude Pro ($20/মাস) দিয়ে শুরু করুন। কাজের সময়ে usage limit বারবার থামিয়ে দিলে Max-এ ($100/মাস) যান। Ultra ($200/মাস) নিন শুধু তখন, যখন দিনের বেশিরভাগ সময় Claude চালান আর Max-এর limit-ও বাধা হয়ে দাঁড়ায়।
+
+API আলাদা জিনিস: প্রতি token-এ দাম দিতে হয়, আর এটা product ও pipeline বানানোর জন্য। নিজের coding session-এর জন্য প্রায় সব সময় একটা plan-ই বেশি সহজ আর সস্তা।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'auth module-টা refactor করুন' },
+  { kind: 'thinking', verb: 'Exploring', ms: 900 },
+  { kind: 'tool', name: 'Glob', arg: 'src/auth/**/*.ts', result: 'Found 12 files' },
+  { kind: 'tool', name: 'Read', arg: 'src/auth/middleware.ts', result: 'Read 214 lines' },
+  { kind: 'tool', name: 'Update', arg: 'src/auth/middleware.ts', result: 'Updated src/auth/middleware.ts with 22 additions and 47 removals' },
+]} />
+
+Pro-তে এ রকম একটা session মাঝপথে থেমে যেতে পারে, usage limit আর reset-এর সময় দেখিয়ে। সপ্তাহে কয়েকবার এমন হলে মাসে বাড়তি $80 দিয়ে Max-এ যাওয়ার কথা ভেবে দেখার মতো।
+
+## এক নজরে plan-গুলো
+
+| | Pro | Max | Ultra |
+|---|---|---|---|
+| **দাম** | $20/মাস, অথবা বছরে একবারে bill করলে $17/মাস | $100/মাস (শুধু মাসিক) | $200/মাস (শুধু মাসিক) |
+| **৫ ঘণ্টার limit** | 1x (এটাই ভিত্তি) | Pro-এর 5x | Verified account-এ নেই |
+| **সাপ্তাহিক limit** | 1x (এটাই ভিত্তি) | Pro-এর 5x | Pro-এর 10x |
+| **Claude Code** | আছে | আছে | আছে |
+| **Model** | Opus, Sonnet, Haiku | Opus, Sonnet, Haiku | Opus, Sonnet, Haiku |
+| **Fable** | Usage credits দিয়ে আলাদা দাম দিতে হয় | আছে, সাপ্তাহিক limit-এর অর্ধেক পর্যন্ত | আছে, সাপ্তাহিক limit-এর অর্ধেক পর্যন্ত |
+| **মাসিক API credit** | নেই | $100 | $200 |
+| **ব্যস্ত সময়ে আগে সুযোগ** | না | হ্যাঁ | হ্যাঁ |
+| **কার জন্য সবচেয়ে মানানসই** | শুরু করার জন্য, দিনে কয়েকটা মন দিয়ে করা session | Claude Code যখন আপনার রোজকার কাজের সঙ্গী | লম্বা সময় ধরে চলা task আর সারাদিনের agent-এর কাজ |
+
+Source: Anthropic-এর [pricing page](https://claude.com/pricing), December 2026-এ যাচাই করা। দামের সঙ্গে tax ধরা নেই।
+
+কয়েকটা কথা সব paid plan-এর জন্যই খাটে:
+
+- **Limit ৫ ঘণ্টার আর সাপ্তাহিক, দৈনিক না।** Pro আর Max-এ একটা limit আছে যা চলমান ৫ ঘণ্টার হিসাবে reset হয়, তার ওপরে আছে একটা সাপ্তাহিক limit। Ultra-তে verified account-এর জন্য শুধু সাপ্তাহিকটা থাকে।
+- **সবকিছুর জন্য একটাই হিসাব।** Claude Code, web, desktop আর mobile-এর Claude chat, আর Claude Duet, সবই একই usage থেকে খরচ করে।
+- **Pro limit বাড়ায়, তুলে দেয় না।** Pro-তে প্রতি ৫ ঘণ্টায় Free plan-এর অন্তত 5x usage পাবেন। কোনো plan-ই unlimited না।
+- **Free plan-এ Claude Code নেই।** Free-তে আছে chat, web search, memory, connectors, Artifacts, Skills, Claude Design, Docs আর Slides।
+- **Limit-এ পৌঁছে গেলে** reset পর্যন্ত অপেক্ষা করতে পারেন, ওপরের plan-এ যেতে পারেন, অথবা usage credits চালু করে API-র দামে কাজ চালিয়ে যেতে পারেন। দেখুন [usage শেষ হলে কী করবেন](/docs/foundations/usage-limits) (ইংরেজিতে)।
+
+বাংলাদেশ থেকে dollar-এ payment কীভাবে করবেন, আর shared account কেন কিনবেন না, তা আছে [দাম আর payment-এর page](/bn/pricing)-এ।
+
+## কখন Pro-ই যথেষ্ট
+
+বেশিরভাগ মানুষের জন্য Pro-তেই চলে যায়। আপনি যদি দিনে কয়েকটা নির্দিষ্ট কাজে Claude Code ব্যবহার করেন (সকালে একটা feature, দুপুরের খাওয়ার পর একটা bug, দিন শেষ করার আগে একটা refactor), তাহলে সম্ভবত আপনার আর কিছু লাগবে না।
+
+Pro আপনার জন্য ঠিক আছে, যদি: usage limit-এর message খুব কমই দেখেন, দিনে এক থেকে তিনটা session চালান, আর নিজের workflow এখনো গুছিয়ে নিচ্ছেন। ছাদে মাথা না ঠেকা পর্যন্ত বেশি টাকা দেবেন না।
+
+## কখন Max-এ যাবেন
+
+নিজেই টের পাবেন। লক্ষণ হলো, আপনার আসল কাজের সময়েই limit এসে পড়ছে। আপনি যদি ৫ ঘণ্টার reset-এর জন্য ঘড়ি দেখতে থাকেন, বা limit এড়াতে হিসাব করে prompt পাঠান, তাহলে মাসে বাড়তি $80 দিয়ে Max-এ যাওয়া সম্ভবত পুষিয়ে যাবে।
+
+Max দরকার, যদি: সপ্তাহে কয়েকবার limit-এ আটকান, লম্বা agentic session চালান, এমন sub-agent বা parallel workflow ব্যবহার করেন যা দ্রুত token শেষ করে, অথবা reset-এর অপেক্ষায় আপনার কাজ পড়ে থাকে।
+
+Max-এ সাপ্তাহিক limit-এর অর্ধেক পর্যন্ত Fable-ও আছে। Pro-তে Fable-এর দাম usage credits দিয়ে দিতে হয়।
+
+## কখন Ultra নেওয়ার মানে হয়
+
+Ultra তাঁদের জন্য, যাঁরা দিনের বেশিরভাগ সময় Claude চালান: multi-agent workflow, autonomous loop, অথবা খুব বড় codebase। এর মূল পার্থক্য হলো verified account-এ ৫ ঘণ্টার limit নেই, তাই লম্বা একটা task reset-এর জন্য মাঝপথে থামে না। সাপ্তাহিক limit তবুও থাকে, Pro-এর 10x।
+
+Max দিয়ে শুরু করুন। Ultra-তে যান শুধু তখন, যখন Max-এর ৫ ঘণ্টার limit-এ বারবার আটকাচ্ছেন, অথবা লম্বা সময় না থেমে চলা দরকার। Max নিয়মিত শেষ করতে না পারলে Ultra মানে এমন টাকা খরচ, যার দরকার নেই।
+
+## কখন API নেওয়ার মানে হয়
+
+API নিজের coding-এর জন্য কোনো plan না। এটা জিনিস বানানোর জন্য।
+
+আপনি যদি নিজের application-এ Claude যোগ করেন, CI/CD pipeline-এ চালান, অথবা এমন tool বানান যা code থেকে Claude-কে ডাকে, তাহলে সেটা API-র জায়গা। দাম দিতে হয় প্রতি token-এ (যেমন Opus 5.6-এ প্রতি দশ লাখ token-এ input $4 আর output $20, Sonnet 5.6-এ $2 আর $10)। খরচের ওপর সূক্ষ্ম নিয়ন্ত্রণ বা automated access দরকার হলে এটা কাজের।
+
+Max আর Ultra-তে মাসিক API credit থাকে ($100 আর $200), Claude Platform-এ কিছু বানানোর জন্য। তাই যাঁরা বেশি ব্যবহার করেন, তাঁরা আলাদা bill ছাড়াই API চেষ্টা করে দেখতে পারেন।
+
+শুনতে বেশি technical লাগে বলেই API নেবেন না। নিজের coding session-এর জন্য প্রায় সব সময় একটা plan-ই বেশি সহজ আর সস্তা।
+
+## খরচের আসল হিসাব
+
+Anthropic নিজেই একটা সংখ্যা প্রকাশ করে: enterprise-এ ব্যবহারের গড় হিসাবে, API-র দামে Claude Code-এর খরচ একজন developer-এর প্রতি সক্রিয় দিনে প্রায় $13, অর্থাৎ মাসে $150 থেকে $250, আর ৯০% user-এর ক্ষেত্রে দিনে $30-এর নিচে থাকে ([source](https://code.claude.com/docs/en/costs))। সেই তুলনায় মাসে $20-এর Pro-র দাম প্রায় দেড় দিনের গড় API খরচের সমান ($20 / $13), $100-এর Max প্রায় আট দিনের ($100 / $13), আর $200-এর Ultra প্রায় পনেরো দিনের ($200 / $13)। আপনি বেশিরভাগ দিন code করলে plan-ই লাভজনক।
+
+API বেশি সাশ্রয়ী হয় তখন, যখন কাজগুলো নির্দিষ্ট, কম token-এর আর সংখ্যায় অনেক, অথবা যখন code থেকে এমন access দরকার যা CLI দেয় না।
+
+## আমাদের পরামর্শ
+
+Pro দিয়ে শুরু করুন। মাসে $20, আর আপনার usage আসলে কেমন তা বুঝে ওঠা পর্যন্ত বেশিরভাগ মানুষের এতেই চলে। Reset-এর জন্য বসে থাকতে হলে Max-এ যান, তার আগে না। Ultra-র কথা ভাবুন শুধু তখন, যখন Max-এর limit-ও আপনাকে ধীর করে দেয়। API হলো product বানানোর জন্য। Plan যেকোনো সময় বদলাতে পারবেন।
+
+## Claude Pro, Max আর Ultra নিয়ে প্রশ্ন
+
+<FaqSchema
+  items={[
+    {
+      question: 'Claude Pro, Max আর Ultra-র মধ্যে পার্থক্য কী?',
+      answer:
+        'তিনটাতেই Claude Code আর Opus, Sonnet ও Haiku model আছে। Pro মাসে $20। Max মাসে $100, প্রতি ৫ ঘণ্টায় আর প্রতি সপ্তাহে Pro-এর 5x usage। Ultra মাসে $200, Pro-এর 10x সাপ্তাহিক usage, আর verified account-এ ৫ ঘণ্টার limit নেই। Max আর Ultra-তে সাপ্তাহিক limit-এর অর্ধেক পর্যন্ত Fable আর মাসিক API credit-ও আছে।',
+    },
+    {
+      question: 'Pro ছেড়ে Claude Max নেওয়া কি পোষায়?',
+      answer:
+        'পোষায়, যখন সপ্তাহে কয়েকবার আপনার কাজের সময়ে usage limit এসে পড়ে, অথবা আপনি লম্বা agentic session, sub-agent বা parallel workflow চালান। Usage limit-এর message খুব কম দেখলে Pro-তেই থাকুন।',
+    },
+    {
+      question: 'Claude Code-এর জন্য Claude Pro কি যথেষ্ট?',
+      answer:
+        'বেশিরভাগ মানুষের জন্য, হ্যাঁ। Pro Free plan-এর limit বাড়ায়, কিন্তু তুলে দেয় না। আপনি দিনে এক থেকে তিনটা session চালালে আর নিজের workflow এখনো গুছিয়ে নিতে থাকলে Pro-তেই চলবে।',
+    },
+    {
+      question: 'Claude Max নেব, নাকি Claude Ultra?',
+      answer:
+        'Max দিয়ে শুরু করুন। Ultra তাঁদের জন্য, যাঁরা দিনের বেশিরভাগ সময় Claude চালান আর ৫ ঘণ্টার limit-এ বারবার আটকান। Ultra verified account-এ ওই limit তুলে দেয় আর সাপ্তাহিক limit বাড়িয়ে Pro-এর 10x করে।',
+    },
+    {
+      question: 'Claude-এ কি দৈনিক limit আছে?',
+      answer:
+        'না। Paid plan-এ একটা চলমান ৫ ঘণ্টার limit আর একটা সাপ্তাহিক limit থাকে। Ultra-তে verified account-এর জন্য ৫ ঘণ্টার limit নেই। Claude Code আর Claude chat একই হিসাব থেকে খরচ করে।',
+    },
+    {
+      question: 'Claude Code-এর জন্য subscription না নিয়ে কি Claude API ব্যবহার করা উচিত?',
+      answer:
+        'নিজের coding-এর জন্য সাধারণত না। API মানায় app বানানো, CI/CD pipeline আর code থেকে access-এর কাজে। আপনি বেশিরভাগ দিন code করলে একটা paid plan বেশি সহজ আর সস্তা। Plan যেকোনো সময় বদলাতে পারবেন।',
+    },
+  ]}
+/>
+
+### Claude Pro, Max আর Ultra-র মধ্যে পার্থক্য কী?
+
+তিনটাতেই Claude Code আর Opus, Sonnet ও Haiku model আছে। Pro মাসে $20। Max মাসে $100, প্রতি ৫ ঘণ্টায় আর প্রতি সপ্তাহে Pro-এর 5x usage। Ultra মাসে $200, Pro-এর 10x সাপ্তাহিক usage, আর verified account-এ ৫ ঘণ্টার limit নেই। Max আর Ultra-তে সাপ্তাহিক limit-এর অর্ধেক পর্যন্ত Fable আর মাসিক API credit-ও আছে।
+
+### Pro ছেড়ে Claude Max নেওয়া কি পোষায়?
+
+পোষায়, যখন সপ্তাহে কয়েকবার আপনার কাজের সময়ে usage limit এসে পড়ে, অথবা আপনি লম্বা agentic session, sub-agent বা parallel workflow চালান। Usage limit-এর message খুব কম দেখলে Pro-তেই থাকুন।
+
+### Claude Code-এর জন্য Claude Pro কি যথেষ্ট?
+
+বেশিরভাগ মানুষের জন্য, হ্যাঁ। Pro Free plan-এর limit বাড়ায়, কিন্তু তুলে দেয় না। আপনি দিনে এক থেকে তিনটা session চালালে আর নিজের workflow এখনো গুছিয়ে নিতে থাকলে Pro-তেই চলবে।
+
+### Claude Max নেব, নাকি Claude Ultra?
+
+Max দিয়ে শুরু করুন। Ultra তাঁদের জন্য, যাঁরা দিনের বেশিরভাগ সময় Claude চালান আর ৫ ঘণ্টার limit-এ বারবার আটকান। Ultra verified account-এ ওই limit তুলে দেয় আর সাপ্তাহিক limit বাড়িয়ে Pro-এর 10x করে।
+
+### Claude-এ কি দৈনিক limit আছে?
+
+না। Paid plan-এ একটা চলমান ৫ ঘণ্টার limit আর একটা সাপ্তাহিক limit থাকে। Ultra-তে verified account-এর জন্য ৫ ঘণ্টার limit নেই। Claude Code আর Claude chat একই হিসাব থেকে খরচ করে।
+
+### Claude Code-এর জন্য subscription না নিয়ে কি Claude API ব্যবহার করা উচিত?
+
+নিজের coding-এর জন্য সাধারণত না। API মানায় app বানানো, CI/CD pipeline আর code থেকে access-এর কাজে। আপনি বেশিরভাগ দিন code করলে একটা paid plan বেশি সহজ আর সস্তা (ওপরে খরচের হিসাব দেখুন)। Plan যেকোনো সময় বদলাতে পারবেন।
