@@ -1,31 +1,102 @@
 ---
 title: "Security Review"
 command: "/security-review"
-description: "Checks a diff for exposed secrets, injection, unsafe dependencies, missing auth checks, and validation gaps, with a severity and a fix for each issue."
+description: "Runs a ten-point security checklist on changed code and reports findings by severity with file, line and fix, ending in a PASS or BLOCKED verdict."
 ---
+
+/security-review runs a fixed security checklist against the code you just changed. You get back findings grouped as CRITICAL, HIGH, MEDIUM and LOW, each with a file and line and a specific fix, and a verdict: PASS, or BLOCKED if anything critical turned up.
 
 ## What it does
 
-/security-review reads a diff or set of changed files and checks for common security issues: exposed secrets, injection vulnerabilities, unsafe dependencies, missing authentication checks, data validation gaps, and insecure direct object references.
+/security-review reads changed files and checks for common security issues: hardcoded secrets, injection vulnerabilities, missing authentication and permission checks, unvalidated input, and dependencies with known vulnerabilities.
 
 The output is a structured report: each issue found, its severity, and a specific fix.
+
+## What you get back
+
+A report with four severity sections and a verdict. The checklist behind it:
+
+| Check | Severity |
+|-------|----------|
+| Hardcoded secrets (API keys, passwords, tokens in source) | CRITICAL |
+| SQL injection (string concatenation in queries) | CRITICAL |
+| Auth bypass (protected routes without auth checks) | CRITICAL |
+| XSS (unsanitized user input in HTML output) | HIGH |
+| CSRF (state-changing requests without tokens) | HIGH |
+| Input validation | HIGH |
+| Authorization checks (missing permission verification) | HIGH |
+| Rate limiting | MEDIUM |
+| Error leaks (stack traces or internals in responses) | MEDIUM |
+| Dependency vulnerabilities (known CVEs) | MEDIUM |
+
+What each severity means for you:
+
+- **CRITICAL**: fix before you commit
+- **HIGH**: fix before the pull request merges, or document why you are deferring
+- **MEDIUM**: fix when possible, track it if you defer
+- **LOW**: informational
 
 ## When to use it
 
 - Before merging any PR that touches authentication, authorization, or data handling
 - When adding a new API endpoint or external integration
-- As a lightweight security gate before shipping a feature
+- After code that handles user input: forms, query parameters, file uploads
+- After touching secrets, tokens or credentials
 
 ## How to trigger it
 
-Say: `security-review` on the current diff
+Say: `security review` on the current changes
 
-Or: `security-review this PR` with a link or pasted diff
+Or: `security review this PR`
+
+The skill is also written to run on its own after you write auth code, API endpoints or anything that handles user input or secrets.
+
+## Example
+
+```
+Security review the login and password reset changes
+```
+
+Example of the output shape (placeholders, not real data):
+
+```
+Security Review: (scope)
+
+CRITICAL: (finding with file:line and fix, or "none")
+HIGH:
+- (file:line) - (finding)
+  Fix: (specific fix)
+MEDIUM: (finding or "none")
+LOW: (finding or "none")
+
+Verdict: (PASS / BLOCKED) ((counts))
+```
+
+## How it works
+
+1. **Scope.** It decides which checks apply from the files that changed. Auth code gets the full checklist. API endpoints get input validation, injection and rate limiting. Frontend code gets XSS and CSRF. Config and infrastructure get secrets and permissions.
+2. **Checklist.** It works through the applicable rows of the table above.
+3. **Scan.** It searches the code for patterns such as a password, API key or secret assigned to a string, and for SQL built by string concatenation. Then it runs a dependency audit (`npm audit` or `pip-audit`) where one is available.
+4. **Report.** It prints the findings and the verdict.
+
+It checks the existing code in the files you modified, not only your new lines.
 
 ## What you need
 
-Claude Code CLI for the most accurate results (it reads the full context of changed files, not just the diff). Works with a pasted diff if you're not using Claude Code.
+Claude Code CLI in the project, so it can read the changed files and run the scan commands. The dependency audit needs your package manager's audit tool. If that is not installed, that step is skipped.
 
 The skill is not a replacement for a professional security audit on high-stakes code. It catches common issues fast. For authentication infrastructure, payment flows, or anything handling sensitive personal data, get a real review.
+
+## Limits
+
+- The scan is pattern matching plus the model's reading of the code. A clean report means none of the ten checks fired, not that the code is secure.
+- The secret patterns cover common names (password, api_key, secret) in TypeScript, JavaScript, Python and Go files. A key stored under an unusual name can slip past.
+- If it finds a secret in code, removing it is not enough. The skill's rule is to rotate it right away.
+- It does not hide findings. A risk you choose to accept should be written down as accepted.
+
+## Related
+
+- [Verification Loop](/pm-pilot/guide/dev/verification-loop), which includes a dependency audit among its gates
+- [Review your branch before pushing](/docs/workflows/review-your-branch-before-pushing) in the main guide
 
 <GitHubCta skill="security-review" />

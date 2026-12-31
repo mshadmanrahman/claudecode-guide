@@ -1,8 +1,10 @@
 ---
 title: "Handoff Doc"
 command: "/handoff-doc"
-description: "Writes a structured handoff doc: work in progress, decisions made, open questions, and what the next person or your future self needs to continue."
+description: "Saves the state of a session to a dated markdown file: what was worked on, decisions, files changed, open questions, blockers and next steps."
 ---
+
+/handoff-doc captures the state of your current session in a markdown file so the next session, person or agent can continue without starting over. You get back a file at `.claude/handoffs/YYYY-MM-DD-session.md` with six fixed sections, plus a one-line summary of the session.
 
 ## What it does
 
@@ -10,20 +12,91 @@ description: "Writes a structured handoff doc: work in progress, decisions made,
 
 Claude Code sessions have context limits. Projects have off days and context switches. The handoff doc is the bridge.
 
+## What you get back
+
+A markdown file with the date and project name at the top, then:
+
+- **What was worked on**: the tasks and features touched
+- **Decisions made**, each with its rationale
+- **Files modified**: path and what changed
+- **Open questions**
+- **Blockers**, or "None"
+- **Next steps**, numbered, starting with the exact next action
+
+Each section is capped at three to five bullets. In the conversation you get the file path and a one-line summary.
+
 ## When to use it
 
 - Before ending a long session where you've made progress you don't want to lose
 - When handing a project to a colleague
 - When switching between multiple active projects and you need to context-switch cleanly
+- Before you clear or compact a long conversation
 
 ## How to trigger it
 
-Say: `write a handoff doc for [topic]`
+Say: `create a handoff`
 
-Or at the end of any session: `create handoff`
+Other phrases that work: `handoff`, `save context`, `switching sessions`
+
+## Example
+
+```
+Create a handoff. I'm stopping for the day.
+```
+
+Example of the output shape (placeholders, not real data):
+
+```
+# Session Handoff
+
+## What Was Worked On
+- (task or feature touched)
+
+## Decisions Made
+- (decision and why)
+
+## Files Modified
+- (path): (what changed)
+
+## Open Questions
+## Blockers
+## Next Steps
+1. (exact next action)
+```
+
+Followed by, in the conversation:
+
+```
+Handoff saved: .claude/handoffs/(date)-session.md
+Summary: (one line)
+```
+
+## How it works
+
+1. It gathers context from four places: the git log for commits made this session, the list of changed files, task updates in `tasks/todo.md` and new entries in `tasks/lessons.md`.
+2. It writes the handoff file, using the real date from the system clock.
+3. If the project's state changed in a significant way, it adds or updates an entry in `MEMORY.md`.
+4. It confirms with the file path and the one-line summary.
+
+A second handoff on the same day gets a `-2` suffix, a third gets `-3`, so nothing is overwritten.
 
 ## What you need
 
-Works without integrations. The skill synthesizes from the current conversation and any memory files loaded in the session. The output is a plain markdown file you can share, store, or paste into a future session to resume where you left off.
+Claude Code in a project folder. The skill expects a git repository and the `tasks/todo.md` and `tasks/lessons.md` files that PM Pilot uses. The skill file does not say what it does when one of those is missing, so expect a thinner handoff in a folder without them. No external integrations are involved.
+
+The output is a plain markdown file you can share, store, or paste into a future session.
+
+## Limits
+
+- Sections are short by design. The file is a pointer to the work, not a full record of it.
+- File paths are written relative to the project, so the doc makes sense on another machine.
+- It never includes secrets or credentials. If a decision depended on one, the handoff names the system, not the value.
+- It records what was decided, not the whole discussion. Add a line yourself if the reasoning matters.
+
+## Related
+
+- [Session Init](/pm-pilot/guide/productivity/session-init) reads the latest handoff at the start of your next session
+- [Strategic Compact](/pm-pilot/guide/productivity/strategic-compact) asks for a handoff before it suggests clearing context
+- [Stop re-explaining your project](/docs/workflows/stop-reexplaining-your-project) in the main guide
 
 <GitHubCta skill="handoff-doc" />

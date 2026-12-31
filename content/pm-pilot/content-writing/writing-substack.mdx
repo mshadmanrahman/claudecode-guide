@@ -1,29 +1,86 @@
 ---
 title: "Substack Writing"
 command: "/writing-substack"
-description: "Turns notes, an outline, or a brain dump into a Substack draft with a hook, one idea per section, and an ending, ready for your own edit."
+description: "Drafts a Substack Note under 500 characters from your topic: a hook, a short body, a closing question, suggested hashtags and a character count."
 ---
+
+/writing-substack drafts Substack Notes, the short posts on Substack, from a topic and an angle. You get back a Note under 500 characters with a hook, a short body and a closing line that invites a reply, plus two to four suggested hashtags and a character count.
 
 ## What it does
 
-/writing-substack takes rough content (notes, an outline, a brain dump) and structures it for a Substack post: a hook that earns the read, a body that develops one idea per section, and an ending that gives the reader something to do or think about. It also applies your writing style rules if you have them defined.
+/writing-substack takes a topic or rough thought and shapes it into a Note: a hook that earns the read, a few short paragraphs that develop one idea, and an ending that gives the reader something to do or think about. It also applies your writing style rules if you have them defined.
+
+The skill file covers Notes only. It has no procedure for long-form Substack posts. For an article or newsletter issue, use [Writing Style](/pm-pilot/guide/content-writing/writing-style), which handles long-form drafting.
 
 The output is a draft ready for your own editing pass, not a finished post.
+
+## What you get back
+
+- **Hook**: the first line. A bold claim, a surprising figure or a pointed question.
+- **Body**: two to five short paragraphs, one idea each, in a conversational tone
+- **CTA**: a closing question, invitation or teaser
+- **Suggested hashtags**: two to four, listed separately from the Note
+- **Character count** against the 500 limit
+- On request, one or two alternate hooks
 
 ## When to use it
 
 - When you have something to say but don't have the structure for it yet
-- When you've written a post that feels too long and unfocused
-- When you want to convert a thread or a document into long-form content
+- When you want to turn one point from a longer post or document into a Note
+- When you want a few hook options before you post
 
 ## How to trigger it
 
-Say: `write this as a Substack post` and paste your notes or outline
+Say: `write a Substack Note about [topic]`
 
-Or: `structure this for Substack` on existing draft content
+Other phrases that work: `Substack content`, `Note ideas`
+
+## Example
+
+```
+Write a Substack Note about why most roadmaps fail at the first dependency. Angle: PMs plan features, not sequencing.
+```
+
+Example of the output shape (placeholders, not real data):
+
+```
+(hook line)
+
+(body paragraph 1)
+
+(body paragraph 2)
+
+(closing question or invitation)
+
+Suggested hashtags: (tag) (tag) (tag)
+Character count: (n)/500
+```
+
+## How it works
+
+1. It confirms the topic and the angle with you.
+2. It loads your voice profile, if you set one up with [Writing Style](/pm-pilot/guide/content-writing/writing-style).
+3. It drafts the Note inside the 500-character limit.
+4. It suggests two to four hashtags.
+5. It offers one or two alternate hooks if you want options.
 
 ## What you need
 
-Content to work with: bullet points, a rough draft, a brain dump, a Slack thread you want to expand. Works without integrations. Pair with /writing-style for output that sounds like you rather than a generic blog post.
+A topic and an angle. A bullet point, a rough thought or a paragraph from something longer is enough. Works without integrations.
+
+Pair it with /writing-style for output that sounds like you rather than a generic post. Without a voice profile, it writes in a plain conversational tone.
+
+## Limits
+
+- The 500-character limit comes from the skill file, which treats it as the Notes limit. Check it against Substack's current rules before you rely on it.
+- The character count is produced by the model. Models miscount, so paste the Note into Substack and trust the editor's count.
+- One idea per Note. If your topic holds several, it suggests a thread instead of cramming them in.
+- No clickbait. The hook has to deliver on what it promises, so a hook with a figure in it needs a real figure from you. Do not post a statistic the draft supplied without checking it.
+- It drafts. It does not post to Substack or schedule anything.
+
+## Related
+
+- [Writing Style](/pm-pilot/guide/content-writing/writing-style) to set up the voice profile this skill loads
+- [Market Research](/pm-pilot/guide/content-writing/market-research) when a Note needs sourced facts behind it
 
 <GitHubCta skill="writing-substack" />

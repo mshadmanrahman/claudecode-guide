@@ -1,7 +1,47 @@
 ---
 title: "Complete Command Cheatsheet"
-description: "Every slash command, keyboard shortcut, CLI flag, and hook event in Claude Code. The three commands that alone save 30% on costs are buried in here."
+seoTitle: "Claude Code Commands and Shortcuts: Complete Cheatsheet"
+description: "Claude Code slash commands, keyboard shortcuts and CLI flags in scannable tables, checked against Anthropic's docs. The ten to learn first are at the top."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Claude Code commands"
+    url: "https://code.claude.com/docs/en/commands"
+  - title: "Interactive mode (keyboard shortcuts)"
+    url: "https://code.claude.com/docs/en/interactive-mode"
+  - title: "CLI reference"
+    url: "https://code.claude.com/docs/en/cli-reference"
+  - title: "Customize keyboard shortcuts"
+    url: "https://code.claude.com/docs/en/keybindings"
+  - title: "Model configuration"
+    url: "https://code.claude.com/docs/en/model-config"
+  - title: "Checkpointing"
+    url: "https://code.claude.com/docs/en/checkpointing"
+  - title: "Hooks reference"
+    url: "https://code.claude.com/docs/en/hooks"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+In a Claude Code session, type `/` to list every command available to you, and type `?` on an empty prompt to show the keyboard shortcuts. The ten below cover most of a working day. The rest of the page is the full reference: slash commands, keys, and the flags you pass to `claude` when you start it.
+
+| Type or press | What it does |
+|---|---|
+| `Esc` | Stop Claude mid-response. The work done so far stays |
+| `Shift+Tab` | Cycle permission modes: Manual, accept edits, plan, and others where available |
+| `/clear` | Start a new conversation with empty context. The old one stays in `/resume` |
+| `/compact` | Summarize the conversation to free context, and keep going |
+| `/context` | Show what is filling the context window |
+| `/model` | Switch model. Also saves the choice as your default |
+| `/rewind` (or `Esc` twice on an empty prompt) | Restore code, conversation or both to an earlier point |
+| `/resume` | Reopen an earlier conversation |
+| `/diff` | Review the uncommitted changes, including Claude's edits |
+| `! command` | Run a shell command yourself. The output goes into the conversation |
+
+New to Claude Code? The [basics quick reference](/docs/foundations/basics-quick-reference) is the shorter starter version of this page.
+
+<Callout type="info" title="Not every command appears for everyone">
+Anthropic's command list says availability depends on your platform, plan and environment. If a command here is missing from your `/` menu, update with `claude update` first, then check the plan note in the table.
+</Callout>
 
 ## Most people use about 10% of Claude Code.
 
@@ -21,68 +61,115 @@ This is everything, in one place.
 
 ## Slash Commands
 
-Type these directly into the Claude Code prompt.
+Type these at the Claude Code prompt. A command only runs when it starts your message. Square brackets mark an optional argument.
 
 ### Session Management
 
 | Command | What it does |
 |---------|-------------|
-| `/help` | Show all available commands and options |
-| `/clear` | Clear conversation history and start fresh |
-| `/compact` | Compress context to free up token space (keeps understanding) |
-| `/cost` | Show session token usage, cost, and per-model breakdown |
-| `/status` | Show current session info (model, permissions, context usage) |
-| `/usage` | Show API usage stats for your account |
-| `/quit` or `/exit` | End the session cleanly |
-| `/export` | Export conversation as JSON or Markdown |
-| `/rewind` | Undo the last turn in conversation |
+| `/help` | Show help and available commands |
+| `/clear [name]` | Start a new conversation with empty context. Aliases: `/reset`, `/new` |
+| `/compact [instructions]` | Summarize the conversation to free context. Optional instructions say what the summary should keep |
+| `/context` | Show context usage as a grid, with suggestions for what to trim |
+| `/resume [session]` | Resume a conversation by ID or name, or open the picker. Alias: `/continue` |
+| `/rewind` | Restore the conversation, the code or both to an earlier point. Aliases: `/checkpoint`, `/undo` |
+| `/branch [name]` | Branch the conversation here to try another direction. The original stays in `/resume` |
+| `/rename [name]` | Name the session so you can find it later |
+| `/export [filename]` | Export the conversation as plain text, to a file or the clipboard |
+| `/copy [N]` | Copy Claude's last response (or the Nth-latest) to the clipboard |
+| `/recap` | One-line summary of the session so far |
+| `/usage` | Session cost, plan usage limits and activity stats. `/cost` and `/stats` are aliases |
+| `/status` | Open Settings on the Status tab: version, model, account, connectivity |
+| `/exit` | Exit the CLI. Alias: `/quit` |
 
 ### Configuration
 
 | Command | What it does |
 |---------|-------------|
-| `/model` | Switch the active model (opus, sonnet, haiku) |
-| `/model opus` | Switch to Opus 5.6 (most capable, default) |
-| `/model sonnet` | Switch to Sonnet 5.6 (fast and capable) |
-| `/model haiku` | Switch to Haiku 5.5 (fastest, cheapest; v2.1.293 or later) |
-| `/init` | Generate a CLAUDE.md file for your project |
-| `/config` | View and edit Claude Code configuration |
-| `/permissions` | View and manage tool permissions |
-| `/doctor` | Run diagnostics (checks install, auth, MCP health) |
-| `/memory` | View or manage Claude's memory about you |
+| `/model [model]` | Switch model and save it as your default. With no argument it opens a picker, and pressing `s` there switches for this session only |
+| `/model opus` | Opus, the default on most plans and Anthropic's recommended starting point for coding |
+| `/model sonnet` | Sonnet, for lighter, well-scoped tasks |
+| `/model haiku` | Haiku, fast and efficient for simple tasks |
+| `/model fable` | Fable, the most capable model, for the hardest and longest tasks. Never the default, so you select it yourself |
+| `/effort [level]` | Set how much reasoning Claude applies: `low` to `xhigh`, `max` or `auto` |
+| `/fast [on\|off]` | Toggle [fast mode](/docs/foundations/fast-mode) |
+| `/init` | Generate a starter `CLAUDE.md` for the project |
+| `/memory` | Edit `CLAUDE.md` files and turn auto memory on or off |
+| `/config` | Open Settings. `/config key=value` sets one directly. Alias: `/settings` |
+| `/permissions` | Manage allow, ask and deny rules. Alias: `/allowed-tools`. See [permissions](/docs/foundations/permissions) |
+| `/add-dir <path>` | Give Claude file access to another folder |
+| `/hooks` | View your hook configuration |
+| `/keybindings` | Open your keyboard shortcuts file, `~/.claude/keybindings.json` |
+| `/terminal-setup` | Install a `Shift+Enter` newline binding in VS Code, Cursor, Alacritty or Zed |
+| `/theme` | Change the color theme |
+| `/statusline` | Configure the status line |
+| `/doctor` | Setup checkup: diagnoses install, settings, extension and `CLAUDE.md` problems, and fixes them after you confirm. Alias: `/checkup` |
+| `/login`, `/logout` | Sign in to or out of your Anthropic account |
 
 ### Workflow
 
 | Command | What it does |
 |---------|-------------|
-| `/review` | Review recent changes for issues |
-| `/plan` | Enter plan mode (Claude proposes before doing). In a wide fullscreen terminal it can open a sidebar instead, and Claude can still edit files if your current mode allows it. See [plan mode](/docs/foundations/plan-mode) |
-| `/agents` | List and manage active sub-agents |
-| `/mcp` | View connected MCP servers and tools |
-| `/context` | Show what's loaded in the context window |
+| `/plan [description]` | Have Claude write a plan before it starts. In a wide fullscreen terminal it can open a sidebar instead, and Claude can still edit files if your current mode allows it. See [plan mode](/docs/foundations/plan-mode) |
+| `/diff` | Review the changes in your working tree, including Claude's edits |
+| `/code-review` | Review the current diff, or a PR number, branch or path, for bugs. `--fix` applies the findings. Alias: `/review` |
+| `/security-review` | Check the changes on your branch for security problems. Needs an `origin` remote |
+| `/simplify` | Review changed code for cleanup and apply the fixes. Does not look for bugs |
+| `/verify` | Build and run your app to confirm a change works, not only that tests pass |
+| `/debug [description]` | Turn on debug logging and troubleshoot Claude Code itself from the session debug log |
+| `/btw [question]` | Ask a side question that is not added to the conversation |
+| `/goal [condition]` | Keep Claude working across turns until a condition is met |
+| `/loop [interval] [prompt]` | Run a prompt repeatedly while the session stays open |
+| `/tasks` | View background work in this session, including finished subagents |
+| `/background [prompt]` | Detach the session to run as a background agent. Alias: `/bg` |
+| `/batch <instruction>` | Split a large change into parallel units, each in its own git worktree |
+| `/agents` | Prints a reminder to ask Claude to create or manage subagents, or to edit `.claude/agents/` yourself. It opened an interactive manager on v2.1.197 and earlier |
+| `/mcp` | Manage MCP server connections and sign-in |
+| `/plugin` | Manage plugins: `list`, `install`, `enable`, `disable` |
+| `/skills` | List your skills, and turn each one on or off for Claude and the `/` menu |
+| `/feedback` | Send feedback or a bug report. Same dialog as `/bug` |
+
+### Removed or changed commands
+
+Older cheatsheets still list these. Per Anthropic's command reference:
+
+| Command | Status |
+|---|---|
+| `/cost` | Still works, as an alias for `/usage` |
+| `/vim` | Removed in v2.1.92. Use `/config`, then Editor mode |
+| `/pr-comments` | Removed in v2.1.91. Ask Claude to show the PR comments |
+| `/ultraplan` | Removed. Use plan mode |
+| `/agents` | No longer opens an interactive manager (see above) |
+| `/advisor` | Deprecated. Anthropic says it turns off starting in January 2027 |
 
 ### Custom Skills
 
-Any `.md` file in `~/.claude/skills/` or your project's `.claude/skills/` becomes a slash command:
+A folder with a `SKILL.md` file in `~/.claude/skills/` or your project's `.claude/skills/` becomes a slash command named after the folder. Older single files in `.claude/commands/` still work the same way.
 
 ```
-/my-skill        # Runs the skill defined in my-skill.md
+/my-skill        # Runs .claude/skills/my-skill/SKILL.md
 /commit          # If you have a commit skill
 /review-pr 123   # Skills can take arguments
 ```
 
+The [skills guide](/docs/patterns/skills) covers the file format and every frontmatter field.
+
 ## Keyboard Shortcuts
+
+Shortcuts can vary by terminal. On macOS, the `Option` shortcuts for word movement need Option set as Meta in your terminal settings.
 
 ### The Essentials
 
 | Shortcut | What it does |
 |----------|-------------|
 | **Enter** | Send your message |
-| **Escape** | Cancel current operation (safe: keeps context) |
-| **Escape, Escape** | Quick cancel (double-tap for immediate stop) |
-| **Ctrl+C** | Hard cancel / exit if pressed twice |
-| **Ctrl+L** | Clear the screen (keeps conversation) |
-| **Up arrow** | Cycle through previous prompts |
+| **Escape** | Stop the current response or tool call. Claude keeps the work done so far. Also closes a dialog |
+| **Escape, Escape** | With text in the prompt, clears it (Up brings it back). With an empty prompt, opens the rewind menu |
+| **Ctrl+C** | Interrupt a running operation. If nothing is running, the first press clears the input and the second exits |
+| **Ctrl+D** | Exit Claude Code (press twice) |
+| **Ctrl+L** | Redraw the screen. Keeps your input and the conversation |
+| **Up arrow** | Cycle through previous prompts, including ones from earlier sessions in this project |
+| **`?`** on an empty prompt | Show the shortcut help panel |
 
 ### Power User Shortcuts
 
@@ -91,10 +178,41 @@ Any `.md` file in `~/.claude/skills/` or your project's `.claude/skills/` become
 | **Shift+Tab** | Cycle through the permission modes, including plan mode (skipped in sessions where `/plan` opens a sidebar) |
 | **Tab** | Accept autocomplete suggestion |
 | **Ctrl+R** | Search through prompt history |
+| **Ctrl+O** | Toggle the transcript viewer, with full tool calls and output |
+| **Ctrl+B** | Move a running command or agent to the background (press twice in tmux) |
+| **Ctrl+T** | Show or hide Claude's task checklist |
+| **Ctrl+G** | Edit your prompt in your default text editor |
+| **Ctrl+S** | Stash the prompt you are typing. Press again on an empty prompt to restore it |
+| **Ctrl+V** | Paste an image from the clipboard (`Cmd+V` in iTerm2, `Alt+V` on Windows and WSL) |
+| **Option+P** (macOS) or **Alt+P** | Switch model without clearing your prompt |
+| **Option+T** (macOS) or **Alt+T** | Toggle extended thinking |
+| **Option+O** (macOS) or **Alt+O** | Toggle fast mode |
+| **Shift+Up / Shift+Down** | Raise or lower the effort level for this session |
 | **`!`** | Prefix to run a shell command directly (e.g., `! git status`) |
-| **`\`** | Multi-line input mode (type across multiple lines before sending) |
 | **`@`** | Reference a file or context (e.g., `@src/api.ts explain this`) |
 | **`%`** (vim mode) | Jump to the matching bracket, alone or with `d`, `c` or `y` (v2.1.301 or later) |
+
+### Multi-line input
+
+| Method | Works in |
+|---|---|
+| `\` then `Enter` | Every terminal |
+| `Ctrl+J` | Every terminal, no setup |
+| `Shift+Enter` | iTerm2, WezTerm, Ghostty, Kitty, Warp and Windows Terminal 1.25 or later. For others, run `/terminal-setup` |
+| `Option+Enter` | macOS, after setting Option as Meta |
+
+### Editing the prompt
+
+| Shortcut | What it does |
+|---|---|
+| `Ctrl+A` / `Ctrl+E` | Jump to the start or end of the line |
+| `Ctrl+K` | Delete to the end of the line |
+| `Ctrl+U` | Delete from the cursor to the start of the line |
+| `Ctrl+W` | Delete back to the previous space |
+| `Ctrl+Y` | Paste what you last deleted |
+| `Ctrl+_` | Undo the last edit to the prompt |
+
+To change a shortcut, run `/keybindings`. It opens `~/.claude/keybindings.json`, and changes apply without a restart.
 
 <TerminalMock steps={[
   { kind: 'prompt', text: 'refactor the API layer to use one fetch client' },
@@ -103,61 +221,83 @@ Any `.md` file in `~/.claude/skills/` or your project's `.claude/skills/` become
   { kind: 'tool', name: 'Update', arg: 'src/api/posts.ts', result: 'Updated src/api/posts.ts with 11 additions and 19 removals' },
 ]} />
 
-Three files in, you see it going wrong. Press Escape to stop (edits so far stay), Shift+Tab into plan mode, then the up arrow to send the same prompt again.
+Two files in, you see it going wrong. Press Escape to stop (edits so far stay), Shift+Tab into plan mode, then the up arrow to send the same prompt again.
 
 ## CLI Flags
 
-These go on the `claude` command when you start a session.
+These go on the `claude` command in your shell when you start a session.
 
 ### Starting Sessions
 
 ```bash
 claude                       # Start interactive session in current directory
 claude "prompt here"         # Start with an initial prompt
-claude -p "prompt"           # Pipe mode (non-interactive, for scripts/CI)
-claude -c "continue"         # Continue the most recent session
-claude --resume              # Resume last conversation (pick up where you left off)
+claude -p "prompt"           # Print mode: answer, then exit (for scripts/CI)
+claude -c                    # Continue the most recent conversation in this folder
+claude --resume              # Pick an earlier session from a list
+claude -r "name" "prompt"    # Resume a session by ID or name
+claude -n "auth-refactor"    # Name the session
+claude -w feature-auth       # Start in an isolated git worktree
+claude update                # Update Claude Code
 ```
 
 ### Model & Behavior
 
-```bash
-claude --model opus          # Start with Opus 5.6 (default)
-claude --model sonnet        # Start with Sonnet 5.6
-claude --model haiku         # Start with Haiku 5.5
-claude --verbose             # Show tool calls and internal reasoning
-claude --bare                # Minimal output (for scripted calls)
-```
+| Flag | What it does |
+|---|---|
+| `--model <alias or name>` | Set the model for this session: `opus`, `sonnet`, `haiku`, `fable` or a full model name |
+| `--effort <level>` | Set the effort level for this session: `low`, `medium`, `high`, `xhigh`, `max` |
+| `--permission-mode <mode>` | Start in a mode: `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions` |
+| `--dangerously-skip-permissions` | Skip permission prompts. Same as `--permission-mode bypassPermissions`. Read [permissions](/docs/foundations/permissions) first |
+| `--add-dir <path>` | Give Claude file access to another folder |
+| `--append-system-prompt "..."` | Add text to the end of the default system prompt |
+| `--verbose` | Show full turn-by-turn output |
+| `--debug` | Turn on debug mode. Filter with the `=` form, such as `--debug='mcp,startup'` |
+| `--safe-mode` | Start with your customizations disabled, to find out whether one of them is the problem |
+| `--bare` | Minimal mode for scripts: skips hooks, skills, custom commands, subagents, MCP servers, auto memory and `CLAUDE.md` so calls start faster |
+| `--chrome` | Connect the Claude in Chrome extension for browser testing |
+| `--version`, `-v` | Print the version |
 
-### Context & Files
+### Print mode only
 
-```bash
-claude --append-system-prompt "..."  # Add to the system prompt
-claude @file.ts              # Load a file into context at start
-```
+| Flag | What it does |
+|---|---|
+| `--output-format <format>` | `text`, `json` or `stream-json` |
+| `--max-turns <n>` | Limit the number of agentic turns |
+| `--max-budget-usd <amount>` | Stop once estimated API spend reaches this amount |
+| `--allowedTools "..."` | Tools that run without a permission prompt |
 
-The `--resume` flag is criminally underrated. Closed your terminal by accident? `claude --resume` picks up exactly where you left off. No lost context.
+The `--resume` flag is criminally underrated. Closed your terminal by accident? `claude -c` reopens the most recent conversation in that folder, and `claude --resume` lets you pick any earlier one. No lost context. More in [session lifecycle](/docs/foundations/session-lifecycle).
 
 ## Hook Events
 
-Hooks are shell commands that fire automatically during Claude Code's lifecycle. You configure them in `settings.json`:
+Hooks run your own command when Claude Code reaches a point in its lifecycle. You configure them in a settings file such as `.claude/settings.json`. The four you will use first:
 
 | Event | When it fires |
 |-------|---------------|
-| `PreToolUse` | Before any tool call (Read, Write, Bash, etc.) |
+| `PreToolUse` | Before a tool call (Read, Edit, Bash and so on). Can block it |
 | `PostToolUse` | After a tool call completes |
-| `SessionStart` | When a new session begins |
-| `SessionEnd` | When a session ends |
+| `Stop` | When Claude tries to end its turn |
+| `SessionStart` | When a session begins |
 
-Example: auto-format code after every Write:
+Anthropic's hooks reference lists more than 30 events, including `UserPromptSubmit`, `Notification`, `SubagentStop`, `PreCompact` and `SessionEnd`.
+
+Example: format every file Claude edits. This is the example from Anthropic's hooks guide, and it needs `jq` installed:
 
 ```json
 {
   "hooks": {
-    "PostToolUse": [{
-      "matcher": "Write",
-      "command": "prettier --write $FILE_PATH"
-    }]
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path') && npx prettier --write --ignore-unknown \"$f\""
+          }
+        ]
+      }
+    ]
   }
 }
 ```
@@ -168,24 +308,26 @@ Learn more in the [Hooks guide](/docs/patterns/hooks).
 
 **/compact is a lifesaver.** Long session getting sluggish? Context window filling up? `/compact` compresses your conversation while preserving the important context. Use it before Claude starts forgetting things, not after. I run it every 30-40 minutes during long sessions.
 
-**/model for cost control.** Start complex tasks with Opus, then switch to Haiku for simple follow-ups. "Fix the typo I just introduced" doesn't need the most expensive model. You can switch mid-conversation without losing context.
+**/model for cost control.** Start complex tasks with Opus, then switch to Haiku for simple follow-ups. "Fix the typo I just introduced" doesn't need the most expensive model. You can switch mid-conversation and the conversation stays. One catch: `/model haiku` also becomes your default for new sessions. To switch for this session only, run `/model` with no argument and press `s` on the model's row.
 
-**/cost for awareness.** Check it every 30 minutes during long sessions. Shows per-model and cache-hit breakdown so you know exactly where your tokens are going. Most people are surprised by the breakdown.
+**/usage for awareness.** Check it every 30 minutes during long sessions. The Session block shows usage by model with cache reads and writes, so you know where your tokens are going. Most people are surprised by the breakdown. `/cost` still works as an alias. On a subscription, the estimated cost shown there is not your bill.
 
-**/rewind is your undo button.** Sent Claude Code in the wrong direction? `/rewind` takes you back one turn. Way more useful than `/clear`, which nukes everything. It only restores Claude's own file edits, though. Anything changed through a shell command, `sed -i` included, stays changed.
+**/rewind is your undo button.** Sent Claude Code in the wrong direction? `/rewind` opens a list of earlier points, and you choose whether to restore the code, the conversation or both. Way more useful than `/clear`, which starts over with empty context. It tracks files Claude changed with its own editing tools, though. A file that only a shell command touched, `sed -i` included, stays changed, so use git for those.
 
-**Escape is not Ctrl+C.** Escape gracefully stops the current operation. Claude Code keeps your conversation and any partial work. Ctrl+C is the hard kill. Use it only when things are truly stuck. The difference matters.
+**Escape and Ctrl+C both interrupt, but they are not the same key.** Escape stops the current response or tool call, and Claude Code keeps your conversation and any partial work. Ctrl+C also interrupts a running operation, but on an idle prompt it clears what you typed, and a second press exits Claude Code. Reach for Escape first.
 
-**`!` for quick shell commands.** Need to check `git status` without leaving the Claude Code session? Just type `! git status`. The output lands right in your conversation, and Claude Code can reference it.
+**`!` for quick shell commands.** Need to check `git status` without leaving the Claude Code session? Just type `! git status`. The output lands right in your conversation, and Claude responds to it automatically, which costs the same as sending a normal prompt.
 
-**"You should know" catches what you missed.** It's a built-in mod, off by default. Turn it on with `/plugin enable cc-plugin-you-should-know@builtin`, and a side agent rereads the conversation now and then and posts one short note above the prompt, like a tradeoff Claude made without saying so. It runs on your session's model with no tools, and each check counts toward your usage. `/plugin` lists it only when you connect to the Claude API directly and your organization has it; set `CLAUDE_CODE_YOU_SHOULD_KNOW_DEBUG=1` to watch the checks run.
+**/btw for side questions.** `/btw what was that config file called?` gets an answer from what is already in the conversation without adding to it. It works while Claude is busy, and it has no tool access.
+
+**"You should know" catches what you missed.** It's a built-in mod, off by default (v2.1.287 or later). Turn it on with `/plugin enable cc-plugin-you-should-know@builtin`, and a side agent rereads the conversation now and then and posts one short note above the prompt, like a tradeoff Claude made without saying so. It runs on your session's model with no tools, and each check counts toward your usage. `/plugin` lists it only when you connect to the Claude API directly and your organization has it; set `CLAUDE_CODE_YOU_SHOULD_KNOW_DEBUG=1` to watch the checks run.
 
 ## Headless & CI Mode
 
-Run Claude Code in automated pipelines:
+Run Claude Code in automated pipelines. The [headless mode guide](/docs/patterns/headless-mode) has the full setup.
 
 ```bash
-# Pipe mode for CI/CD
+# Print mode for CI/CD
 claude -p "run tests and report failures" | tee test-output.txt
 
 # Headless with specific model
@@ -199,24 +341,79 @@ git diff | claude -p "review this diff for bugs"
 
 ```
 ── Session ─────────────────────────────────────
-/help  /clear  /compact  /cost  /status  /usage
-/quit  /export  /rewind
+/help  /clear  /compact  /context  /resume
+/rewind  /branch  /rename  /export  /usage  /exit
 
 ── Config ──────────────────────────────────────
-/init  /model  /config  /permissions  /doctor
-/memory  /context
+/init  /memory  /model  /effort  /config
+/permissions  /hooks  /keybindings  /doctor
 
 ── Workflow ────────────────────────────────────
-/review  /plan  /agents  /mcp
+/plan  /diff  /code-review  /verify  /btw
+/tasks  /mcp  /plugin  /skills
 
 ── Keyboard ────────────────────────────────────
-Escape (cancel)  Shift+Tab (plan)  Tab (complete)
-Up (history)  Ctrl+R (search)  ! (shell)
-\ (multi-line)  @ (file ref)
+Esc (stop)  Esc Esc (rewind)  Shift+Tab (modes)
+Tab (complete)  Up (history)  Ctrl+R (search)
+Ctrl+O (transcript)  Ctrl+B (background)
+! (shell)  @ (file ref)  \ + Enter (new line)
 
 ── CLI ─────────────────────────────────────────
--p (pipe)  -c (continue)  --resume  --verbose
---model  --effort  --bare  -r (resume)
+-p (print)  -c (continue)  -r / --resume
+--model  --effort  --permission-mode
+--verbose  --debug  --safe-mode  --bare
 ```
 
 Print this. Tape it to your monitor. You'll reference it more than you think.
+
+## Claude Code command questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'How do I see all Claude Code slash commands?',
+      answer:
+        'Type / at the Claude Code prompt to list every command available to you, then keep typing to filter. The list includes built-in commands, bundled skills, your own skills, and commands from plugins and MCP servers. Some commands depend on your plan or platform, so two people can see different lists.',
+    },
+    {
+      question: 'What is the difference between /clear and /compact?',
+      answer:
+        '/clear starts a new conversation with empty context, and the old one stays available through /resume. /compact stays in the same conversation and replaces the history with a summary to free up context.',
+    },
+    {
+      question: 'How do I undo what Claude Code just did?',
+      answer:
+        'Run /rewind, or press Esc twice on an empty prompt, and pick an earlier point. You can restore the code, the conversation or both. It only tracks files Claude changed with its file editing tools, so a file changed only by a shell command has to be reverted with git.',
+    },
+    {
+      question: 'How do I stop Claude Code without losing my work?',
+      answer:
+        'Press Esc. It stops the current response or tool call and keeps the work done so far, so you can redirect Claude. Ctrl+C also interrupts, but on an idle prompt it clears your input and a second press exits.',
+    },
+    {
+      question: 'How do I type a new line in Claude Code?',
+      answer:
+        'Type a backslash and press Enter, or press Ctrl+J. Both work in every terminal. Shift+Enter works natively in iTerm2, WezTerm, Ghostty, Kitty, Warp and Windows Terminal 1.25 or later, and /terminal-setup adds it to VS Code, Cursor, Alacritty and Zed.',
+    },
+  ]}
+/>
+
+### How do I see all Claude Code slash commands?
+
+Type `/` at the prompt, then keep typing to filter. The list includes built-in commands, bundled skills, your own skills, and commands from plugins and MCP servers. Some depend on your plan or platform, so two people can see different lists.
+
+### What is the difference between /clear and /compact?
+
+`/clear` starts a new conversation with empty context, and the old one stays available through `/resume`. `/compact` stays in the same conversation and replaces the history with a summary. The [context window guide](/docs/foundations/context-window) explains when to use which.
+
+### How do I undo what Claude Code just did?
+
+Run `/rewind`, or press `Esc` twice on an empty prompt, and pick an earlier point. You can restore the code, the conversation or both. A file changed only by a shell command is not tracked, so revert that with git.
+
+### How do I stop Claude Code without losing my work?
+
+Press `Esc`. It stops the current response or tool call and keeps the work done so far. `Ctrl+C` also interrupts, but on an idle prompt it clears your input and a second press exits.
+
+### How do I type a new line in Claude Code?
+
+Type `\` and press `Enter`, or press `Ctrl+J`. Both work in every terminal. `Shift+Enter` works natively in iTerm2, WezTerm, Ghostty, Kitty, Warp and Windows Terminal 1.25 or later, and `/terminal-setup` adds it elsewhere.

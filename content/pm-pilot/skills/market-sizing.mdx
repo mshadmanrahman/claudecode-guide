@@ -1,14 +1,26 @@
 ---
 title: "Market Sizing"
 command: "/market-sizing"
-description: "TAM, SAM, SOM with all assumptions written out. Beats the spreadsheet you half-trust."
+description: "Builds a TAM, SAM and SOM estimate two ways, top-down and bottom-up, with a source for each number, tagged assumptions and a confidence check."
 ---
+
+/market-sizing researches a market on the web and builds a TAM, SAM and SOM estimate using both a top-down and a bottom-up method. You get back the three figures with the math shown, a source and year for each input, the assumptions tagged, and a confidence assessment.
 
 ## What it does
 
 /market-sizing builds a TAM/SAM/SOM analysis for any market or product area. The output isn't just the numbers. It's the numbers with every assumption made explicit, so stakeholders can challenge the inputs rather than just the conclusion.
 
 Most market sizing documents fail because the assumptions are buried. This skill puts them on the surface.
+
+## What you get back
+
+- **Market definition**: problem, customer, category, geography
+- **TAM**, calculated twice. Top-down from a published market figure and growth rate. Bottom-up from customer count times annual revenue per customer.
+- **Triangulation**: how the two methods compare, flagged if they differ by more than 30%
+- **SAM**: a table of filters (geography, segment, product fit), the reduction each applies and why
+- **SOM** for year 3 and year 5, with competitive intensity and a capture rate
+- **Confidence assessment**: data quality, the two or three assumptions that matter most, and what changes if they shift by 20%
+- **Sources**, each with a URL or citation
 
 ## When to use it
 
@@ -20,12 +32,57 @@ Most market sizing documents fail because the assumptions are buried. This skill
 
 Say: `size the market for [topic]`
 
-Example: `size the market for AI tools for product managers`
+Other phrases that work: `calculate TAM for [topic]`, `how big is the market for [topic]`
+
+Required input: what the product or service is, and who buys it. Optional: geography (default is global), time horizon (default is the current year plus a five-year projection) and method (default is both).
+
+## Example
+
+```
+Size the market for AI tools for product managers. Target customer: product teams at B2B software companies. North America and Europe only.
+```
+
+Example of the output shape (placeholders, not real data):
+
+```
+# Market Sizing: (product or service)
+## Market Definition
+## TAM: (amount)
+### Top-Down
+### Bottom-Up
+### Triangulation
+## SAM: (amount)
+| Filter | Reduction | Rationale |
+## SOM: (amount) (Year 3-5)
+## Confidence Assessment
+## Sources
+```
+
+## How it works
+
+1. It reads `context/product.md` and `context/competitors.md` if they exist, so your positioning shapes the market definition.
+2. It defines the market, and asks you if the problem, customer, category or geography is ambiguous.
+3. It runs web searches in parallel for industry reports, public company data, customer counts, competitor pricing and growth rates.
+4. It calculates TAM top-down and bottom-up.
+5. It narrows to SAM with geographic, segment, product and channel filters.
+6. It estimates SOM over three to five years. The skill file's starting ranges are 2 to 5% of SAM for a new entrant and 5 to 10% for an established player entering an adjacent market, adjusted for competition and switching costs.
+7. It cross-checks the two TAM figures and flags a large gap.
+8. It offers to update `context/competitors.md` with what it learned.
 
 ## What you need
 
-Works with zero integrations. The skill uses publicly available data and reasonable assumptions. If you have proprietary data (your own conversion rates, customer counts, average contract values), paste them in with the request. The output will be more accurate.
+Web search. No Jira, Slack or other work tools are needed. If you have proprietary data (your own conversion rates, customer counts, average contract values), paste them in with the request. The output will be more accurate.
 
-The output includes: TAM calculation, SAM narrowing logic, SOM based on realistic capture assumptions, and a section called "if these assumptions are wrong" that flags the most sensitive inputs.
+## Limits
+
+- The figures are only as good as what public research turns up. Many analyst reports sit behind paywalls, so read the Sources section before you quote a number.
+- Estimates without a hard source are tagged `[Needs data]`, and assumptions are tagged `[Assumption]`. Treat a page full of tags as a draft.
+- It uses lower bounds when data is ambiguous, so expect conservative numbers.
+- If the TAM looks unreasonably large, it challenges the market definition instead of reporting the figure.
+
+## Related
+
+- [Market Research](/pm-pilot/guide/content-writing/market-research) for who is already in the market and how they are positioned
+- [PRD](/pm-pilot/guide/skills/prd) to carry the sizing into a spec
 
 <GitHubCta skill="market-sizing" />
