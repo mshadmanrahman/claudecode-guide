@@ -328,8 +328,8 @@ export const BN_TUTORIALS_G2: Partial<Record<string, Translation<Tutorial>>> = {
   },
 
   "stakeholder-map": {
-    sourceHash: "3c55051967f1fa84",
-    translatedAt: "2026-10-06",
+    sourceHash: "df6e4f6e4d097a7d",
+    translatedAt: "2026-12-31",
     content: {
       title: "১৫ মিনিটে একটা Stakeholder Map বানান",
       slug: "stakeholder-map",
@@ -339,7 +339,7 @@ export const BN_TUTORIALS_G2: Partial<Record<string, Translation<Tutorial>>> = {
       description:
         "নাম আর role-এর এলোমেলো একটা list থেকে বানান গোছানো stakeholder map, communication plan আর outreach message। কোনো spreadsheet লাগবে না।",
       intro:
-        "প্রত্যেক PM, consultant আর অফিসে কাজ করা মানুষ stakeholder map হাতে বানান। একটা doc খোলেন, নাম লিখতে শুরু করেন, আর দুই ঘণ্টা পরে হাতে থাকে এমন একটা chart যা কেউ পড়ে না। চলুন ভাবনার কাজটা Claude-কে দিয়ে করাই। Context আনবেন আপনি, structure বানাবে Claude।",
+        "প্রত্যেক PM, consultant আর অফিসে কাজ করা মানুষ stakeholder map হাতে বানান। একটা doc খোলেন, নাম লিখতে শুরু করেন, আর অনেকক্ষণ পরে হাতে থাকে এমন একটা chart যা কেউ পড়ে না। চলুন ভাবনার কাজটা Claude-কে দিয়ে করাই। Context আনবেন আপনি, structure বানাবে Claude।",
       steps: [
         {
           title: "Claude.ai খুলে আপনার project-এর context দিন",
@@ -495,8 +495,8 @@ export const BN_TUTORIALS_G2: Partial<Record<string, Translation<Tutorial>>> = {
   },
 
   "performance-review": {
-    sourceHash: "14f5136c095415ce",
-    translatedAt: "2026-10-06",
+    sourceHash: "590bc8ef7dcfa24c",
+    translatedAt: "2026-12-31",
     content: {
       title: "২০ মিনিটে একটা Performance Review লিখুন",
       slug: "performance-review",
@@ -506,7 +506,7 @@ export const BN_TUTORIALS_G2: Partial<Record<string, Translation<Tutorial>>> = {
       description:
         "Team-এর কোনো সদস্যকে নিয়ে আপনার এলোমেলো notes paste করুন। হাতে পাবেন গোছানো, balanced, specific একটা review, submit করার জন্য ready।",
       intro:
-        "Performance review কষ্টের কারণ, কয়েক মাসের স্মৃতিকে গোছানো লিখিত feedback-এ আনতে হয়, আর সেটা হতে হয় fair, specific আর গঠনমূলক। বেশিরভাগ manager হয় অস্পষ্ট কিছু লেখেন (\"দারুণ collaborator!\"), নয়তো শব্দ বাছতে দুই ঘণ্টা কাটিয়ে দেন। Structure সামলাবে Claude। সত্যিটা দেবেন আপনি।",
+        "Performance review কষ্টের কারণ, কয়েক মাসের স্মৃতিকে গোছানো লিখিত feedback-এ আনতে হয়, আর সেটা হতে হয় fair, specific আর গঠনমূলক। অস্পষ্ট কিছু লিখে ফেলা সহজ (\"দারুণ collaborator!\"), আবার শব্দ বাছতে গিয়ে ঘণ্টার পর ঘণ্টা কাটিয়ে দেওয়াও সহজ। Structure সামলাবে Claude। সত্যিটা দেবেন আপনি।",
       steps: [
         {
           title: "Claude-কে context দিন",

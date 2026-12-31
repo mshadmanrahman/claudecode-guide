@@ -9,7 +9,7 @@ import { source } from '@/lib/source';
 // background and anchors it to the bottom of the shell.
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <div className="ccg-docs-shell relative isolate flex min-h-screen flex-col">
+    <div className="ccg-docs-shell relative isolate bg-[var(--bg)] flex min-h-screen flex-col">
       <SiteHeader />
       <DocsLayout
         tree={source.pageTree}
@@ -19,7 +19,8 @@ export default function Layout({ children }: { children: ReactNode }) {
           style: { '--fd-banner-height': 'var(--site-header-h)' } as CSSProperties,
         }}
       >
-        {children}
+        {/* `contents` keeps the page and its table of contents as items of the layout grid. */}
+        <main className="contents">{children}</main>
       </DocsLayout>
       <SiteFooter />
     </div>

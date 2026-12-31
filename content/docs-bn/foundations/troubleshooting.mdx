@@ -1,0 +1,486 @@
+---
+title: "Claude Code-এর সমস্যা আর সমাধান"
+seoTitle: "Claude Code কাজ করছে না? সাধারণ error-এর সমাধান"
+description: "আপনার Claude Code error-টা খুঁজে নিন আর সমাধান দেখুন: command not found, 401 আর login error, usage limit, 529 overloaded, context limit। এর সবগুলোতেই আমি নিজে আটকেছি।"
+checkedOn: "2026-12-31"
+sources:
+  - title: "Troubleshoot installation and login"
+    url: "https://code.claude.com/docs/en/troubleshoot-install"
+  - title: "Claude Code troubleshooting"
+    url: "https://code.claude.com/docs/en/troubleshooting"
+  - title: "Claude Code error reference"
+    url: "https://code.claude.com/docs/en/errors"
+  - title: "Claude Code advanced setup"
+    url: "https://code.claude.com/docs/en/setup"
+  - title: "Checkpointing"
+    url: "https://code.claude.com/docs/en/checkpointing"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+sourceHash: "838b2053d7db0252"
+translatedAt: "2026-12-31"
+---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+Claude Code-এর বেশিরভাগ সমস্যা চারটার একটা: `claude` command আপনার PATH-এ নেই, login-এর মেয়াদ শেষ, usage limit-এ পৌঁছে গেছেন, অথবা conversation খুব লম্বা হয়ে গেছে। নিচের দুটো command চালান, তারপর table-এ আপনার message-টা খুঁজে তার সমাধানে চলে যান।
+
+```bash
+claude --version
+claude doctor
+```
+
+আগে এই দুটো চালান। Install-এর বেশিরভাগ সমস্যা এতেই ধরা পড়ে। `claude doctor` কোনো session শুরু না করেই আপনার install আর settings পরীক্ষা করে। Claude Code চালু হলে তার ভেতরে `/doctor` লিখলে একই ধরনের পরীক্ষা হয়, আর `/status` লিখলে দেখা যায় কোন account দিয়ে sign in করা আছেন।
+
+কিছু একটা ভেঙেছে। চলুন ঠিক করি। যেগুলো সবচেয়ে বেশি আসতে দেখেছি, আর প্রতিটার সবচেয়ে ছোট সমাধান নিচে আছে।
+
+## আপনার error-টা খুঁজে নিন
+
+আপনার screen-এ যে শব্দগুলো দেখাচ্ছে, সেগুলো এই page-এ খুঁজুন (Ctrl+F, Mac-এ Cmd+F)। Message-টা অক্ষরে অক্ষরে মিলতে হবে না। Error message-গুলো ইংরেজিতেই রাখা হয়েছে, কারণ আপনার screen-এ সেগুলো ইংরেজিতেই আসে।
+
+| যা দেখছেন | এর মানে | সমাধান |
+|---|---|---|
+| `command not found: claude` বা `'claude' is not recognized` | Install-এর folder আপনার PATH-এ নেই | [PATH ঠিক করুন](#claude-command-not-found-after-installing) |
+| `npm: command not found` | আপনার npm নেই, আর লাগবেও না | [Native installer ব্যবহার করুন](#npm-command-not-found) |
+| `EACCES: permission denied` | npm তার folder-এ লিখতে পারছে না | [Installer বদলান](#eacces-permission-denied) |
+| `Error: claude native binary not installed` | npm Claude Code-এর install script বাদ দিয়ে গেছে | [npm install ঠিক করুন](#claude-native-binary-not-installed) |
+| `syntax error near unexpected token '<'` বা `curl: (22) The requested URL returned error: 403` | Install link থেকে script-এর বদলে একটা web page এসেছে | [আবার চেষ্টা করুন বা অন্য installer নিন](#the-install-command-returns-a-syntax-error-or-a-403) |
+| `'irm' is not recognized`, `The token '&&' is not a valid statement separator` বা `'bash' is not recognized` | আপনি অন্য shell-এর command চালিয়েছেন | [ঠিক command-টা ব্যবহার করুন](#wrong-install-command-on-windows) |
+| `running scripts is disabled on this system` | PowerShell npm-এর launcher script আটকে দিচ্ছে | [অনুমতি দিন বা installer বদলান](#running-scripts-is-disabled-on-this-system) |
+| `Killed` বা `Installation was killed before it could finish` | Linux machine-এর memory ফুরিয়ে গেছে | [Memory খালি করুন বা swap যোগ করুন](#killed-during-install-on-a-small-linux-server) |
+| `Not logged in · Please run /login` বা `Login expired` | এই session-এর জন্য চালু কোনো login নেই | [আবার sign in করুন](#session-expired-mid-work) |
+| `API Error: 401` | আপনার login বা API key গ্রহণ করা হয়নি | [দেখুন কোন credential চালু আছে](#401-unauthorized) |
+| `API Error: 403 Request not allowed` | আপনার plan বা role-এ Claude Code নেই | [Subscription দেখুন](#403-request-not-allowed-after-login) |
+| `OAuth error: Invalid code` বা `That doesn't look like the full code` | Login code কাটা পড়েছে বা মেয়াদ শেষ | [পুরো code-টা paste করুন](#the-login-code-is-rejected-or-the-browser-never-opens) |
+| `You've hit your session limit` বা `You've hit your weekly limit` | আপনার plan-এর বরাদ্দ শেষ | [অপেক্ষা করুন, model বদলান বা credits যোগ করুন](#youve-hit-your-session-limit-or-weekly-limit) |
+| `API Error: Repeated 529 Overloaded errors` | Anthropic-এর API-তে জায়গা নেই। এটা আপনার limit না। | [অপেক্ষা করুন বা model বদলান](#529-overloaded-500-and-other-api-errors) |
+| `API Error: 500 Internal server error` | Server-এর দিকের সমস্যা | [Status দেখে আবার চেষ্টা করুন](#529-overloaded-500-and-other-api-errors) |
+| `Unable to connect to API` বা `Request timed out` | আপনার network, VPN বা proxy বাধা দিচ্ছে | [Connection পরীক্ষা করুন](#529-overloaded-500-and-other-api-errors) |
+| `Context limit reached · /compact or /clear to continue` বা `Prompt is too long` | Conversation আর model-এর context window-এ আঁটছে না | [Compact বা clear করুন](#response-gets-cut-off) |
+| `The response above may be incomplete` | উত্তরের মাঝপথে connection কেটে গেছে | [continue লিখে পাঠান](#response-gets-cut-off) |
+| `Auto-update failed · Run claude doctor` | Background-এর একটা update install হয়নি। কাজ চালিয়ে যেতে পারেন। | [নিজে update চালান](#other-install-errors) |
+
+Table-এ নেই? বিরল error-গুলো আছে Anthropic-এর [install error list](https://code.claude.com/docs/en/troubleshoot-install#find-your-error) আর [error reference](https://code.claude.com/docs/en/errors)-এ।
+
+## Install-এর সমস্যা
+
+এই অংশ শুধু error নিয়ে। সাধারণ install-এর ধাপগুলো আছে [Claude Code কীভাবে install করবেন](/bn/docs/foundations/installation)-এ।
+
+### "npm: command not found" [#npm-command-not-found]
+
+Claude Code install করতে npm বা Node.js লাগে না। তার বদলে native installer ব্যবহার করুন।
+
+**সমাধান (Mac, Linux, WSL):**
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+**সমাধান (Windows PowerShell):**
+
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+
+সত্যিই npm চাইলে আগে [nodejs.org](https://nodejs.org) থেকে Node.js 18 বা তার পরের version install করুন।
+
+### "EACCES: permission denied" [#eacces-permission-denied]
+
+npm এমন জায়গায় file লিখতে চাইছে, যেখানে আপনার user account ঢুকতে পারে না। Mac আর Linux-এ npm দিয়ে install করলে এটা খুব হয়।
+
+**`sudo` ব্যবহার করবেন না।** Claude Code `sudo` ছাড়াই নিজেকে update করে, তাই `sudo` লাগা একটা install পরে update হতে পারে না। সঙ্গে permission-এর নতুন সমস্যাও তৈরি হয়।
+
+**সমাধান:** Native installer-এ চলে যান, যা আপনার home folder-এ install করে:
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+তারপর `npm uninstall -g @anthropic-ai/claude-code` দিয়ে npm-এর পুরোনো copy সরিয়ে ফেলুন।
+
+**Windows:** Claude Code install করতে PowerShell Administrator হিসেবে চালানোর দরকার নেই। সাধারণ একটা PowerShell window খুলে `irm https://claude.ai/install.ps1 | iex` চালান।
+
+Native installer নিজেই permission error দেখালে বুঝবেন, সে যে folder-এ লেখে (যেমন `~/.local/bin` বা `~/.claude`) তার মালিক অন্য user, প্রায়ই পুরোনো কোনো `sudo` install-এর কারণে। Anthropic-এর guide-এ [folder ফিরে পাওয়ার command](https://code.claude.com/docs/en/troubleshoot-install#check-directory-permissions) আছে।
+
+### "claude native binary not installed" [#claude-native-binary-not-installed]
+
+আপনি npm দিয়ে install করেছেন, আর `claude` চালালে দেখায় `Error: claude native binary not installed.` Windows-এ PowerShell তার বদলে বলতে পারে, file-টা চালানো যাচ্ছে না।
+
+সবচেয়ে সাধারণ কারণ npm 12। এটা default-ভাবে install script বাদ দেয়, অথচ program-টা জায়গামতো বসাতে Claude Code-এর একটা script লাগে। `npm --version` চালিয়ে দেখুন।
+
+**সমাধান ১ (এটাই ভালো):** Native installer-এ চলে যান (command ওপরে), তারপর `npm uninstall -g @anthropic-ai/claude-code` চালান। Update তখন আর npm দিয়ে যায় না, তাই error-টা ফিরে আসে না।
+
+**সমাধান ২:** npm-এই থাকুন, আর Claude Code-এর জন্য install script-এর অনুমতি দিয়ে আবার install করুন:
+
+```bash
+npm i -g @anthropic-ai/claude-code --allow-scripts=@anthropic-ai/claude-code
+```
+
+আপনার company install script সীমিত করে রাখলে এটা চালানোর আগে জিজ্ঞেস করে নিন। পরের update-গুলোর জন্য setting-টা কীভাবে টিকিয়ে রাখবেন, তা বোঝানো আছে Anthropic-এর [install troubleshooting guide](https://code.claude.com/docs/en/troubleshoot-install#native-binary-not-found-after-npm-install)-এ।
+
+npm 12-এ নেই? তাহলে দেখুন আপনার install command optional package (`--omit=optional`) বা script (`--ignore-scripts`) বাদ দিচ্ছে কি না। Claude Code-এর program আসে একটা optional package হিসেবে, তাই ওগুলো বাদ দিলে চালানোর মতো কিছু থাকে না।
+
+### Install-এর পর "claude: command not found" [#claude-command-not-found-after-installing]
+
+Install ঠিকই হয়েছে, কিন্তু আপনার terminal জানে না `claude` program-টা কোথায় আছে। সমস্যাটা PATH-এর। Message-এর ভাষা নির্ভর করে আপনার system-এর ওপর:
+
+| System | Message |
+|---|---|
+| Mac | `zsh: command not found: claude` |
+| Linux | `bash: claude: command not found` |
+| Windows CMD | `'claude' is not recognized as an internal or external command` |
+| PowerShell | `claude : The term 'claude' is not recognized as the name of a cmdlet` |
+
+**সমাধান ১:** Terminal বন্ধ করে নতুন একটা খুলুন। কখনো কখনো PATH শুধু নতুন করে load হওয়ার দরকার পড়ে। VS Code-এর মতো editor-এর ভেতরের terminal তার PATH নেয় editor থেকে, তাই editor-ও বন্ধ করে আবার খুলুন।
+
+**সমাধান ২ (Mac, Linux, WSL):** Native installer `claude` রাখে `~/.local/bin`-এ। ওই folder আপনার PATH-এ যোগ করুন:
+
+```bash
+echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc
+source ~/.zshrc
+```
+
+Linux-এ bash ব্যবহার করলে `.zshrc`-এর জায়গায় `.bashrc` দিন। Mac-এ bash ব্যবহার করলে `.bash_profile` দিন।
+
+**সমাধান ৩ (Windows):** Installer `claude.exe` রাখে `%USERPROFILE%\.local\bin`-এ। PowerShell-এ ওই folder আপনার user PATH-এ যোগ করুন, তারপর নতুন একটা terminal খুলুন:
+
+```powershell
+$currentPath = [Environment]::GetEnvironmentVariable('PATH', 'User')
+[Environment]::SetEnvironmentVariable('PATH', ("$currentPath;$env:USERPROFILE\.local\bin" -replace ';+', ';').TrimStart(';'), 'User')
+```
+
+**শুধু VS Code extension install করেছেন?** তাহলে খুঁজে পাওয়ার মতো কোনো `claude` command-ই নেই। Extension নিজের আলাদা একটা copy রাখে আর সেটা আপনার terminal-এ যোগ করে না। Terminal-এর version পেতে [install command](/bn/docs/foundations/installation) চালান।
+
+### Install command দিলে syntax error বা 403 আসে [#the-install-command-returns-a-syntax-error-or-a-403]
+
+আপনি install command paste করলেন আর এর কোনো একটা পেলেন:
+
+- `bash: line 1: syntax error near unexpected token '<'`
+- `curl: (22) The requested URL returned error: 403`
+- PowerShell-এ HTML উদ্ধৃত করা একগাদা parse error, অথবা `The term 'System.Xml.XmlDocument' is not recognized`
+- CMD-তে `was unexpected at this time` দিয়ে শেষ হওয়া একটা লাইন, তারপর HTML
+
+সবগুলোর মানে একই: install link থেকে script-এর জায়গায় একটা web page বা error ফেরত এসেছে। Output-এ "App unavailable in region" লেখা থাকলে বুঝবেন, আপনার দেশে Claude Code দেওয়া হয় না। দেখুন Anthropic-এর [supported countries](https://www.anthropic.com/supported-countries)।
+
+**সমাধান:**
+
+1. কয়েক মিনিট অপেক্ষা করে একই command আবার চালান। এটা প্রায়ই সাময়িক।
+2. বারবার ব্যর্থ হলে আর আপনি supported দেশে থাকলে অন্য installer ব্যবহার করুন। Mac-এ: `brew install --cask claude-code`। Windows-এ: `winget install Anthropic.ClaudeCode`। এর কোনোটাই নিজে থেকে update হয় না, তাই পরে হাতে upgrade করতে হবে।
+3. অফিসের network-এ কোনো proxy বা firewall `downloads.claude.ai` আটকে রাখতে পারে। IT team-কে সেটা খুলে দিতে বলুন। অন্য installer-গুলোও একই ঠিকানায় যায়, তাই ওগুলো দিয়ে এই বাধা পেরোনো যাবে না।
+
+### Windows-এ ভুল install command [#wrong-install-command-on-windows]
+
+Windows-এ দুটো terminal আছে, আর প্রতিটার install command আলাদা। এই error-গুলোর মানে, আপনি অন্যটার command paste করেছেন, অথবা Mac আর Linux-এরটা।
+
+| Message | আপনি আছেন | এর বদলে যা চালাবেন |
+|---|---|---|
+| `'irm' is not recognized as an internal or external command` | CMD-তে | PowerShell খুলে `irm` command চালান, অথবা নিচের CMD command ব্যবহার করুন |
+| `The token '&&' is not a valid statement separator` | PowerShell-এ | নিচের `irm` command |
+| `A parameter cannot be found that matches parameter name 'fsSL'` | PowerShell-এ, Mac আর Linux-এর command নিয়ে | নিচের `irm` command |
+| `'bash' is not recognized as the name of a cmdlet` | PowerShell-এ, Mac আর Linux-এর command নিয়ে | নিচের `irm` command |
+
+PowerShell (আপনার prompt শুরু হয় `PS C:\` দিয়ে):
+
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+
+CMD (আপনার prompt শুরু হয় `C:\` দিয়ে, `PS` ছাড়া):
+
+```batch
+curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
+```
+
+সাধারণ 64-bit PC-তে installer যদি বলে `Claude Code does not support 32-bit Windows`, তাহলে আপনি খুলেছেন **Windows PowerShell (x86)**। সেটা বন্ধ করুন, আর Start menu থেকে সেটা খুলুন যার নামে "(x86)" নেই।
+
+### "running scripts is disabled on this system" [#running-scripts-is-disabled-on-this-system]
+
+Windows-এ npm দিয়ে Claude Code install করলে বা চালালে এটা আসে। PowerShell-এর execution policy npm-এর বানানো `.ps1` launcher script আটকে দিচ্ছে। `irm` installer-এ এর প্রভাব পড়ে না।
+
+**সমাধান (একটা বেছে নিন):**
+
+1. npm-এর বদলে PowerShell installer ব্যবহার করুন: `irm https://claude.ai/install.ps1 | iex`।
+2. নিজের কম্পিউটারে বানানো script-এর অনুমতি দিন, শুধু আপনার user-এর জন্য, তারপর আবার চেষ্টা করুন:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+3. `npm` আর `claude`-এর জায়গায় `npm.cmd` আর `claude.cmd` লিখুন। Policy-টা `.cmd` file-এ খাটে না।
+
+### ছোট Linux server-এ install-এর সময় "Killed" [#killed-during-install-on-a-small-linux-server]
+
+ছোট VPS বা cloud machine-এ install থেমে যেতে পারে `Killed` দেখিয়ে, অথবা `Installation was killed before it could finish (exit code 137)` দেখিয়ে। Machine-এর memory ফুরিয়ে যাওয়ায় Linux installer-টা বন্ধ করে দিয়েছে। Install করতে মোটামুটি 512 MB খালি memory লাগে, আর Claude Code চালাতে লাগে অন্তত 4 GB RAM।
+
+**সমাধান:** অন্য program বন্ধ করে installer আবার চালান। Machine-এ RAM কম হলে আগে 2 GB swap যোগ করুন:
+
+```bash
+sudo fallocate -l 2G /swapfile
+sudo chmod 600 /swapfile
+sudo mkswap /swapfile
+sudo swapon /swapfile
+```
+
+### Install-এর অন্য error [#other-install-errors]
+
+| যা দেখছেন | সমাধান |
+|---|---|
+| `Cask 'claude-code' is unavailable: No Cask with this name exists` | আপনার Homebrew-র তালিকা পুরোনো। `brew update` চালান, তারপর `brew install --cask claude-code`। |
+| `Claude Code on Windows requires either Git for Windows (for bash) or PowerShell` | Claude Code দুটো shell-এর কোনোটাই পায়নি। [Git for Windows](https://git-scm.com/downloads/win) install করুন আর setup-এর সময় "Add to PATH" বেছে নিন, তারপর terminal আবার চালু করুন। |
+| Mac-এ `dyld: Symbol not found` বা `Abort trap: 6` | আপনার macOS খুব পুরোনো। Claude Code-এর জন্য macOS 13.0 বা তার পরের version লাগে। Apple menu > About This Mac-এ দেখে নিন, তারপর macOS update করুন। |
+| `Illegal instruction` | Program-টা আপনার processor-এর সঙ্গে মেলে না। খুব পুরোনো CPU-তে (মোটামুটি 2013-এর আগের) আর কিছু virtual machine-এ দরকারি একটা instruction থাকে না। অন্য কোনো installer-এ এটা ঠিক হয় না। |
+| WSL-এ `cannot execute binary file: Exec format error` | আপনি WSL 1-এ আছেন। PowerShell থেকে `wsl --set-version`, তারপর আপনার distribution-এর নাম আর `2` দিয়ে WSL 2-এ বদলে নিন। |
+| `TLS connect error`, `Could not create SSL/TLS secure channel` বা `unable to get local issuer certificate` | Certificate-এর সমস্যা, সাধারণত company proxy বা পুরোনো system-এর কারণে। Anthropic-এর guide-এ [প্রতিটা ক্ষেত্রের সমাধান](https://code.claude.com/docs/en/troubleshoot-install#tls-or-ssl-connection-errors) আছে। |
+| Session-এর নিচে লাল রঙে `Auto-update failed · Run claude doctor` | Background-এর একটা update install হয়নি। কাজ চালিয়ে যেতে পারেন। Update শেষ করতে বা আসল error দেখতে terminal-এ `claude update` চালান। |
+| Windows-এ `claude` লিখলে Claude desktop app খোলে | Desktop app-এর পুরোনো একটা version command-টা দখল করে নিচ্ছে। Claude desktop app update করুন। |
+
+## Login-এর সমস্যা
+
+### "401 Unauthorized" [#401-unauthorized]
+
+401 মানে, Claude Code যে login বা key পাঠিয়েছে, API সেটা গ্রহণ করেনি। সাধারণত এটা দেখায় `Please run /login · API Error: 401 ...` হিসেবে।
+
+**সমাধান:**
+
+1. Claude Code-এর ভেতরে `/status` লিখে দেখুন কোন credential চালু আছে।
+2. সেখানে শুধু আপনার login দেখালে `/login` লিখে আবার sign in করুন। সাধারণ terminal থেকে একই কাজ হয় এভাবে:
+
+```bash
+claude auth login
+```
+
+এতে একটা browser window খোলে, যেখানে আপনার Anthropic account দিয়ে sign in করবেন। Screen-এর নির্দেশ ধরে এগোন।
+
+3. `/status`-এ API key দেখালে বুঝবেন, আপনার subscription-এর জায়গায় ওই key ব্যবহার হচ্ছে, আর `/login` দিয়ে সেটা বদলাবে না। আপনার কম্পিউটারে set করা `ANTHROPIC_API_KEY` একবার approve করলে সেটাই আগে ধরা হয়। `unset ANTHROPIC_API_KEY` দিয়ে সরিয়ে ফেলুন (PowerShell-এ: `Remove-Item Env:ANTHROPIC_API_KEY`), তারপর Claude Code আবার চালু করুন।
+
+নতুন করে login করার পরও একই account-এ একই 401 ফিরে এলে বুঝবেন, account বা organization-টা আর সক্রিয় নেই। আপনার admin-কে জিজ্ঞেস করুন, অথবা Anthropic support-এ যোগাযোগ করুন।
+
+### "You need a paid plan"
+
+Claude Code Free plan-এ নেই। সব paid plan-এ আছে। Free account-এ desktop app-এর Code tab আপনাকে upgrade করতে বলে।
+
+**সমাধান:** [claude.ai](https://claude.ai)-তে sign up করুন। বেশিরভাগ মানুষের জন্য Claude Pro ($20/মাস) ভালোই চলে। Pro-এর limit-এ বারবার আটকালে Claude Max ($100/মাস) দেয় Pro-এর 5x usage, আর Claude Ultra ($200/মাস) দেয় Pro-এর 10x সাপ্তাহিক usage। Subscribe করার পর Claude Code-এর ভেতরে `/logout`, তারপর `/login` লিখুন। আপনার save করা login মনে রাখে sign in করার সময় কোন plan ছিল, তাই আবার sign in না করা পর্যন্ত upgrade ধরা হয় না। বাংলাদেশ থেকে payment কীভাবে করবেন, তা আছে [দামের page](/bn/pricing)-এ।
+
+### Login-এর পর "403 Request not allowed" [#403-request-not-allowed-after-login]
+
+আপনি sign in করেছেন, অথচ request ব্যর্থ হচ্ছে `API Error: 403 Request not allowed` দেখিয়ে।
+
+**সমাধান:**
+
+- **Pro, Max বা Ultra:** [claude.ai/settings](https://claude.ai/settings)-এ দেখুন আপনার subscription চালু আছে কি না।
+- **Claude Console:** আপনার account-এ "Claude Code" বা "Developer" role লাগবে। একজন admin Console-এর Members page থেকে সেটা ঠিক করে দেন।
+- **অফিসের account:** Sign-in page যদি বলে `Claude Code access has not been granted for this account`, তাহলে আপনার organization-এর একজন Owner-কে আপনার role-এ access দিতে হবে। Claude Code-এ আপনি কিছু বদলে এটা ঠিক করতে পারবেন না।
+- **Company proxy-র পেছনে:** Proxy হয়তো request-টা বদলে দিচ্ছে। IT team-কে জিজ্ঞেস করুন।
+
+### Login code গ্রহণ করে না, অথবা browser খোলেই না [#the-login-code-is-rejected-or-the-browser-never-opens]
+
+আপনি দেখছেন `OAuth error: Invalid code`, `That doesn't look like the full code`, অথবা Claude Code আপনাকে browser-এ পাঠাতে চাইলে কিছুই খুলছে না। SSH-এ, WSL-এ আর container-এ এটা প্রায়ই হয়।
+
+**সমাধান:**
+
+1. Login prompt-এ `c` চেপে login link-টা copy করুন। আপনার নিজের কম্পিউটারের browser-এ সেটা খুলুন।
+2. Sign in করুন। Browser একটা code দেখাবে।
+3. পুরো code-টা copy করুন, মাঝখানের `#` সহ, আর terminal-এ paste করুন। Browser খোলার পর দেরি করবেন না, কারণ code-এর মেয়াদ শেষ হয়ে যায়।
+
+Paste করে কিছু না হলে আপনার terminal-এর অন্য paste shortcut চেষ্টা করুন (প্রায়ই right-click বা Shift+Insert), অথবা বের হয়ে `claude auth login` চালান।
+
+### কাজের মাঝখানে session-এর মেয়াদ শেষ [#session-expired-mid-work]
+
+Session চলার সময় Claude Code হঠাৎ authentication error দেখিয়ে থেমে গেলে সম্ভবত আপনার token-এর মেয়াদ শেষ হয়েছে। Message সাধারণত এগুলোর একটা:
+
+- `Not logged in · Please run /login`
+- `Login expired · Please run /login`
+- `OAuth token revoked · Please run /login`
+
+**সমাধান:** Session-এর ভেতরে `/login` লিখুন, অথবা সাধারণ terminal থেকে `claude auth login` চালান, নতুন একটা session পেতে। আপনার আসল কাজ নিরাপদ, কারণ Claude Code সরাসরি আপনার কম্পিউটারের file edit করে, আপনার code নিজের কাছে আটকে রাখে না।
+
+বারবার login করতে বললে:
+
+- দেখুন আপনার কম্পিউটারের ঘড়ি ঠিক আছে কি না। Login-এর যাচাই সময়ের ওপর নির্ভর করে।
+- Save করা login file অন্য কম্পিউটারে copy করবেন না। প্রতিটাতে আলাদা করে sign in করুন।
+- আপনার Claude login ব্যবহার করে এমন অন্য কোনো tool, যেমন usage tracker, বন্ধ করুন, তারপর আবার login করুন।
+- কী সমস্যা বুঝতে পারছেন না? একদম গোড়া থেকে শুরু করুন: `/logout` লিখুন, Claude Code বন্ধ করুন, আবার `claude` চালু করে sign in করুন।
+
+## গতি আর limit-এর সমস্যা
+
+### "You've hit your session limit" বা weekly limit [#youve-hit-your-session-limit-or-weekly-limit]
+
+আপনি plan-এর usage limit-এ পৌঁছে গেছেন, অনেকে যাকে rate limit বলেন। Pro-তে বেশি ব্যবহারের দিনে এটা বেশি হয়। Pro আর Max-এ একটা limit আছে যা প্রতি ৫ ঘণ্টায় reset হয়, তার সঙ্গে একটা সাপ্তাহিক limit। Ultra-তে verified account-এর জন্য শুধু সাপ্তাহিক limit আছে। Claude Code আর আপনার Claude chat একই হিসাব থেকে খরচ করে।
+
+Message-এ লেখা থাকে কোন limit আর কখন reset হবে:
+
+```text
+You've hit your session limit · resets 3:45pm
+You've hit your weekly limit · resets Mon 12:00am
+You've hit your Opus limit · resets 3:45pm
+```
+
+**সমাধান:** Limit reset হওয়া পর্যন্ত অপেক্ষা করুন। কোথায় আছেন দেখতে `/usage` লিখুন, অথবা claude.ai-তে Settings > Usage দেখুন। Session বা সাপ্তাহিক limit-এ model বদলে লাভ হয় না, কারণ সব model এগুলো ভাগ করে নেয়। Opus বা Sonnet limit-এ লাভ হয়: `/model` লিখে অন্য family-র একটা model বেছে নিন। অপেক্ষার সময়:
+
+- `/compact` চালিয়ে conversation-এর ইতিহাস ছোট করুন, তাতে প্রতি request-এ context কমে
+- লম্বা সময় ধরে চলা session না টেনে নতুন কাজের জন্য নতুন session শুরু করুন
+- Prompt আরও নির্দিষ্ট করে লিখুন, যাতে আপনি কী চান তা বুঝতে Claude Code-এর কয়েক দফা না লাগে
+- Pro, Max আর Ultra-তে বাড়তি usage কিনতে `/usage-credits` লিখুন। এর bill আপনার plan-এর ওপরে আলাদা হয়।
+- নিয়মিত limit-এ আটকালে Max-এ ($100/মাস, Pro-এর 5x) বা Ultra-তে ($200/মাস, Pro-এর 10x সাপ্তাহিক) upgrade করুন। কখন সময় হয়েছে তা বুঝবেন, যখন ব্যাপারটা বিরক্ত করতে শুরু করবে।
+
+প্রতিটা message-এর মানে আর credits কখন নেওয়ার মতো, তা বোঝানো আছে [usage শেষ হলে কী করবেন](/bn/docs/foundations/usage-limits)-এ।
+
+### 529 Overloaded, 500 আর অন্য API error [#529-overloaded-500-and-other-api-errors]
+
+এগুলো শুরু হয় `API Error:` দিয়ে, আর আপনার plan-এর সঙ্গে এর সম্পর্ক নেই।
+
+| Message | এর মানে | কী করবেন |
+|---|---|---|
+| `Repeated 529 Overloaded errors` | সবার জন্যই API-তে জায়গা নেই। এটা আপনার usage থেকে গোনা হয় না। | কয়েক মিনিট পর আবার চেষ্টা করুন। জায়গার হিসাব প্রতিটা model-এর আলাদা, তাই `/model` দিয়ে অন্য model নিলে কাজ চলতে পারে। |
+| `500 Internal server error` | Server-এর একটা ব্যর্থতা, আপনার prompt বা account-এর কারণে না | [status.claude.com](https://status.claude.com) দেখুন। এক মিনিট অপেক্ষা করে লিখুন `try again`। আপনার message conversation-এই আছে। |
+| `Server is temporarily limiting requests (not your usage limit)` | Server-এর দিকে অল্প সময়ের একটা সীমা | একটু অপেক্ষা করে আবার চেষ্টা করুন |
+| `Request rejected (429)` | আপনার API provider, gateway বা proxy request সীমিত করছে | `/status` লিখে দেখুন চালু credential-টা আপনি যেটা ভাবছেন সেটাই কি না। ভুলে থেকে যাওয়া একটা `ANTHROPIC_API_KEY` কম limit-এর key দিয়ে request পাঠাতে পারে। |
+| `Unable to connect to API` বা `Request timed out` | Claude Code Anthropic পর্যন্ত পৌঁছাতে পারছে না। সাধারণত internet নেই, অথবা VPN বা company proxy। | `curl -I https://api.anthropic.com` চালান (PowerShell-এ `curl.exe -I https://api.anthropic.com`)। এটা ব্যর্থ হলে আগে network ঠিক করুন। Company proxy-র পেছনে থাকলে Claude Code চালুর আগে `HTTPS_PROXY` set করুন। |
+| `Claude Opus is not available with the Claude Pro plan` | আপনার save করা login-এ বেছে নেওয়া model-টা নেই | `/model` লিখে অন্য একটা বেছে নিন। সম্প্রতি upgrade করে থাকলে `/logout`, তারপর `/login` লিখুন। |
+
+এর কয়েকটাতে Claude Code আপনাকে error দেখানোর আগে নিজেই কয়েকবার আবার চেষ্টা করে।
+
+### "Claude Code ধীর হয়ে গেছে"
+
+লম্বা conversation-এ context window বড় হতে থাকে, আর তাতে প্রতিটা উত্তর তৈরি হতে বেশি সময় লাগে। ধীর হওয়ার সবচেয়ে সাধারণ কারণ এটাই।
+
+**সমাধান:**
+
+- অন্য কাজে যাওয়ার সময় নতুন session শুরু করুন। প্রতিটা নতুন session দ্রুত চলে।
+- জরুরি তথ্য না হারিয়ে context ছোট করতে `/compact` চালান। লম্বা session-এ আমি প্রতি ৩০-৪০ মিনিটে এটা করি।
+- Session শেষ করার আগে একটা [handoff document](/docs/foundations/session-lifecycle) লিখুন, তারপর পরেরবার নতুন করে শুরু করুন। ফুলে ওঠা পুরোনো session-এর চেয়ে handoff পড়ে শুরু করা session দ্রুত চলে।
+
+নতুন session-ও ধীর হলে আপনার যোগ করা কিছু একটা কারণ হতে পারে। বের হয়ে `claude --safe-mode` দিয়ে শুরু করুন, যা আপনার customization বন্ধ রেখে Claude Code চালু করে। গতি ফিরে এলে বুঝবেন, কারণটা কোনো plugin, MCP server বা hook।
+
+### Claude Code আটকে যায় বা জমে যায়
+
+1. সে যা করছে তা বাতিল করতে Ctrl+C চাপুন।
+2. কিছু না হলে terminal window বন্ধ করুন।
+3. একই folder-এ নতুন terminal খুলে `claude --resume` চালান, session-টা আবার ধরতে।
+
+### উত্তর মাঝপথে কেটে যায় [#response-gets-cut-off]
+
+কারণ দুটো, আর message-ই বলে দেয় কোনটা।
+
+**Context window ভরে গেছে।** Claude Code-এর জায়গা ফুরিয়েছে, আর সে দেখাচ্ছে `Context limit reached · /compact or /clear to continue`। আগের conversation-এর summary বানিয়ে জায়গা খালি করতে `/compact` লিখুন, অথবা নতুন করে শুরু করতে `/clear`। কী জায়গা নিচ্ছে দেখতে `/context` লিখুন। সাধারণত এমন হওয়ার আগেই Claude Code নিজে compact করে। তাই এটা প্রায়ই দেখলে `/config`-এ দেখে নিন auto-compact এখনো চালু আছে কি না।
+
+**উত্তরের মাঝপথে connection কেটে গেছে।** যতটুকু এসেছে Claude Code তা রেখে দেয়, আর `The response above may be incomplete` দিয়ে শেষ হওয়া একটা লাইন যোগ করে। `continue` লিখে পাঠান।
+
+নতুন session শুরুর আগে Claude Code-কে বলুন সে কী নিয়ে কাজ করছিল তার একটা summary দিতে, যাতে যেখানে থেমেছিলেন সেখান থেকে ধরতে পারেন। আরও ভালো হয় একটা [session lifecycle](/docs/foundations/session-lifecycle) দাঁড় করালে, তখন context নিজে থেকেই পরের session-এ যায়। Context window কী দিয়ে ভরে, তা বোঝানো আছে [context window](/bn/docs/foundations/context-window)-এ।
+
+## File আর project-এর সমস্যা
+
+### "Claude আমার file দেখতে পাচ্ছে না"
+
+আপনি যে folder থেকে Claude Code চালু করেছেন, সে সেখানেই কাজ করে। আপনার file অন্য কোথাও থাকলে সে খুঁজে পাবে না।
+
+**সমাধান:** শুরু করার আগে দেখে নিন এখন কোন folder-এ আছেন:
+
+```bash
+pwd
+```
+
+আপনার project folder-এ যান, তারপর Claude Code চালু করুন:
+
+```bash
+cd /path/to/your/project
+claude
+```
+
+ঠিক folder-এ থাকার পরও search বা `@file` mention কিছু না পেলে হতে পারে, Claude Code-এর ভেতরের search tool আপনার system-এ চলছে না। নিজে `ripgrep` install করুন (Mac-এ `brew install ripgrep`, Ubuntu বা Debian-এ `sudo apt install ripgrep`, Windows-এ `winget install BurntSushi.ripgrep.MSVC`), তারপর environment variable `USE_BUILTIN_RIPGREP`-কে `0` করুন। Variable কোথায় set করতে হয়, তা দেখানো আছে [Environment variables](/docs/foundations/environment-variables)-এ।
+
+### Claude ভুল file বদলে ফেলেছে
+
+এটা হয়, যখন আপনার project-এর আলাদা আলাদা folder-এ প্রায় একই নামের file থাকে।
+
+**সমাধান:** Prompt-এ নির্দিষ্ট করে বলুন। "config file-টা update করুন" না বলে বলুন "`src/config/database.ts` update করুন।" পুরো file path দিলে ভুল বোঝার সুযোগ থাকে না।
+
+না চাওয়া পরিবর্তন ফিরিয়ে নেওয়ার সবচেয়ে দ্রুত উপায় ভেতরেই আছে। `/rewind` লিখুন, অথবা prompt box ফাঁকা থাকা অবস্থায় Esc দুবার চাপুন। খারাপ edit-এর আগের message-টা বেছে নিন, তারপর **Restore code** বেছে নিন। একটা ফাঁক আছে: এটা শুধু সেই file-গুলোর হিসাব রাখে, যা Claude তার edit tool দিয়ে বদলেছে। শুধু shell command (একটা script, `mv`, `rm`) দিয়ে বদলানো file এর আওতায় পড়ে না।
+
+সেগুলোর জন্য, অথবা session আগেই বন্ধ করে ফেলে থাকলে, git ব্যবহার করুন:
+
+```bash
+git diff           # See what changed
+git checkout -- filename.ts  # Undo changes to a specific file
+```
+
+### পরিবর্তনগুলো হারিয়ে গেছে
+
+Claude Code সরাসরি file edit করে, কিন্তু নিজে থেকে git-এ commit করে না। আপনি `git checkout` চালিয়ে থাকলে বা branch বদলে থাকলে আপনার পরিবর্তন চলে গিয়ে থাকতে পারে।
+
+**সমাধান:** আগে git status দেখুন:
+
+```bash
+git status
+git diff
+```
+
+পরিবর্তনগুলো এখনো থাকলে, শুধু stage করা না থাকলে, চিন্তার কিছু নেই। চলে গিয়ে থাকলে `git reflog` দেখুন। কখনো কখনো সেখান থেকে ফিরে পাওয়া যায়।
+
+**আগে থেকে ঠেকাতে:** ঘন ঘন commit করুন। বড় কোনো কাজের পর Claude Code-কে বলুন "এই change-গুলো commit করুন", অথবা নিজেই করুন:
+
+```bash
+git add -A && git commit -m "work in progress"
+```
+
+## আরও সাহায্য কোথায় পাবেন
+
+ওপরের কিছুতেই ঠিক হয়নি? তাহলে:
+
+- **[Anthropic-এর official docs](https://code.claude.com/docs/en/troubleshooting)**: setup আর ব্যবহারের সবচেয়ে নতুন গাইড, অন্য যেকোনো site-এর চেয়ে ঘন ঘন update হয়
+- **[Service status](https://status.claude.com)**: কোনো কারণ ছাড়াই error শুরু হলে আগে এখানে দেখুন
+- **[GitHub Issues](https://github.com/anthropics/claude-code/issues)**: আসল bug-এর হিসাব এখানে রাখা হয়। নতুন একটা খোলার আগে আপনার error message দিয়ে খুঁজে দেখুন। সঙ্গে দিন আপনার operating system, যে command চালিয়েছেন, আর পুরো error।
+- **`/feedback`**: Claude Code-এর ভেতরে এটা লিখলে সমস্যাটা সরাসরি Anthropic-কে জানানো যায়
+- **[Anthropic Discord](https://www.anthropic.com/discord)**: Claude Code ব্যবহারকারীদের community। আপনি অদ্ভুত কোনো সমস্যায় পড়ে থাকলে সম্ভবত অন্য কেউও পড়েছেন।
+- **[Anthropic support](https://support.claude.com/en/articles/9015913-how-to-get-support)**: account, billing আর subscription-এর সমস্যার জন্য, যেমন plan ধরা না পড়া
+
+## Claude Code-এর সমস্যা নিয়ে প্রশ্ন
+
+<FaqSchema
+  items={[
+    {
+      question: 'আমার terminal "command not found: claude" বলছে কেন?',
+      answer:
+        'Install ঠিকই হয়েছে, কিন্তু claude যে folder-এ আছে সেটা আপনার PATH-এ নেই। আগে নতুন একটা terminal window খুলুন। Mac বা Linux-এ তবুও না হলে আপনার shell file-এ (.zshrc বা .bashrc) ~/.local/bin-কে PATH-এ যোগ করুন, তারপর terminal আবার খুলুন।',
+    },
+    {
+      question: 'Claude Code-এ 401 বা "Please run /login" error কীভাবে ঠিক করব?',
+      answer:
+        '/status লিখে দেখুন কোন credential চালু আছে। সেটা আপনার login হলে /login লিখে আবার sign in করুন। API key দেখালে বুঝবেন, ওই key আপনার subscription-এর জায়গা নিয়ে নিচ্ছে: ANTHROPIC_API_KEY environment variable সরিয়ে Claude Code আবার চালু করুন।',
+    },
+    {
+      question: 'Claude Code-এ "529 Overloaded" মানে কী?',
+      answer:
+        'সব user-এর জন্যই Anthropic-এর API-তে জায়গা নেই। এটা আপনার usage limit না, আর তা থেকে গোনাও হয় না। কয়েক মিনিট পর আবার চেষ্টা করুন, অথবা /model লিখে অন্য model-এ যান, কারণ জায়গার হিসাব প্রতিটা model-এর আলাদা।',
+    },
+    {
+      question: 'Claude Code এত ধীর কেন?',
+      answer:
+        'বেশিরভাগ সময় কারণ হলো conversation লম্বা হয়ে গেছে। ছোট করতে /compact লিখুন, অথবা নতুন কাজের জন্য নতুন session শুরু করুন। নতুন session-ও ধীর হলে claude --safe-mode দিয়ে শুরু করে দেখুন, কারণটা কোনো plugin, MCP server বা hook কি না।',
+    },
+    {
+      question: 'Claude Code আমার file-এ যে পরিবর্তন করেছে, তা কীভাবে ফিরিয়ে নেব?',
+      answer:
+        '/rewind লিখুন, অথবা prompt box ফাঁকা রেখে Esc দুবার চাপুন, পরিবর্তনের আগের message-টা বেছে নিন, তারপর Restore code বেছে নিন। শুধু shell command দিয়ে বদলানো file-এর হিসাব রাখা হয় না, তাই সেগুলোর জন্য git ব্যবহার করুন।',
+    },
+  ]}
+/>
+
+### আমার terminal "command not found: claude" বলছে কেন?
+
+Install ঠিকই হয়েছে, কিন্তু `claude` যে folder-এ আছে সেটা আপনার PATH-এ নেই। আগে নতুন একটা terminal window খুলুন। Mac বা Linux-এ তবুও না হলে আপনার shell file-এ (`.zshrc` বা `.bashrc`) `~/.local/bin`-কে PATH-এ যোগ করুন, তারপর terminal আবার খুলুন।
+
+### Claude Code-এ 401 বা "Please run /login" error কীভাবে ঠিক করব?
+
+`/status` লিখে দেখুন কোন credential চালু আছে। সেটা আপনার login হলে `/login` লিখে আবার sign in করুন। API key দেখালে বুঝবেন, ওই key আপনার subscription-এর জায়গা নিয়ে নিচ্ছে: `ANTHROPIC_API_KEY` environment variable সরিয়ে Claude Code আবার চালু করুন।
+
+### Claude Code-এ "529 Overloaded" মানে কী?
+
+সব user-এর জন্যই Anthropic-এর API-তে জায়গা নেই। এটা আপনার usage limit না, আর তা থেকে গোনাও হয় না। কয়েক মিনিট পর আবার চেষ্টা করুন, অথবা `/model` লিখে অন্য model-এ যান, কারণ জায়গার হিসাব প্রতিটা model-এর আলাদা।
+
+### Claude Code এত ধীর কেন?
+
+বেশিরভাগ সময় কারণ হলো conversation লম্বা হয়ে গেছে। ছোট করতে `/compact` লিখুন, অথবা নতুন কাজের জন্য নতুন session শুরু করুন। নতুন session-ও ধীর হলে `claude --safe-mode` দিয়ে শুরু করে দেখুন, কারণটা কোনো plugin, MCP server বা hook কি না।
+
+### Claude Code আমার file-এ যে পরিবর্তন করেছে, তা কীভাবে ফিরিয়ে নেব?
+
+`/rewind` লিখুন, অথবা prompt box ফাঁকা রেখে Esc দুবার চাপুন, পরিবর্তনের আগের message-টা বেছে নিন, তারপর **Restore code** বেছে নিন। শুধু shell command দিয়ে বদলানো file-এর হিসাব রাখা হয় না, তাই সেগুলোর জন্য git ব্যবহার করুন।

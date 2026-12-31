@@ -1,15 +1,76 @@
 ---
 title: Claude Code কীভাবে install করবেন
-description: "শূন্য থেকে আপনার প্রথম আসল prompt পর্যন্ত, ১০ মিনিটে। Mac, Windows, Linux। আগে কোনো অভিজ্ঞতা লাগবে না।"
-sourceHash: "780e29bad5404e44"
-translatedAt: "2026-12-17"
+seoTitle: "Mac, Windows আর Linux-এ Claude Code install করার নিয়ম"
+description: "Mac, Windows আর Linux, প্রতিটার জন্য একটা করে install command। সঙ্গে কী লাগবে, sign in, update আর uninstall করার নিয়ম, আর terminal ছাড়া চালানোর পথ।"
+checkedOn: "2026-12-31"
+sources:
+  - title: "Claude Code advanced setup"
+    url: "https://code.claude.com/docs/en/setup"
+  - title: "Claude Code quickstart"
+    url: "https://code.claude.com/docs/en/quickstart"
+  - title: "Troubleshoot installation and login"
+    url: "https://code.claude.com/docs/en/troubleshoot-install"
+  - title: "Get started with the desktop app"
+    url: "https://code.claude.com/docs/en/desktop-quickstart"
+  - title: "Claude Code in VS Code"
+    url: "https://code.claude.com/docs/en/vs-code"
+  - title: "Claude Code in JetBrains IDEs"
+    url: "https://code.claude.com/docs/en/jetbrains"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Using Claude Code with your Pro or Max plan"
+    url: "https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan"
+sourceHash: "a8e8b40611ef1e28"
+translatedAt: "2026-12-31"
 ---
 
-Claude Code থাকে আপনার কম্পিউটারে, আর সরাসরি আপনার file নিয়ে কাজ করে। একবার install করবেন, তারপর সাধারণ ইংরেজিতে বা বাংলায় লিখে ওর সঙ্গে কথা বলবেন। এই page আপনাকে সেখানে পৌঁছে দেবে।
+import { FaqSchema } from '@/components/faq-schema';
 
-**যা লাগবে:** একটা কম্পিউটার (Mac, Windows, বা Linux), internet, আর একটা paid Anthropic account।
+Claude Code install করতে একটা terminal খুলুন, আপনার system-এর জন্য একটা command চালান, তারপর `claude` লিখে sign in করুন। লাগবে একটা paid Claude plan (Pro, Max, Ultra, Team বা Enterprise) অথবা একটা Claude Console account। Free plan-এ Claude Code নেই। Node.js বা administrator-এর অধিকার লাগে না।
 
-> **VS Code বা JetBrains ব্যবহার করেন?** আপনার editor-এর extension marketplace-এ "Claude Code" search করুন। terminal লাগবে না। এই page-এর বাকি অংশে যাঁরা CLI install চান, তাঁদের জন্য steps আছে।
+**macOS, Linux বা WSL** (Terminal-এ):
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+**Windows** (PowerShell-এ):
+
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+
+**Windows** (CMD-তে, মানে পুরোনো Command Prompt):
+
+```batch
+curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
+```
+
+Download চলার সময় command-টা কোনো progress দেখায় না। Prompt ফিরে এলে একটা নতুন terminal window খুলে দেখে নিন কাজ হয়েছে কি না:
+
+```bash
+claude --version
+```
+
+একটা version number আর তার পরে `(Claude Code)` দেখার কথা। তারপর যেকোনো folder-এ `claude` লিখে চালু করুন।
+
+> **Terminal চান না?** Claude desktop app-এর **Code** tab-এ Claude Code আগে থেকেই আছে, আলাদা কিছু install করতে হয় না। একটা VS Code extension আর claude.ai/code-এ browser-এর সংস্করণও আছে। নিচে [terminal ছাড়া install](#install-without-a-terminal) দেখুন।
+
+## যা লাগবে
+
+| | শর্ত |
+|---|---|
+| **Mac** | macOS 13.0 বা তার পরের version |
+| **Windows** | Windows 10 version 1809 বা তার পরের, অথবা Windows Server 2019 বা তার পরের। শুধু 64-bit। |
+| **Linux** | Ubuntu 20.04 বা তার পরের, Debian 10 বা তার পরের, অথবা Alpine Linux 3.19 বা তার পরের |
+| **Hardware** | 4 GB বা তার বেশি RAM, x64 বা ARM64 processor |
+| **Shell** | Bash, Zsh, PowerShell বা CMD |
+| **Account** | Pro, Max, Ultra, Team, Enterprise বা Claude Console। Free plan না। |
+| **অন্যান্য** | Internet connection, আর এমন একটা দেশ যেখানে [Anthropic চালু আছে](https://www.anthropic.com/supported-countries) |
+
+Git না হলেও চলে। npm দিয়ে install না করলে Node.js লাগে না।
+
+বাংলাদেশ থেকে plan-এর টাকা দেওয়ার উপায় আছে [দাম আর payment-এর page](/bn/pricing)-এ।
 
 ## আগে কখনো terminal ব্যবহার করেননি?
 
@@ -27,18 +88,9 @@ Claude Code থাকে আপনার কম্পিউটারে, আর 
 
 পরে আরেকটা জিনিস চোখে পড়বে: "environment variables"। এগুলোকে আপনার কম্পিউটারে রাখা কিছু setting হিসেবে ভাবুন, যা program-গুলো পড়তে পারে। অনেকটা একটা sticky note-এর মতো, যাতে লেখা থাকে `API_KEY=abc123`। install করার সময় এগুলো লাগবে না। দরকার হলে Claude Code নিজেই এগুলো আপনার জন্য set up করে দিতে পারবে।
 
-Short version (Mac, Linux, বা WSL):
-
-```bash
-curl -fsSL https://claude.ai/install.sh | bash
-claude
-```
-
-প্রথমবার `claude` চালালে এটা জিজ্ঞেস করবে আপনি কীভাবে log in করতে চান। আপনার Claude subscription বেছে নিন।
-
 ## Node.js লাগবে না
 
-Install করার recommended উপায় হলো Anthropic-এর native installer। এর জন্য Node.js লাগে না, আর এটা background-এ নিজে নিজেই update হয়। Homebrew আর WinGet দিয়েও হয়। আপনি যদি আগে থেকেই npm ব্যবহার করেন, npm-ও একটা option (নিচে [npm দিয়ে install](#install-with-npm) দেখুন)।
+Install করার recommended উপায় হলো Anthropic-এর native installer, মানে এই page-এর একদম ওপরের command-টা। এর জন্য Node.js লাগে না, আর এটা background-এ নিজে নিজেই update হয়। Homebrew আর WinGet দিয়েও হয়। আপনি যদি আগে থেকেই npm ব্যবহার করেন, npm-ও একটা option (নিচে [npm দিয়ে install](#install-with-npm) দেখুন)।
 
 ## macOS
 
@@ -62,13 +114,13 @@ Download চলার সময় command-টা কোনো progress দে�
 brew install --cask claude-code
 ```
 
-Homebrew দিয়ে install করলে নিজে নিজে update হয় না। মাঝে মাঝে `brew upgrade claude-code` চালিয়ে নিন।
+Homebrew-তে দুটো সংস্করণ আছে। `claude-code` চলে stable channel ধরে, যা সাধারণত প্রায় এক সপ্তাহ পিছিয়ে থাকে। `claude-code@latest` প্রতিটা নতুন release বেরোনোর সঙ্গে সঙ্গে পায়। Homebrew দিয়ে install করলে নিজে নিজে update হয় না, তাই মাঝে মাঝে `brew upgrade claude-code` (অথবা `brew upgrade claude-code@latest`) চালিয়ে নিন।
 
 ### Mac-এ সমস্যা হলে
 
-Install-এর ঠিক পরে **"command not found: claude"** এলে সাধারণত একটা নতুন Terminal window খুলতে হয়। তারপরও না পেলে বুঝবেন install folder-টা এখনো আপনার PATH-এ নেই। [troubleshooting page](/docs/foundations/troubleshooting) দেখুন।
+Install-এর ঠিক পরে **"command not found: claude"** এলে সাধারণত একটা নতুন Terminal window খুলতে হয়। তারপরও না পেলে বুঝবেন install folder-টা এখনো আপনার PATH-এ নেই। দুই লাইনের সমাধান আছে [troubleshooting page](/bn/docs/foundations/troubleshooting#claude-command-not-found-after-installing)-এ।
 
-Claude Code install করতে **কখনো `sudo` ব্যবহার করবেন না**। Permission error এলে বরং [troubleshooting page](/docs/foundations/troubleshooting) দেখুন।
+Claude Code install করতে **কখনো `sudo` ব্যবহার করবেন না**। Permission error এলে বরং [troubleshooting page](/bn/docs/foundations/troubleshooting) দেখুন।
 
 ## Windows
 
@@ -78,13 +130,15 @@ Claude Code install করতে **কখনো `sudo` ব্যবহার ক
 
 ### Option A: Native Windows (সবচেয়ে দ্রুত)
 
-**PowerShell** খুলুন। Windows key চাপুন, PowerShell type করুন, আর সাধারণভাবেই খুলুন।
+**PowerShell** খুলুন। Windows key চাপুন, PowerShell type করুন, আর সাধারণভাবেই খুলুন। **Windows PowerShell** বেছে নিন, যে নামের শেষে **(x86)** আছে সেটা না। ওটা 32-bit, আর installer ওতে চলতে রাজি হয় না।
 
 এটা paste করে Enter চাপুন:
 
 ```powershell
 irm https://claude.ai/install.ps1 | iex
 ```
+
+কোন window-তে আছেন বুঝতে পারছেন না? PowerShell-এ prompt শুরু হয় `PS C:\` দিয়ে, আর CMD-তে `PS` ছাড়া শুধু `C:\` দিয়ে। CMD-তে থাকলে এই page-এর ওপরের CMD command-টা ব্যবহার করুন।
 
 অথবা WinGet দিয়ে:
 
@@ -98,7 +152,7 @@ WinGet দিয়ে install করলে নিজে নিজে update হ
 
 ### Option B: WSL
 
-WSL (Windows Subsystem for Linux) Windows-এর ভেতরেই আপনাকে একটা Linux environment দেয়। আপনার project-এ Linux tool লাগলে এটা বেছে নিন।
+WSL (Windows Subsystem for Linux) Windows-এর ভেতরেই আপনাকে একটা Linux environment দেয়। আপনার project-এ Linux tool লাগলে এটা বেছে নিন, অথবা যদি Claude Code-এর sandboxing চান, যা WSL 2-এ চলে কিন্তু native Windows-এ চলে না।
 
 **Step 1:** WSL চালু করা মানে Windows-এর একটা setting বদলানো, তাই শুধু এই একটা step-এর জন্য Administrator হিসেবে PowerShell খুলতে হবে:
 
@@ -132,6 +186,8 @@ curl -fsSL https://claude.ai/install.sh | bash
 
 Alpine Linux-এ আগে `bash` আর `curl` install করে নিন (`apk add bash curl`)।
 
+নিজের system-এর package manager পছন্দ? Anthropic Debian, Ubuntu, Fedora, RHEL আর Alpine-এর জন্য signed apt, dnf আর apk repository-ও প্রকাশ করে। ওভাবে install করলে update আসে আপনার system-এর সাধারণ upgrade-এর সঙ্গে, নিজে থেকে না। Setup-এর command আছে [Anthropic-এর setup guide](https://code.claude.com/docs/en/setup#install-with-linux-package-managers)-এ।
+
 ## npm দিয়ে install [#install-with-npm]
 
 npm পছন্দ হলে আপনার [Node.js](https://nodejs.org) 18 বা তার নতুন version লাগবে। তারপর চালান:
@@ -143,17 +199,25 @@ npm install -g @anthropic-ai/claude-code@latest
 <VocabBridge term="npm" explanation="Node Package Manager: এমন একটা tool যা আপনার হয়ে program download আর install করে দেয়, developer tool-এর একটা app store-এর মতো।">npm</VocabBridge> native installer-এর মতো একই Claude Code program install করে।
 
 - এই command-এর সঙ্গে **কখনো `sudo` ব্যবহার করবেন না**। Claude Code `sudo` ছাড়াই নিজেকে update করে, তাই `sudo` দিয়ে install করলে আর update হতে পারে না। "EACCES: permission denied" এলে ওপরের native installer-এ চলে যান।
-- **npm 12-এ** npm default-ভাবে install script চালায় না, তাই `claude` লিখলে "claude native binary not installed" দেখাতে পারে। সমাধানের জন্য [troubleshooting page](/docs/foundations/troubleshooting) দেখুন।
+- **npm 12-এ** npm default-ভাবে install script চালায় না, তাই `claude` লিখলে "claude native binary not installed" দেখাতে পারে। সমাধানের জন্য [troubleshooting page](/bn/docs/foundations/troubleshooting#claude-native-binary-not-installed) দেখুন।
 
 ## ঠিকমতো হয়েছে কি না দেখুন
 
-যেকোনো operating system-এ:
+যেকোনো operating system-এ একটা নতুন terminal window খুলে চালান:
 
 ```bash
 claude --version
 ```
 
-একটা version number দেখার কথা। তার বদলে error এলে [troubleshooting page](/docs/foundations/troubleshooting) দেখুন।
+একটা version number আর তার পরে `(Claude Code)` দেখার কথা। তার বদলে error এলে [troubleshooting page](/bn/docs/foundations/troubleshooting) দেখুন।
+
+আরও ভালোভাবে মিলিয়ে দেখতে চালান:
+
+```bash
+claude doctor
+```
+
+এটা কোনো session শুরু না করেই আপনার install আর settings নিয়ে একটা report দেখায়, কিছুই বদলায় না, আর প্রতিটা warning-এর পাশে সমাধানের একটা পরামর্শ দেয়।
 
 ## Log in করে শুরু করুন
 
@@ -165,7 +229,13 @@ claude --version
 claude
 ```
 
-প্রথমবার এটা আপনাকে ধাপে ধাপে আপনার Anthropic account দিয়ে log in করিয়ে নেবে।
+প্রথমবার এটা আপনাকে ধাপে ধাপে আপনার Anthropic account দিয়ে log in করিয়ে নেবে:
+
+1. Claude Code জিজ্ঞেস করে আপনি কীভাবে log in করতে চান। আপনার Claude subscription বেছে নিন, অথবা API usage-এর টাকা দিলে Claude Console।
+2. আপনার browser খুলে যায়। Sign in করে অনুমতি দিন।
+3. Terminal-এ ফিরে আসুন। Claude Code login-টা মনে রাখে, তাই এক কম্পিউটারে এটা একবারই করতে হয়।
+
+Browser না খুললে `c` চেপে login link copy করুন আর নিজেই একটা browser-এ paste করুন। পরে account বদলাতে Claude Code-এর ভেতরে `/login` লিখুন। Sign out করতে লিখুন `/logout`।
 
 ### Step 2: একটা paid plan লাগবে
 
@@ -174,8 +244,10 @@ Claude Code-এর জন্য একটা paid plan লাগে। Free plan
 - **Claude Pro** ($20/month, অথবা বছরে একবারে bill করলে $17/month): বেশিরভাগ মানুষের জন্য ভালো। Limit প্রতি ৫ ঘণ্টায় reset হয়, তার ওপরে একটা weekly limit-ও আছে।
 - **Claude Max** ($100/month): Pro-এর 5x usage, প্রতিদিন ভারী ব্যবহারের জন্য
 - **Claude Ultra** ($200/month): Pro-এর 10x weekly usage, আর verified account-এ ৫ ঘণ্টার কোনো limit নেই
+- **Team আর Enterprise**: কাজের জায়গার plan। Team-এর seat-এ Claude Code আছে। Enterprise-এ তা নির্ভর করে আপনার seat আর role-এর ওপর, তাই admin-কে জিজ্ঞেস করুন।
+- **Claude Console**: কোনো subscription নেই। যতটুকু ব্যবহার করেন, API-র দরে ততটুকুর টাকা দেন।
 
-Claude Code আপনার Claude chat-এর সঙ্গে একই usage pool share করে। বিস্তারিত দেখুন [Pro vs Max vs Ultra](/docs/comparisons/pro-vs-max)-এ।
+Claude Code আপনার Claude chat-এর সঙ্গে একই usage pool share করে। বিস্তারিত দেখুন [Pro vs Max vs Ultra](/bn/docs/comparisons/pro-vs-max)-এ।
 
 এখনও না করে থাকলে [claude.ai](https://claude.ai)-এ sign up করুন।
 
@@ -194,7 +266,7 @@ Claude Code চালু হলে type করুন:
 Create a simple HTML page that says Hello World with some nice styling
 ```
 
-দেখুন কী হয়। Claude Code একটা file বানায়, তাতে HTML লেখে, তারপর আপনাকে জানায় কী করল।
+দেখুন কী হয়। Claude Code একটা file বানায়, তাতে HTML লেখে, তারপর আপনাকে জানায় কী করল। পরিবর্তন করার আগে জিজ্ঞেস করলে **Yes** বেছে নিন।
 
 browser-এ result দেখতে:
 - **Mac:** terminal-এ `open index.html`
@@ -206,20 +278,142 @@ browser-এ result দেখতে:
 
 > **Shortcut:** আপনি সরাসরি বলতেও পারেন: `"open the file in my browser"`। কীভাবে করতে হয়, ও জানে।
 
+## Claude Code update করা
+
+Update কীভাবে হবে তা নির্ভর করে আপনি কীভাবে install করেছেন তার ওপর।
+
+| যেভাবে install করেছেন | কীভাবে update হয় | এখনই update করতে |
+|---|---|---|
+| Native installer (`curl` বা `irm` command) | নিজে থেকেই, background-এ। পরেরবার Claude Code চালু করলে নতুন version শুরু হয়। | `claude update` |
+| Homebrew | নিজে থেকে না | `brew upgrade claude-code` (অথবা `brew upgrade claude-code@latest`) |
+| WinGet | নিজে থেকে না | `winget upgrade Anthropic.ClaudeCode` |
+| npm | নিজে থেকেই, যদি npm-এর global folder-এ `sudo` ছাড়া লেখা যায় | `npm install -g @anthropic-ai/claude-code@latest` |
+| apt, dnf বা apk | নিজে থেকে না | আপনার system-এর সাধারণ upgrade |
+
+চমক কম চান? Claude Code-এর ভেতরে `/config` চালিয়ে **Auto-update channel**-কে **stable** করে দিন। Stable সাধারণত প্রায় এক সপ্তাহ পিছিয়ে থাকে আর বড় সমস্যাওয়ালা release বাদ দেয়। অসুবিধা একটাই: সদ্য আসা কোনো model-এর জন্য stable-এর চেয়ে নতুন version লাগতে পারে।
+
+## Claude Code uninstall করা
+
+যেভাবে install করেছেন, তার সঙ্গে মেলে এমন লাইনটা ব্যবহার করুন।
+
+**Mac, Linux বা WSL-এ native installer:**
+
+```bash
+rm -f ~/.local/bin/claude
+rm -rf ~/.local/share/claude
+```
+
+**Windows-এ native installer (PowerShell):**
+
+```powershell
+Remove-Item -Path "$env:USERPROFILE\.local\bin\claude.exe" -Force
+Remove-Item -Path "$env:USERPROFILE\.local\share\claude" -Recurse -Force
+```
+
+**Homebrew** (`claude-code@latest` install করে থাকলে ওই নামটা ব্যবহার করুন):
+
+```bash
+brew uninstall --cask claude-code
+```
+
+**WinGet:**
+
+```powershell
+winget uninstall Anthropic.ClaudeCode
+```
+
+**npm:**
+
+```bash
+npm uninstall -g @anthropic-ai/claude-code
+```
+
+এই command-গুলো program-টা সরায়, কিন্তু আপনার settings আর session history রেখে দেয়, যা থাকে আপনার home folder-এর একটা `.claude` folder আর একটা `.claude.json` file-এ। ওগুলো মুছলে আপনার settings, অনুমতি দেওয়া tool, MCP server-এর setup আর history চিরতরে মুছে যায়, তাই সত্যিই চাইলে তবেই করুন। Desktop app, VS Code extension আর JetBrains plugin একই folder ব্যবহার করে, আর পরেরবার চালু হলে সেটা আবার বানিয়ে নেয়।
+
+Uninstall-এর পরও `claude` চললে বুঝবেন অন্য কোনোভাবে install করা দ্বিতীয় একটা copy আছে। সেটা খুঁজে বের করার উপায় আছে [Anthropic-এর guide](https://code.claude.com/docs/en/troubleshoot-install#check-for-conflicting-installations)-এ।
+
+## Terminal ছাড়া install [#install-without-a-terminal]
+
+Claude Code চালানোর পাঁচটা পথের একটা হলো terminal। এর কোনোটাই Free plan-এ চলে না।
+
+| পথ | কীভাবে পাবেন | জেনে রাখা ভালো |
+|---|---|---|
+| **Desktop app** | [claude.com/download](https://claude.com/download) থেকে Claude download করুন, sign in করুন, আর **Code** tab-এ click করুন | Mac আর Windows। Linux-এ beta চলছে, Ubuntu আর Debian-এর জন্য। Claude Code ভেতরেই আছে, তাই CLI বা Node.js install করতে হয় না। একটা paid Claude subscription লাগে। |
+| **VS Code** | Extensions view খুলুন (Mac-এ `Cmd+Shift+X`, Windows আর Linux-এ `Ctrl+Shift+X`), "Claude Code" খুঁজে install করুন | VS Code 1.94.0 বা তার পরের version, আর একটা paid plan বা Console account লাগে। Cursor-এও install হয়। এর সঙ্গে Claude Code-এর নিজস্ব copy থাকে, তবে এটা আপনার terminal-এ `claude` command যোগ করে না। |
+| **JetBrains** | JetBrains Marketplace থেকে Claude Code plugin install করে IDE restart করুন | IntelliJ IDEA, PyCharm, WebStorm আর অন্যগুলোতে চলে। VS Code extension-এর মতো না, এর জন্য আগে এই page-এর CLI install করা থাকতে হয়। |
+| **Web** | [claude.ai/code](https://claude.ai/code)-এ যান | কিছুই install করতে হয় না। এটা Anthropic-এর server-এ চলে আর GitHub repository-তে থাকা code নিয়ে কাজ করে, আপনার কম্পিউটারের file নিয়ে না। একটা Claude subscription লাগে, Console account-এ হয় না। |
+
+কোনটা আপনার জন্য মানানসই বুঝতে পারছেন না? তুলনা আছে [কোন Claude interface ব্যবহার করবেন](/bn/docs/foundations/which-interface)-এ।
+
 ## এরপর কী
 
 আপনি শুরু করে ফেলেছেন। এখান থেকে কোথায় যাবেন:
 
 - **[Full Guided Setup](/guide)** আসল project-এর জন্য Claude Code configure করতে
 - **[CLAUDE.md Guide](/bn/docs/foundations/claude-md)** যাতে Claude Code এক session থেকে আরেক session-এ আপনার preference মনে রাখে
-- **[Glossary](/docs/foundations/glossary)** অচেনা যেকোনো term-এর জন্য
+- **[Permission](/bn/docs/foundations/permissions)** যাতে প্রতিটা command-এ Allow click করা বন্ধ করতে পারেন
+- **[Glossary](/bn/docs/foundations/glossary)** অচেনা যেকোনো term-এর জন্য
 
 ### এখনও terminal-এর জন্য তৈরি নন?
 
-একদম ঠিক আছে। [Lovable](https://lovable.link/4IOZkKK) দিয়ে আপনি একটা visual interface-এ AI দিয়ে app বানাতে পারবেন। terminal নেই, code নেই। যখন তৈরি হবেন, Claude Code-এ ফিরে আসবেন। (ওই link দিয়ে প্রথম মাসে 20% ছাড়।)
+একদম ঠিক আছে। ওপরের table-এর desktop app দিয়ে শুরু করুন। ওটা একই Claude Code, শুধু command-এর বদলে button।
+
+Code একেবারেই ছুঁতে না চাইলে [Lovable](https://lovable.link/4IOZkKK) দিয়ে আপনি একটা visual interface-এ AI দিয়ে app বানাতে পারবেন। terminal নেই, code নেই। যখন তৈরি হবেন, Claude Code-এ ফিরে আসবেন। (ওই link দিয়ে প্রথম মাসে 20% ছাড়।)
 
 ### এখনও আটকে আছেন?
 
-- [Troubleshooting page](/docs/foundations/troubleshooting) common সমস্যার সমাধানের জন্য
-- [Anthropic's official documentation](https://docs.anthropic.com/en/docs/claude-code) সবচেয়ে নতুন তথ্যের জন্য
+- [Troubleshooting page](/bn/docs/foundations/troubleshooting) আপনার error message-টা হুবহু খুঁজে নিতে
+- [Anthropic's official documentation](https://code.claude.com/docs/en/setup) সবচেয়ে নতুন তথ্যের জন্য
 - [Claude Code GitHub issues](https://github.com/anthropics/claude-code/issues) অন্যরাও একই সমস্যায় পড়েছেন কি না দেখতে
+
+## Claude Code install করা নিয়ে প্রশ্ন
+
+<FaqSchema
+  items={[
+    {
+      question: 'Claude Code কীভাবে install করব?',
+      answer:
+        'একটা terminal খুলে একটা command চালান। macOS, Linux বা WSL-এ: curl -fsSL https://claude.ai/install.sh | bash। Windows PowerShell-এ: irm https://claude.ai/install.ps1 | iex। তারপর claude লিখুন আর একটা paid Claude plan বা Claude Console account দিয়ে sign in করুন।',
+    },
+    {
+      question: 'Claude Code install করা কি free?',
+      answer:
+        'Install করা free, কিন্তু Free plan-এ এটা ব্যবহার করা যায় না। Claude Code-এর জন্য লাগে Claude Pro (মাসে $20), Max, Ultra, Team বা Enterprise, অথবা এমন একটা Claude Console account যা API usage-এর টাকা দেয়।',
+    },
+    {
+      question: 'Claude Code install করতে কি Node.js লাগে?',
+      answer:
+        'না। Native installer, Homebrew আর WinGet-এ Node.js লাগে না। লাগে শুধু npm দিয়ে install করলে, আর তখন Node.js 18 বা তার পরের version দরকার।',
+    },
+    {
+      question: 'Claude Code কীভাবে update করব?',
+      answer:
+        'Native install background-এ নিজে থেকেই update হয়। এখনই update করতে claude update চালান। Homebrew আর WinGet-এর install নিজে থেকে update হয় না: brew upgrade claude-code অথবা winget upgrade Anthropic.ClaudeCode চালান।',
+    },
+    {
+      question: 'Terminal ছাড়া কি Claude Code ব্যবহার করা যায়?',
+      answer:
+        'হ্যাঁ। Claude desktop app-এর Code tab-এ Claude Code আছে, VS Code extension আপনার editor-এ একটা chat panel যোগ করে, আর claude.ai/code এটা browser-এ চালায়। ব্যতিক্রম JetBrains plugin: এর জন্য আগে terminal-এর সংস্করণ install করা থাকতে হয়।',
+    },
+  ]}
+/>
+
+### Claude Code কীভাবে install করব?
+
+একটা terminal খুলে একটা command চালান। macOS, Linux বা WSL-এ: `curl -fsSL https://claude.ai/install.sh | bash`। Windows PowerShell-এ: `irm https://claude.ai/install.ps1 | iex`। তারপর `claude` লিখুন আর একটা paid Claude plan বা Claude Console account দিয়ে sign in করুন।
+
+### Claude Code install করা কি free?
+
+Install করা free, কিন্তু Free plan-এ এটা ব্যবহার করা যায় না। Claude Code-এর জন্য লাগে Claude Pro (মাসে $20), Max, Ultra, Team বা Enterprise, অথবা এমন একটা Claude Console account যা API usage-এর টাকা দেয়।
+
+### Claude Code install করতে কি Node.js লাগে?
+
+না। Native installer, Homebrew আর WinGet-এ Node.js লাগে না। লাগে শুধু npm দিয়ে install করলে, আর তখন Node.js 18 বা তার পরের version দরকার।
+
+### Claude Code কীভাবে update করব?
+
+Native install background-এ নিজে থেকেই update হয়। এখনই update করতে `claude update` চালান। Homebrew আর WinGet-এর install নিজে থেকে update হয় না: `brew upgrade claude-code` অথবা `winget upgrade Anthropic.ClaudeCode` চালান।
+
+### Terminal ছাড়া কি Claude Code ব্যবহার করা যায়?
+
+হ্যাঁ। Claude desktop app-এর Code tab-এ Claude Code আছে, VS Code extension আপনার editor-এ একটা chat panel যোগ করে, আর claude.ai/code এটা browser-এ চালায়। ব্যতিক্রম JetBrains plugin: এর জন্য আগে terminal-এর সংস্করণ install করা থাকতে হয়।

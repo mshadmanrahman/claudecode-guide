@@ -46,7 +46,7 @@ export default function BnForDesignersPage() {
   const copy = BN_DESIGNERS_HUB.content;
   const stale = BN_DESIGNERS_HUB.sourceHash !== sourceHash(DESIGNERS_HUB);
   return (
-    <main lang="bn" className="overflow-x-clip">
+    <div lang="bn" className="overflow-x-clip">
       <CollectionSchema
         name={title}
         description={description}
@@ -63,6 +63,6 @@ export default function BnForDesignersPage() {
       </div>
       <DesignerGettingStarted locale="bn" copy={copy.gettingStarted} />
       <DesignerWhyExists copy={copy.why} />
-    </main>
+    </div>
   );
 }

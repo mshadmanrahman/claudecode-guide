@@ -105,7 +105,7 @@ export const MARKETER_GUIDES: Record<string, MarketerGuide> = {
     description:
       'How to use Claude for social media: draft LinkedIn, X and Instagram posts that sound human, then save your brief as a skill so every post starts on brand.',
     intro:
-      'Social drafting should take 5 minutes, not 45. Claude gets you there if you brief it with your angle, not just your topic.',
+      'Social drafting should not eat your afternoon. Claude gets you there if you brief it with your angle, not just your topic.',
     situation: {
       scene:
         'The content calendar has 15 posts due this week. You have ideas but not words.',
@@ -113,7 +113,7 @@ export const MARKETER_GUIDES: Record<string, MarketerGuide> = {
         'After this guide you\'ll have a social media drafting process that\'s faster than writing from scratch and produces better first drafts.',
     },
     outcomes: [
-      'A drafting process for any social platform in under 2 minutes',
+      'A drafting process for any social platform',
       'Posts that require editing, not rewrites',
       'A consistent output rate that keeps your calendar full',
     ],
@@ -187,7 +187,7 @@ export const MARKETER_GUIDES: Record<string, MarketerGuide> = {
         'After this guide you\'ll have a process that turns a brief into a draft you\'re proud to edit, not embarrassed to read.',
     },
     outcomes: [
-      'A complete first draft from a brief in under 20 minutes',
+      'A complete first draft from a brief',
       'A blog post structure that works for any topic',
       'A co-writing workflow you\'ll use for every article',
     ],
@@ -200,7 +200,7 @@ export const MARKETER_GUIDES: Record<string, MarketerGuide> = {
       {
         title: 'Write the brief before you open Claude',
         description:
-          'The brief is not optional prep work. It is the actual work. Before you type anything into Claude, write down: the topic, your specific angle on it, the target reader (role, company size, pain point), the primary keyword, the structure you want, the tone, and the target word count. If any of these are vague, the draft will be vague. 10 minutes on the brief saves 40 minutes of rewriting.',
+          'The brief is not optional prep work. It is the actual work. Before you type anything into Claude, write down: the topic, your specific angle on it, the target reader (role, company size, pain point), the primary keyword, the structure you want, the tone, and the target word count. If any of these are vague, the draft will be vague. Time spent on the brief saves rewriting later.',
       },
       {
         title: 'Ask Claude to generate 5 possible angles first',
@@ -215,7 +215,7 @@ export const MARKETER_GUIDES: Record<string, MarketerGuide> = {
       {
         title: 'Draft section by section for better quality',
         description:
-          'Do not ask Claude to write the full 1,200 words in one pass. Ask for the intro and first section, review it, then continue. This lets you catch tone drift early, steer the argument if it goes off-track, and add your own examples or data before Claude invents ones you\'d have to remove. The extra 10 minutes of oversight produces a noticeably better draft.',
+          'Do not ask Claude to write the full 1,200 words in one pass. Ask for the intro and first section, review it, then continue. This lets you catch tone drift early, steer the argument if it goes off-track, and add your own examples or data before Claude invents ones you\'d have to remove. The extra oversight produces a better draft.',
         appDemo: {
           steps: [
             {
@@ -321,7 +321,7 @@ export const MARKETER_GUIDES: Record<string, MarketerGuide> = {
       scene:
         'The campaign goes live next week and you need 5 ad variations for A/B testing and you\'re staring at a blank doc.',
       outcome:
-        'After this guide you\'ll have more ad copy variations in 10 minutes than most people write in a day.',
+        'After this guide you\'ll have a full set of ad copy variations to test, written from one brief.',
     },
     outcomes: [
       'Multiple ad variations ready for A/B testing',
@@ -365,7 +365,7 @@ export const MARKETER_GUIDES: Record<string, MarketerGuide> = {
       {
         title: 'Ask Claude to evaluate its own output',
         description:
-          'After generating the variations, ask: "Which of these would you click and why? Which one is weakest and why?" Claude will often catch a weak hook or a claim that does not land. This takes 30 seconds and frequently surfaces the real problem before it goes into your ad account.',
+          'After generating the variations, ask: "Which of these would you click and why? Which one is weakest and why?" Claude will often catch a weak hook or a claim that does not land. This is one extra prompt, and it can surface the real problem before it goes into your ad account.',
       },
     ],
     nextLink: {
@@ -456,7 +456,7 @@ export const MARKETER_GUIDES: Record<string, MarketerGuide> = {
         'After this guide you\'ll have a market research workflow that gives you a solid first draft to validate, not a starting point of nothing.',
     },
     outcomes: [
-      'A competitive landscape in under 30 minutes',
+      'A competitive landscape summary you can check and build on',
       'Customer persona drafts to validate with real data',
       'Research hypotheses to test, not just open questions',
     ],

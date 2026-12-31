@@ -12,7 +12,9 @@ import { GithubStarCta } from "@/components/github-star-cta";
 import { BlogContent } from "@/components/blog-content";
 import { AuthorBio } from "@/components/author-bio";
 import { notFound } from "next/navigation";
-import { getPostBySlug, getRelatedPosts, blogPosts } from "@/data/blog-posts";
+import { getPostBySlug, getRelatedPosts, getSortedPosts, blogPosts } from "@/data/blog-posts";
+import { SectionRuler } from "@/components/docs/section-ruler";
+import { PostRail, type RailItem } from "@/components/blog/post-rail";
 import type { Metadata } from "next";
 import { ArticleSchema } from "@/components/article-schema";
 import { ArticleHeader } from "@/components/docs/article-header";
@@ -108,11 +110,39 @@ export default async function BlogPostPage(props: PageProps) {
   const post = getPostBySlug(params.slug);
   if (!post) notFound();
 
-  const relatedPosts = getRelatedPosts(params.slug, 3);
+  const relatedPosts = getRelatedPosts(params.slug);
   // Posts open with an inline hero <img>. Lift it out so next/image can size,
   // compress and preload it (it is the LCP element).
   const hero = post.content.match(/^\s*<img src="(\/blog-hero-[^"]+)" alt="([^"]*)"[^>]*\/>/);
-  const bodyHtml = hero ? post.content.slice(hero[0].length) : post.content;
+  const rawBody = hero ? post.content.slice(hero[0].length) : post.content;
+
+  // Give every <h2> an id so the margin rail (and anyone sharing a link) can point at it.
+  const rail: RailItem[] = [];
+  const bodyHtml = rawBody.replace(/<h2>([\s\S]*?)<\/h2>/g, (_match, inner: string) => {
+    const text = inner
+      .replace(/<[^>]+>/g, "")
+      .replace(/&amp;/g, "&")
+      .replace(/&lt;/g, "<")
+      .replace(/&gt;/g, ">")
+      .replace(/&quot;/g, '"')
+      .replace(/&#39;|&apos;/g, "'")
+      .trim();
+    const base =
+      text
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "") || "section";
+    let id = base;
+    for (let n = 2; rail.some((item) => item.id === id); n++) id = `${base}-${n}`;
+    rail.push({ id, text });
+    return `<h2 id="${id}">${inner}</h2>`;
+  });
+
+  // Oldest first, so the ruler reads left to right like a timeline.
+  const timeline = getSortedPosts().reverse();
+  const at = timeline.findIndex((p) => p.slug === post.slug);
+  const older = at > 0 ? timeline[at - 1] : null;
+  const newer = at >= 0 && at < timeline.length - 1 ? timeline[at + 1] : null;
   const wordCount = post.content
     .replace(/<[^>]+>/g, " ")
     .split(/\s+/)
@@ -128,24 +158,34 @@ export default async function BlogPostPage(props: PageProps) {
         datePublished={post.date}
         crumbs={[{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: post.title, path: `/blog/${post.slug}` }]}
       />
-      <article className="ccg-post mx-auto w-full px-4 pt-10 pb-16 sm:px-6 sm:pt-14">
+      <article className="ccg-post relative mx-auto w-full px-4 pt-10 pb-16 sm:px-6 sm:pt-14">
         <Link href="/blog" className="ccg-back">
           <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
           back to blog
         </Link>
 
         <ArticleHeader
-          crumbs={["blog", formatDate(post.date)]}
+          crumbs={[{ label: "blog", href: "/blog" }, formatDate(post.date)]}
           meta={`${readMinutes} min read`}
           title={post.title}
           lead={post.description}
+          ruler={
+            <SectionRuler
+              section="Blog"
+              sectionHref="/blog"
+              pages={timeline.map((p) => ({ slug: `blog/${p.slug}`, url: `/blog/${p.slug}`, title: p.title }))}
+              current={`blog/${post.slug}`}
+            />
+          }
         >
-          <ul className="ccg-tags mt-5" aria-label="Tags">
+          <ul className="ccg-tags" aria-label="Tags">
             {post.tags.map((tag) => (
               <li key={tag}>{tag}</li>
             ))}
           </ul>
         </ArticleHeader>
+
+        {rail.length >= 3 ? <PostRail items={rail} /> : null}
 
         <div className="prose ccg-prose max-w-none">
           {hero && (
@@ -254,27 +294,47 @@ export default async function BlogPostPage(props: PageProps) {
             >
               Related posts
             </h2>
-            <div className="grid gap-3">
+            <ul className="ruled m-0 list-none p-0">
               {relatedPosts.map((related) => (
-                <Link
-                  key={related.slug}
-                  href={`/blog/${related.slug}`}
-                  className="glass hm-card flex flex-col gap-2 rounded-xl p-5"
-                >
-                  <time dateTime={related.date} className="font-mono text-xs text-fd-muted-foreground">
-                    {formatDate(related.date)}
-                  </time>
-                  <h3 className="text-body font-medium tracking-[-0.01em] text-fd-foreground">
-                    {related.title}
-                  </h3>
-                  <p className="line-clamp-2 text-sm text-fd-muted-foreground">
-                    {related.description}
-                  </p>
-                </Link>
+                <li key={related.slug}>
+                  <Link href={`/blog/${related.slug}`} className="ruled-row post-row">
+                    <time dateTime={related.date} className="font-mono text-xs text-fd-muted-foreground">
+                      {formatDate(related.date)}
+                    </time>
+                    <span className="min-w-0">
+                      <span className="block text-body font-medium tracking-[-0.01em] text-fd-foreground">
+                        {related.title}
+                      </span>
+                      <span className="mt-1 line-clamp-2 block text-sm text-fd-muted-foreground">
+                        {related.description}
+                      </span>
+                    </span>
+                    <ArrowRight className="ruled-arrow h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         )}
+
+        {older || newer ? (
+          <nav aria-label="Older and newer posts" className="ccg-pager">
+            {older ? (
+              <Link href={`/blog/${older.slug}`} className="ccg-pager-card">
+                <span className="ccg-pager-label">older</span>
+                <span className="ccg-pager-title">{older.title}</span>
+              </Link>
+            ) : (
+              <span aria-hidden="true" className="max-sm:hidden" />
+            )}
+            {newer ? (
+              <Link href={`/blog/${newer.slug}`} className="ccg-pager-card ccg-pager-card--next">
+                <span className="ccg-pager-label">newer</span>
+                <span className="ccg-pager-title">{newer.title}</span>
+              </Link>
+            ) : null}
+          </nav>
+        ) : null}
 
         <div className="mt-16 border-t border-fd-border pt-8">
           <EmailCapture placement="blog-post" />

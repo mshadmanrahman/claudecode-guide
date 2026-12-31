@@ -9,7 +9,7 @@ import { CHROME_GUIDES } from '@/lib/chrome-guides';
 
 export default function ForChromePage() {
   return (
-    <main className="overflow-x-clip">
+    <div className="overflow-x-clip">
       <ChromeHero />
       <PersonaWorkflowStrip persona="chrome" />
       <div id="guides">
@@ -26,6 +26,6 @@ export default function ForChromePage() {
       <div className="mx-auto max-w-3xl px-6 py-24">
         <EmailCapture placement="for-chrome-footer" />
       </div>
-    </main>
+    </div>
   );
 }

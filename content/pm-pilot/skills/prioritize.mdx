@@ -1,14 +1,28 @@
 ---
 title: "Prioritize"
 command: "/prioritize"
-description: "RICE, ICE, WSJF, MoSCoW, Kano. Pick one or let it recommend the right fit."
+description: "Scores and ranks a feature list with RICE, ICE, WSJF, MoSCoW, Value/Effort, Kano or weighted scoring, with one line of reasoning per score."
 ---
+
+/prioritize takes a list of features or initiatives and ranks it with an established framework, choosing the framework from how you phrase the request. You get back a scored table or ordered list where every score has a one-line reason and every guess is tagged as an assumption.
 
 ## What it does
 
 /prioritize scores a list of features or initiatives using structured prioritization frameworks. You give it the items and your context. It applies the framework, shows its work, and outputs a ranked list with the reasoning for each score.
 
 The goal isn't to generate a number that makes one option win. It's to make the tradeoffs explicit so you can have an honest conversation about them with your team.
+
+## What you get back
+
+It depends on which of five modes your request falls into:
+
+| Mode | You ask | You get |
+|------|---------|---------|
+| Stack rank | "What should we build next?" | Ordered list with one-line reasoning per item |
+| Scoring | "Score these 10 features" | Framework table, ranked list and a recommendation |
+| Opportunity assessment | "Where's the biggest opportunity?" | Gap analysis and underserved areas |
+| Trade-off analysis | "Should we do A or B?" | Side-by-side comparison |
+| Scope cut | "We need to cut scope" | Keep, Cut or Defer table with what is lost by cutting each item |
 
 ## When to use it
 
@@ -22,10 +36,62 @@ Say: `rank these features` and paste the list
 
 Or specify the framework: `rank these features using RICE`
 
-If you don't specify a framework, the skill will ask a few questions about your situation (team size, decision-making context, whether you have confidence intervals for reach) and recommend the best fit.
+If you name a framework, the skill uses it. If you don't, it picks one from context:
+
+| Your context | Framework it picks |
+|--------------|--------------------|
+| "Score these features", nothing else | RICE |
+| "Quick prioritization" | ICE |
+| SAFe team, or you mention cost of delay | WSJF |
+| Scope negotiation or release planning | MoSCoW |
+| A stakeholder presentation | Value/Effort matrix |
+| Understanding user expectations | Kano |
+| You mention your own criteria | Weighted scoring |
+
+## Example
+
+```
+Score these features with RICE for Q3 planning. We have four engineers.
+- Saved searches
+- Bulk export to CSV
+- SSO for enterprise accounts
+```
+
+Example of the output shape (placeholders, not real data):
+
+```
+| Feature | Reach | Impact | Confidence | Effort | RICE Score |
+| (name)  | (users per quarter) | (0.25 to 3) | (50 to 100%) | (person-months) | (R x I x C / E) |
+
+Reasoning: (one line per score, low-confidence scores tagged [Assumption])
+Ranked list: (items in order)
+Recommendation: (what to do first and why)
+```
+
+## How it works
+
+1. It gathers the items. If you did not give a list, it asks what needs prioritizing, the context (quarterly planning, scope cut, new initiative) and any constraints such as team size or deadline.
+2. It detects the mode and selects the framework, using the rules in the two tables above. If your phrasing is ambiguous, it asks.
+3. It scores each item on the framework's dimensions and writes one line of reasoning per score.
+4. It presents the result in the format for that mode.
+5. It suggests a next step, such as writing a [PRD](/pm-pilot/guide/skills/prd) for the top item.
+
+For weighted scoring, it first asks you for three to five criteria and weights that sum to 100%.
 
 ## What you need
 
-A list of items to prioritize and enough context to score them. The skill will ask for missing inputs (effort estimates, reach estimates) if you don't provide them. Works with zero integrations.
+A list of items to prioritize and enough context to score them. Works with zero integrations. Reach and effort figures you supply make the scores yours. Figures it has to estimate come back tagged `[Assumption]`.
+
+## Limits
+
+- Scores built on guesses are still guesses. Read the assumption tags before you show the table to anyone.
+- If two items score within 10% of each other, it calls a tie and leaves the judgment to you.
+- It does not present one framework as the right answer. Running a second framework on the same list is a fair check.
+- It prefers fewer, well-reasoned items over a long list with thin reasoning, so trim the backlog before you paste it.
+
+## Related
+
+- [Synthesize Interviews](/pm-pilot/guide/skills/synthesize-interviews) to get evidence for impact scores
+- [Prepare for a roadmap review](/docs/workflows/prepare-for-a-roadmap-review) in the main guide
 
 <GitHubCta skill="prioritize" />

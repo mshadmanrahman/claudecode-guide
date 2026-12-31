@@ -83,3 +83,28 @@ export function articleJsonLd({ headline, description, path, datePublished, chec
     publisher: { "@type": "Organization", "@id": ORGANIZATION_ID, name: ORGANIZATION.name, url: SITE_URL, logo: ORGANIZATION.logo },
   };
 }
+
+export interface DatasetInfo {
+  name: string;
+  description: string;
+  /** Site path of the raw file, such as "/data/claude-code-context-overhead.json". */
+  file: string;
+}
+
+/** The raw data behind a test page, so dataset search and assistants can find and credit it. */
+export function datasetJsonLd({ name, description, file }: DatasetInfo, path: string) {
+  const dates = contentDates(path);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name,
+    description,
+    url: `${SITE_URL}${path}`,
+    license: "https://opensource.org/license/mit",
+    isAccessibleForFree: true,
+    ...(dates ? { datePublished: dates.published, dateModified: dates.modified } : {}),
+    creator: { "@type": "Person", "@id": PERSON_ID, name: PERSON.name, url: PERSON.url },
+    publisher: { "@type": "Organization", "@id": ORGANIZATION_ID, name: ORGANIZATION.name, url: SITE_URL },
+    distribution: [{ "@type": "DataDownload", encodingFormat: "application/json", contentUrl: `${SITE_URL}${file}` }],
+  };
+}

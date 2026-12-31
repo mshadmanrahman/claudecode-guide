@@ -1,14 +1,24 @@
 ---
 title: "Ask Company"
 command: "/ask-company"
-description: "Searches org context and memory to answer ownership questions. Surprisingly useful."
+description: "A template skill that searches Confluence, Jira and Slack to answer who owns what at your company, with sources and the gaps it could not fill."
 ---
+
+/ask-company answers questions about your own organization (who owns a system, how a process works, why a decision was made) by searching the internal tools you have connected. You get back a short direct answer, the people and documents behind it, and a list of every source it checked.
 
 ## What it does
 
-/ask-company answers questions about your organization using the context stored in your memory files. Who owns the payments infrastructure. Which team controls the search ranking algorithm. Who to talk to about data access. What the policy is on third-party integrations.
+This skill is a template. You fill in your company name, a trigger phrase and the sources you have connected, and it becomes a knowledge assistant for your org. It then searches Confluence, Jira, Slack and any other configured source in parallel and combines what it finds into one answer.
 
-The answers come from what's been written to your memory over time (from meetings, from people-sync, from your own notes). The more you use PM Pilot, the better this gets.
+It is built for the questions that normally cost you three Slack messages and a day of waiting: ownership, process, history, status and "who knows about this".
+
+## What you get back
+
+- A heading that restates your question, then a direct answer in two to four sentences
+- **Key people**, each with their role in this context and the source
+- **Relevant documents**, linked, with a one-line description
+- **Recent activity**, dated
+- **Sources searched**, including the ones that returned nothing
 
 ## When to use it
 
@@ -18,14 +28,60 @@ The answers come from what's been written to your memory over time (from meeting
 
 ## How to trigger it
 
-Say: `who owns [area] at my company`
+Say: `who owns [area]`, `which team handles [area]` or `how does [thing] work here`
 
-Example: `who owns search ranking at Keystone`
+You can also use the trigger phrase you set in the skill's configuration, for example `ask yourcompany`.
+
+## Example
+
+```
+Who owns the billing system?
+```
+
+Example of the output shape (placeholders, not real data):
+
+```
+## Who owns the billing system?
+(direct answer, 2 to 4 sentences)
+
+### Key People
+- (name): (role in this context) (source)
+
+### Relevant Documents
+- (document title and link): (one-line description)
+
+### Recent Activity
+- (date): (what happened) (source)
+
+### Sources Searched
+(every source checked, including ones with no results)
+```
+
+## How it works
+
+1. It classifies the question as ownership, process, history, status or people. Each type has its own primary sources, for example Jira component owners for ownership and Slack threads for history.
+2. It expands your wording into three to five search variations, because internal tools mix acronyms, project codenames and official names.
+3. It searches all configured sources in parallel: Confluence pages, Jira epics and issues, Slack messages and, if configured, GitHub.
+4. It writes the answer, ranking official documentation above informal chat, recent information above old, and owners above passing mentions.
+
+If it cannot find an answer, it says so, lists what it searched and any partial matches, and suggests a channel or a likely owner to ask.
 
 ## What you need
 
-Memory files with org context. If you've been running /people-sync after meetings, this gets populated automatically. If you're starting fresh, you can seed it by pasting your org chart or a description of team ownership into a memory file.
+At least one connected source. The skill file lists Confluence, Jira and Slack by default, with GitHub, Gmail, Notion and Linear as options you can turn on. Edit the configuration block at the top of the skill file to set your company name and sources. Adding your team structure with keywords is optional and helps it route questions.
 
-Works without integrations, but the output is only as good as what's in memory.
+The [integrations page](/pm-pilot/guide/integrations) covers connecting these tools. If you are new to connecting tools to Claude Code, read [MCP servers](/docs/patterns/mcp-servers) first.
+
+## Limits
+
+- It only surfaces what the tools you connected let you see.
+- It does not guess. An incomplete answer is labeled as incomplete, with what is missing.
+- It flags when the best source it found is older than six months.
+- Every fact is cited, so an answer with few sources is a signal to check with a person.
+
+## Related
+
+- [Deep Context](/pm-pilot/guide/skills/deep-context) for a full timeline on one topic instead of a quick answer
+- [People Sync](/pm-pilot/guide/skills/people-sync) to build stakeholder files from your meetings
 
 <GitHubCta skill="ask-company" />

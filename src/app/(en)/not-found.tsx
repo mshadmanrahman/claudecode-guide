@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="relative isolate flex min-h-screen flex-col">
+    <div className="relative isolate bg-[var(--bg)] flex min-h-screen flex-col">
       <NotFoundBody />
       <SiteFooter />
     </div>

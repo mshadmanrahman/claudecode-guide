@@ -1435,23 +1435,27 @@ Check: [আমি কীভাবে বিচার করব; যা নিয
     },
   },
   "what-is-safe-to-paste": {
-    sourceHash: "71c13e57b14ec79d",
-    translatedAt: "2026-12-17",
+    sourceHash: "9a7770e3be4f4c60",
+    translatedAt: "2026-12-31",
     content: {
       title: "Claude-এ কী paste করা safe?",
       slug: "what-is-safe-to-paste",
-      duration: "৮ মিনিট",
+      duration: "১০ মিনিট",
       difficulty: "beginner",
       availableRoutes: ["app"],
       description:
-        "Claude-এ কী কখনও paste করবেন না, আগে কী সরিয়ে নেবেন, আর privacy setting কোথায় আছে। Anthropic-এর নিজের privacy page অনুযায়ী, December 2026-এ check করা।",
+        "Claude-এ paste করার জন্য safe, আগে জিজ্ঞেস করুন আর কখনও না, এই তিন ভাগের তালিকা। সঙ্গে chat দিয়ে model train হয় কি না, chat কতদিন রাখা হয়, আর setting কোথায়। December 2026-এ check করা।",
       intro:
-        "এমন কাজ paste করুন, যেটা আপনার employer আগে থেকেই approve করেছে এমন কোনো বাইরের service-এ পাঠাতে আপনার আপত্তি নেই। Password, card বা bank number, কিংবা অন্য মানুষের private তথ্য কখনও paste করবেন না। বাকি যা-ই paste করুন, তার আগে নাম আর চেনা যায় এমন তথ্য সরিয়ে ফেলুন, আর দুটো setting check করে নিন: আপনার chat দিয়ে model train করা যাবে কি না, আর কোনো chat share করা আছে কি না।\n\nPersonal plan-এর (Free, Pro, Max আর Ultra) জন্য Anthropic-এর privacy page-এ কী বলা আছে, এই page-এ সেটাই বুঝিয়ে বলা হয়েছে, check করা হয়েছে December 17, 2026-এ। এটা legal advice নয়। আপনার স্কুল, কোম্পানি বা client-এর নিজস্ব নিয়ম থাকলে সেটাই আগে মানতে হবে।",
+        "Paste করা safe: আপনার নিজের draft আর note, public তথ্য, আর নাম ও চেনা যায় এমন তথ্য সরিয়ে নেওয়ার পর কাজের জিনিস।\n\nআগে জিজ্ঞেস করুন: যা আপনার employer, স্কুল বা client-এর, যেমন contract, client file, ছাত্রছাত্রী বা রোগীর record, প্রকাশ না হওয়া plan আর company-র code। এটা ঠিক করে আপনার organization, Anthropic না।\n\nকখনও paste করবেন না: password, API key আর login code, card, bank আর সরকারি ID number, কিংবা অন্য মানুষের private তথ্য, যেমন health, বেতন বা disciplinary record।\n\nChat দিয়ে কি model train হয়? Personal plan-এ (Free, Pro, Max আর Ultra) শুধু তখনই, যখন \"Help improve our AI models\" setting on থাকে, সঙ্গে safety review-এর জন্য flag হওয়া chat আর যেসব chat-এ আপনি thumbs up বা down দেন। Team, Enterprise আর API-তে default-এ হয় না। Delete করা chat ৩০ দিনের মধ্যে Anthropic-এর system থেকে মুছে যায়। নিচের step-গুলোতে বিস্তারিত আছে, প্রতিটার সঙ্গে Anthropic-এর নিজের page-এর link।\n\nAnthropic-এর privacy আর support page-এ কী বলা আছে, এই page-এ সেটাই বুঝিয়ে বলা হয়েছে, check করা হয়েছে December 31, 2026-এ। এটা legal advice নয়। আপনার স্কুল, কোম্পানি বা client-এর নিজস্ব নিয়ম থাকলে সেটাই আগে মানতে হবে।",
       steps: [
         {
           title: "এগুলো কখনও paste করবেন না",
           description:
-            "কিছু জিনিস কোনো chat tool-এই দেওয়া উচিত না: password, API key আর login code; card, bank আর account number; NID-এর মতো সরকারি ID number; অন্য কারও health, বেতন বা disciplinary তথ্য; আর contract বা আপনার employer যা ভেতরে রাখতে বলেছে এমন যেকোনো কিছু। একটা password যে আছে, শুধু সেটুকু Claude-কে জানাতে চাইলে তার জায়গায় \"[password]\" লিখুন।",
+            "কিছু জিনিস কোনো chat tool-এই দেওয়া উচিত না: password, API key আর login code; card, bank আর account number; NID-এর মতো সরকারি ID number; অন্য কারও health, বেতন বা disciplinary তথ্য; আর contract বা আপনার employer যা ভেতরে রাখতে বলেছে এমন যেকোনো কিছু। Anthropic-এর নিজের help page-ও কাছাকাছি একটা তালিকা দেয়: financial তথ্য, health record, password আর confidential document নিয়ে সাবধান থাকতে বলে। একটা password যে আছে, শুধু সেটুকু Claude-কে জানাতে চাইলে তার জায়গায় \"[password]\" লিখুন।",
+          link: {
+            label: "Anthropic: আমার conversation কে দেখতে পারে?",
+            href: "https://support.claude.com/en/articles/8325621-i-would-like-to-input-sensitive-data-into-my-chats-with-claude-who-can-view-my-conversations",
+          },
           appDemo: {
             steps: [
               {
@@ -1485,27 +1489,54 @@ Check: [আমি কীভাবে বিচার করব; যা নিয
           },
         },
         {
-          title: "Model training setting check করুন",
+          title: "Personal plan: model training setting check করুন",
           description:
-            "Personal plan-এ আপনিই ঠিক করেন, আপনার chat আর coding session দিয়ে Claude-কে improve করা যাবে কি না। Settings খুলুন, তারপর Privacy, আর সেখানে model improvement toggle খুঁজুন (Anthropic-এর help page-এ এটার নাম \"Help improve our AI models\")। এটা off থাকলে নতুন chat ভবিষ্যতের training-এ ব্যবহার হয় না। তবে safety system যেসব chat flag করে, সেগুলো তখনও review হতে পারে। Setting on থাকলেও Incognito chat training-এ ব্যবহার হয় না।",
+            "Free, Pro, Max আর Ultra-তে আপনিই ঠিক করেন, আপনার chat আর coding session দিয়ে Claude-কে improve করা যাবে কি না। Settings খুলুন, তারপর Privacy (claude.ai/settings/data-privacy-controls), আর সেখানে \"Help improve our AI models\" toggle খুঁজুন। Phone-এর app-এও এটা একই জায়গায়: আপনার নাম, Settings, Privacy। এটা off থাকলে নতুন chat ভবিষ্যতের training-এ ব্যবহার হয় না। যে training এরই মধ্যে শুরু হয়ে গেছে, তাতে ব্যবহার হওয়া data সেখানেই থেকে যায়। Safety system যেসব chat flag করে, সেগুলো তখনও safety system improve করতে ব্যবহার হতে পারে। Google Drive-এর মতো connector দিয়ে Claude যা পড়ে, তা training-এ ব্যবহার হয় না, যদি না সেটা chat-এ copy করা হয়।",
           link: {
             label: "Anthropic: model improvement setting কীভাবে বদলাবেন",
             href: "https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings",
           },
         },
         {
-          title: "Chat কতদিন রাখা হয়, জেনে নিন",
+          title: "Team, Enterprise আর API: default-এ training-এ ব্যবহার হয় না",
           description:
-            "কোনো chat delete করলে সেটা সঙ্গে সঙ্গে আপনার history থেকে চলে যায়, আর ৩০ দিনের মধ্যে Anthropic-এর system থেকে delete হয়ে যায়। Training-এর অনুমতি দিলে de-identified data training pipeline-এ ৫ বছর পর্যন্ত রাখা হতে পারে। Usage policy ভাঙার জন্য flag হওয়া chat আরও বেশি দিন রাখা হতে পারে। Thumbs up আর down feedback conversation-এর সাথে ৫ বছর store থাকে, তাই sensitive জিনিস আছে এমন chat-এ rating দেবেন না।",
+            "Work plan আর API হলো commercial product, এগুলোর নিয়ম আলাদা। Anthropic বলছে, default-এ সে তার commercial product-এর input বা output দিয়ে model train করবে না। ব্যতিক্রম দুটো: আপনি নিজে থেকে যে feedback পাঠান, যেমন thumbs up বা down, আর যেসব program-এ আপনার organization নিজে যোগ দিয়েছে। Team আর Enterprise plan-এর owner চাইলে Organization settings-এর Data and Privacy থেকে সবার জন্য feedback বন্ধ করে দিতে পারেন। Work account-এ খুঁজে বের করার মতো কোনো personal training toggle নেই।",
+          link: {
+            label: "Anthropic: আমার data কি model training-এ ব্যবহার হয়? (commercial)",
+            href: "https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training",
+          },
+        },
+        {
+          title: "Personal plan-এ chat কতদিন রাখা হয়, জেনে নিন",
+          description:
+            "Delete না করা পর্যন্ত chat আপনার history-তে থাকে। Delete করলে সেটা সঙ্গে সঙ্গে আপনার history থেকে চলে যায়, আর ৩০ দিনের মধ্যে Anthropic-এর system থেকে delete হয়ে যায়। Training-এর অনুমতি দিলে de-identified data training pipeline-এ ৫ বছর পর্যন্ত রাখা হতে পারে। কোনো chat usage policy ভাঙার জন্য flag হলে তার input আর output ২ বছর পর্যন্ত, আর safety score ৭ বছর পর্যন্ত রাখা হতে পারে। Thumbs up বা down দিলে পুরো conversation ৫ বছর পর্যন্ত store থাকে আর training-এ ব্যবহার হতে পারে, তাই sensitive জিনিস আছে এমন chat-এ rating দেবেন না।",
           link: {
             label: "Anthropic: আমার data কতদিন store করা হয়?",
             href: "https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data",
           },
         },
         {
+          title: "Work আর API-র data কতদিন রাখা হয়, জেনে নিন",
+          description:
+            "Team আর Enterprise-এ chat রাখা হয় যাতে সেগুলো আপনার history-তে থাকে, আর আপনি যে chat delete করেন তা ৩০ দিনের মধ্যে Anthropic-এর system থেকে মুছে যায়। Enterprise-এ একজন owner Organization settings-এর Data and Privacy থেকে ৩০ দিন বা তার বেশি সময়ের নিজস্ব retention period ঠিক করতে পারেন। তা না থাকলে data delete না করা পর্যন্ত থেকে যায়। API-তে input আর output ৩০ দিনের মধ্যে নিজে থেকেই delete হয়, যদি না আলাদা কোনো agreement, policy বা আইনি কারণ থাকে। Flag হওয়া chat-এ সেই একই ২ বছর আর ৭ বছরের মেয়াদ খাটে, আর feedback রাখা হয় ৫ বছর।",
+          link: {
+            label: "Anthropic: আমার organization-এর data কতদিন store করা হয়?",
+            href: "https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data",
+          },
+        },
+        {
+          title: "একবারের প্রশ্নের জন্য incognito chat ব্যবহার করুন",
+          description:
+            "Incognito chat আপনার history-তে বা Claude-এর memory-তে save হয় না, আর training setting on থাকলেও training-এ ব্যবহার হয় না। নতুন chat-এর ওপরে ডান দিকের ghost icon-এ click করুন, কোনো project-এর বাইরে থেকে। এটা সব plan-এ আছে। তবে এটা কোনো গোপন পথ না: safety-র জন্য incognito chat তবু ৩০ দিন রাখা হয়, আর Team ও Enterprise-এ account owner যে data export চালাতে পারেন, তাতে এগুলোও থাকে। কখনও paste না করার তালিকাটা এখানেও খাটে।",
+          link: {
+            label: "Anthropic: incognito chat ব্যবহার করা",
+            href: "https://support.claude.com/en/articles/12260368-use-incognito-chats",
+          },
+        },
+        {
           title: "Share করা chat নিয়ে সাবধান থাকুন",
           description:
-            "Share না করা পর্যন্ত chat private থাকে। Public share link থাকলে link-টা যার কাছে আছে, সে-ই share করার আগে পাঠানো message-গুলো দেখতে পারে, artifact সহ। Attach করা file shared snapshot-এ থাকে না। Settings, তারপর Privacy-তে গিয়ে Shared chats-এর নিচে আপনার share করা সব chat দেখতে আর বন্ধ করতে পারবেন।",
+            "Share না করা পর্যন্ত chat private থাকে। Public share link থাকলে link-টা যার কাছে আছে, সে-ই share করার আগে পাঠানো message-গুলোর একটা snapshot দেখতে পারে, artifact সহ। পরে পাঠানো message private থাকে, যদি না আপনি shared chat-টা update করেন। Attach করা file snapshot-এ থাকে না। আপনার share করা সব chat দেখতে আর বন্ধ করতে Settings খুলুন, তারপর Privacy, আর Shared chats-এর পাশে Manage বেছে নিন। Team আর Enterprise-এ member-রা public share করতে পারেন না, আর default-এ শুধু organization-এর ভেতরেই share করতে পারেন।",
           link: {
             label: "Anthropic: chat share আর unshare করা",
             href: "https://privacy.claude.com/en/articles/10593882-share-and-unshare-chats",
@@ -1514,7 +1545,7 @@ Check: [আমি কীভাবে বিচার করব; যা নিয
         {
           title: "Work account চলে আপনার organization-এর নিয়মে",
           description:
-            "Team আর Enterprise plan হলো commercial product, এগুলোর terms আলাদা, আর sharing বা data retention-এর মতো setting আপনার admin control করেন। অফিসের কাজে Claude ব্যবহার করলে কী কী করা যাবে, সেটা আপনার IT বা data protection-এর দায়িত্বে থাকা মানুষকে জিজ্ঞেস করুন।",
+            "এটাই আগে জিজ্ঞেস করার অংশ। Team আর Enterprise-এ sharing, feedback আর data retention-এর মতো setting আপনার admin control করেন, আর account owner organization-এর chat export করতে পারেন। Anthropic-এর নিয়ম বলে Anthropic data নিয়ে কী করে। আপনার employer, স্কুল বা client আপনাকে কী paste করতে দেয়, তা বলে না। অফিসের কাজে Claude ব্যবহার করলে কী কী করা যাবে, সেটা আপনার IT বা data protection-এর দায়িত্বে থাকা মানুষকে জিজ্ঞেস করুন, আর কাজের জিনিসে personal account ব্যবহার করার আগেও জিজ্ঞেস করে নিন।",
           appDemo: {
             steps: [
               {

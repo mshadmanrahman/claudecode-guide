@@ -9,8 +9,8 @@ sources:
     url: "https://code.claude.com/docs/en/memory"
   - title: "Claude Code commands"
     url: "https://code.claude.com/docs/en/commands"
-sourceHash: "563e69f19943df9e"
-translatedAt: "2026-11-16"
+sourceHash: "89f4d0b27a897a5a"
+translatedAt: "2026-12-31"
 ---
 
 <div className="ink-diagram">
@@ -30,7 +30,7 @@ translatedAt: "2026-11-16"
 | **Subagent-কে দিন** | আলাদা করে করা যায় এমন কাজ, যা main context ভারী করে দিত: অনেক file পড়া, research, test run | একজন specialist agent log ঘাঁটতে নিজের context খরচ করে |
 | **Summary ফেরত আনুন** | Subagent-এর raw output ছেঁটে শুধু main thread-এর যেটুকু লাগে সেটুকু রাখা | স্থায়ী rule: subagent একটা digest ফেরত দেয়, পুরো transcript কখনো নয় |
 
-Retrieval কীভাবে কাজ করে: [memory system](/docs/foundations/memory-system)। সব সময় load থাকা budget কেন কম: [context window](/docs/foundations/context-window)।
+Retrieval কীভাবে কাজ করে: [memory system](/docs/foundations/memory-system)। সব সময় load থাকা budget কেন কম: [context window](/bn/docs/foundations/context-window)।
 
 </Callout>
 
@@ -68,7 +68,7 @@ CLAUDE.md ঠিক এই কাজটাই করে। পার্থক্
 
 ## আপনার CLAUDE.md-তে যে পাঁচটা জিনিস লাগবেই
 
-বেশিরভাগ মানুষ একটা section লিখেই কাজ শেষ মনে করেন। তাতে হয়তো 30% value পাওয়া যায়।
+বেশিরভাগ মানুষ একটা section লিখেই কাজ শেষ মনে করেন। তাতে লাভের বেশিরভাগটাই হাতছাড়া হয়।
 
 ### 1. বলে দিন এটা কী নিয়ে কাজ করছে
 
@@ -85,7 +85,7 @@ Deploy target: Vercel.
 
 **"আমি তো আমার tech stack জানি না।"** কোনো সমস্যা নেই। Tech stack মানে শুধু আপনার project যেসব tool আর language ব্যবহার করে। নিশ্চিত না হলে `claude /init` চালান। Claude আপনার project file scan করবে, framework আর language ধরবে, আর আপনার হয়ে CLAUDE.md লিখে দেবে। "Drizzle ORM" মানে কী, সেটা আপনার জানার দরকার নেই। Claude-কেই বের করতে দিন।
 
-> **আসল shortcut:** CLAUDE.md setup-এর প্রায় পুরোটাই আপনি Claude-কে দিয়ে করিয়ে নিতে পারেন। বলুন: `"Scan my project and create a CLAUDE.md with my tech stack, build commands, and project structure."` ১০ সেকেন্ডে হয়ে যাবে। তারপর তার ওপরে নিজের preference যোগ করুন।
+> **আসল shortcut:** CLAUDE.md setup-এর প্রায় পুরোটাই আপনি Claude-কে দিয়ে করিয়ে নিতে পারেন। বলুন: `"Scan my project and create a CLAUDE.md with my tech stack, build commands, and project structure."` এক prompt-এই হয়ে যাবে। তারপর তার ওপরে নিজের preference যোগ করুন।
 
 Workspace জটিল হলে সব কিছু file-এর ভেতরে না লিখে অন্য file-এর দিকে pointer দিন। CLAUDE.md একটা index, সব কিছু ঢেলে রাখার জায়গা না।
 
@@ -211,9 +211,9 @@ Memory-shard layer-এর নিজের ভাগ করার নিয়ম
 
 ### ভুল 2: কোনো session lifecycle নেই
 
-আপনি start/end-এর কোনো নিয়ম ঠিক করেননি। প্রতিটা session শুরু হয় একদম শূন্য থেকে। গতকাল কী হয়েছিল, সেটা আবার বোঝাতে আপনার ১০ মিনিট চলে যায়।
+আপনি start/end-এর কোনো নিয়ম ঠিক করেননি। প্রতিটা session শুরু হয় একদম শূন্য থেকে। প্রতিটা session-এর প্রথম অংশ চলে যায় গতকাল কী হয়েছিল তা আবার বোঝাতে।
 
-**Fix:** Session lifecycle section-টা যোগ করুন। প্রতিটা session-এর শেষে দুই মিনিট দিলে পরের session-এর শুরুতে দশ মিনিট বাঁচে। প্রতিবার।
+**Fix:** Session lifecycle section-টা যোগ করুন। প্রতিটা session-এর শেষে ছোট একটা handoff লিখলে পরের session-এর শুরুতে আর নতুন করে বোঝাতে হয় না।
 
 ### ভুল 3: অস্পষ্ট থাকা
 

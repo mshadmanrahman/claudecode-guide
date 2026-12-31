@@ -35,6 +35,56 @@ await verify(3491, async ({ base, check, visitor, fits }) => {
     }
   }
 
+  // The home page desk: pick a job, the prompt changes, fill a blank, copy it.
+  for (const [who, v, pick] of [
+    ["Computer", desk, (p) => p.getByRole("tab", { name: /^Marketers/ })],
+    ["Phone", phone, (p) => p.getByRole("button", { name: "Marketers", exact: true })],
+  ]) {
+    await check(`${who}: home page desk, pick marketers, fill a blank, copy the prompt`, async () => {
+      const p = v.page;
+      await p.goto(base);
+      await pick(p).click();
+      const panel = p.locator("#jd-panel");
+      await panel.getByText("A prompt for marketers").waitFor();
+      must(await panel.locator('a[href="/for-marketers"]').isVisible(), "the desk does not link to the marketer guides");
+      await panel.getByLabel(/^Fill in /).first().fill("verify bakery");
+      await panel.getByRole("button", { name: /copy prompt/i }).click();
+      const text = await p.evaluate(() => navigator.clipboard.readText());
+      must(text.includes("verify bakery") && text.includes("LinkedIn"), "the desk copied the wrong prompt, or lost what the reader typed");
+    });
+  }
+
+  // Reading pages: the section ruler marks the page being read, and its section link goes to the docs index.
+  await check("Phone: a docs article shows where it sits in its section, and links back to it", async () => {
+    const p = phone.page;
+    await p.goto(`${base}/docs/foundations/claude-md`);
+    const ruler = p.locator("nav.sec-ruler");
+    must((await ruler.locator('.sec-tick[data-state="current"]').count()) === 1, "the section ruler does not mark this page");
+    must((await p.locator(".ccg-prose h2 > a").first().evaluate((a) => getComputedStyle(a).color === getComputedStyle(a.parentElement).color)), "article headings are not ink");
+    await ruler.getByRole("link", { name: "Foundations" }).click();
+    await p.waitForURL("**/docs#section-foundations");
+  });
+  await check("Phone: job guides, tutorials, tools and PM Pilot carry the article header and ruler", async () => {
+    const p = phone.page;
+    for (const path of ["/for-designers/heuristic-evaluation", "/for-hr", "/tutorials/your-first-claude-md", "/tools/claude-code-error-lookup", "/pm-pilot/guide/getting-started"]) {
+      await p.goto(base + path);
+      if (path === "/for-hr") await p.locator('main a[href^="/for-hr/"]').first().click();
+      await p.locator(".ccg-article-header h1").waitFor();
+      must((await p.locator('nav.sec-ruler .sec-tick[data-state="current"]').count()) === 1, `${path} has no ruler marking the page`);
+      must(await p.locator(".ccg-crumbs a").first().isVisible(), `${path} has no crumb link`);
+    }
+  });
+  await check("Computer: a blog post lists its sections in the margin and jumps to one", async () => {
+    const p = desk.page;
+    await p.goto(`${base}/blog/claude-md-is-not-optional`);
+    const rail = p.getByRole("complementary", { name: "On this page" });
+    const link = rail.getByRole("link").nth(1);
+    const id = (await link.getAttribute("href")).slice(1);
+    await link.click();
+    await p.waitForFunction((i) => Math.abs(document.getElementById(i).getBoundingClientRect().top) < 200, id);
+    must(await p.getByRole("navigation", { name: "Older and newer posts" }).getByRole("link").count(), "the post has no older or newer link");
+  });
+
   const bn = async (p, hub) => {
     await p.goto(`${base}/bn`);
     await p.locator(`main a[href="/bn/${hub}"]:visible`).first().click();
@@ -49,12 +99,12 @@ await verify(3491, async ({ base, check, visitor, fits }) => {
   must(hubs.length, "no Bangla job pages answered");
   for (const hub of hubs) await check(`Phone: Bangla home page to ${hub}, open a guide`, () => bn(phone.page, hub));
 
-  await check("Every page in the sitemap answers", async () => {
+  await check("Every page in the sitemap answers, with its main content marked once", async () => {
     const urls = [...(await (await fetch(`${base}/sitemap.xml`)).text()).matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
     must(urls.length > 100, `the sitemap lists only ${urls.length} pages`);
     const bad = [];
     for (let i = 0; i < urls.length; i += 10) {
-      await Promise.all(urls.slice(i, i + 10).map(async (u) => { const { status } = await fetch(base + u, { redirect: "manual" }); if (status !== 200) bad.push(`${u} answered ${status}`); }));
+      await Promise.all(urls.slice(i, i + 10).map(async (u) => { const res = await fetch(base + u, { redirect: "manual" }); if (res.status !== 200) bad.push(`${u} answered ${res.status}`); const mains = (await res.text()).replace(/<script[\s\S]*?<\/script>/g, "").match(/<main[\s>]/g)?.length ?? 0; if (mains !== 1) bad.push(`${u} marks its main content ${mains} times`); }));
     }
     must(!bad.length, bad.slice(0, 5).join(", "));
   });

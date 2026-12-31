@@ -1990,23 +1990,32 @@ export function getAllTags(): string[] {
   return Array.from(tagSet).sort();
 }
 
-// Get related posts (matching tags, excluding current)
-export function getRelatedPosts(slug: string, limit: number = 3): BlogPost[] {
-  const current = getPostBySlug(slug);
-  if (!current) return [];
+/**
+ * Three related posts for every post: most shared tags first. On a tie, the post with the fewest
+ * links so far wins, then the nearest one in the list, so every post is linked from another one.
+ */
+const RELATED: Map<string, BlogPost[]> = (() => {
+  const inbound = new Map<string, number>();
+  const related = new Map<string, BlogPost[]>();
+  blogPosts.forEach((current, at) => {
+    const picks = blogPosts
+      .map((post, i) => ({
+        post,
+        shared: post.tags.filter((tag) => current.tags.includes(tag)).length,
+        links: inbound.get(post.slug) ?? 0,
+        distance: (i - at + blogPosts.length) % blogPosts.length,
+      }))
+      .filter(({ post, shared }) => post !== current && shared > 0)
+      .sort((a, b) => b.shared - a.shared || a.links - b.links || a.distance - b.distance)
+      .slice(0, 3);
+    for (const { post, links } of picks) inbound.set(post.slug, links + 1);
+    related.set(current.slug, picks.map(({ post }) => post));
+  });
+  return related;
+})();
 
-  const currentTags = new Set(current.tags);
-
-  const scored = blogPosts
-    .filter((post) => post.slug !== slug)
-    .map((post) => {
-      const matchCount = post.tags.filter((tag) => currentTags.has(tag)).length;
-      return { post, matchCount };
-    })
-    .filter(({ matchCount }) => matchCount > 0)
-    .sort((a, b) => b.matchCount - a.matchCount);
-
-  return scored.slice(0, limit).map(({ post }) => post);
+export function getRelatedPosts(slug: string): BlogPost[] {
+  return RELATED.get(slug) ?? [];
 }
 
 // Get posts filtered by tag

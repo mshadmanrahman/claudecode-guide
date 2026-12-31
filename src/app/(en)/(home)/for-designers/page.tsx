@@ -12,7 +12,7 @@ import { DESIGNER_GUIDES } from '@/lib/designer-guides';
 
 export default function ForDesignersPage() {
   return (
-    <main className="overflow-x-clip">
+    <div className="overflow-x-clip">
       <DesignerHero />
       <DesignerBeforeAfter />
       <DesignerProcessMap />
@@ -32,6 +32,6 @@ export default function ForDesignersPage() {
       <div className="mx-auto max-w-3xl px-6 py-24">
         <EmailCapture placement="for-designers-footer" />
       </div>
-    </main>
+    </div>
   );
 }

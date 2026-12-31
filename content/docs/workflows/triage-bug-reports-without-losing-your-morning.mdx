@@ -1,9 +1,22 @@
 ---
 title: Triage Bug Reports Without Losing Your Morning
-description: "Paste your bug list. Claude groups duplicates, flags false positives, and surfaces the ones that are actually P1s. Monday morning sorted in ten minutes."
+seoTitle: "How to Triage Bug Reports With Claude"
+description: "Paste the full text of your bug reports and your definition of a P1. Claude groups duplicates, pulls out feature requests and ranks the rest."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Claude plans and pricing"
+    url: "https://claude.com/pricing"
+  - title: "Claude connectors directory"
+    url: "https://claude.com/connectors"
+  - title: "Get started with connectors"
+    url: "https://claude.com/docs/connectors/getting-started"
 ---
 
-<UseCaseMeta time="10 minutes" tools={["Claude Code"]} model="Claude (any)" />
+import { FaqSchema } from '@/components/faq-schema';
+
+<UseCaseMeta time="10 minutes" tools={["Claude app or Claude Code"]} model="Claude (any)" />
+
+To triage bug reports with Claude, paste the full text of every report (not only the titles), write down what counts as a P1 for your team, and ask for four things: duplicates grouped, feature requests pulled out, P1s named with the reason, and a "needs more info" pile. Sorting pasted reports works in the normal Claude app, including the Free plan with its limited usage. You only need Claude Code when you want Claude to look at your code for the likely cause, and Claude Code is not part of the Free plan.
 
 <UseCaseWalkthrough
   steps={[
@@ -44,25 +57,33 @@ description: "Paste your bug list. Claude groups duplicates, flags false positiv
 
 Paste the full text of every bug report. Titles alone won't catch duplicates.
 
+Bug reports often carry customer names and emails. Strip what Claude does not need, and read [what is safe to paste into Claude](/tutorials/what-is-safe-to-paste) first.
+
 <PromptCard
   id="triage-bugs-primary"
   variant="primary"
   prompt={`Here are the bug reports that came in over the weekend. Triage them for me.
 
-[paste the full text of each report, with whatever fields you have: title, description, repro steps, version, reporter]
+[paste the full text of each report, with whatever fields you have: ID, title, description, repro steps, version, reporter]
+
+What shipped in the last release: [paste the release notes or list of changes, or write "unknown"]
 
 For my context: I count something as a P1 if it's a regression in the last release OR it's blocking a paying customer's core flow. Anything else is P2 or below.
 
 Do this:
 1. Group obvious duplicates. Show me which IDs collapse together and why.
 2. Pull out anything that's actually a feature request, not a bug, and put it in a separate bucket.
-3. Identify the P1s by my definition above and say specifically why each one qualifies.
+3. Identify the P1s by my definition above and say specifically why each one qualifies, quoting the line in the report that shows it.
 4. Produce a final prioritized list: P1s first, then P2s, then "needs more info" (where the report doesn't have enough to act on).
+
+Every report ID must appear exactly once in the final list. Use only what is in the reports and the release notes. If you are guessing at a cause, say it is a guess.
 
 Don't assign owners. That's a separate pass.`}
 />
 
 ## What you get back
+
+This is an example with 12 made-up reports.
 
 <FromClaude>
 
@@ -78,7 +99,7 @@ Triaged 12 reports. The pile is smaller than it looks.
 
 **P1s (2)**
 1. BUG-401/407/411 (Apple Pay checkout). Blocks a paying customer flow on a major mobile browser. Three reporters in 48 hours suggests it's not edge-case.
-2. BUG-408 (auth tokens rejected after password change). Reporter is on the Pro plan, says they were locked out for an hour. Regression risk: the auth refactor went out last Wednesday. I'd check that PR first.
+2. BUG-408 (auth tokens rejected after password change). Reporter is on the Pro plan, says they were locked out for an hour. Regression risk: your release notes list an auth refactor. I'd check that change first.
 
 **P2s (3)**
 - BUG-403/409 (dashboard filter freeze). Annoying but not blocking, no plan-tier signal in the reports.
@@ -90,9 +111,22 @@ Triaged 12 reports. The pile is smaller than it looks.
 - BUG-406: screenshot attached but no description. Send back.
 - BUG-413: "doesn't work" with no detail. Send back.
 
-One thing I'd flag: BUG-408 might be linked to the auth changes. Worth pulling Marcus in before you fix it blind.
+One thing I'd flag: BUG-408 might be linked to the auth changes. That is a guess from the timing, not something the report says. Worth asking whoever shipped the refactor before you fix it blind.
 
 </FromClaude>
+
+## What to check in the result
+
+- **Every report is accounted for.** Count the IDs in the final list. A long paste is where a report gets dropped or listed twice.
+- **Duplicates are real duplicates.** Two reports with the same symptom can have different causes. Open each group and compare the browser, version and steps before you close any of them.
+- **P1s match your definition.** Claude should point to the line in the report that makes it a P1. "Sounds severe" is not a reason.
+- **Causes are guesses.** Claude cannot see what shipped or who is affected unless you pasted it. Treat "probably caused by" as a lead to check.
+- **Feature requests are not thrown away.** Check that the items moved out of the bug pile are listed somewhere you will send on.
+- **Nothing was added.** Customer counts, plan tiers and dates in the output should all come from the reports.
+
+## Skip the paste with a connector
+
+If your bugs live in Jira, Anthropic's connectors directory lists an Atlassian connector that can search and read Jira. Add it in the Claude app under **Customize**, then **Connectors**, sign in with your Atlassian account, and you can ask "triage the bugs created since Friday in project [key]" with the same instructions as the prompt above. Anthropic's pricing page lists connectors on every individual plan, including Free. On a Team or Enterprise plan an Owner has to add the connector for the organization first. Claude can ask for your approval before it uses a connector tool.
 
 ## Variations
 
@@ -101,8 +135,8 @@ Same shape, small twists.
 <PromptCard
   id="triage-bugs-v1"
   variant="variation"
-  kicker="One complex bug, help me reproduce"
-  prompt={`Here's one bug report I can't reproduce locally.
+  kicker="One complex bug, help me reproduce (needs Claude Code)"
+  prompt={`Here's one bug report I can't reproduce locally. The code for this feature is in [folder/path].
 
 [paste the full report including environment, version, repro steps]
 
@@ -150,9 +184,11 @@ The goal is to leave the meeting with owners and rough timelines, not deeper deb
 
 **Paste the full text, not titles.** Duplicates hide in the description, not the title. Two bugs called "checkout broken" are often two different problems.
 
-**Define P1 upfront.** Severity, customer impact, regression status. Without it, Claude defaults to whatever it picked up from training, and your priorities probably look different.
+**Define P1 upfront.** Severity, customer impact, regression status. Without it, Claude has to guess what matters to your team, and your priorities probably look different.
 
 **Don't ask it to assign owners in the same pass.** Triage and assignment are different decisions. Mixing them produces vague results on both.
+
+**The "help me reproduce" variation reads your code.** Run that one in [Claude Code](/docs/foundations/what-is-claude-code) from your project folder. Once you have a P1 in hand, [debugging with Claude Code](/docs/workflows/debugging) covers the fix, and [turn a Jira ticket into a working PR](/docs/workflows/turn-a-jira-ticket-into-a-working-pr) covers the handoff.
 
 ## Ready to try?
 
@@ -162,17 +198,64 @@ The goal is to leave the meeting with owners and rough timelines, not deeper deb
   kicker="Copy and paste"
   prompt={`Here are the bug reports that came in over the weekend. Triage them for me.
 
-[paste the full text of each report, with whatever fields you have: title, description, repro steps, version, reporter]
+[paste the full text of each report, with whatever fields you have: ID, title, description, repro steps, version, reporter]
+
+What shipped in the last release: [paste the release notes or list of changes, or write "unknown"]
 
 For my context: I count something as a P1 if it's a regression in the last release OR it's blocking a paying customer's core flow. Anything else is P2 or below.
 
 Do this:
 1. Group obvious duplicates. Show me which IDs collapse together and why.
 2. Pull out anything that's actually a feature request, not a bug, and put it in a separate bucket.
-3. Identify the P1s by my definition above and say specifically why each one qualifies.
+3. Identify the P1s by my definition above and say specifically why each one qualifies, quoting the line in the report that shows it.
 4. Produce a final prioritized list: P1s first, then P2s, then "needs more info" (where the report doesn't have enough to act on).
+
+Every report ID must appear exactly once in the final list. Use only what is in the reports and the release notes. If you are guessing at a cause, say it is a guess.
 
 Don't assign owners. That's a separate pass.`}
 />
+
+## Questions people ask
+
+<FaqSchema
+  items={[
+    {
+      question: 'Can Claude triage bug reports?',
+      answer:
+        'Yes. Paste the full text of each report with your definition of a P1 and ask Claude to group duplicates, separate feature requests, name the P1s with reasons and list the reports that need more information. Check that every report ID appears once in the result.',
+    },
+    {
+      question: 'Do I need Claude Code to triage bugs?',
+      answer:
+        'No. Sorting pasted reports works in the normal Claude app. You need Claude Code only when you want Claude to read your codebase to suggest a likely cause or help reproduce a bug, and Claude Code is not included in the Free plan.',
+    },
+    {
+      question: 'Can Claude read bugs straight from Jira?',
+      answer:
+        'Anthropic\'s connectors directory lists an Atlassian connector that can search and read Jira. Add it under Customize, then Connectors, in the Claude app and sign in to Atlassian. Without it, copy the report text and paste it in.',
+    },
+    {
+      question: 'How does Claude know which bugs are P1?',
+      answer:
+        'It does not, unless you tell it. Write your own rule in the prompt, for example a regression in the last release or anything blocking a paying customer\'s core flow, and ask Claude to quote the line in each report that meets it.',
+    },
+  ]}
+/>
+
+### Can Claude triage bug reports?
+
+Yes. Paste the full text of each report with your definition of a P1 and ask Claude to group duplicates, separate feature requests, name the P1s with reasons and list the reports that need more information. Check that every report ID appears once in the result.
+
+### Do I need Claude Code to triage bugs?
+
+No. Sorting pasted reports works in the normal Claude app. You need Claude Code only when you want Claude to read your codebase to suggest a likely cause or help reproduce a bug, and Claude Code is not included in the Free plan.
+
+### Can Claude read bugs straight from Jira?
+
+Anthropic's connectors directory lists an Atlassian connector that can search and read Jira. Add it under Customize, then Connectors, in the Claude app and sign in to Atlassian. Without it, copy the report text and paste it in.
+
+### How does Claude know which bugs are P1?
+
+It does not, unless you tell it. Write your own rule in the prompt, for example a regression in the last release or anything blocking a paying customer's core flow, and ask Claude to quote the line in each report that meets it.
 
 <AuthorBio />

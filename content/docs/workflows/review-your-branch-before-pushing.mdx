@@ -1,9 +1,28 @@
 ---
 title: Review Your Branch Before Pushing
-description: "Two hours heads-down? Before you push, give Claude Code your diff for a second opinion. It reads the whole branch and surfaces what you missed."
+seoTitle: "Review Your Branch With Claude Code Before You Push"
+description: "Before you push, have Claude Code diff your branch against main and report bugs, stale callers and leftover debug code. Prompt, /code-review, and checks."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Review locally with /code-review"
+    url: "https://code.claude.com/docs/en/code-review-local"
+  - title: "Claude Code commands"
+    url: "https://code.claude.com/docs/en/commands"
+  - title: "Feature availability"
+    url: "https://code.claude.com/docs/en/feature-availability"
+  - title: "Quickstart"
+    url: "https://code.claude.com/docs/en/quickstart"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
 ---
 
+import { FaqSchema } from '@/components/faq-schema';
+
 <UseCaseMeta time="2 minutes" tools={["Claude Code"]} model="Claude (any)" />
+
+Before you push, open Claude Code in the repo and ask it to diff your branch against main, read the changed files, and report bugs, callers that weren't updated, leftover debug code and missing tests, each with a file and line number. The prompt below does that. The built-in shortcut is to type `/code-review`, which reviews your branch for correctness bugs in a separate subagent that hasn't seen your conversation. Either way, open each finding in the file before you fix it, and run your tests. A clean review is not a passing test suite.
+
+This needs Claude Code (terminal, the desktop app's **Code** tab, or an IDE extension), which needs a paid Claude plan or a Console account. In the normal Claude chat you can paste the output of `git diff main` and use the same prompt, but Claude then sees only the diff. It can't open the callers of a function you renamed.
 
 <UseCaseWalkthrough
   steps={[
@@ -58,7 +77,23 @@ Look for:
 Be specific. Cite line numbers, not vague concerns. If the branch looks clean, tell me that and stop. Don't invent problems.`}
 />
 
+## Or use the built-in commands
+
+| Type this | What it does | Caveat |
+|---|---|---|
+| `/code-review` | Reviews your branch's commits ahead of the default branch on `origin`, plus uncommitted changes to tracked files, for correctness bugs. `/review` is an alias | Works on any plan and counts toward your usage. A brand-new file that git isn't tracking yet is not included, so `git add` it first |
+| `/code-review --fix` | Same review, then Claude applies the findings to your working tree | Edits made by a background review are outside your session's checkpoints. `/rewind` won't undo them, so use git |
+| `/code-review main...my-feature` | Reviews one branch against another. A pull request number or a path also works | |
+| `/security-review` | Checks the diff between your branch and the default branch on `origin` for injection, auth and data exposure risks | Needs an `origin` remote |
+| `/code-review ultra` | A deeper multi-agent review that runs in the cloud | 3 free runs on Pro, Max and Ultra, then it uses paid usage credits |
+
+The prompt and the command do different jobs. `/code-review` looks for correctness bugs. The prompt lets you say what you care about on this branch: the debug statements, the callers, the tests. Run whichever fits, or both.
+
+Automatic review of every pull request on GitHub is a separate managed service, available on Team and Enterprise plans only.
+
 ## What you get back
+
+An example of the shape. The files and findings in it are made up.
 
 <FromClaude>
 
@@ -66,19 +101,28 @@ Read the branch (8 files, 142 lines added, 31 removed). Three things worth your 
 
 **Worth fixing**
 
-1. `services/order/checkout.ts:88` — you handle `payment.status === "succeeded"` but not `"requires_action"`. Stripe returns that for 3DS flows. Will silently fail for any EU card needing SCA.
+1. `services/order/checkout.ts:88`: you handle `payment.status === "succeeded"` but not `"requires_action"`. Stripe returns that for 3DS flows. Will silently fail for any EU card needing SCA.
 
-2. `services/order/checkout.ts:142` — you renamed `processRefund` to `issueRefund` but `api/webhooks/stripe.ts:67` still calls the old name. TypeScript caught it for me but only because I read both files. If callers are dynamic anywhere, this breaks at runtime.
+2. `services/order/checkout.ts:142`: you renamed `processRefund` to `issueRefund` but `api/webhooks/stripe.ts:67` still calls the old name. TypeScript caught it for me but only because I read both files. If callers are dynamic anywhere, this breaks at runtime.
 
-3. `lib/email/templates.ts:23` — leftover `console.log("EMAIL DEBUG", payload)`. I assume that's not meant to ship.
+3. `lib/email/templates.ts:23`: leftover `console.log("EMAIL DEBUG", payload)`. I assume that's not meant to ship.
 
 **Nit, your call**
 
-`utils/format.ts:14` — new `formatCurrency` helper has no test. The logic looks right by inspection but currency formatting has nasty locale edge cases (CHF, JPY without decimals). Worth a one-line test.
+`utils/format.ts:14`: new `formatCurrency` helper has no test. The logic looks right by inspection but currency formatting has nasty locale edge cases (CHF, JPY without decimals). Worth a one-line test.
 
 Nothing else jumped out. The Stripe webhook simplification looks intentional and clean. Push when you're ready.
 
 </FromClaude>
+
+## What to check in the result
+
+- **Every line number.** Open the file at the line Claude cites. If the code there doesn't match the finding, drop the finding.
+- **"Callers not updated" claims.** Search for the old name yourself, or run the type checker or build. That settles it faster than arguing.
+- **Bugs it can't demonstrate.** For any bug you doubt, ask: "Give me an input that triggers this, or write a test that fails." A real bug survives that question.
+- **Findings that are taste.** A reviewer asked to find problems will usually find something. Skip renames and style preferences unless your team has a rule about them.
+- **What it didn't read.** Ask which files it skipped. Generated files, lockfiles and very large diffs often get skimmed.
+- **A clean result.** "Looks clean" means Claude found nothing in what it read. Run the tests anyway.
 
 ## Variations
 
@@ -151,5 +195,50 @@ Look for:
 
 Be specific. Cite line numbers, not vague concerns. If the branch looks clean, tell me that and stop. Don't invent problems.`}
 />
+
+Related: when the tests fail after the review, use [the debugging method](/docs/workflows/debugging). To have a reviewer that can read but not edit, set one up as a [subagent](/docs/patterns/agents). To run a review on every pull request without typing anything, see [Claude Code in CI/CD](/docs/workflows/ci-cd).
+
+## Questions people ask
+
+<FaqSchema
+  items={[
+    {
+      question: 'How do I get Claude Code to review my code before I push?',
+      answer:
+        'Open Claude Code in the repo and type /code-review. It reviews the commits on your branch that are ahead of the default branch on origin, plus uncommitted changes to tracked files, and reports correctness bugs. You can also ask in plain words: diff my branch against main and list bugs, stale callers and leftover debug code with line numbers.',
+    },
+    {
+      question: 'What is the difference between /code-review and /security-review?',
+      answer:
+        '/code-review looks for correctness bugs in your changes and can apply fixes with --fix. /security-review looks only for security problems in the diff, such as injection, auth issues and data exposure. /review is an alias of /code-review.',
+    },
+    {
+      question: 'Is /code-review free?',
+      answer:
+        'It has no extra charge. It runs in your own session on any plan and counts toward your plan usage or API billing like the rest of the session. The deep cloud version, /code-review ultra, includes 3 free runs on Pro, Max and Ultra and then uses paid usage credits.',
+    },
+    {
+      question: 'Can Claude review my code if I do not use Claude Code?',
+      answer:
+        'Partly. Paste the output of git diff main into a normal Claude chat and ask for the same review. Claude sees only the diff, so it cannot check the rest of the codebase for callers you forgot to update.',
+    },
+  ]}
+/>
+
+### How do I get Claude Code to review my code before I push?
+
+Open Claude Code in the repo and type `/code-review`. It reviews the commits on your branch that are ahead of the default branch on `origin`, plus uncommitted changes to tracked files, and reports correctness bugs. You can also ask in plain words: diff my branch against main and list bugs, stale callers and leftover debug code with line numbers.
+
+### What is the difference between /code-review and /security-review?
+
+`/code-review` looks for correctness bugs in your changes and can apply fixes with `--fix`. `/security-review` looks only for security problems in the diff, such as injection, auth issues and data exposure. `/review` is an alias of `/code-review`.
+
+### Is /code-review free?
+
+It has no extra charge. It runs in your own session on any plan and counts toward your plan usage or API billing like the rest of the session. The deep cloud version, `/code-review ultra`, includes 3 free runs on Pro, Max and Ultra and then uses paid usage credits.
+
+### Can Claude review my code if I do not use Claude Code?
+
+Partly. Paste the output of `git diff main` into a normal Claude chat and ask for the same review. Claude sees only the diff, so it cannot check the rest of the codebase for callers you forgot to update.
 
 <AuthorBio />

@@ -1,0 +1,258 @@
+---
+title: "Claude Code-এর খরচ কমানো"
+seoTitle: "Claude Code-এর খরচ আর token usage কমানোর উপায়"
+description: "Claude Code-এ কম খরচ করুন: কাজ বদলালে clear করুন, কাজ বুঝে model আর effort বাছুন, প্রতি turn-এ যা load হয় তা ছাঁটুন, আর /usage পড়ে দেখুন খরচ কোথায় যাচ্ছে।"
+checkedOn: "2026-12-31"
+sources:
+  - title: "Manage costs effectively"
+    url: "https://code.claude.com/docs/en/costs"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Model configuration"
+    url: "https://code.claude.com/docs/en/model-config"
+  - title: "Use Claude Code with your Pro, Max, or Ultra plan"
+    url: "https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan"
+  - title: "Claude Code changelog"
+    url: "https://code.claude.com/docs/en/changelog"
+sourceHash: "287044d556706313"
+translatedAt: "2026-12-31"
+---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+Claude Code যত বেশি context process করে, খরচ তত বাড়ে। তাই কম খরচের উপায় হলো context ছোট রাখা। কাজ বদলালে `/clear` চালান, হালকা কাজে Sonnet ব্যবহার করুন (`/model`), সহজ কাজে effort level কমান (`/effort`), আর আপনার বরাদ্দ কোথায় যাচ্ছে দেখতে `/usage` চালান। Subscription-এ এই একই অভ্যাসে আপনার ৫ ঘণ্টার আর সাপ্তাহিক limit বেশি দিন টেকে।
+
+মাপের একটা ধারণা: Anthropic বলছে, enterprise ব্যবহারে গড় খরচ প্রতি developer-এর প্রতি কাজের দিনে প্রায় $13, আর 90% ব্যবহারকারীর ক্ষেত্রে দিনে $30-এর নিচে।
+
+## ছোট তালিকা
+
+| অভ্যাস | কীভাবে | কেন বাঁচে |
+|---|---|---|
+| কাজের ফাঁকে clear করুন | `/clear` | প্রতিটা message পুরো conversation আবার পাঠায়। Clear না করা পর্যন্ত পুরোনো কাজগুলো সঙ্গে চলতে থাকে। |
+| কাজ বুঝে model বাছুন | `/model` | প্রতি token-এ Sonnet-এর দাম Opus-এর অর্ধেক। Haiku-র দাম তার চেয়েও অনেক কম। |
+| সহজ কাজে effort কমান | `/effort` | Thinking-এর bill হয় output হিসেবে, যা সবচেয়ে দামি token। |
+| দেখুন কিসে খরচ হচ্ছে | `/usage`, তারপর `f` | আপনার usage-এর পেছনে কোন skill, subagent, plugin আর MCP server আছে, এটা নাম ধরে বলে দেয়। |
+| বড় পরিবর্তনের আগে plan করুন | `Shift+Tab` চেপে plan mode | ভুল পথ ধরা পড়ে code দুবার লেখার আগেই। |
+| প্রতি turn-এ যা load হয় তা ছাঁটুন | ছোট CLAUDE.md, কম MCP server | এগুলো প্রতিটা request-এ আবার পাঠানো হয়। |
+| ভুল পথে গেলে আগেই থামান | `Esc`, তারপর `/rewind` | যে কাজ ফেলে দেবেন, তার দাম দেওয়া বন্ধ হয়। |
+
+এই page কম খরচ করা নিয়ে। Plan বাছার কথা আছে [Pro, Max নাকি Ultra](/bn/docs/comparisons/pro-vs-max)-তে, আর limit-এ ঠেকলে কী করবেন তা আছে [usage ফুরিয়ে গেলে](/bn/docs/foundations/usage-limits)-তে। বাংলাদেশ থেকে plan-এর টাকা দেওয়ার উপায় আছে [দাম আর payment-এর page](/bn/pricing)-এ।
+
+## সবার মনে যে প্রশ্নটা ঘোরে
+
+"এটার জন্য মাসে $20 দেওয়া কি সত্যিই পোষায়? $100? $200?"
+
+প্রশ্নটা ন্যায্য। সোজা উত্তর: নির্ভর করে আপনি কীভাবে ব্যবহার করেন তার ওপর। ভালোভাবে ব্যবহার করলে মাসে $20-এর Pro plan-ই কাজের ধরন বদলে দিতে পারে। আর Claude Code-কে chatbot-এর মতো ব্যবহার করলে মাসে $200-এর Ultra plan টাকার অপচয়।
+
+আসল হিসাবটা খুলে বলি।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'signup button-এ একটা loading state যোগ করুন' },
+  { kind: 'thinking', verb: 'Reading', ms: 900 },
+  { kind: 'tool', name: 'Read', arg: 'src/components/SignupButton.tsx', result: 'Read 48 lines' },
+  { kind: 'tool', name: 'Update', arg: 'src/components/SignupButton.tsx', result: 'Updated src/components/SignupButton.tsx with 9 additions and 2 removals' },
+  { kind: 'say', text: 'Request চলার সময় button-এ এখন একটা spinner দেখায় আর button-টা disabled থাকে।' },
+]} />
+
+ওপরের banner-এ আপনার plan-এর নাম থাকে, এখানে Claude Pro। বেশিরভাগ মানুষের জন্য Pro-ই যথেষ্ট। Limit-এ ঠেকলে তবেই upgrade করুন।
+
+## আগে দেখুন খরচ কোথায় যাচ্ছে
+
+কিছু বদলানোর আগে `/usage` চালান। এর দুটো অংশ।
+
+**Session block** এই session-এর token-এর হিসাব আর একটা `Estimated cost` দেখায়। অঙ্কটা হিসাব করা হয় API-র list price ধরে। Pro, Max আর Ultra-তে এটা আপনার bill না। এটা তাঁদের জন্য, যাঁরা token ধরে টাকা দেন।
+
+**Plan breakdown** (subscription-এ) দেখায় আপনার limit থেকে কী কী কাটা গেছে: skill, subagent, plugin আর প্রতিটা MCP server, সাম্প্রতিক usage-এর কত ভাগ করে। তার নিচে থাকে পরামর্শ, প্রতি সারিতে একটা, 10% বা তার বেশি usage-এর পেছনে যা আছে তার জন্য। শেষ ২৪ ঘণ্টা আর শেষ ৭ দিনের মধ্যে বদলাতে `d` বা `w` চাপুন।
+
+v2.1.299 থেকে এটা চেনা কারণগুলো নিয়ে সতর্ক করে: max effort, workflow, সব সময় load হয়ে থাকা context আর tool-এর বড় বড় ফলাফল। Footer-এ `f to fix 2 of 3`-এর মতো ইঙ্গিত দেখালে `f` চাপুন, Claude Code যে কটা পারে ঠিক করে দেয় (v2.1.305 বা পরের version)।
+
+দুটো সতর্কতা। Breakdown তৈরি হয় এই কম্পিউটারের session history থেকে, তাই অন্য device বা claude.ai-এর usage এতে থাকে না। আর প্রতি সারির শতাংশ বলে আপনার usage-এর কতটায় সারিটা খাটে, ঠিক করলে কতটা বাঁচবে তা না।
+
+এখনকার conversation কী দিয়ে ভরছে দেখতে `/context` চালান। সেটা পড়ার নিয়ম ধাপে ধাপে আছে [context window](/bn/docs/foundations/context-window)-তে।
+
+## আপনি সম্ভবত এই মুহূর্তেই token নষ্ট করছেন
+
+একটা কথা কেউ বলে না: বেশিরভাগ মানুষ নিজের quota দরকারের চেয়ে অনেক তাড়াতাড়ি ফুরিয়ে ফেলেন। Claude Code বেশি ব্যবহার করেন বলে না, অগোছালোভাবে ব্যবহার করেন বলে।
+
+### ১ নম্বর অপচয়: দানবের মতো লম্বা session
+
+সোমবার সকালে Claude Code খুললেন, বন্ধ করলেন মঙ্গলবার। বিকেল হতে হতে context window ঠাসা ১৫ রকম কাজ, পুরোনো code, ফেলে দেওয়া ভাবনা আর এমন একগাদা context দিয়ে, যার সঙ্গে এখনকার কাজের কোনো সম্পর্ক নেই। আপনার পরের প্রশ্নের উত্তর দিতে গিয়ে Claude Code এর সবটা process করতে token খরচ করছে।
+
+**সমাধান:** সম্পর্কহীন কাজে গেলে `/clear` চালান। এতে কোনো খরচ নেই। Context সামনে নিয়ে যেতে handoff ব্যবহার করুন। ছয় ঘণ্টা ধরে চলা ফুলে ওঠা session-এর চেয়ে handoff নিয়ে শুরু করা নতুন session সস্তা, আর তার মনোযোগও বেশি।
+
+বিরতি নিলে অবস্থা আরও খারাপ হয়। লম্বা বিরতির পর আপনার প্রথম message prompt cache পায় না, তাই পুরো conversation পুরো দামে আবার process হয়। সময়ের হিসাবটা বোঝানো আছে [prompt caching](/docs/foundations/prompt-caching)-এ (ইংরেজিতে)।
+
+### ২ নম্বর অপচয়: দেখিয়ে না দিয়ে paste করা
+
+আপনি 500 লাইনের পুরো component copy করে chat-এ paste করলেন। এখন ওই 500 লাইনের সবটা conversation-এ বসে আছে, আর এর পরের প্রতিটা message-এর সঙ্গে আবার যাচ্ছে।
+
+**সমাধান:** লিখুন "read `src/components/Dashboard.tsx`", আর বলুন ওটা থেকে কী চান। Claude Code file-টায় খুঁজে দরকারি অংশটুকু পড়ে নিতে পারে। Prompt-এর বেলাতেও একই কথা: "add input validation to the login function in auth.ts"-এর খরচ "improve this codebase"-এর চেয়ে কম, কারণ ঝাপসা request পেলে Claude সব ঘেঁটে দেখতে থাকে।
+
+### ৩ নম্বর অপচয়: Plan না করে ভুল করতে করতে শেখা
+
+আপনি Claude Code-কে কিছু বানাতে বললেন। সে code লিখল। "আমি এটা চাইনি।" সে আবার লিখল। "কাছাকাছি হয়েছে, কিন্তু styling ঠিক নেই।" আবার লিখল। তিনবার চেষ্টা, তিন গুণ token।
+
+**সমাধান:** [Plan mode](/bn/docs/foundations/plan-mode) ব্যবহার করুন। Claude Code আগে পথটা সাজিয়ে দেখায়। আপনি দেখেন, বদলান, তারপর সে একবারেই কাজটা করে। কতটা বাঁচে তার কোনো শতাংশ Anthropic দেয় না। তার খরচের guide বলছে, প্রথম পথটা ভুল হলে যে দামি কাজ আবার করতে হয়, plan mode তা ঠেকায়। শুনতে ধীর লাগে। আসলে এটা দ্রুতও, সস্তাও।
+
+Claude এরই মধ্যে ভুল দিকে চলতে শুরু করলে `Esc` চেপে সঙ্গে সঙ্গে থামান, আর `/rewind` দিয়ে code ও conversation আগের জায়গায় ফিরিয়ে নিন।
+
+### ৪ নম্বর অপচয়: "Token বাঁচাতে" sub-agent এড়িয়ে চলা
+
+Sub-agent দামি মনে হয়, কারণ আপনি আরেকটা Claude চালু করছেন। এগুলো বিনা পয়সার না: sub-agent-এর request-ও অন্য সব request-এর মতো আপনার usage থেকেই কাটে। এরা যা বাঁচায় তা হলো আপনার মূল conversation। Test-এর run, log file আর টেনে আনা docs থাকে sub-agent-এর context-এ, ফেরত আসে শুধু একটা summary, তাই আপনার মূল session-এর পরের প্রতিটা message ছোট হয়।
+
+**সমাধান:** কাজ ভাগ করে দিন। খোঁজাখুঁজি sub-agent-এ। Code review sub-agent-এ। মূল session রাখুন সিদ্ধান্ত আর বড় ছবির কাজের জন্য। সহজ sub-agent-এর কাজে তার configuration-এ `model: haiku` বসিয়ে দিন, যাতে পাশের কাজটা সবচেয়ে সস্তা model-এ চলে।
+
+Agent team এখানে ব্যতিক্রম। Anthropic বলছে, teammate-রা plan mode-এ চললে agent team সাধারণ session-এর প্রায় 7 গুণ token খরচ করে, কারণ প্রতিটা teammate নিজের context সহ আলাদা একটা Claude। Team ছোট রাখুন।
+
+### ৫ নম্বর অপচয়: কাজের সঙ্গে না মেলা model আর effort
+
+একটা নাম বদলানোর জন্য `max` effort-এ Opus চালানো মানে অকারণে টাকা ঢালা। Anthropic-এর পরামর্শ হলো জটিল, অনেক ধাপের কাজ Opus দিয়ে শুরু করা, আর হালকা, সীমানা বাঁধা কাজে Sonnet-এ চলে যাওয়া।
+
+**সমাধান:** Model বদলাতে `/model` চালান। শুধু এই session-এর জন্য বদলাতে picker-এ `s` চাপুন। সহজ কাজে thinking কমাতে `/effort` চালান: চটজলদি কথা চালাচালি আর ছোট পরিবর্তনে `low` মানায়, আর `max` দরকারের চেয়ে বেশি ভাবতে থাকে। Thinking token-এর bill হয় output হিসেবে, তাই model না বদলেও effort দিয়ে bill ওঠানামা করে। পুরো তুলনা আছে [কোন model ব্যবহার করব](/bn/docs/foundations/model-selection)-এ।
+
+একটা সতর্কতা: conversation-এর মাঝখানে model বদলালে prompt cache নতুন করে শুরু হয়, তাই পরের request সবকিছু আবার পড়ে। Model বদলান কাজের শুরুতে, মাঝখানে না।
+
+### ৬ নম্বর অপচয়: যা প্রতি turn-এ load হয়
+
+প্রতিটা session-এর শুরুতে আপনার CLAUDE.md context-এ load হয়। Connect করা প্রতিটা MCP server-এর নাম আর instruction-ও তাই।
+
+**সমাধান:**
+
+- CLAUDE.md 200 লাইনের নিচে রাখুন। PR review বা database migration-এর মতো নির্দিষ্ট workflow-র instruction সরিয়ে নিন [skill](/docs/patterns/skills)-এ (ইংরেজিতে), যা শুধু ব্যবহারের সময় load হয়।
+- `/mcp` চালিয়ে যে server ব্যবহার করছেন না সেগুলো বন্ধ করুন।
+- `gh` বা `aws`-এর মতো CLI থাকলে MCP server-এর বদলে সেটাই নিন। এতে আপনার context-এ tool-এর কোনো তালিকা যোগ হয় না।
+
+### ৭ নম্বর অপচয়: আপনি না থাকার সময় যে কাজ চলে
+
+খুলে রেখে যাওয়া session খরচ করতেই থাকতে পারে। Scheduled task বা `/loop` নিজের সময়মতো চালু হয় আর প্রতিবার আপনার পুরো context পাঠায়, session অলস পড়ে থাকলেও।
+
+**সমাধান:** `/usage`-এর **Loops** সারিগুলো দেখুন, আর যে task আর লাগবে না তা থামিয়ে দিন। Background-এর কাজে [fast mode](/docs/foundations/fast-mode) (ইংরেজিতে) বন্ধ রাখুন: এটা token-এর দাম দ্বিগুণ করে, আর bill যায় usage credits-এ।
+
+## Plan-গুলো (খোলাখুলি মূল্যায়ন)
+
+দাম নেওয়া [claude.com/pricing](https://claude.com/pricing) থেকে। এতে tax ধরা নেই।
+
+| Plan | দাম | Usage | বাড়তি |
+|---|---|---|---|
+| Pro | $20/মাস, অথবা বছরের টাকা একবারে দিলে $17/মাস (শুরুতেই $200) | Free-এর চেয়ে বেশি, প্রতি ৫ ঘণ্টায় আর প্রতি সপ্তাহে | Fable-এর দাম দিতে হয় usage credits দিয়ে |
+| Max | $100/মাস | Pro-এর 5x, প্রতি ৫ ঘণ্টায় আর প্রতি সপ্তাহে | সাপ্তাহিক limit-এর অর্ধেক পর্যন্ত Fable, মাসে $100-এর API credits |
+| Ultra | $200/মাস | প্রতি সপ্তাহে Pro-এর 10x, verified account-এ ৫ ঘণ্টার limit নেই | মাসে $200-এর API credits |
+
+Max আর Ultra-র মাসিক API credits হলো Claude Platform-এ কিছু বানানোর জন্য। এগুলো Claude Code-এ খরচ করা যায় না।
+
+### Pro: $20/মাস (বছরের টাকা একবারে দিলে $17/মাস)
+
+শুরুটা এখান থেকেই। বেশিরভাগ মানুষের জন্য এটাই যথেষ্ট।
+
+Pro, Free plan-এর limit বাড়ায়, তুলে দেয় না, আর Claude Code ওই একই ভাগ থেকে খরচ করে যেখান থেকে আপনার Claude chat-ও করে। সাধারণ একটা দিনে (একটা coding session, meeting-এর প্রস্তুতি, কিছু খোঁজাখুঁজি, কয়েকটা sub-agent-এর কাজ) সাধারণত কোনো সমস্যা হবে না।
+
+যেখানে টান পড়ে: ভারী refactoring-এর দিন, বড় codebase ঘেঁটে দেখা, অথবা একসঙ্গে অনেক sub-agent চালানো। জটিল কিছু শুরু থেকে শেষ পর্যন্ত debug করলে ৫ ঘণ্টার limit reset হওয়ার আগেই ঠেকে যেতে পারেন।
+
+সত্যি বলতে, আপনি যদি গোছানো একটা project-এ Claude Code ব্যবহার করেন আর সারা দিন না চালান, $20-এ Pro দারুণ সওদা।
+
+### Max: $100/মাস
+
+যাঁরা Claude Code-কে রোজকার কাজের অংশ বানিয়ে ফেলেছেন, তাঁদের জন্য। Claude Code আপনার development-এর প্রধান সঙ্গী হলে এটাই সবচেয়ে মানানসই জায়গা।
+
+**কখন পোষায়:** সপ্তাহে দুবারের বেশি Pro-এর limit-এ ঠেকছেন। Quota ফুরিয়েছে বলে একটা কাজ কয়েক দিনে ভাগ করছেন। কাজের ছন্দ হারিয়ে আপনার যে ক্ষতি হচ্ছে, তা upgrade-এর বাড়তি $80-এর চেয়ে বেশি।
+
+### Ultra: $200/মাস
+
+তাঁদের জন্য, যাঁরা অনেক project জুড়ে Claude Code চালান, autonomous loop ব্যবহার করেন, অথবা দিনে ৮ ঘণ্টার বেশি এটাই যাঁদের কাজের প্রধান tool।
+
+**কখন পোষায়:** আপনি অনেকগুলো codebase সামলান। রাতভর autonomous task চালান। Coding আর project management, দুই রকম workflow-তেই এটা ব্যবহার করেন।
+
+**কখন পোষায় না:** আপনি Ultra-তে আছেন "যদি লাগে" ভেবে। নিয়মিত Max-এর পুরোটা শেষ না করলে আপনি বেশি টাকা দিচ্ছেন।
+
+পুরো তুলনা আছে [Pro, Max নাকি Ultra](/bn/docs/comparisons/pro-vs-max)-তে।
+
+### API: token ধরে টাকা
+
+চেনা অর্থে এটা "plan" না। আপনি ঠিক যতটুকু ব্যবহার করেন, ততটুকুর টাকা দেন। সবচেয়ে মানায় এমন application বানাতে যার ভেতরে Claude চলে, অথবা এমন automated pipeline-এ যেখানে খরচের ওপর খুঁটিনাটি নিয়ন্ত্রণ চান।
+
+| Model | Input | Output | Cache থেকে পড়া |
+|---|---|---|---|
+| Fable 5.2 | $8 | $40 | $0.20 |
+| Opus 5.6 | $4 | $20 | $0.20 |
+| Sonnet 5.6 | $2 | $10 | $0.10 |
+| Haiku 5.5 (100K token পর্যন্ত prompt) | $0.10 | $0.50 | $0.01 |
+| Haiku 5.5 (100K token-এর বেশি prompt) | $0.50 | $2.50 | $0.05 |
+
+দাম প্রতি দশ লাখ token-এ। Thinking-এর bill হয় output হিসেবে, তাই effort level-ও bill ওঠানামা করায়: `/effort` দিয়ে কমালে model না বদলেও খরচ কমে। Cache থেকে পড়ার column-টাই বলে দেয়, যে session বারবার prompt cache পায়, লম্বা হলেও সেটা সস্তা।
+
+একটা session-এ সাধারণত কত খরচ হয়, Anthropic তা প্রকাশ করে না। তার প্রকাশ করা একমাত্র অঙ্ক হলো enterprise-এর গড়: প্রতি developer-এর প্রতি কাজের দিনে প্রায় $13, অথবা প্রতি developer-এ মাসে $150 থেকে $250।
+
+## কখন upgrade করবেন (স্পষ্ট সংকেত)
+
+দোনোমনা বন্ধ করে upgrade করুন, যখন:
+
+- সপ্তাহে দুবারের বেশি "usage limit" দেখছেন। একবার না। দুবার।
+- Quota ফুরিয়েছে বলে কাজ কয়েক দিনে ভাগ করছেন। কাজের ছন্দ হারানোর ক্ষতি plan-এর দামের চেয়ে বেশি।
+- Token বাঁচাতে sub-agent এড়িয়ে চলছেন। Sub-agent আপনাকে দ্রুত করে। এগুলো বাদ দেওয়া মানে ভুল জায়গায় সাশ্রয়।
+- নিজেকে ভাবতে দেখছেন, "এটা বরং হাতেই করে ফেলি।" খরচের দুশ্চিন্তা আপনাকে হাতের কাজে ফিরিয়ে নিলে বুঝবেন plan-টা ছোট পড়ছে।
+
+Upgrade-এর আগে ওপরের সমাধানগুলো এক সপ্তাহ চেষ্টা করে দেখুন। `/usage` যদি দেখায় আপনার বেশিরভাগ usage-এর পেছনে একটাই অভ্যাস, তাহলে সমাধানটা বিনা পয়সার, আর upgrade তা না।
+
+## আসল হিসাব
+
+Plan-এর দাম শূন্যের সঙ্গে তুলনা করবেন না। তুলনা করুন নিজের সময়ের সঙ্গে।
+
+Claude Code যদি দিনে আপনার এক ঘণ্টা বাঁচায় আর আপনার সময়ের দাম হয় ঘণ্টায় $50, তাহলে মাসে বাঁচা সময়ের দাম $1,000 (২০ কাজের দিন)। মাসে $200-এর Ultra plan-ও তখন নিজের দাম পাঁচবার তুলে আনে।
+
+ঘণ্টায় $30 ধরে দিনে ৩০ মিনিট বাঁচালেও $20-এর plan থেকে মাসে আসে $300-এর মূল্য (২০ কাজের দিন)।
+
+সবচেয়ে সস্তা plan সেটাই, যা আপনাকে limit নিয়ে না ভেবে tool-টা ব্যবহার করতে দেয়। যে মুহূর্তে আপনি মেপে মেপে ব্যবহার করতে শুরু করেন, subscription-এ যা বাঁচাচ্ছেন তার চেয়ে বেশি হারাচ্ছেন কাজের গতিতে।
+
+ব্যাপারটা এতটাই সোজা।
+
+## Claude Code-এর খরচ নিয়ে প্রশ্ন
+
+<FaqSchema
+  items={[
+    {
+      question: 'Claude Code-এর token usage কীভাবে কমাব?',
+      answer:
+        'Context ছোট রাখুন। সম্পর্কহীন কাজের ফাঁকে /clear চালান, হালকা কাজে Sonnet ব্যবহার করুন, সহজ কাজে effort level কমান, CLAUDE.md ছোট রাখুন আর যে MCP server ব্যবহার করছেন না তা বন্ধ করুন। এর মধ্যে কোনটায় আপনার খরচ সবচেয়ে বেশি, তা দেখতে /usage চালান।',
+    },
+    {
+      question: 'Claude Code-এ মাসে কত খরচ হয়?',
+      answer:
+        'Subscription-এ: Pro মাসে $20 (বছরের টাকা একবারে দিলে মাসে $17), Max $100 আর Ultra $200। API-তে আপনি token ধরে টাকা দেন। Anthropic-এর হিসাবে enterprise-এর গড় প্রতি developer-এর প্রতি কাজের দিনে প্রায় $13, অথবা প্রতি developer-এ মাসে $150 থেকে $250।',
+    },
+    {
+      question: 'Claude Code-এ আমার কত খরচ হচ্ছে তা কীভাবে দেখব?',
+      answer:
+        '/usage চালান। Session block token-এর হিসাব আর API-র list price ধরে একটা আনুমানিক খরচ দেখায়। Subscription-এ এটা আপনার plan-এর usage-ও দেখায়, আর কোন skill, subagent, plugin আর MCP server তা খরচ করেছে তার ভাগ দেখায়। Pro, Max বা Ultra-তে আনুমানিক খরচটা আপনার bill না।',
+    },
+    {
+      question: 'Claude Code-এ plan mode কি token বাঁচায়?',
+      answer:
+        'জটিল কাজে বাঁচাতে পারে। Anthropic বলছে, প্রথম পথটা ভুল হলে যে দামি কাজ আবার করতে হয়, plan mode তা ঠেকায়, তবে কোনো শতাংশ দেয় না। ছোট কাজে plan নিজেই বাড়তি খরচ, তাই সেখানে এটা বাদ দিন।',
+    },
+    {
+      question: 'Claude Code-এ Sonnet কি Opus-এর চেয়ে সস্তা?',
+      answer:
+        'হ্যাঁ। API-র দামে Sonnet 5.6 প্রতি দশ লাখ token-এ input $2 আর output $10, আর Opus 5.6 $4 আর $20। Subscription-এ আপনি এই দামগুলো দেখেন না, তবে হালকা model আপনার plan-এর limit ধীরে ফুরায়।',
+    },
+  ]}
+/>
+
+### Claude Code-এর token usage কীভাবে কমাব?
+
+Context ছোট রাখুন। সম্পর্কহীন কাজের ফাঁকে `/clear` চালান, হালকা কাজে Sonnet ব্যবহার করুন, সহজ কাজে effort level কমান, CLAUDE.md ছোট রাখুন আর যে MCP server ব্যবহার করছেন না তা বন্ধ করুন। এর মধ্যে কোনটায় আপনার খরচ সবচেয়ে বেশি, তা দেখতে `/usage` চালান।
+
+### Claude Code-এ মাসে কত খরচ হয়?
+
+Subscription-এ: Pro মাসে $20 (বছরের টাকা একবারে দিলে মাসে $17), Max $100 আর Ultra $200। API-তে আপনি token ধরে টাকা দেন। Anthropic-এর হিসাবে enterprise-এর গড় প্রতি developer-এর প্রতি কাজের দিনে প্রায় $13, অথবা প্রতি developer-এ মাসে $150 থেকে $250।
+
+### Claude Code-এ আমার কত খরচ হচ্ছে তা কীভাবে দেখব?
+
+`/usage` চালান। Session block token-এর হিসাব আর API-র list price ধরে একটা আনুমানিক খরচ দেখায়। Subscription-এ এটা আপনার plan-এর usage-ও দেখায়, আর কোন skill, subagent, plugin আর MCP server তা খরচ করেছে তার ভাগ দেখায়। Pro, Max বা Ultra-তে আনুমানিক খরচটা আপনার bill না।
+
+### Claude Code-এ plan mode কি token বাঁচায়?
+
+জটিল কাজে বাঁচাতে পারে। Anthropic বলছে, প্রথম পথটা ভুল হলে যে দামি কাজ আবার করতে হয়, plan mode তা ঠেকায়, তবে কোনো শতাংশ দেয় না। ছোট কাজে plan নিজেই বাড়তি খরচ, তাই সেখানে এটা বাদ দিন।
+
+### Claude Code-এ Sonnet কি Opus-এর চেয়ে সস্তা?
+
+হ্যাঁ। API-র দামে Sonnet 5.6 প্রতি দশ লাখ token-এ input $2 আর output $10, আর Opus 5.6 $4 আর $20। Subscription-এ আপনি এই দামগুলো দেখেন না, তবে হালকা model আপনার plan-এর limit ধীরে ফুরায়।

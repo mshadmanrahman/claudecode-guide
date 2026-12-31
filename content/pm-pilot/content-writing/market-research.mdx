@@ -1,14 +1,26 @@
 ---
 title: "Market Research"
 command: "/market-research"
-description: "Builds a structured competitive analysis: direct and indirect competitors, adjacent markets, how each is positioned, and where the gaps are."
+description: "Researches competitors on the web and returns a market overview, a comparison matrix, key findings and opportunities, with every claim sourced."
 ---
+
+/market-research runs a competitive analysis from public web sources. You get back a market overview, a matrix comparing each competitor with your own position on pricing, features, audience, strengths and weaknesses, three key findings, a list of opportunities, and the sources with access dates.
 
 ## What it does
 
-/market-research builds a structured competitive analysis: who the players are, how they're positioned, where the gaps are, and what a new entrant or repositioning story could be. The output covers direct competitors, indirect competitors, and adjacent markets.
+/market-research builds a structured competitive analysis: who the players are, how they're positioned, where the gaps are, and what a new entrant or repositioning story could be.
 
 This is different from /market-sizing. Sizing tells you how big the market is. Research tells you who's already in it and where the open space is.
+
+## What you get back
+
+- **Market overview**: size and growth trajectory, key trends, buyer segments and their priorities
+- **Competitor comparison matrix**: one column per competitor plus "Our position", with rows for pricing, key features, target audience, strengths and weaknesses
+- **Key findings**: numbered insights, each with its implication
+- **Opportunities**: gaps to go after and underserved segments
+- **Sources**: title, link and the date each was accessed
+
+Inside the text, claims carry tags: `[Source: ...]` for cited facts, `[Assumption]` for inference and `[Needs data]` for metrics it could not verify.
 
 ## When to use it
 
@@ -18,12 +30,68 @@ This is different from /market-sizing. Sizing tells you how big the market is. R
 
 ## How to trigger it
 
-Say: `research the market for [category]`
+Say: `market research on [category]`
 
-Example: `research the market for AI tools for product managers`
+Example: `competitive analysis of AI tools for product managers`
+
+Other phrases that work: `competitor comparison`
+
+## Example
+
+```
+Competitive analysis of AI meeting note tools for product teams. Compare pricing, core features and target audience. We sell to mid-size B2B companies.
+```
+
+Example of the output shape (placeholders, not real data):
+
+```
+# Market Research: (topic)
+
+## Market Overview
+
+## Competitor Comparison Matrix
+| Dimension | (Competitor A) | (Competitor B) | (Competitor C) | Our Position |
+| Pricing |
+| Key Features |
+| Target Audience |
+| Strengths |
+| Weaknesses |
+
+## Key Findings
+1. (insight with implication)
+
+## Opportunities
+
+## Sources
+- (source title and link) - accessed (date)
+```
+
+## How it works
+
+1. **Scope.** It confirms the market, the competitors and the dimensions to evaluate (pricing, features, positioning, audience) with you before it searches.
+2. **Research.** It runs searches in parallel across four kinds of source:
+   - Company websites: pricing pages, feature lists, about pages
+   - Review sites: G2, Capterra, TrustRadius
+   - News and press releases: funding, launches, pivots
+   - Social proof: case studies, testimonials, community size
+3. **Synthesize.** It compiles the findings into the structure above and tags each claim.
 
 ## What you need
 
-Works without integrations. The skill uses web search for current competitor information. For best results, tell it your own product's current positioning so it can evaluate the competitive landscape relative to where you stand.
+Web search and the ability to fetch pages. The skill file names WebSearch, WebFetch and Exa, and will use any other research tool you have connected. No Jira or Slack connection is needed.
+
+For best results, tell it your own product's current positioning so it can fill in the "Our position" column from facts instead of guesses.
+
+## Limits
+
+- It sees public pages only. Enterprise pricing behind "contact sales", private roadmaps and churn numbers will come back as `[Needs data]`.
+- Review sites and testimonials are marketing-adjacent sources. The skill prefers primary sources such as company sites and regulatory filings over blog posts and social posts, and you should weigh them the same way.
+- Findings are dated because pricing and features change. Check the access dates before you reuse an old report.
+- When data is unavailable, it says so. A sparse matrix is an honest result, not a failed run.
+
+## Related
+
+- [Market Sizing](/pm-pilot/guide/skills/market-sizing) for TAM, SAM and SOM
+- [Critique](/pm-pilot/guide/skills/critique) to pressure-test the positioning you write from this research
 
 <GitHubCta skill="market-research" />

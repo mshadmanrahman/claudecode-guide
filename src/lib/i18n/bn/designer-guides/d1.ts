@@ -3,8 +3,8 @@ import type { Translation } from "@/lib/i18n/bn/tutorials";
 
 export const BN_DESIGNER_GUIDES_D1: Partial<Record<string, Translation<DesignerGuide>>> = {
   "set-up-claude": {
-    sourceHash: "6d10a2288748a0db",
-    translatedAt: "2026-10-06",
+    sourceHash: "4030e40b62dbc20c",
+    translatedAt: "2026-12-31",
     content: {
       title: "আপনার design কাজের জন্য Claude setup করুন",
       slug: "set-up-claude",
@@ -149,7 +149,7 @@ Figma খোলার আগে আমার কী কী প্রশ্ন �
         {
           title: "৩০০ শব্দের মধ্যে রাখুন, আর context বদলালে update করুন",
           description:
-            "বেশিরভাগ designer দেখেন, ছোট agreement লম্বাগুলোর মতোই ভালো কাজ করে। ৩০০ শব্দের বেশি হলে সম্ভবত আপনি signal-এর বদলে noise যোগ করছেন। পুরোনো context থাকার চেয়ে কোনো context না থাকা ভালো: client, platform বা role বদলালে এটা update করুন। এখনই আপনার USERS section-টা দেখুন: সেখানে যদি \"general audience\" লেখা থাকে বা specific কিছু না থাকে, পরের guide-এ যাওয়ার আগে নতুন করে লিখুন।",
+            "ছোট agreement সাধারণত লম্বাগুলোর মতোই ভালো কাজ করে। কয়েকশ শব্দ পেরোলে সম্ভবত আপনি signal-এর বদলে noise যোগ করছেন। পুরোনো context থাকার চেয়ে কোনো context না থাকা ভালো: client, platform বা role বদলালে এটা update করুন। এখনই আপনার USERS section-টা দেখুন: সেখানে যদি \"general audience\" লেখা থাকে বা specific কিছু না থাকে, পরের guide-এ যাওয়ার আগে নতুন করে লিখুন।",
           list: [
             "USERS vague রেখে দেওয়া। \"General audience\" লিখলে Claude কোনো user constraint কাজে লাগাতে পারে না। তারা কারা আর কী করতে চাইছে, নাম ধরে লিখুন।",
             "অন্য কারও template নিজের আসল user-দের মতো করে না বদলেই copy করা। Agreement তখনই কাজ করে যখন সেটা আপনার context বলে, কোনো generic designer-এর নয়।",
@@ -697,8 +697,8 @@ Flow-এ এই screen-টা কি থাকার মতো?
   },
 
   "heuristic-evaluation": {
-    sourceHash: "103f0cf1129287b9",
-    translatedAt: "2026-10-06",
+    sourceHash: "8d955bf7e3f6b291",
+    translatedAt: "2026-12-31",
     content: {
       title: "একটা heuristic evaluation করুন",
       slug: "heuristic-evaluation",
@@ -708,12 +708,12 @@ Flow-এ এই screen-টা কি থাকার মতো?
       description:
         "Claude-কে partner বানিয়ে যেকোনো interface-এ Nielsen-এর ১০টা usability heuristic চালান, আর পান priority অনুযায়ী সাজানো findings report।",
       intro:
-        "এই guide তাদের জন্য, যে UX আর UI designer-দের একটা interface-এর usability সমস্যা evaluate করতে হয়, আর এমন findings report বানাতে হয় যেটা ধরে কাজ করা যায় বা team-এর সামনে দেখানো যায়। পড়া শেষে আপনি Claude-কে একজন consistent evaluation partner হিসেবে ব্যবহার করে পুরো ১০-heuristic evaluation চালাতে পারবেন, আর severity অনুযায়ী ভাগ করা একটা findings report বানাতে পারবেন। Heuristic evaluation একজন designer-এর হাতের সবচেয়ে কাজের tool-গুলোর একটা, আবার হাতে করতে সবচেয়ে একঘেয়েগুলোরও একটা। একটা interface-এ Nielsen-এর ১০টা heuristic-ই চালানো, violation লিখে রাখা, আর finding-গুলো priority অনুযায়ী সাজাতে সাধারণত কয়েক ঘণ্টা লাগে। এই guide দেখায় কীভাবে ২৫ মিনিটে করবেন। যে ১০টা heuristic ধরে evaluate করবেন: Visibility of system status, Match between system and real world, User control and freedom, Consistency and standards, Error prevention, Recognition rather than recall, Flexibility and efficiency of use, Aesthetic and minimalist design, Help users recognise and recover from errors, Help and documentation। Severity tier: Critical (task শেষ করতে দেয় না), Major (বড় confusion বা error তৈরি করে), Minor (বিরক্ত করে বা ধীর করে দেয়), Cosmetic (শুধু দেখতে কেমন, সেই পছন্দের ব্যাপার)।",
+        "এই guide তাদের জন্য, যে UX আর UI designer-দের একটা interface-এর usability সমস্যা evaluate করতে হয়, আর এমন findings report বানাতে হয় যেটা ধরে কাজ করা যায় বা team-এর সামনে দেখানো যায়। পড়া শেষে আপনি Claude-কে একজন consistent evaluation partner হিসেবে ব্যবহার করে পুরো ১০-heuristic evaluation চালাতে পারবেন, আর severity অনুযায়ী ভাগ করা একটা findings report বানাতে পারবেন। Heuristic evaluation একজন designer-এর হাতের সবচেয়ে কাজের tool-গুলোর একটা, আবার হাতে করতে সবচেয়ে একঘেয়েগুলোরও একটা। একটা interface-এ Nielsen-এর ১০টা heuristic-ই চালানো, violation লিখে রাখা, আর finding-গুলো priority অনুযায়ী সাজানো হাতে করলে ধীর কাজ। এই guide দেখায় কীভাবে Claude থেকে প্রথম খসড়াটা নিয়ে তারপর নিজে মিলিয়ে দেখবেন। যে ১০টা heuristic ধরে evaluate করবেন: Visibility of system status, Match between system and real world, User control and freedom, Consistency and standards, Error prevention, Recognition rather than recall, Flexibility and efficiency of use, Aesthetic and minimalist design, Help users recognise and recover from errors, Help and documentation। Severity tier: Critical (task শেষ করতে দেয় না), Major (বড় confusion বা error তৈরি করে), Minor (বিরক্ত করে বা ধীর করে দেয়), Cosmetic (শুধু দেখতে কেমন, সেই পছন্দের ব্যাপার)।",
       situation: {
         scene:
           "Ship হওয়ার আগে একটা interface-এর usability review দরকার। আপনার মন বলছে কোথাও গোলমাল আছে। আপনার দরকার severity rating-সহ specific finding, impression-এর list নয়, আর এমন কিছু যেটা একজন PM সত্যিই priority দিয়ে সাজাতে পারেন।",
         outcome:
-          "মোটামুটি ২৫ মিনিটে আপনি Nielsen-এর ১০টা heuristic ধরে একটা পুরো heuristic report বানাবেন, severity অনুযায়ী ভাগ করা।",
+          "আপনি Nielsen-এর ১০টা heuristic ধরে একটা পুরো heuristic report বানাবেন, severity অনুযায়ী ভাগ করা।",
       },
       outcomes: [
         "Nielsen-এর ১০টা usability heuristic ধরে পুরো evaluation, প্রতিটার জন্য একটা specific violation-এর উদাহরণসহ",

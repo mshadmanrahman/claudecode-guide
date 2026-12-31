@@ -1,9 +1,18 @@
 ---
 title: "Write a Design Brief Before Discovery Runs Off the Rails"
-description: "Someone says 'redesign the checkout' with no scope or success criteria. Paste what you know into Claude and get a brief the team can align on."
+seoTitle: "How to Write a Design Brief With Claude"
+description: "Paste the ask and what you know into Claude, answer three questions, and get a design brief with goals, constraints, out of scope and open questions."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Claude plans and pricing"
+    url: "https://claude.com/pricing"
 ---
 
+import { FaqSchema } from '@/components/faq-schema';
+
 <UseCaseMeta time="15 minutes" tools={["Claude.ai"]} />
+
+To write a design brief with Claude, paste the ask and everything you know about it, have Claude ask you three questions, then get a brief with six sections: problem context, users, design goals, constraints, out of scope and open questions. Tell Claude to flag anything vague instead of guessing, and check that every number in the brief came from you. This works in the normal Claude app on the web, desktop or phone, including the Free plan with its limited usage.
 
 <UseCaseWalkthrough
   steps={[
@@ -44,6 +53,8 @@ description: "Someone says 'redesign the checkout' with no scope or success crit
 
 Paste this into Claude.ai with whatever context you have. A Slack message, a complaint from a user test, a note from a stakeholder meeting. It doesn't need to be polished.
 
+If the context includes customer names or unreleased numbers, read [what is safe to paste into Claude](/tutorials/what-is-safe-to-paste) first.
+
 <PromptCard
   id="design-brief-primary"
   variant="primary"
@@ -55,22 +66,24 @@ Ask me 3 questions to sharpen the brief, then write one with these sections:
 
 - Problem context (what's happening now that's making this a priority)
 - Users we're designing for (who and what they're trying to do)
-- Design goals (what a good solution should achieve — focus on outcomes, not solutions)
+- Design goals (what a good solution should achieve. Focus on outcomes, not solutions)
 - Constraints (technical, time, brand, accessibility, anything that limits the solution space)
 - Out of scope (explicitly ruled out, so we don't waste discovery time on it)
 - Open questions (things we need to learn before we can design confidently)
 
-Keep language concrete. If something in my context is vague, flag it instead of guessing.`}
+Keep language concrete. If something in my context is vague, flag it instead of guessing. Use only numbers I gave you. If you suggest a target, mark it "proposed".`}
 />
 
 ## What you get back
+
+This is an example for a made-up checkout project. In it, the drop-off figures came from the pasted context and the targets are Claude's proposals.
 
 <FromClaude>
 
 Before I write the brief, three questions:
 
 1. **Who's the primary user for checkout?** Your context mentions "users struggling with payment" but also "high drop-off from mobile." Are we prioritizing mobile users specifically, or is this for all channels?
-2. **What does "redesign" mean here — the full flow or a specific step?** Checkout has 4+ steps: cart, address, payment, confirmation. Or is this a full-flow rethink?
+2. **What does "redesign" mean here: the full flow or a specific step?** Checkout has 4+ steps: cart, address, payment, confirmation. Or is this a full-flow rethink?
 3. **Is there a deadline tied to a business event?** Black Friday, a partnership launch, or a product milestone would change how much we can scope.
 
 ---
@@ -81,7 +94,7 @@ Assuming: all channels with mobile as primary constraint, full flow but address 
 
 ## Problem context
 
-Checkout drop-off is 63%, above the 45% industry benchmark. Exit data shows the highest abandonment on the address step (41% of total drop-off) and at payment entry (29%). Mobile users account for 58% of traffic but only 34% of completions. The gap between mobile traffic and conversion is the clearest signal.
+Checkout drop-off is 63%. Exit data shows the highest abandonment on the address step (41% of total drop-off) and at payment entry (29%). Mobile users account for 58% of traffic but only 34% of completions. The gap between mobile traffic and conversion is the clearest signal.
 
 ## Users we're designing for
 
@@ -91,10 +104,10 @@ Key behaviors from last research round: users don't trust forms that feel like t
 
 ## Design goals
 
-- Reduce time to complete checkout on mobile by at least 30%
-- Increase address step completion rate from 59% to 75%
-- Reduce payment step abandonment from 29% to under 15%
-- Users should be able to complete checkout in under 2 minutes on a phone with one thumb
+- Users can complete checkout on a phone with one thumb
+- Proposed: increase address step completion rate from 59% to 75%
+- Proposed: reduce payment step abandonment from 29% to under 15%
+- Proposed: checkout takes under 2 minutes on mobile
 
 ## Constraints
 
@@ -112,10 +125,19 @@ Key behaviors from last research round: users don't trust forms that feel like t
 ## Open questions
 
 - Do we have session recording of where exactly users pause or go back on mobile?
-- Is autofill working on address fields? 40% of mobile abandonment on address could be a technical issue, not a UX one.
+- Is autofill working on address fields? The abandonment on the address step could be a technical issue, not a UX one.
 - What's the legal requirement for the confirmation email? It affects how much we can simplify the confirmation step.
 
 </FromClaude>
+
+## What to check in the result
+
+- **Numbers you did not supply.** Claude can add a benchmark, a baseline or a target that sounds right. Every figure should trace to something you pasted, or be marked as proposed.
+- **Assumptions written as facts.** If you skip Claude's questions, it writes an "assuming" line and carries on. Read that line. Each assumption is either confirmed or becomes an open question.
+- **Solutions in the goals.** "Add a progress bar" is a solution. "Users know how many steps are left" is a goal. Rewrite any goal that names a UI element.
+- **An empty out of scope.** If nothing is ruled out, the brief has not narrowed anything. Add at least two things you will not touch.
+- **Constraints nobody confirmed.** A build window or a "no new components" rule in the brief should come from the people who own it.
+- **Open questions with no owner.** Add a name next to each one before you share the brief.
 
 ## Variations
 
@@ -161,6 +183,8 @@ Write a brief that identifies: what we know about user needs in this space, what
 
 **Watch for solutions disguised as requirements.** "The checkout button should be green" is a solution. "Users should see a clear primary action" is a requirement. If the brief is full of the former, ask Claude: "which of these requirements are actually pre-decided solutions? Rewrite them as outcomes instead."
 
+**Related.** If you have interview notes, [synthesize the research](/docs/workflows/synthesize-user-research-into-findings) first and paste the findings in as context. When the brief turns into a feature, [write the PRD](/docs/workflows/write-a-prd-from-rough-notes). Before you present the work, [prepare for the design review](/docs/workflows/prepare-for-a-design-review).
+
 ## Ready to try?
 
 <PromptCard
@@ -180,7 +204,50 @@ Ask me 3 questions to sharpen the brief, then write one with these sections:
 - Out of scope (explicitly ruled out)
 - Open questions (things we need to learn before designing)
 
-Keep language concrete. If something in my context is vague, flag it instead of guessing.`}
+Keep language concrete. If something in my context is vague, flag it instead of guessing. Use only numbers I gave you. If you suggest a target, mark it "proposed".`}
 />
+
+## Questions people ask
+
+<FaqSchema
+  items={[
+    {
+      question: 'What should a design brief include?',
+      answer:
+        'Six sections cover most projects: problem context, the users you are designing for, design goals written as outcomes, constraints, what is out of scope and open questions. The prompt on this page asks Claude for exactly those, after three questions to sharpen the ask.',
+    },
+    {
+      question: 'Can Claude write a design brief for me?',
+      answer:
+        'Claude can write the draft from what you paste: the request, user feedback and any data you have. It cannot know your users, deadlines or constraints unless you tell it, so answer its questions and check that every number and constraint in the brief came from you or is marked as proposed.',
+    },
+    {
+      question: 'What is the difference between a design brief and a PRD?',
+      answer:
+        'A design brief frames the problem before design starts: who it is for, what a good result achieves and what is still unknown. A PRD describes what will be built and how success is measured. On many teams the brief comes first and feeds the PRD.',
+    },
+    {
+      question: 'Do I need Claude Code or a paid plan to write a design brief?',
+      answer:
+        'No. It is a paste-and-ask job in the normal Claude app on the web, desktop or phone, with nothing to install. The Free plan works with limited usage.',
+    },
+  ]}
+/>
+
+### What should a design brief include?
+
+Six sections cover most projects: problem context, the users you are designing for, design goals written as outcomes, constraints, what is out of scope and open questions. The prompt on this page asks Claude for exactly those, after three questions to sharpen the ask.
+
+### Can Claude write a design brief for me?
+
+Claude can write the draft from what you paste: the request, user feedback and any data you have. It cannot know your users, deadlines or constraints unless you tell it, so answer its questions and check that every number and constraint in the brief came from you or is marked as proposed.
+
+### What is the difference between a design brief and a PRD?
+
+A design brief frames the problem before design starts: who it is for, what a good result achieves and what is still unknown. A PRD describes what will be built and how success is measured. On many teams the brief comes first and feeds the PRD.
+
+### Do I need Claude Code or a paid plan to write a design brief?
+
+No. It is a paste-and-ask job in the normal Claude app on the web, desktop or phone, with nothing to install. The Free plan works with limited usage.
 
 <AuthorBio />

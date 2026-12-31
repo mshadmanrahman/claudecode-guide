@@ -151,7 +151,7 @@ What questions should I be asking before I open Figma?`,
       {
         title: 'Keep it under 300 words and update it when context changes',
         description:
-          'Most designers find that shorter agreements work as well as longer ones. Beyond 300 words you are likely adding noise rather than signal. Stale context is worse than no context: when you change clients, platforms, or roles, update it. Review your USERS section right now: if it says "general audience" or nothing specific, rewrite it before moving to the next guide.',
+          'Shorter agreements tend to work as well as longer ones. Past a few hundred words you are likely adding noise rather than signal. Stale context is worse than no context: when you change clients, platforms, or roles, update it. Review your USERS section right now: if it says "general audience" or nothing specific, rewrite it before moving to the next guide.',
         list: [
           'Leaving USERS vague. "General audience" gives Claude no user constraints to apply. Name who they are and what they are trying to do.',
           'Copying someone else\'s template without adapting it to your actual users. The agreement only works if it describes your context, not a generic designer.',
@@ -556,10 +556,10 @@ Include the heuristic or principle each item violates.`,
     description:
       'Run Nielsen\'s 10 usability heuristics against any interface using Claude as your evaluation partner. Get a prioritised findings report you can act on.',
     intro:
-      'This guide is for UX and UI designers who need to evaluate an interface for usability problems and produce a findings report they can act on or present to a team. After reading it, you will be able to run a full 10-heuristic evaluation using Claude as a consistent evaluation partner and generate a prioritised findings report grouped by severity. A heuristic evaluation is one of the most powerful tools in a designer\'s kit, and one of the most tedious to do manually. Running all 10 of Nielsen\'s heuristics against an interface, documenting violations, and prioritising findings typically takes hours. This guide shows you how to do it in 25 minutes. The 10 heuristics you will evaluate against: Visibility of system status, Match between system and real world, User control and freedom, Consistency and standards, Error prevention, Recognition rather than recall, Flexibility and efficiency of use, Aesthetic and minimalist design, Help users recognise and recover from errors, Help and documentation. Severity tiers: Critical (blocks task completion), Major (causes significant confusion or error), Minor (annoys or slows), Cosmetic (visual preference only).',
+      'This guide is for UX and UI designers who need to evaluate an interface for usability problems and produce a findings report they can act on or present to a team. After reading it, you will be able to run a full 10-heuristic evaluation using Claude as a consistent evaluation partner and generate a prioritised findings report grouped by severity. A heuristic evaluation is one of the most powerful tools in a designer\'s kit, and one of the most tedious to do manually. Running all 10 of Nielsen\'s heuristics against an interface, documenting violations, and prioritising findings is slow by hand. This guide shows you how to get a first pass from Claude and then check it. The 10 heuristics you will evaluate against: Visibility of system status, Match between system and real world, User control and freedom, Consistency and standards, Error prevention, Recognition rather than recall, Flexibility and efficiency of use, Aesthetic and minimalist design, Help users recognise and recover from errors, Help and documentation. Severity tiers: Critical (blocks task completion), Major (causes significant confusion or error), Minor (annoys or slows), Cosmetic (visual preference only).',
     situation: {
       scene: 'An interface needs a usability review before it ships. Your gut says something is wrong. You need specific findings with severity ratings, not a list of impressions, and something a PM can actually prioritise.',
-      outcome: 'You\'ll produce a full heuristic report against all 10 Nielsen heuristics, grouped by severity, in about 25 minutes.',
+      outcome: 'You\'ll produce a full heuristic report against all 10 Nielsen heuristics, grouped by severity.',
     },
     outcomes: [
       'A full evaluation against all 10 Nielsen usability heuristics with a specific violation example for each',
@@ -708,7 +708,7 @@ icon/chevron-right`,
         appDemo: {
           steps: [
             { role: 'user', text: 'I have a payment screen in Figma. My layers are named things like "Frame 14", "Group 7", "Rectangle 3". When I hand this to a dev using Claude Code, what does Claude actually see?' },
-            { role: 'claude', text: 'It sees "Frame 14" and has to guess what that is. It will infer from context (position, size, color) but that inference is often wrong, especially for complex components.\n\nThe fix is simple: rename layers to describe intent. Use this pattern: component/state/variant.\n\n"Frame 14" that contains a pay button becomes: button/primary/default\n"Rectangle 3" that is an amount input becomes: input/amount/default\n"Group 7" that is an error message becomes: alert/error/inline\n\nDo the rename pass in Figma before handoff. It takes 20 minutes and saves the developer 2 hours of back-and-forth.' },
+            { role: 'claude', text: 'It sees "Frame 14" and has to guess what that is. It will infer from context (position, size, color) but that inference is often wrong, especially for complex components.\n\nThe fix is simple: rename layers to describe intent. Use this pattern: component/state/variant.\n\n"Frame 14" that contains a pay button becomes: button/primary/default\n"Rectangle 3" that is an amount input becomes: input/amount/default\n"Group 7" that is an error message becomes: alert/error/inline\n\nDo the rename pass in Figma before handoff. It saves the developer back-and-forth later.' },
           ],
         },
         desktopDemo: {
@@ -929,7 +929,7 @@ Increase the padding and make the checkmark icon 4px larger.`,
         description: 'Four failure modes when building your first flow.',
         list: [
           'Asking Claude to build the whole screen at once. Large requests produce large, unreadable output. Break the build into: shell first, then validation, then interaction states. Each step should produce something you can open in a browser and verify.',
-          'Not writing DESIGN.md before starting. Without a written description, Claude has to infer your intent from the prompts in real time. Every ambiguity in your prompts costs a correction round. Write the description first; it takes 10 minutes and saves 30.',
+          'Not writing DESIGN.md before starting. Without a written description, Claude has to infer your intent from the prompts in real time. Every ambiguity in your prompts costs a correction round. Write the description first; it saves correction rounds later.',
           'Editing the code directly instead of prompting changes. If you open the generated file and edit it by hand, you break the feedback loop. Claude does not know what you changed, so the next prompt may undo your edit. Describe the change in plain English and let Claude make it.',
           'Treating the prototype as production code. The code Claude generates from a design description is a working prototype, not production-ready. Before shipping, ask Claude to add TypeScript types, replace placeholder API calls with real ones, and handle edge cases the prototype skips.',
         ],
@@ -1163,7 +1163,7 @@ a skeptic say about this finding?`,
       'This guide is for UX and UI designers who spend time each week on mechanical, repeatable tasks: writing microcopy variants, formatting specs, generating accessibility checklists. After reading it, you will be able to identify your highest-repeat tasks, build a personal prompt library, and run each task in seconds instead of minutes. You probably do the same five things in every project: write microcopy variants, format design specs, check accessibility, write handoff notes, and generate placeholder content. These are not creative tasks. They are mechanical. Claude handles them in seconds if you give it a precise prompt. Key terms used in accessibility prompts in this guide: WCAG AA (the accessibility standard for color contrast and interaction), ARIA label (a text label screen readers announce for interactive elements), CTA (call-to-action button or link), focus order (the sequence keyboard users navigate through interactive elements).',
     situation: {
       scene: 'You spend an hour every week writing the same types of content: error message variants, accessibility rationales, handoff notes. It is mechanical, it is repetitive, and it happens in every project.',
-      outcome: 'You\'ll build a personal prompt library for your five highest-repeat tasks and run each one in under 30 seconds.',
+      outcome: 'You\'ll build a personal prompt library for your five highest-repeat tasks and run each one with a single paste.',
     },
     outcomes: [
       'Your five highest-repeat design tasks turned into reusable prompt templates',
@@ -1284,7 +1284,7 @@ Flag any item that needs a design decision, not just a dev fix.
       outcome: 'You\'ll understand enough Git to work confidently with Claude Code: save your work, undo mistakes, and share files with a developer without memorising commands.',
     },
     outcomes: [
-      'A working Git repo set up and connected to GitHub in under 5 minutes',
+      'A working Git repo set up and connected to GitHub',
       'The six Git concepts you actually need: repo, commit, push, pull, undo, and pull request',
       'Enough vocabulary to follow what Claude Code is doing and tell it what you want',
     ],

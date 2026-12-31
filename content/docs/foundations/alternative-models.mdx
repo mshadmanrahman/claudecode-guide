@@ -62,7 +62,7 @@ export ANTHROPIC_AUTH_TOKEN=your-zhipu-api-key
 These are the models getting serious traction for Claude Code usage, by use case:
 
 **For general coding (best overall replacement):**
-DeepSeek V4 Pro. Strong on daily coding tasks. Open-weight. Much cheaper API than Claude (see [Claude Code vs DeepSeek](/docs/comparisons/vs-deepseek) for current prices). Anthropic-compatible endpoint. The most commonly used alternative.
+DeepSeek V4 Pro. Strong on daily coding tasks. Open-weight. Much cheaper API than Claude (see [Claude Code vs DeepSeek](/docs/comparisons/vs-deepseek) for current prices). Anthropic-compatible endpoint.
 
 **For reasoning-heavy work:**
 Stay on Claude. DeepSeek R1 is no longer on DeepSeek's price page, so do not plan around it.
@@ -74,7 +74,7 @@ Stay on Claude. Opus 5.6, Sonnet 5.6 and Haiku 5.5 all run a 1M window, so you n
 GLM-5.4 from Z.ai (Zhipu AI). Its earlier version, GLM-5.2, went viral in June 2026 for beating GPT-5.5 on a 3D voxel scene, and Z.ai pitches GLM-5.4 for 3D modeling and games. If you write a lot of creative/generative code, it's worth testing. The GLM-5.4 weights are not out yet, so use GLM-5.3 or GLM-5.2 if you self-host. See [Claude Code vs GLM-5.4](/docs/comparisons/vs-glm).
 
 **For agentic coding specifically:**
-Kimi K2.7-Code (Moonshot AI). A 1T/32B-active MoE with 256K context, specifically optimized for agentic tasks. MiniMax M3 was topping SWE-bench Pro as of June 2026 (59.0%). Qwen 3.6 27B runs well locally on consumer hardware.
+Kimi K2.7-Code (Moonshot AI). A 1T/32B-active MoE with 256K context, specifically optimized for agentic tasks. Qwen 3.6 27B runs well locally on consumer hardware.
 
 **For self-hosting locally:**
 Qwen 3.6 27B and Devstral Small 2 run on a single consumer GPU. DeepSeek V4 Flash can run on dual RTX 4090s quantized. These are the practical choices if you want zero network egress.
@@ -106,7 +106,7 @@ Claude Code was designed around Claude's specific tool-calling interface, respon
 
 **Long sessions.** A 200-step session on a real codebase with file edits, test runs, and tool calls is harder than a single code generation benchmark. Models that score well on benchmarks can degrade on session coherence in ways that only appear after 20+ turns.
 
-## The practical split most teams use
+## A practical split
 
 Interactive developer sessions (where the agent behavior matters) stay on Claude. Automated, high-volume tasks (where cost matters) move to an alternative model behind a proxy.
 

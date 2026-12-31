@@ -1,0 +1,421 @@
+---
+title: "সব command-এর cheatsheet"
+seoTitle: "Claude Code command আর shortcut: পুরো cheatsheet বাংলায়"
+description: "Claude Code-এর slash command, keyboard shortcut আর CLI flag, চোখ বুলিয়ে নেওয়ার মতো table-এ, Anthropic-এর docs-এর সঙ্গে মিলিয়ে দেখা। যে দশটা আগে শিখবেন, সেগুলো সবার ওপরে।"
+checkedOn: "2026-12-31"
+sources:
+  - title: "Claude Code commands"
+    url: "https://code.claude.com/docs/en/commands"
+  - title: "Interactive mode (keyboard shortcuts)"
+    url: "https://code.claude.com/docs/en/interactive-mode"
+  - title: "CLI reference"
+    url: "https://code.claude.com/docs/en/cli-reference"
+  - title: "Customize keyboard shortcuts"
+    url: "https://code.claude.com/docs/en/keybindings"
+  - title: "Model configuration"
+    url: "https://code.claude.com/docs/en/model-config"
+  - title: "Checkpointing"
+    url: "https://code.claude.com/docs/en/checkpointing"
+  - title: "Hooks reference"
+    url: "https://code.claude.com/docs/en/hooks"
+sourceHash: "b451979f13d4d7c5"
+translatedAt: "2026-12-31"
+---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+Claude Code-এর session-এ `/` লিখলে আপনার জন্য খোলা সব command-এর তালিকা আসে, আর খালি prompt-এ `?` লিখলে keyboard shortcut-গুলো দেখায়। নিচের দশটা দিয়ে কাজের দিনের বেশিরভাগটা চলে যায়। Page-এর বাকিটা পুরো reference: slash command, key, আর `claude` চালু করার সময় যে flag দেন।
+
+| যা লিখবেন বা চাপবেন | কী করে |
+|---|---|
+| `Esc` | উত্তরের মাঝখানে Claude-কে থামায়। এ পর্যন্ত হওয়া কাজ থেকে যায় |
+| `Shift+Tab` | Permission mode ঘুরিয়ে বদলায়: Manual, accept edits, plan, আর যেখানে আছে সেখানে অন্যগুলো |
+| `/clear` | খালি context নিয়ে নতুন conversation শুরু করে। পুরোনোটা `/resume`-এ থেকে যায় |
+| `/compact` | Context খালি করতে conversation-এর summary বানায়, আর কাজ চালিয়ে যায় |
+| `/context` | Context window কী দিয়ে ভরছে তা দেখায় |
+| `/model` | Model বদলায়। পছন্দটা আপনার default হিসেবেও save হয় |
+| `/rewind` (অথবা খালি prompt-এ দুবার `Esc`) | Code, conversation বা দুটোই আগের কোনো জায়গায় ফিরিয়ে নেয় |
+| `/resume` | আগের কোনো conversation আবার খোলে |
+| `/diff` | Commit না হওয়া পরিবর্তনগুলো দেখায়, Claude-এর edit সহ |
+| `! command` | একটা shell command আপনি নিজেই চালান। Output conversation-এ ঢোকে |
+
+Claude Code-এ নতুন? এই page-এর ছোট, শুরুর সংস্করণ হলো [Claude Code-এর গোড়ার কথা](/bn/docs/foundations/basics-quick-reference)।
+
+<Callout type="info" title="সব command সবার কাছে দেখায় না">
+Anthropic-এর command-এর তালিকা বলছে, কোনটা পাবেন তা নির্ভর করে আপনার platform, plan আর environment-এর ওপর। এখানকার কোনো command আপনার `/` menu-তে না থাকলে আগে `claude update` দিয়ে update করুন, তারপর table-এ plan নিয়ে লেখা নোটটা দেখুন।
+</Callout>
+
+## বেশিরভাগ মানুষ Claude Code-এর প্রায় 10% ব্যবহার করেন।
+
+তাঁরা prompt লেখেন আর Enter চাপেন। ব্যস। তাঁরা জানেন না `/compact` বলে কিছু আছে। জানেন না conversation-এর মাঝখানে model বদলানো যায়। আর এটা তো জানেনই না যে Escape চাপলে চলতে থাকা কাজ থেমে যায়, অথচ context একটুও হারায় না।
+
+এখানে সবকিছু আছে, এক জায়গায়।
+
+<TerminalMock steps={[
+  { kind: 'prompt', text: '/compact' },
+  { kind: 'thinking', verb: 'Compacting conversation', ms: 1400 },
+  { kind: 'output', text: 'Compacted (ctrl+o to see full summary)' },
+  { kind: 'prompt', text: '/context' },
+  { kind: 'output', text: 'claude-opus-5-6 · 12k/1000k tokens (1%)' },
+  { kind: 'prompt', text: '/model sonnet' },
+  { kind: 'output', text: 'Set model to Sonnet 5.6' },
+]} />
+
+## Slash command
+
+এগুলো Claude Code-এর prompt-এ লিখুন। Command তখনই চলে, যখন সেটা দিয়ে আপনার message শুরু হয়। তৃতীয় বন্ধনীর ভেতরের argument না দিলেও চলে।
+
+### Session সামলানো
+
+| Command | কী করে |
+|---------|-------------|
+| `/help` | Help আর যেসব command পাবেন তা দেখায় |
+| `/clear [name]` | খালি context নিয়ে নতুন conversation শুরু করে। অন্য নাম: `/reset`, `/new` |
+| `/compact [instructions]` | Context খালি করতে conversation-এর summary বানায়। Instruction দিলে summary-তে কী থাকবে তা বলে দেওয়া যায় |
+| `/context` | Context-এর ব্যবহার একটা grid-এ দেখায়, কী ছাঁটবেন তার পরামর্শ সহ |
+| `/resume [session]` | ID বা নাম ধরে একটা conversation আবার খোলে, অথবা picker খোলে। অন্য নাম: `/continue` |
+| `/rewind` | Conversation, code বা দুটোই আগের কোনো জায়গায় ফিরিয়ে নেয়। অন্য নাম: `/checkpoint`, `/undo` |
+| `/branch [name]` | অন্য একটা পথ চেষ্টা করতে এখান থেকে conversation-এর একটা শাখা খোলে। আসলটা `/resume`-এ থেকে যায় |
+| `/rename [name]` | Session-এর নাম দেয়, যাতে পরে খুঁজে পান |
+| `/export [filename]` | Conversation সাদামাটা text হিসেবে একটা file-এ বা clipboard-এ export করে |
+| `/copy [N]` | Claude-এর শেষ উত্তর (অথবা শেষ থেকে N নম্বরটা) clipboard-এ copy করে |
+| `/recap` | এ পর্যন্ত session-এর এক লাইনের summary |
+| `/usage` | Session-এর খরচ, plan-এর usage limit আর কাজের পরিসংখ্যান। `/cost` আর `/stats` একই command-এর অন্য নাম |
+| `/status` | Settings খোলে, Status tab-এ: version, model, account, connectivity |
+| `/exit` | CLI থেকে বেরিয়ে যায়। অন্য নাম: `/quit` |
+
+### Configuration
+
+| Command | কী করে |
+|---------|-------------|
+| `/model [model]` | Model বদলায় আর সেটা আপনার default হিসেবে save করে। Argument না দিলে একটা picker খোলে, আর সেখানে `s` চাপলে শুধু এই session-এর জন্য বদলায় |
+| `/model opus` | Opus, বেশিরভাগ plan-এর default, আর coding-এর জন্য Anthropic এটা দিয়েই শুরু করতে বলে |
+| `/model sonnet` | Sonnet, হালকা আর সীমানা বাঁধা কাজের জন্য |
+| `/model haiku` | Haiku, সহজ কাজে দ্রুত আর সাশ্রয়ী |
+| `/model fable` | Fable, সবচেয়ে সক্ষম model, সবচেয়ে কঠিন আর লম্বা কাজের জন্য। এটা কখনো default থাকে না, তাই নিজে বেছে নিতে হয় |
+| `/effort [level]` | Claude কতটা ভেবে কাজ করবে তা ঠিক করে: `low` থেকে `xhigh`, `max` বা `auto` |
+| `/fast [on\|off]` | [Fast mode](/docs/foundations/fast-mode) (ইংরেজিতে) চালু বা বন্ধ করে |
+| `/init` | Project-এর জন্য শুরুর একটা `CLAUDE.md` বানিয়ে দেয় |
+| `/memory` | `CLAUDE.md` file edit করে আর auto memory চালু বা বন্ধ করে |
+| `/config` | Settings খোলে। `/config key=value` দিয়ে একটা মান সরাসরি বসানো যায়। অন্য নাম: `/settings` |
+| `/permissions` | Allow, ask আর deny rule সামলায়। অন্য নাম: `/allowed-tools`। দেখুন [permission](/bn/docs/foundations/permissions) |
+| `/add-dir <path>` | Claude-কে আরেকটা folder-এর file-এ হাত দিতে দেয় |
+| `/hooks` | আপনার hook-এর configuration দেখায় |
+| `/keybindings` | আপনার keyboard shortcut-এর file খোলে, `~/.claude/keybindings.json` |
+| `/terminal-setup` | VS Code, Cursor, Alacritty বা Zed-এ নতুন লাইনের জন্য `Shift+Enter` বসিয়ে দেয় |
+| `/theme` | রঙের theme বদলায় |
+| `/statusline` | Status line সাজায় |
+| `/doctor` | Setup-এর স্বাস্থ্য পরীক্ষা: install, settings, extension আর `CLAUDE.md`-র সমস্যা খুঁজে বের করে, আর আপনি সায় দিলে ঠিক করে দেয়। অন্য নাম: `/checkup` |
+| `/login`, `/logout` | আপনার Anthropic account-এ ঢোকা বা বেরোনো |
+
+### Workflow
+
+| Command | কী করে |
+|---------|-------------|
+| `/plan [description]` | কাজ শুরুর আগে Claude-কে দিয়ে একটা plan লেখায়। চওড়া fullscreen terminal-এ এটা বদলে একটা sidebar খুলতে পারে, আর আপনার এখনকার mode অনুমতি দিলে Claude তখনো file edit করতে পারে। দেখুন [plan mode](/bn/docs/foundations/plan-mode) |
+| `/diff` | আপনার working tree-র পরিবর্তনগুলো দেখায়, Claude-এর edit সহ |
+| `/code-review` | এখনকার diff, অথবা একটা PR নম্বর, branch বা path-এ bug খোঁজে। `--fix` দিলে যা পেয়েছে তা ঠিক করে দেয়। অন্য নাম: `/review` |
+| `/security-review` | আপনার branch-এর পরিবর্তনে নিরাপত্তার সমস্যা খোঁজে। একটা `origin` remote লাগে |
+| `/simplify` | বদলানো code গুছিয়ে পরিষ্কার করার জায়গা খোঁজে আর ঠিক করে দেয়। Bug খোঁজে না |
+| `/verify` | আপনার app build করে চালিয়ে দেখে পরিবর্তনটা সত্যিই কাজ করছে কি না, শুধু test pass করল কি না তা না |
+| `/debug [description]` | Debug logging চালু করে আর session-এর debug log দেখে Claude Code-এর নিজের সমস্যা খোঁজে |
+| `/btw [question]` | ফাঁকে একটা প্রশ্ন করা যায়, যা conversation-এ যোগ হয় না |
+| `/goal [condition]` | একটা শর্ত পূরণ না হওয়া পর্যন্ত Claude-কে turn-এর পর turn কাজ করিয়ে যায় |
+| `/loop [interval] [prompt]` | Session খোলা থাকা পর্যন্ত একটা prompt বারবার চালায় |
+| `/tasks` | এই session-এর background-এর কাজগুলো দেখায়, শেষ হওয়া subagent সহ |
+| `/background [prompt]` | Session-টা আলাদা করে background agent হিসেবে চালায়। অন্য নাম: `/bg` |
+| `/batch <instruction>` | বড় একটা পরিবর্তন পাশাপাশি চলা কয়েকটা ভাগে ভেঙে দেয়, প্রতিটা নিজের git worktree-তে |
+| `/agents` | মনে করিয়ে দেয় যে subagent বানাতে বা সামলাতে Claude-কে বলুন, অথবা নিজেই `.claude/agents/` edit করুন। v2.1.197 আর তার আগে এটা একটা interactive manager খুলত |
+| `/mcp` | MCP server-এর connection আর sign-in সামলায় |
+| `/plugin` | Plugin সামলায়: `list`, `install`, `enable`, `disable` |
+| `/skills` | আপনার skill-এর তালিকা দেখায়, আর প্রতিটা Claude আর `/` menu-র জন্য চালু বা বন্ধ করা যায় |
+| `/feedback` | Feedback বা bug report পাঠায়। `/bug`-এর মতো একই dialog |
+
+### বাদ পড়া বা বদলে যাওয়া command
+
+পুরোনো cheatsheet-এ এগুলো এখনো থাকে। Anthropic-এর command reference অনুযায়ী:
+
+| Command | এখনকার অবস্থা |
+|---|---|
+| `/cost` | এখনো চলে, `/usage`-এর অন্য নাম হিসেবে |
+| `/vim` | v2.1.92-তে বাদ গেছে। `/config` খুলে Editor mode ব্যবহার করুন |
+| `/pr-comments` | v2.1.91-তে বাদ গেছে। PR-এর comment দেখাতে Claude-কে বলুন |
+| `/ultraplan` | বাদ গেছে। Plan mode ব্যবহার করুন |
+| `/agents` | আর interactive manager খোলে না (ওপরে দেখুন) |
+| `/advisor` | Deprecated। Anthropic বলছে, January 2027 থেকে এটা বন্ধ হতে শুরু করবে |
+
+### নিজের বানানো skill
+
+`~/.claude/skills/`-এ বা আপনার project-এর `.claude/skills/`-এ `SKILL.md` file সহ একটা folder রাখলে সেটা folder-এর নামে একটা slash command হয়ে যায়। `.claude/commands/`-এর পুরোনো একক file-গুলোও একইভাবে চলে।
+
+```
+/my-skill        # Runs .claude/skills/my-skill/SKILL.md
+/commit          # If you have a commit skill
+/review-pr 123   # Skills can take arguments
+```
+
+File-এর format আর frontmatter-এর প্রতিটা field বোঝানো আছে [skills guide](/docs/patterns/skills)-এ (ইংরেজিতে)।
+
+## Keyboard shortcut
+
+Terminal ভেদে shortcut আলাদা হতে পারে। macOS-এ শব্দ ধরে ধরে cursor সরানোর `Option` shortcut-গুলোর জন্য terminal-এর settings-এ Option-কে Meta হিসেবে ঠিক করতে হয়।
+
+### একদম দরকারিগুলো
+
+| Shortcut | কী করে |
+|----------|-------------|
+| **Enter** | আপনার message পাঠায় |
+| **Escape** | চলতে থাকা উত্তর বা tool call থামায়। এ পর্যন্ত হওয়া কাজ Claude রেখে দেয়। Dialog-ও বন্ধ করে |
+| **Escape, Escape** | Prompt-এ লেখা থাকলে তা মুছে দেয় (Up চাপলে ফিরে আসে)। Prompt খালি থাকলে rewind menu খোলে |
+| **Ctrl+C** | চলতে থাকা কাজ থামায়। কিছু না চললে প্রথম চাপে input মুছে যায়, দ্বিতীয় চাপে বেরিয়ে যায় |
+| **Ctrl+D** | Claude Code থেকে বেরিয়ে যায় (দুবার চাপুন) |
+| **Ctrl+L** | Screen নতুন করে আঁকে। আপনার input আর conversation থেকে যায় |
+| **Up arrow** | আগের prompt-গুলো একটা একটা করে দেখায়, এই project-এর আগের session-এরগুলো সহ |
+| খালি prompt-এ **`?`** | Shortcut-এর help panel দেখায় |
+
+### পাকা ব্যবহারকারীর shortcut
+
+| Shortcut | কী করে |
+|----------|-------------|
+| **Shift+Tab** | Permission mode-গুলো ঘুরিয়ে বদলায়, plan mode সহ (যে session-এ `/plan` একটা sidebar খোলে, সেখানে এটা বাদ পড়ে) |
+| **Tab** | Autocomplete-এর suggestion মেনে নেয় |
+| **Ctrl+R** | Prompt-এর history-তে খোঁজে |
+| **Ctrl+O** | Transcript viewer খোলে বা বন্ধ করে, যেখানে পুরো tool call আর output দেখা যায় |
+| **Ctrl+B** | চলতে থাকা command বা agent-কে background-এ পাঠায় (tmux-এ দুবার চাপুন) |
+| **Ctrl+T** | Claude-এর কাজের checklist দেখায় বা লুকায় |
+| **Ctrl+G** | আপনার default text editor-এ prompt edit করতে দেয় |
+| **Ctrl+S** | যে prompt লিখছেন তা তুলে রাখে। ফিরিয়ে আনতে খালি prompt-এ আবার চাপুন |
+| **Ctrl+V** | Clipboard থেকে একটা ছবি paste করে (iTerm2-তে `Cmd+V`, Windows আর WSL-এ `Alt+V`) |
+| **Option+P** (macOS) বা **Alt+P** | Prompt না মুছে model বদলায় |
+| **Option+T** (macOS) বা **Alt+T** | Extended thinking চালু বা বন্ধ করে |
+| **Option+O** (macOS) বা **Alt+O** | Fast mode চালু বা বন্ধ করে |
+| **Shift+Up / Shift+Down** | এই session-এর effort level বাড়ায় বা কমায় |
+| **`!`** | সামনে বসালে shell command সরাসরি চলে (যেমন `! git status`) |
+| **`@`** | একটা file বা context-এর দিকে ইশারা করে (যেমন `@src/api.ts explain this`) |
+| **`%`** (vim mode) | মিলে যাওয়া bracket-এ লাফ দেয়, একা অথবা `d`, `c` বা `y`-এর সঙ্গে (v2.1.301 বা পরের version) |
+
+### একাধিক লাইনের input
+
+| উপায় | কোথায় চলে |
+|---|---|
+| `\`, তারপর `Enter` | সব terminal-এ |
+| `Ctrl+J` | সব terminal-এ, কোনো setup ছাড়া |
+| `Shift+Enter` | iTerm2, WezTerm, Ghostty, Kitty, Warp আর Windows Terminal 1.25 বা তার পরের version-এ। অন্যগুলোর জন্য `/terminal-setup` চালান |
+| `Option+Enter` | macOS-এ, Option-কে Meta হিসেবে ঠিক করার পর |
+
+### Prompt edit করা
+
+| Shortcut | কী করে |
+|---|---|
+| `Ctrl+A` / `Ctrl+E` | লাইনের শুরুতে বা শেষে লাফ দেয় |
+| `Ctrl+K` | লাইনের শেষ পর্যন্ত মুছে দেয় |
+| `Ctrl+U` | Cursor থেকে লাইনের শুরু পর্যন্ত মুছে দেয় |
+| `Ctrl+W` | পেছনের দিকে আগের space পর্যন্ত মুছে দেয় |
+| `Ctrl+Y` | শেষবার যা মুছেছেন তা paste করে |
+| `Ctrl+_` | Prompt-এর শেষ edit-টা undo করে |
+
+কোনো shortcut বদলাতে `/keybindings` চালান। এটা `~/.claude/keybindings.json` খোলে, আর পরিবর্তন restart ছাড়াই কাজে লাগে।
+
+<TerminalMock steps={[
+  { kind: 'prompt', text: 'API layer refactor করুন, যাতে একটাই fetch client ব্যবহার হয়' },
+  { kind: 'thinking', verb: 'Thinking', ms: 900 },
+  { kind: 'tool', name: 'Update', arg: 'src/api/users.ts', result: 'Updated src/api/users.ts with 14 additions and 22 removals' },
+  { kind: 'tool', name: 'Update', arg: 'src/api/posts.ts', result: 'Updated src/api/posts.ts with 11 additions and 19 removals' },
+]} />
+
+দুটো file হওয়ার পর দেখলেন কাজটা ভুল দিকে যাচ্ছে। Escape চেপে থামান (এ পর্যন্ত হওয়া edit থেকে যায়), Shift+Tab চেপে plan mode-এ যান, তারপর up arrow চেপে একই prompt আবার পাঠান।
+
+## CLI flag
+
+Session শুরুর সময় shell-এ `claude` command-এর সঙ্গে এগুলো বসে।
+
+### Session শুরু করা
+
+```bash
+claude                       # Start interactive session in current directory
+claude "prompt here"         # Start with an initial prompt
+claude -p "prompt"           # Print mode: answer, then exit (for scripts/CI)
+claude -c                    # Continue the most recent conversation in this folder
+claude --resume              # Pick an earlier session from a list
+claude -r "name" "prompt"    # Resume a session by ID or name
+claude -n "auth-refactor"    # Name the session
+claude -w feature-auth       # Start in an isolated git worktree
+claude update                # Update Claude Code
+```
+
+### Model আর আচরণ
+
+| Flag | কী করে |
+|---|---|
+| `--model <alias or name>` | এই session-এর model ঠিক করে: `opus`, `sonnet`, `haiku`, `fable` বা model-এর পুরো নাম |
+| `--effort <level>` | এই session-এর effort level ঠিক করে: `low`, `medium`, `high`, `xhigh`, `max` |
+| `--permission-mode <mode>` | একটা mode-এ শুরু করে: `default`, `acceptEdits`, `plan`, `auto`, `dontAsk`, `bypassPermissions` |
+| `--dangerously-skip-permissions` | Permission-এর prompt বাদ দেয়। `--permission-mode bypassPermissions`-এর মতোই। আগে [permission](/bn/docs/foundations/permissions) পড়ে নিন |
+| `--add-dir <path>` | Claude-কে আরেকটা folder-এর file-এ হাত দিতে দেয় |
+| `--append-system-prompt "..."` | Default system prompt-এর শেষে লেখা যোগ করে |
+| `--verbose` | Turn ধরে ধরে পুরো output দেখায় |
+| `--debug` | Debug mode চালু করে। `=` দিয়ে ছেঁকে নেওয়া যায়, যেমন `--debug='mcp,startup'` |
+| `--safe-mode` | আপনার customization বন্ধ রেখে শুরু করে, যাতে বোঝা যায় সমস্যাটা ওগুলোর কোনোটার কি না |
+| `--bare` | Script-এর জন্য ন্যূনতম mode: hook, skill, custom command, subagent, MCP server, auto memory আর `CLAUDE.md` বাদ দেয়, যাতে call তাড়াতাড়ি শুরু হয় |
+| `--chrome` | Browser-এ test করার জন্য Claude in Chrome extension connect করে |
+| `--version`, `-v` | Version দেখায় |
+
+### শুধু print mode-এ
+
+| Flag | কী করে |
+|---|---|
+| `--output-format <format>` | `text`, `json` বা `stream-json` |
+| `--max-turns <n>` | Agent-এর turn-এর সংখ্যা বেঁধে দেয় |
+| `--max-budget-usd <amount>` | API-র আনুমানিক খরচ এই অঙ্কে পৌঁছালে থেমে যায় |
+| `--allowedTools "..."` | যেসব tool permission-এর prompt ছাড়াই চলে |
+
+`--resume` flag-টার কদর যতটা হওয়া উচিত তার ধারেকাছেও হয় না। ভুল করে terminal বন্ধ করে ফেলেছেন? `claude -c` ওই folder-এর সবচেয়ে সাম্প্রতিক conversation আবার খোলে, আর `claude --resume` আগের যেকোনোটা বেছে নিতে দেয়। Context হারায় না। আরও আছে [session lifecycle](/docs/foundations/session-lifecycle)-এ (ইংরেজিতে)।
+
+## Hook event
+
+Claude Code নিজের কাজের ধারার কোনো একটা জায়গায় পৌঁছালে hook আপনার নিজের command চালায়। এগুলো সাজাতে হয় একটা settings file-এ, যেমন `.claude/settings.json`। যে চারটা সবার আগে কাজে লাগবে:
+
+| Event | কখন চালু হয় |
+|-------|---------------|
+| `PreToolUse` | একটা tool call-এর আগে (Read, Edit, Bash ইত্যাদি)। এটা call আটকে দিতে পারে |
+| `PostToolUse` | একটা tool call শেষ হওয়ার পর |
+| `Stop` | Claude নিজের turn শেষ করতে চাইলে |
+| `SessionStart` | একটা session শুরু হলে |
+
+Anthropic-এর hooks reference-এ 30টার বেশি event আছে, যার মধ্যে `UserPromptSubmit`, `Notification`, `SubagentStop`, `PreCompact` আর `SessionEnd`-ও পড়ে।
+
+উদাহরণ: Claude যে file-ই edit করুক, সেটা format করে দেওয়া। এটা Anthropic-এর hooks guide-এর উদাহরণ, আর এর জন্য `jq` install থাকতে হয়:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path') && npx prettier --write --ignore-unknown \"$f\""
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+আরও জানতে পড়ুন [Hooks guide](/docs/patterns/hooks) (ইংরেজিতে)।
+
+## যে command-গুলোর দাম মানুষ বোঝে না
+
+**/compact জান বাঁচায়।** লম্বা session ভারী লাগছে? Context window ভরে আসছে? `/compact` জরুরি context রেখে conversation ছোট করে আনে। Claude ভুলতে শুরু করার পরে না, আগে ব্যবহার করুন। লম্বা session-এ আমি প্রতি ৩০-৪০ মিনিটে একবার চালাই।
+
+**খরচ সামলাতে /model।** জটিল কাজ শুরু করুন Opus দিয়ে, তারপর সহজ follow-up-এ Haiku-তে চলে যান। "Fix the typo I just introduced"-এর জন্য সবচেয়ে দামি model লাগে না। Conversation-এর মাঝখানেই বদলানো যায়, আর conversation থেকে যায়। একটা প্যাঁচ আছে: `/model haiku` নতুন session-গুলোর জন্যও আপনার default হয়ে যায়। শুধু এই session-এর জন্য বদলাতে argument ছাড়া `/model` চালান আর model-টার সারিতে `s` চাপুন।
+
+**খেয়াল রাখতে /usage।** লম্বা session-এ প্রতি ৩০ মিনিটে একবার দেখুন। Session block model ধরে usage দেখায়, cache থেকে পড়া আর cache-এ লেখা সহ, তাই বোঝা যায় আপনার token কোথায় যাচ্ছে। হিসাবটা দেখে বেশিরভাগ মানুষ অবাক হন। `/cost` এখনো অন্য নাম হিসেবে চলে। Subscription-এ ওখানে দেখানো আনুমানিক খরচ আপনার bill না।
+
+**/rewind আপনার undo button।** Claude Code-কে ভুল দিকে পাঠিয়ে দিয়েছেন? `/rewind` আগের কয়েকটা জায়গার তালিকা খোলে, আর আপনি ঠিক করেন code, conversation নাকি দুটোই ফেরাবেন। `/clear`-এর চেয়ে ঢের কাজের, কারণ `/clear` খালি context নিয়ে গোড়া থেকে শুরু করে। তবে এটা শুধু সেই file-গুলোর হিসাব রাখে, যা Claude নিজের edit করার tool দিয়ে বদলেছে। যে file-এ শুধু একটা shell command হাত দিয়েছে, `sed -i` সহ, সেটা বদলানোই থাকে, তাই ওগুলোর জন্য git ব্যবহার করুন।
+
+**Escape আর Ctrl+C, দুটোই থামায়, কিন্তু এক জিনিস না।** Escape চলতে থাকা উত্তর বা tool call থামায়, আর Claude Code আপনার conversation ও আধাআধি হওয়া কাজ রেখে দেয়। Ctrl+C-ও চলতে থাকা কাজ থামায়, কিন্তু কিছু না চলার সময় এটা আপনার লেখা মুছে দেয়, আর দ্বিতীয় চাপে Claude Code থেকে বেরিয়ে যায়। আগে Escape-এ হাত দিন।
+
+**চটজলদি shell command-এর জন্য `!`।** Claude Code-এর session না ছেড়ে `git status` দেখতে চান? শুধু লিখুন `! git status`। Output সোজা আপনার conversation-এ এসে পড়ে, আর Claude নিজে থেকেই তার জবাব দেয়, যার খরচ সাধারণ একটা prompt পাঠানোর সমান।
+
+**ফাঁকের প্রশ্নের জন্য /btw।** `/btw what was that config file called?` লিখলে conversation-এ যা আগে থেকেই আছে তা থেকে উত্তর আসে, আর conversation-এ কিছু যোগ হয় না। Claude ব্যস্ত থাকলেও এটা কাজ করে, আর এর হাতে কোনো tool থাকে না।
+
+**"You should know" ধরে ফেলে আপনার চোখ এড়িয়ে যাওয়া জিনিস।** এটা ভেতরেই থাকা একটা mod, default-এ বন্ধ (v2.1.287 বা পরের version)। `/plugin enable cc-plugin-you-should-know@builtin` দিয়ে চালু করুন, তাহলে পাশের একটা agent মাঝে মাঝে conversation আবার পড়ে আর prompt-এর ওপরে ছোট একটা নোট দেয়, যেমন Claude না বলে কোনো আপস করে ফেললে। এটা চলে আপনার session-এর model-এ, কোনো tool ছাড়া, আর প্রতিটা check আপনার usage থেকে কাটে। `/plugin` এটা তখনই দেখায়, যখন আপনি সরাসরি Claude API-তে connect করেন আর আপনার organization-এ এটা আছে। Check-গুলো চলতে দেখতে চাইলে `CLAUDE_CODE_YOU_SHOULD_KNOW_DEBUG=1` বসান।
+
+## Headless আর CI mode
+
+Automated pipeline-এ Claude Code চালান। পুরো setup আছে [headless mode guide](/docs/patterns/headless-mode)-এ (ইংরেজিতে)।
+
+```bash
+# Print mode for CI/CD
+claude -p "run tests and report failures" | tee test-output.txt
+
+# Headless with specific model
+claude -p --model haiku "lint all TypeScript files"
+
+# Chain with other tools
+git diff | claude -p "review this diff for bugs"
+```
+
+## এক পাতার reference card
+
+```
+── Session ─────────────────────────────────────
+/help  /clear  /compact  /context  /resume
+/rewind  /branch  /rename  /export  /usage  /exit
+
+── Config ──────────────────────────────────────
+/init  /memory  /model  /effort  /config
+/permissions  /hooks  /keybindings  /doctor
+
+── Workflow ────────────────────────────────────
+/plan  /diff  /code-review  /verify  /btw
+/tasks  /mcp  /plugin  /skills
+
+── Keyboard ────────────────────────────────────
+Esc (stop)  Esc Esc (rewind)  Shift+Tab (modes)
+Tab (complete)  Up (history)  Ctrl+R (search)
+Ctrl+O (transcript)  Ctrl+B (background)
+! (shell)  @ (file ref)  \ + Enter (new line)
+
+── CLI ─────────────────────────────────────────
+-p (print)  -c (continue)  -r / --resume
+--model  --effort  --permission-mode
+--verbose  --debug  --safe-mode  --bare
+```
+
+এটা print করুন। Monitor-এ সেঁটে রাখুন। যতটা ভাবছেন, তার চেয়ে বেশিবার এটার দিকে তাকাবেন।
+
+## Claude Code-এর command নিয়ে প্রশ্ন
+
+<FaqSchema
+  items={[
+    {
+      question: 'Claude Code-এর সব slash command কীভাবে দেখব?',
+      answer:
+        'Claude Code-এর prompt-এ / লিখলে আপনার জন্য খোলা সব command-এর তালিকা আসে, তারপর লিখতে থাকলে তালিকা ছোট হয়ে আসে। তালিকায় থাকে ভেতরে থাকা command, সঙ্গে আসা skill, আপনার নিজের skill, আর plugin ও MCP server-এর command। কিছু command আপনার plan বা platform-এর ওপর নির্ভর করে, তাই দুজন মানুষ দুই রকম তালিকা দেখতে পারেন।',
+    },
+    {
+      question: '/clear আর /compact-এর মধ্যে পার্থক্য কী?',
+      answer:
+        '/clear খালি context নিয়ে নতুন conversation শুরু করে, আর পুরোনোটা /resume দিয়ে ফিরে পাওয়া যায়। /compact একই conversation-এ থাকে আর context খালি করতে পুরোনো ইতিহাসের জায়গায় একটা summary বসায়।',
+    },
+    {
+      question: 'Claude Code এইমাত্র যা করল তা কীভাবে undo করব?',
+      answer:
+        '/rewind চালান, অথবা খালি prompt-এ দুবার Esc চাপুন, আর আগের একটা জায়গা বেছে নিন। Code, conversation বা দুটোই ফেরাতে পারেন। এটা শুধু সেই file-এর হিসাব রাখে যা Claude নিজের file edit করার tool দিয়ে বদলেছে, তাই যে file শুধু shell command-এ বদলেছে তা git দিয়ে ফেরাতে হয়।',
+    },
+    {
+      question: 'কাজ না হারিয়ে Claude Code কীভাবে থামাব?',
+      answer:
+        'Esc চাপুন। এটা চলতে থাকা উত্তর বা tool call থামায় আর এ পর্যন্ত হওয়া কাজ রেখে দেয়, তাই আপনি Claude-কে নতুন দিক দেখাতে পারেন। Ctrl+C-ও থামায়, কিন্তু কিছু না চলার সময় এটা আপনার input মুছে দেয় আর দ্বিতীয় চাপে বেরিয়ে যায়।',
+    },
+    {
+      question: 'Claude Code-এ নতুন লাইন কীভাবে লিখব?',
+      answer:
+        'একটা backslash লিখে Enter চাপুন, অথবা Ctrl+J চাপুন। দুটোই সব terminal-এ চলে। Shift+Enter সরাসরি চলে iTerm2, WezTerm, Ghostty, Kitty, Warp আর Windows Terminal 1.25 বা তার পরের version-এ, আর /terminal-setup এটা VS Code, Cursor, Alacritty আর Zed-এ যোগ করে।',
+    },
+  ]}
+/>
+
+### Claude Code-এর সব slash command কীভাবে দেখব?
+
+Prompt-এ `/` লিখুন, তারপর লিখতে থাকলে তালিকা ছোট হয়ে আসে। তালিকায় থাকে ভেতরে থাকা command, সঙ্গে আসা skill, আপনার নিজের skill, আর plugin ও MCP server-এর command। কিছু command আপনার plan বা platform-এর ওপর নির্ভর করে, তাই দুজন মানুষ দুই রকম তালিকা দেখতে পারেন।
+
+### /clear আর /compact-এর মধ্যে পার্থক্য কী?
+
+`/clear` খালি context নিয়ে নতুন conversation শুরু করে, আর পুরোনোটা `/resume` দিয়ে ফিরে পাওয়া যায়। `/compact` একই conversation-এ থাকে আর পুরোনো ইতিহাসের জায়গায় একটা summary বসায়। কখন কোনটা ব্যবহার করবেন তা বোঝানো আছে [context window guide](/bn/docs/foundations/context-window)-এ।
+
+### Claude Code এইমাত্র যা করল তা কীভাবে undo করব?
+
+`/rewind` চালান, অথবা খালি prompt-এ দুবার `Esc` চাপুন, আর আগের একটা জায়গা বেছে নিন। Code, conversation বা দুটোই ফেরাতে পারেন। যে file শুধু shell command-এ বদলেছে তার হিসাব থাকে না, তাই সেটা git দিয়ে ফেরান।
+
+### কাজ না হারিয়ে Claude Code কীভাবে থামাব?
+
+`Esc` চাপুন। এটা চলতে থাকা উত্তর বা tool call থামায় আর এ পর্যন্ত হওয়া কাজ রেখে দেয়। `Ctrl+C`-ও থামায়, কিন্তু কিছু না চলার সময় এটা আপনার input মুছে দেয় আর দ্বিতীয় চাপে বেরিয়ে যায়।
+
+### Claude Code-এ নতুন লাইন কীভাবে লিখব?
+
+`\` লিখে `Enter` চাপুন, অথবা `Ctrl+J` চাপুন। দুটোই সব terminal-এ চলে। `Shift+Enter` সরাসরি চলে iTerm2, WezTerm, Ghostty, Kitty, Warp আর Windows Terminal 1.25 বা তার পরের version-এ, আর `/terminal-setup` বাকিগুলোতে এটা যোগ করে।

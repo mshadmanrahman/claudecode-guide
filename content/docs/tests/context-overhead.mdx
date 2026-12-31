@@ -12,6 +12,10 @@ sources:
     url: "https://code.claude.com/docs/en/mcp"
   - title: "Claude API pricing"
     url: "https://platform.claude.com/docs/en/about-claude/pricing"
+dataset:
+  name: "Claude Code context overhead"
+  description: "Input tokens Claude Code sends before you type, in 42 setups: an empty folder, CLAUDE.md sizes, rules, skills, subagents and MCP servers with tool search on and off. Measured on Claude Code 2.1.358."
+  file: "/data/claude-code-context-overhead.json"
 ---
 
 import { FaqSchema } from '@/components/faq-schema';
@@ -23,6 +27,20 @@ Anthropic's docs describe these costs in words: "every request", "low", "zero". 
 ## The short version
 
 Every figure is what the API reported for one request, minus the empty-folder request.
+
+<InkBars
+  label="Tokens added to every request, by what you add to an empty folder"
+  rows={[
+    { label: "CLAUDE.md, 1,000 words", value: 2676, display: "+2,676" },
+    { label: "One skill", value: 88, display: "+88" },
+    { label: "One subagent", value: 85, display: "+85" },
+    { label: "Playwright MCP server, tool search on", value: 385, display: "+385" },
+    { label: "Playwright MCP server, tool search off", value: 7226, display: "+7,226" },
+    { label: "Six MCP servers, tool search on", value: 3983, display: "+3,983" },
+    { label: "Six MCP servers, tool search off", value: 30929, display: "+30,929", accent: true },
+  ]}
+  caption="Input tokens added to one request on Sonnet 5.6. Seven of the rows in the table below."
+/>
 
 | What you add | Tokens added to every request |
 |---|---|

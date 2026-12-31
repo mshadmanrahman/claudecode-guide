@@ -15,6 +15,8 @@ const docsSchema = frontmatterSchema.extend({
   // `sources`. Set it only after a real check; the docs page prints both.
   checkedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   sources: z.array(z.object({ title: z.string(), url: z.string().url() })).optional(),
+  // A page that publishes its own measurements: the raw data file in public/, for Dataset JSON-LD.
+  dataset: z.object({ name: z.string(), description: z.string().min(50), file: z.string().startsWith("/data/") }).optional(),
 });
 
 export const docs = defineDocs({
@@ -44,6 +46,10 @@ export default defineConfig({
       themes: {
         light: "github-light",
         dark: claudeGuideTheme,
+      },
+      // github-light colors under 4.5:1 contrast on the light code background, a shade darker.
+      colorReplacements: {
+        "github-light": { "#6a737d": "#5f6872", "#d73a49": "#cb2431", "#22863a": "#1f7a35", "#e36209": "#b84c00" },
       },
       transformers: [
         ...(rehypeCodeDefaultOptions.transformers ?? []),

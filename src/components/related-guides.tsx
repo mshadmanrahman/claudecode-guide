@@ -30,16 +30,13 @@ export function RelatedGuides({ heading, links }: { heading: string; links: Rela
   if (links.length === 0) return null;
   return (
     <nav aria-label={heading}>
-      <p className="mb-3 text-sm font-medium text-fd-muted-foreground">{heading}</p>
-      <ul className="space-y-2">
+      <p className="mb-3 font-mono text-xs text-[var(--muted)]">{heading}</p>
+      <ul className="ruled m-0 list-none p-0">
         {links.map((l) => (
           <li key={l.href}>
-            <Link
-              href={l.href}
-              className="inline-flex items-center gap-2 rounded-sm text-fd-foreground hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acc)]"
-            >
-              {l.title}
-              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <Link href={l.href} className="ruled-row guide-row">
+              <span className="min-w-0 font-medium text-fd-foreground">{l.title}</span>
+              <ArrowRight className="ruled-arrow h-4 w-4" aria-hidden="true" />
             </Link>
           </li>
         ))}

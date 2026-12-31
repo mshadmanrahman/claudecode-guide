@@ -2627,3 +2627,929 @@ figure.ccg-code button:focus-visible {
 .dark .ccg-card-object {
   filter: invert(1) brightness(0.8);
 }
+
+/* ── Home desk (2026-12): pick a job, the room changes, the prompt is on it ── */
+
+.jd {
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 768px) {
+  .jd {
+    grid-template-columns: minmax(248px, 328px) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: stretch;
+  }
+}
+.jd-rail-col {
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.jd-rail {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  border-top: 1px solid var(--line);
+}
+.jd-row {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: stretch;
+  min-height: 52px;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.25s;
+}
+/* The marker slides in from the page edge of the row: ink, not a pill. */
+.jd-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  bottom: -1px;
+  width: 2px;
+  background: var(--acc);
+  transform: scaleY(0);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.jd-row[data-on="true"] {
+  background: var(--chip);
+}
+.jd-row[data-on="true"]::before {
+  transform: none;
+}
+.jd-tab {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.375rem 0.25rem 0.375rem 0.875rem;
+  border-radius: 6px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+}
+.jd-obj {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  opacity: 0.75;
+  transition:
+    opacity 0.25s,
+    transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.jd-row[data-on="true"] .jd-obj {
+  opacity: 1;
+  transform: scale(1.12) rotate(-3deg);
+}
+.jd-tab-label {
+  font-size: var(--text-ui);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.012em;
+}
+.jd-row[data-on="true"] .jd-tab-label {
+  color: var(--acc);
+}
+.jd-tab-blurb {
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.jd-go {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  border-radius: 6px;
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.jd-go:hover,
+.jd-row[data-on="true"] .jd-go {
+  color: var(--acc);
+}
+.jd-go:hover {
+  transform: translateX(3px);
+}
+
+.jd-stage {
+  --px: 0;
+  --py: 0;
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  min-height: 560px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  isolation: isolate;
+}
+.jd-art {
+  position: absolute;
+  inset: -14px;
+  z-index: -1;
+  transform: translate3d(calc(var(--px) * -14px), calc(var(--py) * -9px), 0);
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* A new room develops like a print: it sharpens and settles as it fades in. */
+.jd-img {
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.03);
+  transition:
+    opacity 0.55s ease,
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    filter 0.55s ease;
+}
+.jd-img:not([data-on="true"]) {
+  filter: blur(3px);
+}
+.dark .jd-stage .jd-img:not([data-on="true"]) {
+  opacity: 0;
+  filter: invert(1) brightness(0.75) blur(3px);
+}
+.jd-img[data-on="true"] {
+  opacity: 1;
+  transform: none;
+}
+.dark .jd-stage .jd-img[data-on="true"] {
+  opacity: 0.62;
+}
+.jd-sheet {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 600px;
+  padding: 1.75rem;
+}
+@media (min-width: 1024px) {
+  .jd-sheet {
+    padding: 2rem 2.25rem;
+  }
+}
+/* The prompt arrives like a sheet set down on the desk. */
+.jd-card {
+  border-radius: 12px;
+  box-shadow: 0 14px 40px -18px rgb(0 0 0 / 0.3);
+  animation: jd-set 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes jd-set {
+  from {
+    opacity: 0;
+    transform: translateY(10px) rotate(-0.6deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.jd-after {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.jd-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 32px;
+  border-radius: 4px;
+  font-size: var(--text-ui);
+  font-weight: 500;
+  color: var(--acc);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--acc) 35%, transparent);
+  text-underline-offset: 4px;
+}
+.jd-link:hover {
+  text-decoration-color: currentColor;
+}
+.jd-link svg {
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.jd-link:hover svg {
+  transform: translateX(3px);
+}
+.jd-link--quiet {
+  color: var(--ink);
+  text-decoration-color: var(--line);
+}
+.jd-chips {
+  display: none;
+  gap: 0.5rem;
+  margin: 0 -1rem 0.25rem;
+  padding: 0 1rem 0.25rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.jd-chips::-webkit-scrollbar {
+  display: none;
+}
+.jd-chip {
+  flex: none;
+  height: 40px;
+  padding: 0 0.875rem;
+  border: 1px solid var(--ctl-line);
+  border-radius: 999px;
+  background: var(--ctl-bg);
+  font-size: var(--text-compact);
+  font-weight: 500;
+  color: var(--ink);
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+.jd-chip[aria-pressed="true"] {
+  border-color: var(--acc);
+  background: var(--acc);
+  color: var(--accInk);
+}
+@media (max-width: 767px) {
+  .jd-stage {
+    min-height: 0;
+    border-radius: 18px;
+  }
+  /* On a phone the room sits above the sheet, not behind it. */
+  .jd-art {
+    inset: 0 0 auto 0;
+    height: 190px;
+    transform: none;
+    -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent);
+    mask-image: linear-gradient(to bottom, #000 55%, transparent);
+  }
+  .jd-sheet {
+    padding: 150px 1rem 1rem;
+  }
+  .jd-chips {
+    display: flex;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jd-art,
+  .jd-img,
+  .jd-obj,
+  .jd-row::before,
+  .jd-go,
+  .jd-link svg {
+    transition: none;
+  }
+  .jd-art {
+    transform: none;
+  }
+  .jd-card {
+    animation: none;
+  }
+}
+
+/* ── Theme switch: night spreads from the button (see theme-toggle.tsx) ── */
+.theme-sweep::view-transition-old(root),
+.theme-sweep::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-sweep::view-transition-old(root) {
+  z-index: 0;
+}
+.theme-sweep::view-transition-new(root) {
+  z-index: 1;
+  animation: theme-sweep 0.75s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+}
+@keyframes theme-sweep {
+  from {
+    clip-path: circle(0 at var(--sweep-x, 100%) var(--sweep-y, 0));
+  }
+  to {
+    clip-path: circle(var(--sweep-r, 150vmax) at var(--sweep-x, 100%) var(--sweep-y, 0));
+  }
+}
+
+/* ── Header: a hairline of ink that fills as the page is read. No JS. ── */
+.site-bar {
+  position: relative;
+}
+@supports (animation-timeline: scroll()) {
+  .site-bar::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: -1px;
+    height: 1px;
+    background: var(--acc);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: site-read linear both;
+    animation-timeline: scroll(root block);
+  }
+  @keyframes site-read {
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+::selection {
+  background: color-mix(in srgb, var(--acc) 22%, transparent);
+}
+
+/* ── Ruled list: rows on hairlines, like the contents page of a field guide.
+   The same marker and arrow as the home desk rail. ── */
+.ruled {
+  border-top: 1px solid var(--line);
+}
+.ruled-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.875rem 0.75rem 0.875rem 0.875rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+  transition: background-color 0.25s;
+}
+.ruled-row::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  bottom: -1px;
+  width: 2px;
+  background: var(--acc);
+  transform: scaleY(0);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ruled-row:hover,
+.ruled-row:focus-visible {
+  background: var(--chip);
+}
+.ruled-row:hover::before,
+.ruled-row:focus-visible::before {
+  transform: none;
+}
+.ruled-icon {
+  display: flex;
+  flex: none;
+  width: 48px;
+  justify-content: center;
+}
+.ruled-icon img {
+  margin: 0;
+  transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ruled-row:hover .ruled-icon img {
+  transform: scale(1.1) rotate(-3deg);
+}
+.ruled-arrow {
+  color: var(--muted);
+  transition:
+    color 0.2s,
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ruled-row:hover .ruled-arrow {
+  color: var(--acc);
+  transform: translateX(3px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ruled-row,
+  .ruled-row::before,
+  .ruled-icon img,
+  .ruled-arrow {
+    transition: none;
+  }
+}
+
+/* Small engraved icons: lift the scan's off-white to pure white so the paper
+   vanishes under multiply (and under screen once inverted in dark). */
+.engr-icon {
+  filter: brightness(1.05) contrast(1.08);
+}
+.dark .engr-icon {
+  filter: brightness(1.05) contrast(1.08) invert(1) brightness(0.75);
+}
+
+/* Paper: the glass fill and line without the backdrop blur, for cards that sit
+   on the plain page and hold engraved ink. A blurred backdrop stops the ink
+   from blending into its own card. */
+.paper {
+  background: var(--glass);
+  border: 1px solid var(--line);
+}
+
+/* ── /docs index: each section opens on its own landscape, pages on rules ── */
+.di-sec {
+  display: grid;
+  gap: 1.5rem;
+  padding: 2rem 0 2.5rem;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 1024px) {
+  .di-sec {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem;
+    padding: 2.5rem 0 3.5rem;
+  }
+}
+.di-head {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  min-width: 0;
+}
+/* The plate: a strip of the section's engraving that fades into the page. */
+.di-plate {
+  position: relative;
+  aspect-ratio: 5 / 2;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent), linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to bottom, #000 62%, transparent), linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect;
+}
+.di-plate img {
+  object-position: center 58%;
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.di-sec:hover .di-plate img {
+  transform: scale(1.04);
+}
+.di-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+  padding-top: 0.8125rem;
+  padding-bottom: 0.8125rem;
+}
+.di-row:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: -2px;
+}
+.di-row--more {
+  color: var(--muted);
+}
+.di-row--more:hover {
+  color: var(--acc);
+}
+@media (prefers-reduced-motion: reduce) {
+  .di-plate img {
+    transition: none;
+  }
+  .di-sec:hover .di-plate img {
+    transform: none;
+  }
+}
+
+/* ── Ink bars: a bar chart drawn like the engravings, outline plus hatching ── */
+.ink-bars {
+  margin: 0;
+  container-type: inline-size;
+}
+.ink-bars-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.ink-bars-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "label value" "track track";
+  align-items: baseline;
+  gap: 0.375rem 1rem;
+  padding: 0.75rem 0 0.875rem;
+  border-bottom: 1px solid var(--line);
+}
+@container (min-width: 620px) {
+  .ink-bars-row {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 5.5rem;
+    grid-template-areas: "label track value";
+    align-items: center;
+  }
+}
+.ink-bars-label {
+  grid-area: label;
+  font-size: var(--text-ui);
+  line-height: 1.35;
+  color: var(--ink);
+}
+.ink-bars-value {
+  grid-area: value;
+  font-family: var(--font-mono);
+  font-size: var(--text-compact);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ink);
+}
+.ink-bars-track {
+  grid-area: track;
+  display: block;
+  height: 18px;
+}
+.ink-bars-bar {
+  display: block;
+  width: var(--w);
+  min-width: 3px;
+  height: 100%;
+  border: 1px solid var(--ink);
+  border-radius: 1px;
+  background: repeating-linear-gradient(-52deg, color-mix(in srgb, var(--ink) 62%, transparent) 0 1px, transparent 1px 4px);
+  transform-origin: left center;
+}
+.ink-bars-row[data-accent="true"] .ink-bars-bar {
+  border-color: var(--acc);
+  background:
+    repeating-linear-gradient(-52deg, var(--acc) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(52deg, color-mix(in srgb, var(--acc) 55%, transparent) 0 1px, transparent 1px 3px);
+}
+.ink-bars-row[data-accent="true"] .ink-bars-label,
+.ink-bars-row[data-accent="true"] .ink-bars-value {
+  font-weight: 600;
+  color: var(--acc);
+}
+.ink-bars-caption {
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  color: var(--muted);
+}
+/* The bars are drawn in as the figure scrolls into view. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ink-bars-bar {
+      animation: ink-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes ink-draw {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: none;
+      }
+    }
+  }
+}
+
+/* ── Reading pages, second pass (2026-12-31) ───────────────────────────────
+   Article and blog pages: the section ruler, ink headings with a mono anchor
+   mark, flat paper panels in place of blurred glass, and the post rail. */
+
+/* Crumb links */
+.ccg-crumbs a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.ccg-crumbs a:hover {
+  color: var(--acc);
+}
+.ccg-crumbs a:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Section ruler: the byline hairline, one tick per page of the section */
+.ccg-byline--ruled {
+  padding-bottom: 22px;
+  border-bottom: 0;
+}
+.sec-ruler--plain {
+  border-top: 1px solid var(--line);
+}
+.sec-ruler-ticks {
+  display: flex;
+  align-items: flex-end;
+  height: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.sec-tick {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+}
+.sec-tick::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 7px;
+  background: var(--muted);
+  opacity: 0.45;
+  transform-origin: bottom;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 0.2s,
+    opacity 0.2s;
+}
+.sec-tick:nth-child(5n + 1)::before {
+  height: 11px;
+}
+.sec-tick[data-state="read"]::before {
+  background: var(--ink);
+  opacity: 1;
+}
+.sec-tick[data-state="current"]::before {
+  width: 2px;
+  height: 18px;
+  background: var(--acc);
+  opacity: 1;
+}
+.sec-tick:hover::before {
+  background: var(--acc);
+  opacity: 1;
+  transform: scaleY(1.6);
+}
+.sec-tick[data-state="current"]:hover::before {
+  transform: none;
+}
+.sec-ruler-cap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  min-height: 18px;
+  margin: 8px 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: 18px;
+  color: var(--muted);
+}
+.sec-ruler-cap a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.sec-ruler-cap a:hover {
+  color: var(--acc);
+}
+.sec-ruler-cap a:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.sec-ruler-point {
+  overflow: hidden;
+  color: var(--acc);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sec-tick::before {
+    transition: none;
+  }
+}
+
+/* Prose headings stay ink (they are links to themselves), with a mono mark on hover */
+.prose.ccg-prose :where(h2, h3, h4) {
+  scroll-margin-top: 104px;
+}
+.prose.ccg-prose :where(h2, h3, h4) > a:not(.not-prose *) {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+}
+.prose.ccg-prose :where(h2, h3, h4) > svg {
+  display: none;
+}
+@media (hover: hover) and (min-width: 768px) {
+  .prose.ccg-prose :where(h2, h3, h4) > a:not(.not-prose *)::before {
+    content: "#";
+    position: absolute;
+    right: 100%;
+    padding-right: 0.45em;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    color: var(--acc);
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .prose.ccg-prose :where(h2, h3, h4):hover > a:not(.not-prose *)::before,
+  .prose.ccg-prose :where(h2, h3, h4) > a:not(.not-prose *):focus-visible::before {
+    opacity: 1;
+  }
+}
+
+/* Paper, not glass: these sit on the flat page ground, so the blur painted
+   nothing and cost a compositing layer per block on long articles. */
+.prose.ccg-prose blockquote,
+figure.ccg-code,
+.ccg-callout {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.ccg-callout {
+  position: relative;
+  border-left-color: transparent;
+}
+.ccg-callout::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: var(--acc);
+}
+.ccg-callout:where([data-type="warn"], [data-type="warning"], [data-type="error"])::before {
+  background: var(--ink);
+}
+
+/* Previous and next: two ruled rows, no cards */
+.ccg-pager {
+  gap: 0 32px;
+  border-top: 1px solid var(--line);
+}
+.ccg-pager-card {
+  position: relative;
+  padding: 16px 0 18px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.ccg-pager-card--next {
+  text-align: right;
+}
+.ccg-pager-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--acc);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ccg-pager-card--next::after {
+  transform-origin: right;
+}
+.ccg-pager-card:hover::after,
+.ccg-pager-card:focus-visible::after {
+  transform: none;
+}
+.ccg-pager-card:hover .ccg-pager-title {
+  color: var(--acc);
+}
+.ccg-pager-title {
+  transition: color 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ccg-pager-card::after,
+  .ccg-pager-title {
+    transition: none;
+  }
+}
+
+/* Blog post: tags under the ruler, ruled related rows, margin rail */
+.ccg-article-header > .sec-ruler + .ccg-tags {
+  margin-top: 18px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.post-row {
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  align-items: start;
+  padding-left: 0.875rem;
+}
+.post-row .ruled-arrow {
+  margin-top: 0.3rem;
+}
+@media (max-width: 639px) {
+  .post-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .post-row time {
+    grid-column: 1 / -1;
+    margin-bottom: -0.5rem;
+  }
+}
+.post-rail {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .post-rail {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% + 40px);
+    width: 220px;
+    pointer-events: none;
+  }
+  .post-rail-inner {
+    position: sticky;
+    top: 132px;
+    max-height: calc(100vh - 172px);
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+  .post-rail-title {
+    margin: 0 0 12px;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .post-rail-list {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 2px solid var(--line);
+  }
+  .post-rail-list::before {
+    content: "";
+    position: absolute;
+    left: -2px;
+    top: 0;
+    width: 2px;
+    height: var(--rail-fill, 0%);
+    background: var(--acc);
+    transition: height 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .post-rail-list a {
+    display: block;
+    padding: 6px 0 6px 14px;
+    font-size: var(--text-compact);
+    line-height: 1.4;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .post-rail-list a:hover {
+    color: var(--ink);
+  }
+  .post-rail-list a[data-active="true"] {
+    color: var(--acc);
+  }
+  .post-rail-list a:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: -2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-rail-list::before {
+    transition: none;
+  }
+}
+
+/* Guide pages (job guides, tutorials, tools, PM Pilot): next step and related rows */
+.guide-next {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.guide-next-label {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--muted);
+}
+.guide-next a {
+  font-size: var(--text-title);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.guide-next a:hover {
+  color: var(--acc);
+  text-decoration: none;
+}
+.guide-next a svg {
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.guide-next a:hover svg {
+  transform: translateX(3px);
+}
+.guide-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.guide-row:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-next a,
+  .guide-next a svg {
+    transition: none;
+  }
+}

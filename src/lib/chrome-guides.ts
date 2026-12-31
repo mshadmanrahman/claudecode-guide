@@ -276,15 +276,15 @@ export const CHROME_GUIDES: Record<string, ChromeGuide> = {
     description:
       'Stop staring at a blank compose window. Use Claude to draft professional emails faster than you can type them.',
     intro:
-      'This guide covers a 60-second workflow for drafting any email using Claude alongside Gmail. The process works with claude.ai open in a tab and no extension is required.',
+      'This guide covers a quick workflow for drafting any email using Claude alongside Gmail. The process works with claude.ai open in a tab and no extension is required.',
     situation: {
       scene:
         "Your inbox has three emails you've been avoiding because you're not sure how to phrase them.",
       outcome:
-        "After this guide you'll have a 60-second process for drafting any email, and you'll never dread the blank compose window again.",
+        "After this guide you'll have a quick process for drafting any email, and you'll never dread the blank compose window again.",
     },
     outcomes: [
-      'Any email drafted in under 60 seconds',
+      'A first draft of any email from a few lines of instruction',
       'Emails that say exactly what you mean in the right tone',
       'A process that works for every email type: awkward, formal, or time-sensitive',
     ],
@@ -297,7 +297,7 @@ export const CHROME_GUIDES: Record<string, ChromeGuide> = {
       {
         title: 'Open Claude.ai in a new tab while Gmail is open',
         description:
-          "The workflow is: Gmail in one tab, Claude in another. You will write your instructions in Claude, copy the output, and paste it into Gmail. The round trip takes about 30 seconds once you have done it a few times.",
+          "The workflow is: Gmail in one tab, Claude in another. You will write your instructions in Claude, copy the output, and paste it into Gmail. The round trip gets quick once you have done it a few times.",
         list: [
           'Open Gmail in Chrome as normal',
           'Press Ctrl+T (Windows) or Cmd+T (Mac) to open a new tab',
@@ -346,7 +346,7 @@ export const CHROME_GUIDES: Record<string, ChromeGuide> = {
       {
         title: 'Always read and edit before sending',
         description:
-          "Claude gives you a strong first draft, not the final word. Read it once. Check that the tone sounds like you. Add any specific names, dates, or details Claude could not know. A 30-second edit makes the difference between a draft and a sent email you feel good about.",
+          "Claude gives you a strong first draft, not the final word. Read it once. Check that the tone sounds like you. Add any specific names, dates, or details Claude could not know. A short edit makes the difference between a draft and a sent email you feel good about.",
         list: [
           'Read the full draft out loud. You will catch anything that sounds off',
           'Add any specific details Claude did not have: names, project codes, specific dates',
@@ -460,15 +460,15 @@ export const CHROME_GUIDES: Record<string, ChromeGuide> = {
     description:
       'Use Claude to understand unfamiliar industries, prepare for meetings, and walk into any conversation sounding like you did your homework.',
     intro:
-      'This guide covers a five-step research workflow that takes you from zero knowledge to credible preparation in under 20 minutes. Works with claude.ai in any browser tab.',
+      'This guide covers a five-step research workflow that takes you from zero knowledge to credible preparation in one sitting. Works with claude.ai in any browser tab.',
     situation: {
       scene:
         "You have a meeting tomorrow with a client in an industry you've never worked in. You have an hour.",
       outcome:
-        "After this guide you'll have a repeatable research workflow that gets you from zero to credible in under 20 minutes.",
+        "After this guide you'll have a repeatable research workflow that gets you from zero to credible in one sitting.",
     },
     outcomes: [
-      'A working understanding of any new topic in under 20 minutes',
+      'A working understanding of any new topic in one sitting',
       'The right questions to ask in any meeting or conversation',
       'A research workflow you will use constantly',
     ],

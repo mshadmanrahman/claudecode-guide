@@ -118,7 +118,7 @@ export const MICROSOFT_GUIDES: Record<string, MicrosoftGuide> = {
       scene:
         "You've got a draft but something's off. You've read it so many times you can't see the problems anymore.",
       outcome:
-        "After this guide you'll have a fresh-eyes editing workflow that makes any document better in under 10 minutes.",
+        "After this guide you'll have a fresh-eyes editing workflow that makes any document better.",
     },
     outcomes: [
       "A cleaner, clearer document without the 'too close to see it' problem",
@@ -229,7 +229,7 @@ Write the formula and explain how each part works.`,
       {
         title: 'Identify your column names or labels before you start',
         description:
-          "Claude needs to know how your spreadsheet is laid out to write a formula that works in it. Before you open Claude, look at your spreadsheet and note the column letters and what each one contains. This takes 30 seconds and makes the formula immediately usable.",
+          "Claude needs to know how your spreadsheet is laid out to write a formula that works in it. Before you open Claude, look at your spreadsheet and note the column letters and what each one contains. This is quick and makes the formula immediately usable.",
         list: [
           'Which column letter is the value you want to calculate from?',
           'Which column should the result appear in?',
@@ -579,14 +579,14 @@ Here's slide 1: [paste slide 1 text]`,
     duration: '5 min',
     difficulty: 'beginner',
     description:
-      'Get a polished Outlook email draft in under 60 seconds. Open Claude.ai alongside Outlook and stop rewriting the same email three times.',
+      'Get a polished Outlook email draft from a few lines of instruction. Open Claude.ai alongside Outlook and stop rewriting the same email three times.',
     intro:
       "The emails people avoid writing are not the long ones. They are the ones where the situation is delicate, the relationship matters, or you are not sure how to phrase something without it landing wrong. Claude is good at exactly this.",
     situation: {
       scene:
         "There's an email you've been avoiding because you're not sure how to handle it diplomatically, or you just can't find the words.",
       outcome:
-        "After this guide you'll have a 60-second email drafting workflow and you'll never stare at a blank compose window again.",
+        "After this guide you'll have a quick email drafting workflow and you'll never stare at a blank compose window again.",
     },
     outcomes: [
       'Any email drafted in under a minute',

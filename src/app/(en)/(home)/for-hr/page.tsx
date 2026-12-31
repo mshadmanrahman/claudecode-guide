@@ -9,7 +9,7 @@ import { HR_GUIDES } from "@/lib/hr-guides";
 
 export default function ForHrPage() {
   return (
-    <main className="overflow-x-clip">
+    <div className="overflow-x-clip">
       <HrHero />
       <PersonaWorkflowStrip persona="hr" />
       <div id="guides">
@@ -26,6 +26,6 @@ export default function ForHrPage() {
       <div className="mx-auto max-w-3xl px-6 py-24">
         <EmailCapture placement="for-hr-footer" />
       </div>
-    </main>
+    </div>
   );
 }

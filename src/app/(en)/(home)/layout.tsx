@@ -6,7 +6,7 @@ import { SiteFooter } from '@/components/site-footer';
 // so the band runs on behind the footer whatever height it wraps to.
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <div className="relative isolate flex min-h-screen flex-1 flex-col">
+    <div className="relative isolate bg-[var(--bg)] flex min-h-screen flex-1 flex-col">
       <SiteHeader />
       <main className="flex-1">{children}</main>
       <SiteFooter />

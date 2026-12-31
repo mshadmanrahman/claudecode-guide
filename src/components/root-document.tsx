@@ -105,6 +105,7 @@ export function RootDocument({ lang, children }: RootDocumentProps) {
       suppressHydrationWarning
     >
       <head>
+        <link rel="alternate" type="application/rss+xml" title="Claude Code Guide" href="/feed.xml" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraph) }}
@@ -117,7 +118,11 @@ export function RootDocument({ lang, children }: RootDocumentProps) {
             attribute: "class",
             enableSystem: true,
           }}
-          search={{ options: { api: lang === "bn" ? "/api/search?locale=bn" : "/api/search" } }}
+          // preload: false keeps the search code off every page load. It arrives when someone opens search.
+          search={{
+            preload: false,
+            options: { api: lang === "bn" ? "/api/search?locale=bn" : "/api/search" },
+          }}
         >
           {children}
         </RootProvider>

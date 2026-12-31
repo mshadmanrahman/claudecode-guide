@@ -1,14 +1,30 @@
 ---
 title: "Writing Style"
 command: "/writing-style"
-description: "Rewrites or drafts content in your voice from a style guide you define: sentence length, vocabulary, tone, structure, and phrases to never use."
+description: "Builds a voice profile from two or three samples of your writing, then drafts and self-reviews long-form content against that profile."
 ---
+
+/writing-style learns how you write from two or three samples, saves the result as a voice profile, and applies it whenever you draft long-form content. You get back a profile you confirm once (tone, sentence patterns, vocabulary, structure, perspective, things to avoid) and, after that, drafts that have been checked against it before you see them.
 
 ## What it does
 
-/writing-style rewrites or generates content in your specific voice, based on a style guide you define. It enforces sentence length, vocabulary level, tone (direct vs. warm), structure preferences, and things you explicitly never want to say.
+/writing-style rewrites or generates content in your specific voice, based on a voice profile built from your own writing. It covers tone (direct or warm, formal or casual), sentence length and rhythm, vocabulary level, how you open and close, and things you explicitly never want to say.
 
 The output sounds like you, not like an AI that's trying to sound like you.
+
+## What you get back
+
+On setup, a voice profile with seven fields:
+
+- **Tone**
+- **Sentences**: length, paragraph size, use of fragments and questions
+- **Vocabulary**: technical depth, jargon level
+- **Structure**: how you open, build and close
+- **Perspective**: first person, second person or mixed
+- **Avoid**: words, punctuation and habits you do not want
+- **Signature**: a recurring move, such as how you end a piece
+
+After setup, a draft in the format you asked for (blog post, article, newsletter, LinkedIn post), already reviewed against the profile.
 
 ## When to use it
 
@@ -18,12 +34,64 @@ The output sounds like you, not like an AI that's trying to sound like you.
 
 ## How to trigger it
 
-Say: `apply my writing style to this` and paste the content
+Set it up once: `set up my voice profile` and paste two or three pieces you consider your best writing
 
-Or set it up once: `define my writing style` and answer the questions it asks
+Then: `apply my voice to this` and paste the content, or ask for a draft
+
+Other phrases that work: `writing style`, `voice profile`
+
+## Example
+
+```
+Set up my voice profile. Here are three posts I'm happy with: [paste]
+```
+
+Example of the profile shape (placeholders, not real data):
+
+```
+voice:
+  tone: (a few adjectives drawn from your samples)
+  sentences: (length and rhythm patterns)
+  vocabulary: (level and habits)
+  structure: (how you open, build and close)
+  perspective: (first person, second person or mixed)
+  avoid: (what you never do)
+  signature: (a recurring move)
+```
+
+## How it works
+
+Setup, once:
+
+1. You provide two or three writing samples.
+2. It analyzes each on five dimensions: tone, sentence patterns, vocabulary, structure and perspective.
+3. It creates the voice profile and stores it in memory.
+4. It shows you the profile and waits for you to confirm before it applies it to anything.
+
+Every time after that:
+
+1. It loads the profile from memory.
+2. It drafts the content in the format you asked for.
+3. It reviews its own draft against all five dimensions.
+4. It fixes any deviations before showing you the result.
 
 ## What you need
 
-A writing style definition (the skill will help you create one if you don't have it). Once defined, it lives in your memory files and applies automatically whenever you invoke the skill. Works without integrations.
+Two or three samples of your own writing. Works without integrations. The profile lives in your memory files, so it carries over between sessions. See the [memory system page](/pm-pilot/guide/memory-system) for where those files are.
+
+If no profile exists when you ask for a draft, the skill asks for samples first instead of writing in a generic voice.
+
+## Limits
+
+- The profile is only as good as the samples. Three posts on one topic in one mood give a narrow voice. Pick samples that differ.
+- It is a template skill. Until you run the setup, it has no voice to apply.
+- It keeps your personality and improves clarity. It is not a tool for sounding like someone else.
+- When the format you ask for conflicts with your profile (a formal voice on a casual platform, for example), it flags the conflict and lets you choose.
+- It will not override the profile unless you ask it to.
+
+## Related
+
+- [Substack Writing](/pm-pilot/guide/content-writing/writing-substack), which loads this profile when it drafts a Note
+- [Prompting](/docs/foundations/prompting) in the main guide, for getting better drafts in general
 
 <GitHubCta skill="writing-style" />

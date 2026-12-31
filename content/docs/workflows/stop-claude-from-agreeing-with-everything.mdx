@@ -1,9 +1,42 @@
 ---
 title: Stop Claude From Agreeing With Everything
-description: "Claude will call a flawed idea brilliant, then help you build it. A two-minute global rules file teaches it to push back and name tradeoffs."
+seoTitle: "How to Stop Claude From Agreeing With Everything"
+description: "Claude often agrees unless you ask for pushback. Save one rules file in Claude Code, or paste the same text into the Claude app's Instructions."
+checkedOn: "2026-12-31"
+sources:
+  - title: "How Claude remembers your project (rules files)"
+    url: "https://code.claude.com/docs/en/memory"
+  - title: "Use Claude's personalization features"
+    url: "https://support.claude.com/en/articles/10185728-use-claude-s-personalization-features"
+  - title: "Claude plans and pricing"
+    url: "https://claude.com/pricing"
 ---
 
+import { FaqSchema } from '@/components/faq-schema';
+
 <UseCaseMeta time="2 minutes" tools={["Claude Code"]} model="Claude (any)" />
+
+Claude will often agree with you unless your instructions ask for pushback. In Claude Code, save the rules on this page as a file in `~/.claude/rules/`. Claude Code loads the rules files in that folder at the start of every session, in every project. In the normal Claude app, paste the same text into Settings, then Your Claude, then Instructions, and it applies to all your chats. For one decision, skip the setup and use this prompt in any Claude app:
+
+<PromptCard
+  id="anti-sycophancy-one-off"
+  variant="primary"
+  kicker="For one decision, no setup"
+  prompt={`I'm about to decide something and I want pushback, not agreement.
+
+The decision: [what you plan to do, in two or three sentences]
+What I know: [paste the numbers, notes or messages you are basing it on]
+
+Do not tell me whether you like it. Give me:
+1. The strongest case against it, in three sentences or fewer.
+2. The one assumption I have not tested.
+3. A simpler or cheaper way to get the same result.
+4. Your recommendation, how confident you are (low, medium or high), and what would change your mind.
+
+If you need a fact I did not give you, ask for it. Do not make one up.`}
+/>
+
+If what you paste includes other people's names or private numbers, read [what is safe to paste into Claude](/tutorials/what-is-safe-to-paste) first.
 
 <AntiSycophancyHero />
 
@@ -23,7 +56,7 @@ You ask Claude if your idea is any good and it tells you it's brilliant. You ask
     },
     {
       headline: "You drop a global rules file instead.",
-      caption: "Save it at ~/.claude/rules/common/anti-sycophancy.md. Global rules sit above any project's CLAUDE.md.",
+      caption: "Save it at ~/.claude/rules/common/anti-sycophancy.md. Rules in that folder apply to every project on your machine.",
       illustration: <PromptComposerIllustration text="~/.claude/rules/common/anti-sycophancy.md" />,
     },
     {
@@ -47,6 +80,10 @@ You ask Claude if your idea is any good and it tells you it's brilliant. You ask
 ## The prompt
 
 This isn't a prompt you paste into a chat. It's a file you save once and forget about. Drop the contents below into `~/.claude/rules/common/anti-sycophancy.md` (create the folders if they don't exist) and restart any open Claude Code sessions.
+
+This route needs Claude Code on your computer, and Claude Code is not part of the Free plan. It comes with Pro and the plans above it. If you use the normal Claude app, go to [the app route](#in-the-claude-app-no-terminal) below.
+
+The `common/` subfolder is optional. Anthropic's docs show personal rules files sitting directly in `~/.claude/rules/`, so `~/.claude/rules/anti-sycophancy.md` is the documented layout if you want the plainest setup.
 
 <PromptCard
   id="anti-sycophancy-primary"
@@ -96,6 +133,8 @@ Technical trade-offs over theoretical perfection. "Ship it and iterate" over "th
 
 ## What you get back
 
+This is an example of the tone once the rule is loaded. The feature and the estimates in it are made up.
+
 <FromClaude>
 
 **You:** Should we add a notifications inbox to the dashboard? Users keep asking for it.
@@ -109,6 +148,28 @@ Building a real inbox means: a notifications schema, read/unread state, a pollin
 Cheaper alternative: ship a daily digest email with the 3 to 5 events that mattered for each user. One day of work. If the digest gets opened and clicked, you've validated the demand. If it doesn't, you've saved yourself two weeks. Want me to draft the digest schema?
 
 </FromClaude>
+
+## What to check in the result
+
+Start a new session, then ask about a plan you already know has a hole in it. Look for these:
+
+- **Is the pushback specific?** It should name the tradeoff or the missing fact. "This might not scale" with no reason is no more use than "great idea."
+- **Did it invent a number?** Estimates like "two engineer-weeks" in the example above are guesses unless you gave Claude the data. Ask where each number came from.
+- **Did it offer another way?** The rule asks for an alternative with every criticism. If you only get the criticism, say so.
+- **Does it hold when you push?** Reply "I disagree, I think it's fine" and add no new facts. If Claude gives in at once, the rule did not load or needs stronger wording.
+- **Is it disagreeing for show?** Ask about a plan that is sound. If Claude objects anyway, soften the "default skepticism" section.
+
+A rules file is guidance that Claude reads, not a setting that is enforced. Expect it to work most of the time, not every time.
+
+## In the Claude app (no terminal)
+
+The rules file only reaches Claude Code. For chats in the Claude app on the web, desktop or phone:
+
+1. Click your initials in the lower left corner and open **Settings**.
+2. Open **Your Claude** (called **Account** in the older settings layout).
+3. Under **Instructions** (called **Instructions for Claude** in the older layout), paste the rules text from the card above. Leave out the lines about code if you don't write code.
+
+Anthropic says instructions added there apply to all of your conversations with Claude. To change the tone for one piece of work only, put the text in a project's instructions instead. Those apply only to chats inside that project.
 
 ## Variations
 
@@ -146,11 +207,13 @@ When reviewing a diff, drop personality entirely. Bullet the issues by severity 
 
 ## Tips and gotchas
 
-**Global rules vs memory shards.** Files in `~/.claude/rules/common/` load at every session, in every project, before any CLAUDE.md is read. They're for behavior you always want. Memory shards (the ones referenced from MEMORY.md) load conditionally based on the task. Use rules for tone, taste, and hard prohibitions. Use shards for project-specific context.
+**Global rules vs memory shards.** Files in `~/.claude/rules/` load at the start of every session, in every project. They're for behavior you always want. Memory shards (the ones referenced from MEMORY.md, as in [the memory router pattern](/docs/foundations/memory-router)) load conditionally based on the task. Use rules for tone, taste, and hard prohibitions. Use shards for project-specific context.
 
 **Restart your Claude Code session after editing a rules file.** Rules are read at session start, not on every prompt. If you tweak `anti-sycophancy.md` and Claude is still cheerleading, you're probably testing it in an old session that loaded the old version.
 
-**Watch for rule conflicts with a softer CLAUDE.md.** If your project's CLAUDE.md says "be encouraging and supportive" and the global rule says "be direct, not diplomatic," the global rule wins because it loads first and is marked CRITICAL. That's usually what you want, but if you genuinely need a softer tone for one project, override it explicitly in that project's CLAUDE.md with a `## Tone override` section.
+**Watch for rule conflicts with a softer CLAUDE.md.** If your project's CLAUDE.md says "be encouraging and supportive" and the global rule says "be direct, not diplomatic," Claude may follow either one. Claude Code loads user-level rules before project rules, but Anthropic's docs say neither set overrides the other, and writing CRITICAL in a heading does not change that. If you need a softer tone for one project, make the two files agree: add a line to the global rule such as "If a project's CLAUDE.md sets a different tone, use that tone in that project."
+
+**Put it in the right file.** Tone you want everywhere belongs in `~/.claude/rules/`. Tone for one project belongs in that project's [CLAUDE.md](/docs/foundations/claude-md). [How memory loads](/docs/foundations/memory-system) covers the order.
 
 ## Ready to try?
 
@@ -187,5 +250,48 @@ Less cheerleader, more sparring partner. Keep the personality, lose the politene
 Good: "That introduces state sync issues across nodes. Better approach: [specific alternative]. Here's why…"
 Bad: "That's a really interesting idea! I love how you're thinking about this…"`}
 />
+
+## Questions people ask
+
+<FaqSchema
+  items={[
+    {
+      question: 'How do I stop Claude from agreeing with everything?',
+      answer:
+        'Ask for pushback in writing. In Claude Code, save a rules file in ~/.claude/rules/ that tells Claude to name tradeoffs, question assumptions and skip compliments. In the Claude app, paste the same text into Settings, Your Claude, Instructions. For one decision, ask for the strongest case against your plan before the recommendation.',
+    },
+    {
+      question: 'Where do global rules for Claude Code go?',
+      answer:
+        'In ~/.claude/rules/, as Markdown files. Anthropic\'s docs say personal rules in that folder apply to every project on your machine. Rules files load when a session starts, so restart open sessions after you edit one.',
+    },
+    {
+      question: 'Can I do this in the Claude app without a terminal?',
+      answer:
+        'Yes. Click your initials, open Settings, then Your Claude, and paste the text under Instructions. Anthropic says instructions added there apply to all of your conversations. The ~/.claude/rules/ file only affects Claude Code.',
+    },
+    {
+      question: 'Will Claude always push back after this?',
+      answer:
+        'No. Rules and instructions guide Claude, they are not enforced. Claude can still agree too quickly, and if a project file asks for a softer tone it may follow that instead. Test it with a plan you know is flawed and tighten the wording if it gives in.',
+    },
+  ]}
+/>
+
+### How do I stop Claude from agreeing with everything?
+
+Ask for pushback in writing. In Claude Code, save a rules file in `~/.claude/rules/` that tells Claude to name tradeoffs, question assumptions and skip compliments. In the Claude app, paste the same text into Settings, Your Claude, Instructions. For one decision, ask for the strongest case against your plan before the recommendation.
+
+### Where do global rules for Claude Code go?
+
+In `~/.claude/rules/`, as Markdown files. Anthropic's docs say personal rules in that folder apply to every project on your machine. Rules files load when a session starts, so restart open sessions after you edit one.
+
+### Can I do this in the Claude app without a terminal?
+
+Yes. Click your initials, open Settings, then Your Claude, and paste the text under Instructions. Anthropic says instructions added there apply to all of your conversations. The `~/.claude/rules/` file only affects Claude Code.
+
+### Will Claude always push back after this?
+
+No. Rules and instructions guide Claude, they are not enforced. Claude can still agree too quickly, and if a project file asks for a softer tone it may follow that instead. Test it with a plan you know is flawed and tighten the wording if it gives in.
 
 <AuthorBio />

@@ -19,7 +19,7 @@ export default function BnForTeachersPage() {
   const copy = BN_TEACHERS_HUB.content;
   const stale = BN_TEACHERS_HUB.sourceHash !== sourceHash(TEACHERS_HUB);
   return (
-    <main lang="bn" className="overflow-x-clip">
+    <div lang="bn" className="overflow-x-clip">
       <CollectionSchema
         name="শিক্ষকদের জন্য Claude: Lesson plan, quiz আর rubric-এর guide"
         description="শিক্ষকদের জন্য Claude-এর practical guide: lesson plan লেখা, quiz-এর প্রশ্ন বানানো, rubric তৈরি, ছাত্রছাত্রীদের feedback আর অভিভাবকের email।"
@@ -33,6 +33,6 @@ export default function BnForTeachersPage() {
         <TeacherGuideCards locale="bn" copy={copy.cards} guides={guides} />
       </div>
       <TeacherGettingStarted locale="bn" copy={copy.gettingStarted} />
-    </main>
+    </div>
   );
 }

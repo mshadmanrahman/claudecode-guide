@@ -297,6 +297,18 @@ Plain, high-contrast type on frosted panels. The terminal cards stay literal, be
 - **Do** give every interactive element the 2px violet focus outline at 2px offset.
 - **Do** name the caveat in copy rather than smoothing it over.
 
+### Home desk, ruled lists and the theme sweep (added 2026-12-31)
+
+- **The desk** (`src/components/home/job-desk.tsx`, `.jd-*` in `globals.css`, copy in `src/data/job-desk.ts`). The home page hero does what the tagline says on the first screen. A ruled rail lists the ten jobs; hovering, focusing or clicking one swaps the framed engraving to that job's room and sets a prompt card on it, with violet fields to fill in and a Copy button. Each rail row also holds a plain link to the job's page, and phones keep the job cards as links and switch prompts with a chip row. The art leans a few pixels away from the pointer. One prompt per job, written to the "goal, material, limits, check" shape; add a job only when its page exists.
+- **Ruled list** (`.ruled`, `.ruled-row`). Rows on hairlines with an engraved icon, a title, a blurb and an arrow, like the contents page of a field guide. Hover fills the row with Violet Chip, slides a 2px violet marker in at the left edge and moves the arrow 3px. Use it in place of a grid of identical cards when the items are a list to scan. The desk rail uses the same marker and arrow.
+- **Paper** (`.paper`). The glass fill and line without the backdrop blur. Use it for cards on a plain page that hold engraved ink: a blurred backdrop stops the ink from blending into its own card.
+- **Ink needs a ground.** `mix-blend-mode` on `.engr-ink` only works when the nearest isolated ancestor has a background, so every layout wrapper that sets `isolate` also sets `bg-[var(--bg)]`. Small icons add `.engr-icon`, which lifts the scan's off-white to pure white.
+- **Theme sweep** (`theme-toggle.tsx`, `.theme-sweep`). The new theme is revealed through a circle that grows from the toggle (View Transitions). Browsers without it, and reduced motion, get the plain switch.
+- **Reading line** (`.site-bar::after`). A 1px violet line under the header fills as the page scrolls, CSS only (`animation-timeline: scroll()`).
+- **Docs index** (`section-index.tsx`, `.di-*`). Each section opens on a strip of the landscape that also closes its pages in the footer, then a mono section number, the name, and its pages on a ruled list. The old centered hero, uppercase eyebrow and line-art cards are gone.
+- **Ink bars** (`src/components/figures/ink-bars.tsx`, `.ink-bars-*`, `<InkBars>` in MDX). The site's bar chart: an ink outline filled with hatching, like the engravings. Every value is printed beside its bar, one row may take the accent, and bars are drawn in as the figure scrolls into view. Use it for measured numbers only, and name the source in the caption.
+- **Header search.** A raised control next to the theme toggle opens the Fumadocs search dialog; `/` opens it from anywhere outside a text field.
+
 ### Don't:
 - **Don't** set anything in italics. Emphasis is weight 500.
 - **Don't** add a second background (grid, pattern, gradient, or image) on a page that renders the valley scene. The old `.bg-grid` is legacy on unmigrated pages, not a pattern.
@@ -307,3 +319,13 @@ Plain, high-contrast type on frosted panels. The terminal cards stay literal, be
 - **Don't** put an uppercase tracked label above a section heading. Uppercase mono is reserved for navigation group labels in the sidebar, TOC, and mobile menu.
 - **Don't** claim the site is "for non-technical people" and then require a terminal without naming that tension.
 - **Don't** copy styling from `/pm-pilot` or the `/for-*` pages until they are migrated.
+
+## Reading pages: ruler, ink headings, paper panels (added 2026-12-31)
+
+- **Section ruler** (`SectionRuler`): the hairline under an article's byline is a ruler with one tick per page of the section (docs), per post (blog, oldest first) or per translated page (Bangla). The page being read is the 2px violet tick, pages already read are ink, the rest are faint. Pointing at a tick names its page in the mono caption; the caption otherwise reads "Foundations 5 of 26". Ticks are pointer-only shortcuts and stay out of the tab order, because the sidebar already lists the same pages.
+- **Crumbs are links** when they have somewhere to go (`docs`, the section, `blog`, `বাংলা`).
+- **Prose headings are ink at every level.** A heading links to itself, so it must not take the violet link color. On hover a mono violet `#` appears in the left margin.
+- **Paper, not glass, inside prose.** Code blocks, callouts and blockquotes sit on the flat page ground, so they carry no backdrop blur. Callouts keep a 2px rule on the left: violet for notes and tips, ink for warnings.
+- **Previous and next** are two ruled rows with a violet underline that draws in on hover, not cards. Blog posts use the same rows for older and newer.
+- **Blog post rail** (`PostRail`): from 1280px a post with three or more sections lists them in the right margin, with the same fill-from-the-top line as the docs TOC. Related posts are a ruled list.
+- **Guide pages use the same header** (`GuideHeader`): job guides (all six hubs, English and Bangla), tutorials, the free tools and PM Pilot open with the article header and a ruler over their own set (the hub's guides, the tutorial track, the tools, the PM Pilot pages). The old back link and uppercase hub eyebrow are gone; the first crumb is the way back. "What's next" is a ruled title-size link and related guides are a ruled list.

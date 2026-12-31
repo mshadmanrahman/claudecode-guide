@@ -1,0 +1,215 @@
+---
+title: "Claude Code-এ usage শেষ হয়ে গেলে কী করবেন"
+seoTitle: "Claude Code usage limit শেষ: এখন কী করবেন"
+description: "Claude Code-এ ৫ ঘণ্টার বা সাপ্তাহিক limit-এ আটকে গেছেন? কোনটা কখন reset হয়, কোন message-এর মানে কী, auto-continue কীভাবে কাজ করে, আর usage credits কখন নেওয়ার মতো।"
+checkedOn: "2026-12-31"
+sources:
+  - title: "Manage costs effectively"
+    url: "https://code.claude.com/docs/en/costs"
+  - title: "Error reference: usage limits"
+    url: "https://code.claude.com/docs/en/errors"
+  - title: "Interactive mode: wait for a usage limit to reset"
+    url: "https://code.claude.com/docs/en/interactive-mode"
+  - title: "How do usage and length limits work?"
+    url: "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work"
+  - title: "Use Claude Code with your Pro, Max, or Ultra plan"
+    url: "https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan"
+  - title: "Manage usage credits for paid Claude plans"
+    url: "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans"
+  - title: "Claude Code Wrap-Up Allowance"
+    url: "https://support.claude.com/en/articles/17040437-claude-code-wrap-up-allowance"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Claude Code changelog"
+    url: "https://code.claude.com/docs/en/changelog"
+sourceHash: "69c70c6bdb95916f"
+translatedAt: "2026-12-31"
+---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+Claude Code যখন বলে আপনি usage limit-এ পৌঁছে গেছেন, তার মানে ওই সময়সীমার জন্য আপনার plan-এর বরাদ্দ শেষ, আর message-এই লেখা থাকে কখন সেটা reset হবে। সামনে এগোনোর পথ তিনটা: reset পর্যন্ত অপেক্ষা করুন (Claude Code নিজেই কাজটা আবার ধরবে), `/usage-credits` চালিয়ে API-র দামে কাজ চালিয়ে যান, অথবা plan upgrade করুন। Model বদলালে লাভ হয় শুধু তখন, যখন message-এ কোনো model-এর নাম থাকে, যেমন "Opus limit"।
+
+৫ ঘণ্টার limit পুরোপুরি reset হয় ওই সময়সীমার প্রথম message-এর পাঁচ ঘণ্টা পর। সাপ্তাহিক limit reset হয় আপনার account-এর জন্য ঠিক করে দেওয়া একটা নির্দিষ্ট দিন আর সময়ে। দুটোই দেখতে `/usage` চালান।
+
+## আপনার plan-এ দুটো ঘড়ি চলে
+
+Paid plan-এ usage limit দুটো: একটা ৫ ঘণ্টার, আরেকটা সাপ্তাহিক। Claude Code, Claude chat আর desktop app সবই একই বরাদ্দ থেকে খরচ করে। তাই phone-এ লম্বা একটা chat করলে terminal-এর জন্য কম বাকি থাকে। দুটোর যেকোনো একটা শেষ হলে Claude থেমে যায় আর জানিয়ে দেয় কোনটা শেষ হলো।
+
+| Plan | ৫ ঘণ্টার limit | সাপ্তাহিক limit | Fable |
+|---|---|---|---|
+| Pro | আছে | আছে | Usage credits দিয়ে আলাদা দাম দিতে হয় |
+| Max | Pro-এর 5x | Pro-এর 5x | আছে, সাপ্তাহিক limit-এর অর্ধেক পর্যন্ত |
+| Ultra | Verified account-এ নেই | Pro-এর 10x | আছে, সাপ্তাহিক limit-এর অর্ধেক পর্যন্ত |
+| Team, seat-ভিত্তিক Enterprise | প্রতি seat-এ | প্রতি seat-এ | Plan আর seat-এর ওপর নির্ভর করে |
+| Usage-ভিত্তিক Enterprise | Seat ধরে কোনো limit নেই | Seat ধরে কোনো limit নেই | API-র দামে bill হয় |
+
+Anthropic এই limit-গুলো message বা token-এর কোনো সংখ্যা হিসেবে প্রকাশ করে না। কত তাড়াতাড়ি limit-এ পৌঁছাবেন, তা নির্ভর করে model, effort level আর conversation কতটা লম্বা তার ওপর। কিছু Team plan-এ পুরো team-এর usage-এর ওপরও একটা যৌথ limit থাকে।
+
+API key দিয়ে sign in করলে এর কিছুই খাটে না। তখন দাম দেন প্রতি token-এ, আর ৫ ঘণ্টার বা সাপ্তাহিক কোনো সময়সীমা থাকে না।
+
+## Limit কখন reset হয়?
+
+**৫ ঘণ্টার limit।** সময়সীমা শুরু হয় আপনি প্রথম message পাঠানোর সময়, আর পুরোপুরি reset হয় তার পাঁচ ঘণ্টা পর। সকাল ৯:০০-তে শুরু করে ১১:৩০-এ শেষ করে ফেললে আবার কাজ করতে পারবেন দুপুর ২:০০-তে।
+
+**সাপ্তাহিক limit।** এটা reset হয় প্রতি সপ্তাহে একটা নির্দিষ্ট দিন আর সময়ে, যা Anthropic আপনার account-এর জন্য ঠিক করে দেয়। আপনি কখন Claude ব্যবহার শুরু করলেন বা subscription কবে renew হলো, তাতে এটা সরে না।
+
+Reset-এর সময় চার জায়গায় দেখা যায়:
+
+1. **Limit-এর message-এই**, যেমন `You've hit your weekly limit · resets Mon 12:00am`।
+2. **Claude Code-এ `/usage`**, যা আপনার plan-এর usage bar দেখায়।
+3. **claude.ai-তে Settings > Usage**, যা এখনকার session আর পরের সাপ্তাহিক reset দেখায়।
+4. Claude desktop app-এর **usage ring**।
+
+কোনো সময়সীমা শেষ হওয়ার আগেই Claude Code সতর্ক করে দিতে পারে, এ রকম একটা লাইন দিয়ে: `You've used 85% of your session limit · resets 3:45pm`।
+
+## আগে message-টা পড়ুন
+
+| Message | এর মানে | কী করলে কাজ হবে |
+|---|---|---|
+| "You've hit your 5-hour limit" (পুরোনো version আর Anthropic-এর docs-এ "session limit") বা "weekly limit" | ওই সময়সীমার জন্য আপনার plan-এর বরাদ্দ শেষ। এটা সব model-এর জন্যই খাটে। | Reset পর্যন্ত অপেক্ষা করুন, অথবা usage credits চালু করুন। Model বদলালে লাভ হবে না। |
+| "You've hit your Opus limit" বা "Sonnet limit" | একটা model family-র ভাগ আপনি শেষ করে ফেলেছেন। | `/model` দিয়ে ওই family-র বাইরের একটা model-এ যান আর কাজ চালিয়ে যান। |
+| "You've hit your monthly spend limit", "individual spend limit" বা "org's monthly spend limit" | আপনি usage credits-এ আছেন, আর সেটা ঠিক করে দেওয়া সীমায় পৌঁছে গেছে। | সীমাটা বাড়ান, অথবা message-এ plan reset-এর সময় লেখা থাকলে সে পর্যন্ত অপেক্ষা করুন। |
+| Context বা auto-compact নিয়ে সতর্কবার্তা | এটা usage limit না। Conversation প্রায় ভরে গেছে। | [context window](/bn/docs/foundations/context-window) দেখুন। |
+
+Claude Code 2.1.312-তে "session limit"-এর নাম বদলে "5-hour limit" করা হয়েছে। সময়সীমা একই, নামটা আরও পরিষ্কার।
+
+Model বদলানোর আগে একটা খরচের কথা জেনে রাখুন: প্রতিটা model নিজের আলাদা prompt cache রাখে। তাই নতুন model-এর প্রথম request-এ পুরো conversation আবার পড়তে হয়, cache ছাড়া দামে। কারণটা বোঝানো আছে [prompt caching](/docs/foundations/prompt-caching)-এ।
+
+Max আর Ultra-তে Fable-এর জন্য আলাদা একটা সাপ্তাহিক limit-ও আছে, Anthropic-এর pricing page অনুযায়ী যা আপনার সাপ্তাহিক limit-এর অর্ধেক পর্যন্ত। শুধু সেটা শেষ হলে সাপ্তাহিক limit-এর বাকিটা Opus আর Sonnet-এর জন্য তখনো থাকে।
+
+## Limit-এ আটকালে কী করবেন
+
+1. **দেখুন কোন limit।** ওপরের table বলে দেবে model বদলালে লাভ হবে কি না।
+2. **Reset-এর সময় দেখুন।** ২০ মিনিট বাকি থাকলে অপেক্ষা করুন। Session খোলা রাখুন, Claude Code আপনার হয়ে কাজটা চালিয়ে যাবে।
+3. **অপেক্ষা করা না গেলে `/usage-credits` চালান।** Usage credits চালু করুন আর মাসিক খরচের একটা সীমা ঠিক করুন। Plan-এর বাইরে যতটুকু ব্যবহার করবেন, তার জন্য API-র দাম দেবেন।
+4. **প্রায় প্রতি সপ্তাহে এমন হলে নিজের plan-টা দেখুন।** Upgrade কখন পুষিয়ে যায়, তা আছে [Pro নাকি Max](/bn/docs/comparisons/pro-vs-max)-এ। `/upgrade` দিলে upgrade-এর page খোলে।
+5. **তারপর আসল কারণটা ঠিক করুন।** `/usage` চালিয়ে দেখুন বরাদ্দ কোথায় যাচ্ছে। পুরো তালিকা আছে [Cost optimization](/bn/docs/foundations/cost-optimization)-এ।
+
+যেকোনো সময় `/rate-limit-options` চালালে একই পথগুলো একটা menu-তে দেখবেন: অপেক্ষা করে চালিয়ে যাওয়া, usage credits যোগ করা, অথবা upgrade।
+
+বাংলাদেশ থেকে plan বা credits-এর টাকা কীভাবে দেবেন, তা আছে [দাম আর payment-এর page](/bn/pricing)-এ।
+
+## হাতের ধাপটা Claude শেষ করে নিতে পারে
+
+Claude Code একটা উত্তরের মাঝপথে থাকা অবস্থায় আপনি ৫ ঘণ্টার limit-এ পৌঁছালে সে অল্প সময় কাজ চালিয়ে একটা থামার মতো জায়গায় পৌঁছাতে পারে। তখন এ রকম শুরু হওয়া একটা লাইন দেখবেন:
+
+```text
+Usage limit reached · wrapping up · limit resets 3:45pm
+```
+
+Anthropic এটাকে বলে wrap-up allowance। এটা ছোট আর সীমা বাঁধা, আর আপনার সাপ্তাহিক limit থেকেই গোনা হয়। এটা শুধু চলতে থাকা উত্তরের জন্য, নতুন message-এর জন্য না।
+
+শর্তগুলো: Claude Code 2.1.277 বা তার পরের version লাগে, এটা ধাপে ধাপে চালু হচ্ছে, আর আপনার account-এ এখনো না-ও থাকতে পারে। Pro-তে এটা প্রতি সাপ্তাহিক সময়সীমায় একবার পর্যন্ত খাটে। Max-এ ৫ ঘণ্টার limit-এ যতবার পৌঁছাবেন, ততবার খাটতে পারে। API key বা cloud provider-এ এটা খাটে না।
+
+## Claude-কে আপনার হয়ে অপেক্ষা করতে দিন
+
+2.1.234 থেকে Claude Code খোলা session-এই অপেক্ষা করে, আর reset-এর পর কাজটা আবার ধরে। claude.ai subscription দিয়ে sign in করা interactive session-এ এটা default-ভাবেই চালু থাকে। নিচের দিকে দুটো লাইন দেখবেন:
+
+```text
+Usage limit reached · limit resets 3:45pm
+Continuing automatically at 3:45pm · esc to cancel
+```
+
+Session-টা খোলা রাখুন। Reset-এর সময় Claude যেখানে থেমেছিল সেখান থেকেই চালিয়ে যায়; আপনার শেষ message আবার পাঠায় না। Reset-এর সময় laptop যদি প্রায় ৩০ মিনিটের বেশি sleep-এ থেকে থাকে, তাহলে চালিয়ে যেতে Enter চাপুন।
+
+পাঁচটা জিনিস জেনে রাখুন:
+
+- **Permission prompt এলে তবুও থেমে যায়।** আবার শুরু হওয়া কাজটা আগের মতোই permission চায়। তাই আপনি না থাকলে সে একটা prompt-এ আটকে বসে থাকতে পারে। এটা এড়ানোর উপায় আছে [Why unattended runs stop](/docs/patterns/unattended-runs)-এ।
+- **তিনবার চেষ্টার পর হাল ছেড়ে দেয়।** তিনবার নিজে থেকে চালিয়ে যাওয়ার পর `/rate-limit-options` চালিয়ে ঠিক করুন এরপর কী হবে।
+- **Esc চাপলে বাতিল হয়।** ফাঁকা prompt-এ `Esc` চাপুন, অথবা `Ctrl+C`। `/rate-limit-options` চালিয়ে **Don't continue automatically** বেছে নিলেও একই কাজ হয়।
+- **Claude Code বন্ধ করলে অপেক্ষাও শেষ।** পরে session-টা আবার খুললে অপেক্ষা নতুন করে শুরু হয় না।
+- **Reset অনেক দূরে হলে নিজে থেকে শুরু হয় না।** Reset ২৪ ঘণ্টার বেশি দূরে থাকলে, যা সাপ্তাহিক limit-এ প্রায়ই হয়, `/rate-limit-options` থেকে নিজেই **Wait here, then continue automatically** বেছে নিন।
+
+Background session-এ, `claude -p` run-এ, অথবা API key বা cloud provider-এর session-এ এই অপেক্ষার সুবিধা নেই।
+
+বন্ধ করতে চাইলে `/config` খুলে **Continue automatically at usage limit** বন্ধ করুন, অথবা user settings-এ `"autoContinueAtUsageLimit": false` দিন।
+
+## Options menu
+
+2.1.323 থেকে, কোনো model-এর জন্য usage credits লাগলে আর সেটা বন্ধ বা শেষ থাকলে Claude Code একটা menu দেখায়: থামুন, usage credits-এ যান, অথবা upgrade করুন। [Fast mode](/docs/foundations/fast-mode)-এ সব সময় credits লাগে, তাই বেশিরভাগ মানুষ এই menu প্রথম এখানেই দেখেন।
+
+## Usage credits: টাকা দিয়ে কাজ চালিয়ে যাওয়া
+
+Usage credits থাকলে আপনি plan-এর limit পেরিয়েও কাজ করতে পারেন, API-র সাধারণ দামে। এর bill আপনার subscription থেকে আলাদা। `/usage-credits` চালান:
+
+- **Pro, Max বা Ultra-তে** এটা claude.ai-তে **Settings > Usage** খোলে। সেখানে credits চালু করবেন, credits কিনবেন আর মাসিক খরচের একটা সীমা ঠিক করবেন।
+- **Team বা Enterprise-এ, billing access থাকলে** এটা আপনার organization-এর usage settings খোলে।
+- **Team বা Enterprise-এ, billing access না থাকলে** এটা আগে আপনার সম্মতি নেয়, তারপর admin-দের কাছে একটা request পাঠায়।
+
+Credits চালু করার সময়ই মাসিক খরচের সীমা ঠিক করে দিন। না দিলে `/usage`-এ "Unlimited" দেখাবে।
+
+কেনার আগে শর্তগুলো জেনে নিন:
+
+- **Credits-এর মেয়াদ শেষ হয়।** December 7, 2026 বা তার পরে কেনা credits-এর মেয়াদ সাধারণত কেনার ১২ মাস পর শেষ হয়।
+- **কেনার টাকা ফেরত হয় না**, subscription বাতিল করলেও না।
+- **আপনার ৫ ঘণ্টার আর সাপ্তাহিক limit আগের মতোই reset হয়।** Credits শুধু মাঝের ফাঁকটুকুর দাম মেটায়।
+- **Max আর Ultra-র সঙ্গে আসা মাসিক API credit আলাদা জিনিস।** ওগুলো Claude Platform-এর জন্য, Claude Code-এ বা usage credits হিসেবে খরচ করা যায় না।
+
+<Callout type="warn" title="Environment-এ API key থাকলে আপনার subscription বাদ পড়ে যায়">
+আপনার system-এ `ANTHROPIC_API_KEY` set করা থাকলে Claude Code ওই key দিয়েই sign in করে আর API usage-এর bill করে, আপনার plan-এর বরাদ্দ থেকে খরচ করে না। Plan-এ usage বাকি দেখাচ্ছে অথচ টাকা কাটছে, এমন হলে আগে ওই variable-টা আছে কি না দেখুন। আপনি কীভাবে sign in করা আছেন, তা দেখায় `/status`।
+</Callout>
+
+## Limit-এ কম আটকাতে চাইলে
+
+`/usage` চালান। Subscription-এ এটা দেখায় আপনার বরাদ্দ কোথায় খরচ হয়েছে (skills, subagents, plugins, MCP servers), আর সাম্প্রতিক usage-এর ১০% বা তার বেশি যেটার পেছনে গেছে, সেটার জন্য কী বদলানো যায় তা বলে। নিচে `f to fix 2 of 3`-এর মতো একটা ইঙ্গিত দেখালে `f` চাপুন, Claude Code যেগুলো নিজে পারে সেগুলো করে দেবে।
+
+সাধারণত দোষী তিনটা: লম্বা session যা কখনো clear করা হয় না, কয়েক মিনিট পরপর চলা কোনো scheduled task, আর `max`-এ ফেলে রাখা effort। আরও গভীরে যেতে চাইলে [Cost optimization](/bn/docs/foundations/cost-optimization) আর [prompt caching](/docs/foundations/prompt-caching) পড়ুন।
+
+## আরও পড়ুন
+
+- [Pro নাকি Max](/bn/docs/comparisons/pro-vs-max)
+- [Fast mode আর তার খরচ](/docs/foundations/fast-mode)
+- [কোন model ব্যবহার করব?](/bn/docs/foundations/model-selection)
+
+## Usage limit নিয়ে প্রশ্ন
+
+<FaqSchema
+  items={[
+    {
+      question: 'Claude Code-এর usage limit কখন reset হয়?',
+      answer:
+        '৫ ঘণ্টার limit পুরোপুরি reset হয় ওই সময়সীমার প্রথম message-এর পাঁচ ঘণ্টা পর। সাপ্তাহিক limit reset হয় আপনার account-এর জন্য ঠিক করে দেওয়া একটা নির্দিষ্ট দিন আর সময়ে। Limit-এর message-এ reset-এর সময় লেখা থাকে, আর Claude Code-এর /usage ও claude.ai-এর Settings > Usage-এও দেখা যায়।',
+    },
+    {
+      question: 'Claude Code-এ ৫ ঘণ্টার limit কী?',
+      answer:
+        'Paid Claude plan-এর দুটো usage সময়সীমার মধ্যে এটা ছোটটা। আপনার প্রথম message দিয়ে শুরু হয়, আর পাঁচ ঘণ্টা পর reset হয়। Claude Code আর Claude chat এটা ভাগ করে ব্যবহার করে। Verified Ultra account-এ ৫ ঘণ্টার limit নেই, শুধু সাপ্তাহিকটা আছে।',
+    },
+    {
+      question: 'Usage limit-এ আটকালে model বদলালে কি লাভ হয়?',
+      answer:
+        'শুধু তখন, যখন message-এ কোনো model family-র নাম থাকে, যেমন "Opus limit" বা "Sonnet limit"। তখন /model দিয়ে ওই family-র বাইরের একটা model-এ যান। ৫ ঘণ্টার আর সাপ্তাহিক limit সব model-এর জন্য খাটে, তাই সেখানে model বদলে কিছু হয় না।',
+    },
+    {
+      question: 'Limit-এ পৌঁছানোর পরও কি Claude Code ব্যবহার করা যায়?',
+      answer:
+        'হ্যাঁ, usage credits দিয়ে। /usage-credits চালান, credits চালু করুন আর মাসিক খরচের একটা সীমা ঠিক করুন। এরপর plan-এর limit পেরোনো request-এর bill হয় API-র সাধারণ দামে, আপনার subscription থেকে আলাদা।',
+    },
+    {
+      question: 'Limit reset হলে Claude Code কি আমার কাজটা চালিয়ে যাবে?',
+      answer:
+        'হ্যাঁ, version 2.1.234 বা তার পরে, যদি session খোলা রাখেন আর claude.ai subscription দিয়ে sign in করা থাকেন। সে অপেক্ষা করে আর নিজে থেকেই চালিয়ে যায়, তিনবার পর্যন্ত। Reset ২৪ ঘণ্টার বেশি দূরে থাকলে সে নিজে থেকে অপেক্ষা শুরু করে না।',
+    },
+  ]}
+/>
+
+### Claude Code-এর usage limit কখন reset হয়?
+
+৫ ঘণ্টার limit পুরোপুরি reset হয় ওই সময়সীমার প্রথম message-এর পাঁচ ঘণ্টা পর। সাপ্তাহিক limit reset হয় আপনার account-এর জন্য ঠিক করে দেওয়া একটা নির্দিষ্ট দিন আর সময়ে। Limit-এর message-এ reset-এর সময় লেখা থাকে, আর Claude Code-এর `/usage` ও claude.ai-এর **Settings > Usage**-এও দেখা যায়।
+
+### Claude Code-এ ৫ ঘণ্টার limit কী?
+
+Paid Claude plan-এর দুটো usage সময়সীমার মধ্যে এটা ছোটটা। আপনার প্রথম message দিয়ে শুরু হয়, আর পাঁচ ঘণ্টা পর reset হয়। Claude Code আর Claude chat এটা ভাগ করে ব্যবহার করে। Verified Ultra account-এ ৫ ঘণ্টার limit নেই, শুধু সাপ্তাহিকটা আছে।
+
+### Usage limit-এ আটকালে model বদলালে কি লাভ হয়?
+
+শুধু তখন, যখন message-এ কোনো model family-র নাম থাকে, যেমন "Opus limit" বা "Sonnet limit"। তখন `/model` দিয়ে ওই family-র বাইরের একটা model-এ যান। ৫ ঘণ্টার আর সাপ্তাহিক limit সব model-এর জন্য খাটে, তাই সেখানে model বদলে কিছু হয় না।
+
+### Limit-এ পৌঁছানোর পরও কি Claude Code ব্যবহার করা যায়?
+
+হ্যাঁ, usage credits দিয়ে। `/usage-credits` চালান, credits চালু করুন আর মাসিক খরচের একটা সীমা ঠিক করুন। এরপর plan-এর limit পেরোনো request-এর bill হয় API-র সাধারণ দামে, আপনার subscription থেকে আলাদা।
+
+### Limit reset হলে Claude Code কি আমার কাজটা চালিয়ে যাবে?
+
+হ্যাঁ, version 2.1.234 বা তার পরে, যদি session খোলা রাখেন আর claude.ai subscription দিয়ে sign in করা থাকেন। সে অপেক্ষা করে আর নিজে থেকেই চালিয়ে যায়, তিনবার পর্যন্ত। Reset ২৪ ঘণ্টার বেশি দূরে থাকলে সে নিজে থেকে অপেক্ষা শুরু করে না।
