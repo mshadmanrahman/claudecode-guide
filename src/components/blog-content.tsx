@@ -2,7 +2,6 @@
 
 import { useEffect, useRef } from 'react';
 import dynamic from 'next/dynamic';
-import { codeToHtml } from 'shiki';
 import { claudeGuideTheme } from '@/lib/code-theme';
 
 const LANG_MAP: Record<string, string> = {
@@ -53,6 +52,10 @@ export function BlogContent({ html }: { html: string }) {
     if (!container) return;
 
     const preBlocks = container.querySelectorAll('pre');
+    if (preBlocks.length === 0) return;
+
+    // The highlighter is heavy, so it loads only on posts that have code, after first paint.
+    const shiki = import('shiki');
 
     preBlocks.forEach(async (pre) => {
       const codeEl = pre.querySelector('code');
@@ -68,6 +71,7 @@ export function BlogContent({ html }: { html: string }) {
       const lang = LANG_MAP[classLang ?? ''] ?? detectLanguage(rawCode);
 
       try {
+        const { codeToHtml } = await shiki;
         const highlighted = await codeToHtml(rawCode, {
           lang,
           themes: { light: 'github-light', dark: claudeGuideTheme },

@@ -9,6 +9,8 @@ import { sourceHash } from "@/lib/i18n/source-hash";
 import { ui } from "@/lib/i18n/locale";
 import { mdxComponents } from "@/components/docs/mdx-components";
 import { ArticleHeader } from "@/components/docs/article-header";
+import { SectionRuler } from "@/components/docs/section-ruler";
+import { getFlatPageList } from "@/lib/docs-navigation";
 import { ComparisonRelatedLinks } from "@/components/comparison-related-links";
 import { ArticleSchema } from "@/components/article-schema";
 import { EmailCapture } from "@/components/email-capture";
@@ -66,6 +68,15 @@ export default async function BnDocPage(props: PageProps) {
   );
   const readMinutes = Math.max(1, Math.round(wordCount / 230));
 
+  // The translated pages of this section, in the English sidebar order.
+  const sectionName = SECTION_BN[slug[0]] ?? slug[0];
+  const sectionPages = getFlatPageList()
+    .filter((p) => p.slug.startsWith(`${slug[0]}/`))
+    .flatMap((p) => {
+      const bnPage = sourceBn.getPage(p.slug.split("/"));
+      return bnPage ? [{ slug: `bn/${p.slug}`, url: `/bn/docs/${p.slug}`, title: bnPage.data.title }] : [];
+    });
+
   const checkedOn: string | undefined = data.checkedOn;
   const sources: { title: string; url: string }[] = data.sources ?? [];
 
@@ -95,7 +106,16 @@ export default async function BnDocPage(props: PageProps) {
         </div>
 
         <ArticleHeader
-          crumbs={["বাংলা", "গাইড", SECTION_BN[slug[0]] ?? slug[0]]}
+          crumbs={[{ label: "বাংলা", href: "/bn" }, "গাইড", sectionName]}
+          ruler={
+            <SectionRuler
+              section={sectionName}
+              sectionHref="/bn"
+              pages={sectionPages}
+              current={`bn/${path}`}
+              locale="bn"
+            />
+          }
           meta={`${toBn(readMinutes)} মিনিটের পড়া`}
           title={data.title}
           lead={data.description}

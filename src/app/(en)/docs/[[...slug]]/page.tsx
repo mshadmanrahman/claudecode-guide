@@ -9,6 +9,7 @@ import { ChapterNav } from "@/components/docs/chapter-nav";
 import { GithubStarCta } from "@/components/github-star-cta";
 import { SectionIndex } from "@/components/docs/section-index";
 import { ArticleHeader } from "@/components/docs/article-header";
+import { SectionRuler } from "@/components/docs/section-ruler";
 import { getAffiliateCtasForPage } from "@/lib/affiliate-cta-config";
 import { getComparisonArticleMetadata } from "@/lib/comparison-article";
 import { getPageNavigation, getSections } from "@/lib/docs-navigation";
@@ -56,6 +57,8 @@ export default async function Page(props: PageProps) {
   // Chapter Book navigation
   const navSlug = params.slug?.join("/") ?? "";
   const { prev, next, current, sectionPages } = getPageNavigation(navSlug);
+
+  const sectionHref = `/docs#section-${(current?.section ?? "").toLowerCase()}`;
 
   // Table of contents for the floating TOC
   const toc = data.toc ?? [];
@@ -109,7 +112,20 @@ export default async function Page(props: PageProps) {
         className="ccg-doc"
       >
         <ArticleHeader
-          crumbs={["docs", ...(current?.section ? [current.section.toLowerCase()] : [])]}
+          crumbs={[
+            { label: "docs", href: "/docs" },
+            ...(current?.section ? [{ label: current.section.toLowerCase(), href: sectionHref }] : []),
+          ]}
+          ruler={
+            current ? (
+              <SectionRuler
+                section={current.section}
+                sectionHref={sectionHref}
+                pages={sectionPages.map((p) => ({ slug: p.slug, url: p.url, title: p.title }))}
+                current={current.slug}
+              />
+            ) : undefined
+          }
           meta={`${readMinutes} min read`}
           title={data.title}
           lead={data.description}

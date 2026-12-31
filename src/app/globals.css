@@ -3206,3 +3206,307 @@ figure.ccg-code button:focus-visible {
     }
   }
 }
+
+/* ── Reading pages, second pass (2026-12-31) ───────────────────────────────
+   Article and blog pages: the section ruler, ink headings with a mono anchor
+   mark, flat paper panels in place of blurred glass, and the post rail. */
+
+/* Crumb links */
+.ccg-crumbs a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.ccg-crumbs a:hover {
+  color: var(--acc);
+}
+.ccg-crumbs a:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Section ruler: the byline hairline, one tick per page of the section */
+.ccg-byline--ruled {
+  padding-bottom: 22px;
+  border-bottom: 0;
+}
+.sec-ruler--plain {
+  border-top: 1px solid var(--line);
+}
+.sec-ruler-ticks {
+  display: flex;
+  align-items: flex-end;
+  height: 22px;
+  border-bottom: 1px solid var(--line);
+}
+.sec-tick {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+}
+.sec-tick::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  height: 7px;
+  background: var(--muted);
+  opacity: 0.45;
+  transform-origin: bottom;
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    background-color 0.2s,
+    opacity 0.2s;
+}
+.sec-tick:nth-child(5n + 1)::before {
+  height: 11px;
+}
+.sec-tick[data-state="read"]::before {
+  background: var(--ink);
+  opacity: 1;
+}
+.sec-tick[data-state="current"]::before {
+  width: 2px;
+  height: 18px;
+  background: var(--acc);
+  opacity: 1;
+}
+.sec-tick:hover::before {
+  background: var(--acc);
+  opacity: 1;
+  transform: scaleY(1.6);
+}
+.sec-tick[data-state="current"]:hover::before {
+  transform: none;
+}
+.sec-ruler-cap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  min-height: 18px;
+  margin: 8px 0 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: 18px;
+  color: var(--muted);
+}
+.sec-ruler-cap a {
+  color: var(--ink);
+  text-decoration: none;
+}
+.sec-ruler-cap a:hover {
+  color: var(--acc);
+}
+.sec-ruler-cap a:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.sec-ruler-point {
+  overflow: hidden;
+  color: var(--acc);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sec-tick::before {
+    transition: none;
+  }
+}
+
+/* Prose headings stay ink (they are links to themselves), with a mono mark on hover */
+.prose.ccg-prose :where(h2, h3, h4) {
+  scroll-margin-top: 104px;
+}
+.prose.ccg-prose :where(h2, h3, h4) > a:not(.not-prose *) {
+  position: relative;
+  color: inherit;
+  text-decoration: none;
+}
+.prose.ccg-prose :where(h2, h3, h4) > svg {
+  display: none;
+}
+@media (hover: hover) and (min-width: 768px) {
+  .prose.ccg-prose :where(h2, h3, h4) > a:not(.not-prose *)::before {
+    content: "#";
+    position: absolute;
+    right: 100%;
+    padding-right: 0.45em;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    color: var(--acc);
+    opacity: 0;
+    transition: opacity 0.15s;
+  }
+  .prose.ccg-prose :where(h2, h3, h4):hover > a:not(.not-prose *)::before,
+  .prose.ccg-prose :where(h2, h3, h4) > a:not(.not-prose *):focus-visible::before {
+    opacity: 1;
+  }
+}
+
+/* Paper, not glass: these sit on the flat page ground, so the blur painted
+   nothing and cost a compositing layer per block on long articles. */
+.prose.ccg-prose blockquote,
+figure.ccg-code,
+.ccg-callout {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.ccg-callout {
+  position: relative;
+  border-left-color: transparent;
+}
+.ccg-callout::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: var(--acc);
+}
+.ccg-callout:where([data-type="warn"], [data-type="warning"], [data-type="error"])::before {
+  background: var(--ink);
+}
+
+/* Previous and next: two ruled rows, no cards */
+.ccg-pager {
+  gap: 0 32px;
+  border-top: 1px solid var(--line);
+}
+.ccg-pager-card {
+  position: relative;
+  padding: 16px 0 18px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+}
+.ccg-pager-card--next {
+  text-align: right;
+}
+.ccg-pager-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--acc);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.ccg-pager-card--next::after {
+  transform-origin: right;
+}
+.ccg-pager-card:hover::after,
+.ccg-pager-card:focus-visible::after {
+  transform: none;
+}
+.ccg-pager-card:hover .ccg-pager-title {
+  color: var(--acc);
+}
+.ccg-pager-title {
+  transition: color 0.2s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ccg-pager-card::after,
+  .ccg-pager-title {
+    transition: none;
+  }
+}
+
+/* Blog post: tags under the ruler, ruled related rows, margin rail */
+.ccg-article-header > .sec-ruler + .ccg-tags {
+  margin-top: 18px;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.post-row {
+  grid-template-columns: 6.5rem minmax(0, 1fr) auto;
+  align-items: start;
+  padding-left: 0.875rem;
+}
+.post-row .ruled-arrow {
+  margin-top: 0.3rem;
+}
+@media (max-width: 639px) {
+  .post-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .post-row time {
+    grid-column: 1 / -1;
+    margin-bottom: -0.5rem;
+  }
+}
+.post-rail {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .post-rail {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(100% + 40px);
+    width: 220px;
+    pointer-events: none;
+  }
+  .post-rail-inner {
+    position: sticky;
+    top: 132px;
+    max-height: calc(100vh - 172px);
+    overflow-y: auto;
+    pointer-events: auto;
+  }
+  .post-rail-title {
+    margin: 0 0 12px;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .post-rail-list {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-left: 2px solid var(--line);
+  }
+  .post-rail-list::before {
+    content: "";
+    position: absolute;
+    left: -2px;
+    top: 0;
+    width: 2px;
+    height: var(--rail-fill, 0%);
+    background: var(--acc);
+    transition: height 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .post-rail-list a {
+    display: block;
+    padding: 6px 0 6px 14px;
+    font-size: var(--text-compact);
+    line-height: 1.4;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .post-rail-list a:hover {
+    color: var(--ink);
+  }
+  .post-rail-list a[data-active="true"] {
+    color: var(--acc);
+  }
+  .post-rail-list a:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: -2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-rail-list::before {
+    transition: none;
+  }
+}
