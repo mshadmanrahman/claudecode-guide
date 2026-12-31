@@ -1,0 +1,216 @@
+---
+title: "Claude Code নাকি GitHub Copilot"
+seoTitle: "Claude Code নাকি GitHub Copilot: দাম আর কোনটা নেবেন"
+description: "আগে রায়, তারপর যাচাই করা table: Copilot আর Claude Code-এর দাম, AI credit, limit, model আর কোনটা কোথায় চলে। কার জন্য কোনটা।"
+targetKeyword: "claude code vs github copilot"
+comparisonEntities:
+  - "Claude Code"
+  - "GitHub Copilot"
+relatedLinks:
+  - title: "Claude Code নাকি Cursor"
+    href: "/bn/docs/comparisons/vs-cursor"
+    description: "Grok Build, মানে আগের Cursor-এর সঙ্গে Claude Code-এর তুলনা।"
+  - title: "Claude Code নাকি OpenAI Codex"
+    href: "/bn/docs/comparisons/vs-codex"
+    description: "OpenAI-এর coding agent-এর সঙ্গে Claude Code-এর তুলনা।"
+  - title: "Claude Pro, Max নাকি Ultra"
+    href: "/bn/docs/comparisons/pro-vs-max"
+    description: "Copilot ছেড়ে এলে আপনার বাজেটে কোন Claude plan মানায়।"
+  - title: "Team Adoption Workflow (ইংরেজিতে)"
+    href: "/docs/workflows/team-adoption"
+    description: "ছোট পরীক্ষা থেকে পুরো দলে নিরাপদে চালু করার checklist।"
+checkedOn: "2026-12-31"
+sources:
+  - title: "GitHub Copilot plans and pricing"
+    url: "https://github.com/features/copilot/plans"
+  - title: "Plans for GitHub Copilot (GitHub Docs)"
+    url: "https://docs.github.com/en/copilot/get-started/plans"
+  - title: "Usage-based billing for individuals (GitHub Docs)"
+    url: "https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals"
+  - title: "About customizing Copilot responses (GitHub Docs)"
+    url: "https://docs.github.com/en/copilot/concepts/prompting/response-customization"
+  - title: "About third-party agents (GitHub Docs)"
+    url: "https://docs.github.com/en/copilot/concepts/agents/about-third-party-agents"
+  - title: "About GitHub Copilot CLI (GitHub Docs)"
+    url: "https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Claude Code overview"
+    url: "https://code.claude.com/docs/en/overview"
+  - title: "Claude Code model configuration"
+    url: "https://code.claude.com/docs/en/model-config"
+sourceHash: "8d1b74e5a0a4853e"
+translatedAt: "2026-12-31"
+---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+GitHub Copilot এখন আর শুধু autocomplete না। প্রতিটা plan-এ Copilot CLI আছে, আর প্রতিটা paid plan-এ আছে cloud-এ কাজ করা agent, তাই এটা একটা কাজ হাতে নিয়ে অনেকটা Claude Code-এর মতোই সেটা করে যেতে পারে। Copilot নিন (মাসে $10 থেকে শুরু), যদি আপনার দল আগে থেকেই GitHub-এ থাকে, লেখার সময় লাইনের ভেতরেই suggestion চান, বা seat প্রতি সবচেয়ে কম দাম চান। Claude Code নিন (মাসে $20 থেকে শুরু), যদি Claude-এর সেরা model-গুলো plan-এর ভেতরেই চান, সঙ্গে তাদের ঘিরে গড়া `CLAUDE.md`, hook, skill আর MCP।
+
+## এক নজরে Claude Code আর GitHub Copilot
+
+প্রতিটা ঘর December 31, 2026-এ GitHub আর Anthropic-এর নিজেদের page-এর সঙ্গে মিলিয়ে দেখা। Page-গুলো Sources-এ দেওয়া আছে।
+
+| | Claude Code | GitHub Copilot |
+|---|---|---|
+| **দাম** | Free plan নেই। Claude Pro $20/মাস (বছরের জন্য একবারে $200 দিলে $17/মাস), Max $100, Ultra $200। Team seat মাসে $20 বা $100, বছরের bill-এ | Free $0, Pro $10, Pro+ $39, Max $100, মাসে। Business $19 আর Enterprise $39, seat প্রতি |
+| **কোথায় চলে** | Terminal, VS Code আর JetBrains extension, desktop app, web-এ claude.ai/code, iOS আর Android-এর Claude app | আপনার IDE, GitHub.com, GitHub Mobile, Copilot CLI আর Copilot app |
+| **কোন কাজে সবচেয়ে ভালো** | Claude-এর model-এ অনেক file জুড়ে কাজ, usage plan-এর ভেতরেই | লেখার সময় লাইনের ভেতরে suggestion, আর যে কাজ GitHub-এর issue আর pull request থেকে শুরু হয় |
+| **Limit** | একটা ৫ ঘণ্টার limit আর একটা সাপ্তাহিক limit। Max-এ Pro-এর 5x usage, Ultra-তে Pro-এর 10x সাপ্তাহিক, আর verified account-এ ৫ ঘণ্টার limit নেই | মাসিক AI credit (1 credit মানে $0.01): Pro-তে 1,500, Pro+-এ 7,000, Max-এ 20,000। মাসের প্রথম দিনে নতুন করে শুরু হয়, আগের মাসের বাকিটা যোগ হয় না। Free-তে মাসে 2,000 completion |
+| **Model** | Opus 5.6 (default), Sonnet 5.6, Haiku 5.5 আর Fable 5.2। Pro-তে Fable-এর দাম usage credits দিয়ে দিতে হয় | Claude, GPT আর Gemini model। Pro-তে Sonnet 5.6 আর Haiku 5.5 আছে। Opus 5.6 আর Fable 5.2-এর জন্য Pro+ বা Max লাগে। Free-তে শুধু auto model selection |
+| **Project-এর instruction** | `CLAUDE.md`, অথবা repo-তে `CLAUDE.md` না থাকলে `AGENTS.md` | `.github/copilot-instructions.md`, আর যে feature-গুলো পড়তে পারে সেগুলোতে `AGENTS.md`, `CLAUDE.md` বা `GEMINI.md` |
+| **অনেক file-এ edit আর command চালানো** | হ্যাঁ, এটাই মূল শক্তি | হ্যাঁ, agent mode, CLI আর cloud-এর Copilot দিয়ে |
+
+Copilot Free নিয়ে একটা সতর্কতা: GitHub-এর plan table-এ cloud-এর Copilot আর pull request review-কে plan-এর বাইরে দেখানো আছে, আর agent-এর ব্যবহার সীমিত। Paid plan-এ লাইনের ভেতরের suggestion-এর কোনো সীমা নেই, আর তাতে credit খরচ হয় না।
+
+দাম US dollar-এ। বাংলাদেশ থেকে Claude-এর plan-এর টাকা কীভাবে দেবেন, তা আছে [দাম আর payment-এর page](/bn/pricing)-এ।
+
+এক বছর আগে এটা ছিল আম আর কাঁঠালের তুলনা: Copilot আপনার লাইন শেষ করে দিত, Claude Code কাজটা করে দিত। সেই ফারাক অনেকটাই মিটে গেছে। এখন দুটো tool-এই এমন agent আছে, যা plan করে, file edit করে আর command চালায়। পার্থক্য এখন তিন জায়গায়: কোথায় চলে, কোন model ব্যবহার করে, আর টাকা কীভাবে দিতে হয়।
+
+## মূল পার্থক্য
+
+**GitHub Copilot** বড় হয়েছে আপনার editor-এর ভেতরে, আপনি যে লাইন লিখছেন সেটা শেষ করে দেওয়ার প্রস্তাব দিতে দিতে। সেটা সে এখনো করে। এখন এর সঙ্গে আছে terminal-এর জন্য একটা CLI, আর cloud-এর Copilot, যা GitHub-এর দিকে বসে একটা কাজ করে আর আপনার দেখার জন্য একটা pull request বানিয়ে দিতে পারে। এটা থাকে GitHub-এর গা ঘেঁষে: আপনার repo, issue আর pull request-এর পাশে।
+
+**Claude Code** অপেক্ষা করে, কখন আপনি একটা কাজ বুঝিয়ে বলবেন, তারপর সেটা plan করে আর করে ফেলে। সে আপনার codebase পড়ে, file বানায়, command চালায়, আর ফলাফল মিলিয়ে দেখে। এটা চলে terminal-এ, desktop app-এ, web-এ, IDE extension-এ আর Claude-এর mobile app-এ, ভেতরে Claude-এর model নিয়ে।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'signup flow-তে email validation যোগ করুন' },
+  { kind: 'thinking', verb: 'Exploring', ms: 900 },
+  { kind: 'tool', name: 'Grep', arg: 'signup', result: 'Found 3 files' },
+  { kind: 'tool', name: 'Write', arg: 'lib/validation.ts', result: 'Wrote 18 lines to lib/validation.ts' },
+  { kind: 'tool', name: 'Update', arg: 'app/signup/page.tsx', result: 'Updated app/signup/page.tsx with 14 additions and 2 removals' },
+  { kind: 'tool', name: 'Update', arg: 'app/api/signup/route.ts', result: 'Updated app/api/signup/route.ts with 6 additions' },
+  { kind: 'tool', name: 'Bash', arg: 'npx vitest run validation', result: 'Tests  3 passed (3)' },
+  { kind: 'say', text: 'Signup এখন form-এ আর API route-এ, দুই জায়গাতেই email যাচাই করে।\n3টা নতুন test, সবগুলো pass করেছে।' },
+]} />
+
+## দুটোতেই যা এক
+
+Copilot CLI-তে আছে একটা plan mode, hook, skill, custom agent আর MCP server। Claude Code-এ আছে [plan mode](/bn/docs/foundations/plan-mode), [hook](/docs/patterns/hooks), [skill](/docs/patterns/skills), subagent আর [MCP server](/docs/patterns/mcp-servers) (শেষ তিনটা ইংরেজিতে)। তাই এই জিনিসগুলো দেখে সিদ্ধান্ত হবে না। হবে model, bill আর আপনার কাজ কোথা থেকে শুরু হয় তা দেখে।
+
+## দাম
+
+Copilot-এর দাম প্রতি user, প্রতি মাসে (দাম December 31, 2026-এ যাচাই করা)।
+
+| Plan | খরচ | টীকা |
+|---|---|---|
+| **Copilot Free** | $0 | মাসে 2,000 completion, সীমিত chat আর agent |
+| **Copilot Pro** | $10/মাস | $15-এর credit সহ (1,500 AI credit) |
+| **Copilot Pro+** | $39/মাস | $70-এর credit সহ, সঙ্গে Opus আর Fable model |
+| **Copilot Max** | $100/মাস | $200-এর credit সহ |
+| **Copilot Business** | $19/user/মাস | Organization-এর জন্য, user প্রতি 1,900 credit, সবার একটাই ভাগে |
+| **Copilot Enterprise** | $39/user/মাস | বড় organization-এর জন্য, user প্রতি 3,900 credit, সবার একটাই ভাগে |
+| **Claude Pro** (Claude Code-এর জন্য) | $20/মাস | Claude Code সহ, ৫ ঘণ্টার আর সাপ্তাহিক limit নিয়ে |
+| **Claude Max** | $100/মাস | Pro-এর 5x usage |
+| **Claude Ultra** | $200/মাস | Pro-এর 10x সাপ্তাহিক usage, verified account-এ ৫ ঘণ্টার limit নেই |
+
+শুরুর plan-এ Copilot সস্তা। দুটোর bill-এর ধরন আলাদা: Copilot প্রতি মাসে ডলারের হিসাবে একটা নির্দিষ্ট অঙ্কের AI credit দেয়, আর সবচেয়ে শক্তিশালী model-এ লম্বা agent session তার বেশি খরচ করে। Claude-এর plan দেয় usage limit, যা প্রতি ৫ ঘণ্টায় আর প্রতি সপ্তাহে নতুন করে শুরু হয়। Claude-এর দিকটা বিস্তারিত আছে [Claude Pro, Max নাকি Ultra](/bn/docs/comparisons/pro-vs-max)-তে।
+
+## কোনটা আসলে কীসে ভালো
+
+**Copilot যেখানে ভালো করে:**
+- যে দল আগে থেকেই সবকিছু GitHub-এর repo, issue আর pull request দিয়ে চালায়
+- GitHub থেকে cloud agent-কে একটা কাজ দিয়ে পরে ফলাফল দেখে নেওয়া
+- Editor-এ লাইনের ভেতরের suggestion নিয়ে লেখার ছন্দ ধরে রাখা
+- পুরো organization-এর জন্য seat প্রতি কম দাম
+- এক tool-এ কয়েকটা lab-এর model চেষ্টা করে দেখা, যার মধ্যে Claude, GPT আর Gemini আছে
+
+**Claude Code যেখানে ভালো করে:**
+- "Add authentication to this app" (অনেক file, অনেক ধাপ, পুরো app জুড়ে ছড়ানো বদল)
+- এমন কিছু debug করা যা আপনার frontend, backend আর database, তিন জায়গায় ছড়িয়ে আছে
+- একটা prompt-এ পুরো একটা module refactor করা, file ধরে ধরে না
+- Hook আর script দিয়ে workflow-র বারবার করা অংশগুলো automate করা। এটা আমি যতটা ভেবেছিলাম তার চেয়ে বেশি ব্যবহার করি।
+- অচেনা codebase-এ পথ খুঁজে নেওয়া। Claude Code সেটা পড়ে বুঝিয়ে দেয়, তারপর তাতে কাজ করতে সাহায্য করে।
+
+## আসল প্রশ্ন
+
+এখন দুটো tool-ই একটা কাজ নিয়ে নিজে এগিয়ে যেতে পারে। তাই প্রশ্নটা আর "autocomplete, নাকি agent?" না। প্রশ্ন হলো "কোন agent, কোন model-এ, কোন ধরনের bill-এ?"
+
+আপনার কাজ যদি আগে থেকেই GitHub দিয়ে চলে, আর আপনি seat প্রতি কম একটা দাম চান, Copilot অনেকটাই সামলে নেয়। আপনি যদি মাসে $20-এ Opus 5.6-কে default model হিসেবে চান, আর এমন setup চান যা `CLAUDE.md`, hook, skill আর MCP server দিয়ে সময়ের সঙ্গে নিজের মতো গড়ে নেওয়া যায়, Claude Code সে জন্যই বানানো।
+
+## দুটোই কি ব্যবহার করা যায়?
+
+হ্যাঁ। লেখার সময় Copilot-এর লাইনের ভেতরের suggestion চালু রাখুন, আর বড় কাজগুলো দিন Claude Code-কে: এই feature বানাও, পুরো codebase জুড়ে এই bug ঠিক করো, এই module-এ test যোগ করো। দুটো একে অন্যের পথে আসে না।
+
+এক repo-তে দুটো বসাতে:
+
+1. লাইনের ভেতরের suggestion-এর জন্য editor-এ Copilot চালু রাখুন।
+2. Claude Code install করুন। macOS, Linux বা WSL-এ চালান `curl -fsSL https://claude.ai/install.sh | bash`। এর জন্য Claude Pro বা তার ওপরের plan, অথবা একটা API key লাগে। Windows সহ অন্য উপায়গুলো আছে [installation page](/bn/docs/foundations/installation)-এ।
+3. নিজের project folder-এ `claude` চালান, আর অনেক file জুড়ে থাকা একটা কাজ দিন।
+4. একটাই instruction file ভাগ করে নিন। Copilot-এর docs agent-এর instruction file হিসেবে `AGENTS.md` আর `CLAUDE.md`-এর নাম দেয়, যদিও Copilot-এর সব feature এগুলো পড়ে না। Claude Code পড়ে `CLAUDE.md`, অথবা `CLAUDE.md` না থাকলে `AGENTS.md`।
+
+দুটো মেলানোর আরেকটা উপায় আছে। Copilot Pro আর তার ওপরের plan Copilot-এর ভেতরেই একটা Claude coding agent-কে কাজ দিতে পারে, আপনার Copilot subscription-এর খরচে। GitHub এটাকে public preview বলছে। এটা Claude Agent SDK-র ওপর বানানো আর GitHub-এ চলে, তাই এটা আপনার local setup সহ Claude Code app না।
+
+## কোনটা নেবেন
+
+আগে কখনো কোনো AI coding tool ব্যবহার না করে থাকলে, মাসে $10-এর Copilot Pro একটা সহজ, কম খরচের শুরু, আর তাতে cloud-এর Copilot আগে থেকেই আছে। কাজটা Claude-এর model দিয়ে করাতে চাইলে, অথবা `CLAUDE.md`, hook আর skill ঘিরে একটা setup গড়তে চাইলে, সঙ্গে Claude Code যোগ করুন। শুরুর plan-এ দুটো একসঙ্গে চালাতে মাসে লাগে $10 + $20 = $30।
+
+## Claude Code আর GitHub Copilot নিয়ে প্রশ্ন
+
+<FaqSchema
+  items={[
+    {
+      question: 'Claude Code কি GitHub Copilot-এর চেয়ে ভালো?',
+      answer:
+        'দুটোর মিল এখন আগের চেয়ে বেশি, কারণ Copilot-এর প্রতিটা plan-এ এখন একটা CLI আর প্রতিটা paid plan-এ cloud agent আছে। Copilot সস্তা, আর GitHub-এর গা ঘেঁষে থাকে। Claude-এর model plan-এর ভেতরেই চাইলে, আর CLAUDE.md, hook, skill ও MCP দিয়ে গড়া setup চাইলে Claude Code বেশি মানায়।',
+    },
+    {
+      question: 'Claude Code আর GitHub Copilot-এর পার্থক্য কী?',
+      answer:
+        'Copilot শুরু হয়েছিল autocomplete হিসেবে, আর এখন এর একটা CLI আর cloud agent-ও আছে, bill হয় মাসিক AI credit দিয়ে। Claude Code হলো Claude-এর model-এ গড়া একটা coding agent: আপনি একটা কাজ বুঝিয়ে বলেন, আর সে আপনার codebase পড়ে, file বানায়, command চালায় আর ফলাফল মিলিয়ে দেখে, আপনার Claude plan-এর usage limit-এর ভেতরে।',
+    },
+    {
+      question: 'Claude Code-এর তুলনায় GitHub Copilot-এর দাম কত?',
+      answer:
+        'Copilot-এর একটা free plan আছে, তারপর Pro মাসে $10, Pro+ $39 আর Max $100, সঙ্গে Business $19 আর Enterprise $39, seat প্রতি। Claude Code-এর কোনো free plan নেই। এটা আসে মাসে $20-এর Claude Pro, $100-এর Max আর $200-এর Ultra-র সঙ্গে।',
+    },
+    {
+      question: 'GitHub Copilot-এ কি Claude-এর model ব্যবহার করা যায়?',
+      answer:
+        'হ্যাঁ। Copilot Pro-তে Claude Sonnet 5.6 আর Haiku 5.5 আছে। Claude Opus 5.6 আর Fable 5.2-এর জন্য মাসে $39-এর Copilot Pro+ বা Max লাগে। Usage-এর টাকা যায় আপনার মাসিক AI credit থেকে।',
+    },
+    {
+      question: 'GitHub Copilot আর Claude Code কি একসঙ্গে ব্যবহার করা যায়?',
+      answer:
+        'হ্যাঁ। লেখার সময় লাইনের ভেতরের suggestion সামলায় Copilot, আর বড় কাজ সামলায় Claude Code, যেমন একটা feature বানানো, পুরো codebase জুড়ে একটা bug ঠিক করা বা একটা module-এ test যোগ করা। দুটো একে অন্যের পথে আসে না।',
+    },
+    {
+      question: 'GitHub Copilot-এ কি agent আছে?',
+      answer:
+        'হ্যাঁ। প্রতিটা plan-এ agent mode আর Copilot CLI আছে, যা আপনার terminal-এ কাজ করে। Cloud-এর Copilot, যা background-এ একটা কাজ করে যায়, আছে paid plan-গুলোতে।',
+    },
+    {
+      question: 'Copilot দিয়ে শুরু করব, নাকি Claude Code দিয়ে?',
+      answer:
+        'আগে কখনো কোনো AI coding tool ব্যবহার না করে থাকলে মাসে $10-এর Copilot Pro কম খরচের একটা শুরু। কাজটা Claude-এর model দিয়ে করাতে চাইলে, আর CLAUDE.md, hook ও skill দিয়ে নিজের মতো গড়ে নেওয়া setup চাইলে Claude Code যোগ করুন।',
+    },
+  ]}
+/>
+
+### Claude Code কি GitHub Copilot-এর চেয়ে ভালো?
+
+দুটোর মিল এখন আগের চেয়ে বেশি, কারণ Copilot-এর প্রতিটা plan-এ এখন একটা CLI আর প্রতিটা paid plan-এ cloud agent আছে। Copilot সস্তা, আর GitHub-এর গা ঘেঁষে থাকে। Claude-এর model plan-এর ভেতরেই চাইলে, আর CLAUDE.md, hook, skill ও MCP দিয়ে গড়া setup চাইলে Claude Code বেশি মানায়।
+
+### Claude Code আর GitHub Copilot-এর পার্থক্য কী?
+
+Copilot শুরু হয়েছিল autocomplete হিসেবে, আর এখন এর একটা CLI আর cloud agent-ও আছে, bill হয় মাসিক AI credit দিয়ে। Claude Code হলো Claude-এর model-এ গড়া একটা coding agent: আপনি একটা কাজ বুঝিয়ে বলেন, আর সে আপনার codebase পড়ে, file বানায়, command চালায় আর ফলাফল মিলিয়ে দেখে, আপনার Claude plan-এর usage limit-এর ভেতরে।
+
+### Claude Code-এর তুলনায় GitHub Copilot-এর দাম কত?
+
+Copilot-এর একটা free plan আছে, তারপর Pro মাসে $10, Pro+ $39 আর Max $100, সঙ্গে Business $19 আর Enterprise $39, seat প্রতি। Claude Code-এর কোনো free plan নেই। এটা আসে মাসে $20-এর Claude Pro, $100-এর Max আর $200-এর Ultra-র সঙ্গে।
+
+### GitHub Copilot-এ কি Claude-এর model ব্যবহার করা যায়?
+
+হ্যাঁ। Copilot Pro-তে Claude Sonnet 5.6 আর Haiku 5.5 আছে। Claude Opus 5.6 আর Fable 5.2-এর জন্য মাসে $39-এর Copilot Pro+ বা Max লাগে। Usage-এর টাকা যায় আপনার মাসিক AI credit থেকে।
+
+### GitHub Copilot আর Claude Code কি একসঙ্গে ব্যবহার করা যায়?
+
+হ্যাঁ। লেখার সময় লাইনের ভেতরের suggestion সামলায় Copilot, আর বড় কাজ সামলায় Claude Code, যেমন একটা feature বানানো, পুরো codebase জুড়ে একটা bug ঠিক করা বা একটা module-এ test যোগ করা। দুটো একে অন্যের পথে আসে না।
+
+### GitHub Copilot-এ কি agent আছে?
+
+হ্যাঁ। প্রতিটা plan-এ agent mode আর Copilot CLI আছে, যা আপনার terminal-এ কাজ করে। Cloud-এর Copilot, যা background-এ একটা কাজ করে যায়, আছে paid plan-গুলোতে।
+
+### Copilot দিয়ে শুরু করব, নাকি Claude Code দিয়ে?
+
+আগে কখনো কোনো AI coding tool ব্যবহার না করে থাকলে মাসে $10-এর Copilot Pro কম খরচের একটা শুরু। কাজটা Claude-এর model দিয়ে করাতে চাইলে, আর CLAUDE.md, hook ও skill দিয়ে নিজের মতো গড়ে নেওয়া setup চাইলে Claude Code যোগ করুন।

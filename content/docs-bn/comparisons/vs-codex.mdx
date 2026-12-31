@@ -1,0 +1,192 @@
+---
+title: "Claude Code নাকি OpenAI Codex"
+seoTitle: "Claude Code নাকি Codex: দাম, model আর কোনটা নেবেন"
+description: "আগে রায়, তারপর যাচাই করা table: Claude Code আর OpenAI Codex-এর দাম, কোথায় চলে, model, limit আর sandbox, আর কার জন্য কোনটা।"
+targetKeyword: "claude code vs codex"
+comparisonEntities:
+  - "Claude Code"
+  - "OpenAI Codex"
+relatedLinks:
+  - title: "Claude Code vs Google Antigravity (ইংরেজিতে)"
+    href: "/docs/comparisons/vs-antigravity"
+    description: "Google-এর agent-এর সঙ্গে তুলনা, তার free plan সহ।"
+  - title: "Claude Code নাকি Cursor"
+    href: "/bn/docs/comparisons/vs-cursor"
+    description: "Grok Build, মানে আগের Cursor-এর সঙ্গে Claude Code-এর তুলনা।"
+  - title: "Claude Code নাকি GitHub Copilot"
+    href: "/bn/docs/comparisons/vs-copilot"
+    description: "Copilot-এর CLI আর cloud agent-এর সঙ্গে Claude Code-এর তুলনা।"
+  - title: "Claude Pro, Max নাকি Ultra"
+    href: "/bn/docs/comparisons/pro-vs-max"
+    description: "নিজের কাজের ধরনে মানানসই Claude plan বেছে নিন।"
+checkedOn: "2026-12-31"
+sources:
+  - title: "Codex pricing (OpenAI)"
+    url: "https://learn.chatgpt.com/docs/pricing"
+  - title: "Codex documentation (OpenAI)"
+    url: "https://developers.openai.com/codex"
+  - title: "Codex full documentation export: sandbox, approvals, AGENTS.md, memories, models"
+    url: "https://learn.chatgpt.com/docs/llms-full.txt"
+  - title: "openai/codex README and license"
+    url: "https://github.com/openai/codex"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Claude Code overview"
+    url: "https://code.claude.com/docs/en/overview"
+  - title: "Claude Code model configuration"
+    url: "https://code.claude.com/docs/en/model-config"
+  - title: "Claude Code permission modes"
+    url: "https://code.claude.com/docs/en/permission-modes"
+  - title: "Claude Code Bash sandboxing"
+    url: "https://code.claude.com/docs/en/sandboxing"
+  - title: "Claude Code memory and AGENTS.md"
+    url: "https://code.claude.com/docs/en/memory"
+sourceHash: "9b4b2e8e144a3233"
+translatedAt: "2026-12-31"
+---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+Claude Code আর Codex দুটোই agentic coding tool: দুটোই আপনার কম্পিউটারে চলে, repo-তে রাখা একটা instruction file পড়ে, আর hook, skill, MCP ও subagent চালাতে পারে। তাই বাছুন model আর default দেখে। Claude Code নিন, যদি সবচেয়ে কঠিন সিদ্ধান্তগুলো Claude-এর model-কে দিয়ে নেওয়াতে চান, অথবা আগে থেকেই একটা Claude setup গড়ে থাকেন। Codex নিন, যদি আগে থেকেই ChatGPT ব্যবহার করেন, কম খরচে শুরু করতে চান, অথবা default-এই OS-এর স্তরের sandbox চান।
+
+## এক নজরে Claude Code আর Codex
+
+প্রতিটা ঘর December 31, 2026-এ OpenAI আর Anthropic-এর নিজেদের page-এর সঙ্গে মিলিয়ে দেখা। Page-গুলো Sources-এ দেওয়া আছে।
+
+| | Claude Code | OpenAI Codex |
+|---|---|---|
+| **দাম** | Free plan নেই। Claude Pro $20/মাস (বছরের জন্য একবারে $200 দিলে $17/মাস), Max $100, Ultra $200, অথবা একটা API key | ChatGPT Free আর Go ($8)-তে সীমিত সুযোগ। Plus $20/মাস, Pro $100, $200 বা $500, Business user প্রতি $25 (বছরের bill-এ $20), অথবা একটা API key |
+| **কোথায় চলে** | Terminal, VS Code আর JetBrains extension, desktop app, web-এ claude.ai/code, iOS আর Android-এর Claude app | Codex CLI, IDE extension, ChatGPT desktop app (macOS আর Windows), web-এ আর iOS-এ Codex |
+| **কোন কাজে সবচেয়ে ভালো** | Claude-এর model, আর `CLAUDE.md`, hook ও skill দিয়ে গড়া setup | ChatGPT আর Codex-এর জন্য একটাই plan, default-এ চালু sandbox, $20-এর plan-এ নিজে থেকে হওয়া pull request review |
+| **Limit** | একটা ৫ ঘণ্টার limit আর একটা সাপ্তাহিক limit। Max-এ Pro-এর 5x usage, Ultra-তে Pro-এর 10x সাপ্তাহিক, আর verified account-এ ৫ ঘণ্টার limit নেই | Plus-এ একটা ৫ ঘণ্টার বরাদ্দ আছে, আর সাপ্তাহিক limit-ও খাটতে পারে। Pro-তে এখন ৫ ঘণ্টার limit নেই। Local আর cloud-এর কাজ একটাই বরাদ্দ থেকে কাটে |
+| **Model** | Opus 5.6 (default), Sonnet 5.6, Haiku 5.5 আর Fable 5.2 | GPT-6.3 Astra, GPT-6.2 Sol, GPT-6.1 Terra, GPT-6 Sol আর GPT-6 Luna। Free আর Go-তে শুধু GPT-6 Luna |
+| **নিরাপত্তার default** | Auto mode: একটা classifier model প্রতিটা কাজ দেখে নেয়। Bash sandbox বন্ধ থাকে, আপনি চালু না করা পর্যন্ত | Command চলে OS-এর জোরে বাঁধা একটা sandbox-এ, network বন্ধ রেখে, আর তার বাইরে যাওয়ার আগে Codex জিজ্ঞেস করে |
+| **Repo-র instruction** | `CLAUDE.md`, অথবা `CLAUDE.md` না থাকলে `AGENTS.md` | `AGENTS.md` (repo-তে রাখা) |
+| **বাড়িয়ে নেওয়ার উপায়** | Hook, skill, MCP, subagent | Hook, skill, MCP, subagent |
+| **Memory** | `CLAUDE.md` আর auto memory, মানে Claude নিজে যে নোট লেখে | Local Codex memories, যেখানে পাওয়া যায় সেখানে settings থেকে চালু করতে হয় |
+| **License** | Proprietary (সব অধিকার সংরক্ষিত) | CLI-টা open source (Apache-2.0) |
+
+যে সতর্কতাগুলো সামনে পড়বে: Free আর Go-তে Codex শুধু desktop app-এ সীমিত, আর OpenAI-এর ভাষায় "subject to rollout"। Claude-এর দিকে, Pro-তে Fable 5.2-এর দাম যায় usage credits থেকে, plan-এর usage থেকে না।
+
+দাম US dollar-এ। বাংলাদেশ থেকে Claude-এর plan-এর টাকা কীভাবে দেবেন, তা আছে [দাম আর payment-এর page](/bn/pricing)-এ।
+
+সবচেয়ে বড় দুটো AI lab-এর দুটো agentic coding tool। দুটোই আপনার codebase পড়ে, code লেখে, আর আপনার কম্পিউটারে command চালায়। এক বছর আগে ভাগটা ছিল local বনাম cloud। সেই ভাগ আর নেই: OpenAI-এর নিজের README বলছে Codex CLI "runs locally on your computer", আর Claude Code এখন cloud-এও চলে, web-এ আর আপনার ফোনে।
+
+এখানে OpenAI Codex মানে agent-টা, পুরোনো completion model না। এখন এটা আসে একটা CLI, একটা IDE extension, ChatGPT desktop app-এর একটা অংশ আর Codex cloud হিসেবে, আর প্রতিটা ChatGPT plan-এর সঙ্গেই থাকে।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'test suite চালান' },
+  { kind: 'thinking', verb: 'Thinking', ms: 900 },
+  { kind: 'tool', name: 'Bash', arg: 'npm test', result: 'Tests  142 passed (142)' },
+  { kind: 'say', text: '142টা test-এর সবগুলো pass করেছে।' },
+]} />
+
+Codex একই অনুরোধ (`codex "run the test suite"`) একই কম্পিউটারে চালিয়ে একই ফল দেয়, default-এ নিজের sandbox-এর ভেতরে। তাই পার্থক্যটা default-এ।
+
+Table-এর নিচের সারিগুলো দেখুন। Configuration, বাড়িয়ে নেওয়ার উপায় আর memory-তে দুটো tool এক জায়গায় এসে মিলেছে। যে তুলনা এখনো বলে Codex "starts fresh every time" বা তার repo-র কোনো config file নেই, সেটা পুরোনো একটা version-এর কথা বলছে, আজ আপনি যা install করবেন তার কথা না।
+
+## যেখানে Claude Code এগিয়ে
+
+**Model।** 2026-এ Claude Code বেছে নেওয়ার আসল কারণ এটাই। Claude যেভাবে ভেবে সিদ্ধান্তে পৌঁছায় তা যদি আপনার পছন্দ হয়, এই tool দিয়েই সেটা আপনার repo-তে আসে। এই পরিবারের ভেতরে বাছার জন্য আমাদের নিয়ম: [সিদ্ধান্তের জন্য Opus, কাজ সারার জন্য Sonnet](/bn/docs/foundations/model-selection), সঙ্গে `/effort`, যা ঠিক করে কোনটা কতটা খেটে ভাববে।
+
+**যে setup আপনি আগেই গড়েছেন।** `CLAUDE.md` file, hook, skill আর memory-তে যে খাটুনি দিয়েছেন, তা Claude-এর ছাঁচে গড়া। Codex-এ একই জিনিসগুলো আছে অন্য নামে, তাই আপনাকে শূন্য থেকে শুরু করতে হবে না, শুধু সরিয়ে নিতে হবে। তবু সরাতে এক সপ্তাহ যায়।
+
+**এই গাইড।** এই site-এর সবকিছু Claude Code ধরে নিয়ে লেখা। এই পক্ষপাতটা খোলাখুলি বলে রাখা ভালো, আর এর কাজের দিকও আছে: এখানকার pattern-গুলো সরাসরি কাজে লাগে।
+
+## যেখানে Codex এগিয়ে
+
+**কম খরচে শুরু।** Codex আসে ChatGPT Free আর Go ($8/মাস)-এর সঙ্গে, desktop app-এ শুধু GPT-6 Luna নিয়ে। Claude Code-এর জন্য Pro বা একটা paid API account লাগে। Free Claude plan-এ এটা নেই। $20 দেওয়ার আগে একটা agent চেষ্টা করে দেখতে চাইলে Codex সেই সুযোগ দেয়।
+
+**$20-এর plan-এ code review আর Slack।** Plus-এ আছে web-এ আর iOS-এ Codex, সঙ্গে নিজে থেকে হওয়া code review আর একটা Slack integration। Codex Cloud-কে কাজ দিয়ে কয়েকটা একসঙ্গে চালানো যায়, আর আপনার laptop তখন অন্য কাজ করে। Claude Code-ও এখন web, desktop app আর ফোন থেকে cloud session চালায়, তাই এই ফারাক আগের চেয়ে ছোট। GitHub pull request-এর জন্য Anthropic-এর managed Code Review আছে Team আর Enterprise plan-এ।
+
+**Default-এই sandbox।** Codex local-এ command চালালে, OpenAI-এর docs অনুযায়ী সেগুলো চলে "inside a constrained environment instead of running with full access by default"। Sandbox শুধু file edit না, git আর test runner-এর মতো চালু করা command-ও ঢেকে রাখে, আর আপনি চালু না করলে network বন্ধ থাকে। Claude Code এর বদলে ভরসা করে তার [permission mode](/bn/docs/foundations/permissions)-এর ওপর: auto mode-এ দ্বিতীয় একটা model প্রতিটা কাজ দেখে নেয়, আর কড়া mode-গুলোতে আপনি নিজে অনুমতি দেন। এরও একটা Bash sandbox আছে (macOS, Linux আর WSL2-এ), কিন্তু আপনি চালু না করা পর্যন্ত সেটা বন্ধ থাকে, আর Anthropic-এর docs বলছে এটা নিরাপত্তার সীমানা না। প্রথম চালানো থেকেই যদি চান সীমানাটা OS জোর করে মানাক, Codex-এর default বেশি কড়া।
+
+**একটাই subscription।** ChatGPT আর Codex-এর plan একটাই, usage-এর ভাগও একটাই। আপনার দল আগে থেকেই ChatGPT-র টাকা দিলে Codex আপনার হাতেই আছে।
+
+**Open-source CLI।** Codex CLI Apache-2.0 license-এ। আপনি এটা পড়তে পারেন, fork করতে পারেন, আর খুঁটিয়ে যাচাই করতে পারেন।
+
+## এখনকার আসল পার্থক্য
+
+আগে ছিল local বনাম cloud। এখন দুটোই local-এ আর cloud-এ চলে, আর পার্থক্যটা default-এ।
+
+Codex আপনার কম্পিউটারের চারপাশে একটা sandbox টানে, আর সেটা পেরোনোর দরকার হলে জিজ্ঞেস করে। সেই অনুরোধগুলোর উত্তর আপনি নিজে দিতে পারেন, অথবা যেগুলো যোগ্য সেগুলো আলাদা একটা AI reviewer (Auto-review)-এর হাতে ছেড়ে দিতে পারেন। Claude Code প্রতিটা কাজ যাচাই করে তার permission mode দিয়ে: auto mode-এ দ্বিতীয় একটা model দিয়ে, নয়তো আপনাকে জিজ্ঞেস করে। Codex cloud-এর কাজ, code review আর Slack, সবটাই ChatGPT plan-এর ভেতরে দেয়। Claude Code-এর cloud session, web-এ আর আপনার ফোনে, কাটে সেই একই Claude plan থেকে, যা থেকে আপনার terminal-এর কাজ কাটে। আর প্রতিটা tool দেয় নিজের lab-এর model, যা অন্যটা নকল করতে পারে না।
+
+## দুটোই কি ব্যবহার করা যায়?
+
+এক বছর আগের চেয়ে সহজে। Repo-তে `CLAUDE.md` না থাকলে Claude Code `AGENTS.md` পড়ে, তাই একটা file দিয়েই দুটো tool-এর কাজ চলে। দুটোতেই skill, hook, MCP আর subagent আছে। আপনি আগে থেকেই ChatGPT Plus-এর টাকা দিলে Codex আপনার হাতেই আছে: দ্বিতীয় একটা subscription কেনার আগে এক সপ্তাহ একটা আসল project-এ চালিয়ে দেখুন।
+
+এক repo-তে দুটো চালাতে:
+
+1. Project-এর নিয়মগুলো repo-র root-এ `AGENTS.md`-তে লিখুন। কোনো কাজ শুরুর আগে Codex এটা পড়ে।
+2. এখনই `CLAUDE.md` যোগ করবেন না। Folder-এ বা তার ওপরে `CLAUDE.md` না থাকলে Claude Code-ও ওই একই `AGENTS.md` পড়ে।
+3. দুটো tool-কে একই আসল কাজ দিন, আর diff দুটো মিলিয়ে দেখুন।
+4. শুধু Claude-এর জন্য নিয়ম চাইলে একটা [CLAUDE.md](/bn/docs/foundations/claude-md) যোগ করুন। তখন default-এ Claude Code `AGENTS.md`-র বদলে ওই file পড়ে। দুটোই রাখতে চাইলে `CLAUDE.md`-তে `@AGENTS.md` লেখা একটা লাইন দিয়ে import করুন, অথবা **Project instructions**-কে `claude-md-and-agents-md` করে দিন।
+
+## কোনটা নেবেন
+
+দুটোই শুরু হয় মাসে $20 থেকে, তাই দাম দেখে এর ফয়সালা হবে না। বাছুন সেই model দেখে, যার ওপর সবচেয়ে কঠিন সিদ্ধান্তে আপনার ভরসা আছে, আর যে default আপনার পছন্দ।
+
+Claude Code নিন, যদি architecture আর debugging-এর সিদ্ধান্ত Claude-এর model-কে দিয়েই নেওয়াতে চান, অথবা আগে থেকেই একটা Claude setup গড়ে থাকেন। Codex নিন, যদি আগে থেকেই ChatGPT ব্যবহার করেন, free বা $8-এ শুরু করতে চান, অথবা default-এই OS-এর স্তরের sandbox চান।
+
+কীসের জন্য টাকা দেবেন ভাবছেন, আর agent আদৌ লাগবে কি না নিশ্চিত না? [Claude Code নাকি ChatGPT](/bn/docs/comparisons/vs-chatgpt)-তে plan-গুলো পাশাপাশি দেখানো আছে।
+
+## Claude Code আর Codex নিয়ে প্রশ্ন
+
+<FaqSchema
+  items={[
+    {
+      question: 'Claude Code কি Codex-এর চেয়ে ভালো?',
+      answer:
+        'Feature-এ এখন আর কেউ এগিয়ে নেই, কারণ দুটোই local-এ চলে আর দুটোতে একই জিনিস আছে। Claude যেভাবে ভাবে তা আপনার পছন্দ হলে Claude Code বেশি মানায়। আগে থেকেই ChatGPT ব্যবহার করলে, বা default-এ আরও কড়া sandbox চাইলে Codex বেশি মানায়।',
+    },
+    {
+      question: 'Claude Code আর Codex-এর পার্থক্য কী?',
+      answer:
+        'পার্থক্য মূলত model আর default-এ। Codex command চালায় OS-এর জোরে বাঁধা একটা sandbox-এ, network বন্ধ রেখে, আর তার বাইরে যাওয়ার আগে জিজ্ঞেস করে। Claude Code প্রতিটা কাজ যাচাই করে তার permission mode দিয়ে: auto mode-এ দ্বিতীয় একটা model দিয়ে, নয়তো আপনাকে জিজ্ঞেস করে। প্রতিটা tool চলে নিজের lab-এর model-এ।',
+    },
+    {
+      question: 'Codex কি Claude Code-এর চেয়ে সস্তা?',
+      answer:
+        'শুরু করতে, হ্যাঁ। ChatGPT Free-তে আর মাসে $8-এর Go-তে Codex-এর সীমিত সুযোগ আছে, আর Claude Code-এর জন্য লাগে মাসে $20-এর Claude Pro বা একটা API key। নিয়মিত ব্যবহারে দুটোরই খরচ মাসে $20, ChatGPT Plus আর Claude Pro-তে।',
+    },
+    {
+      question: 'Claude Code আর Codex কি একসঙ্গে ব্যবহার করা যায়?',
+      answer:
+        'হ্যাঁ। Codex AGENTS.md পড়ে, আর repo-তে CLAUDE.md না থাকলে Claude Code-ও তা পড়ে, তাই একটা instruction file দিয়েই দুটোর কাজ চলে।',
+    },
+    {
+      question: 'Codex কি local-এ চলে, নাকি cloud-এ?',
+      answer:
+        'দুই জায়গাতেই। Codex CLI, IDE extension আর ChatGPT desktop app চলে আপনার কম্পিউটারে, আর Codex cloud কাজ চালায় দূরে, তাই কয়েকটা কাজ একসঙ্গে দিয়ে রাখা যায়।',
+    },
+    {
+      question: 'Claude Code আর Codex-এর মধ্যে setup সরানো কতটা কঠিন?',
+      answer:
+        'Codex-এ Claude Code-এর জিনিসগুলোই আছে অন্য নামে: একটা instruction file, hook, skill আর memory। আপনাকে শূন্য থেকে শুরু করতে হবে না, setup-টা সরিয়ে নিতে হবে, তবে তাতে সপ্তাহখানেক লাগবে ধরে রাখুন।',
+    },
+  ]}
+/>
+
+### Claude Code কি Codex-এর চেয়ে ভালো?
+
+Feature-এ এখন আর কেউ এগিয়ে নেই, কারণ দুটোই local-এ চলে আর দুটোতে একই জিনিস আছে। Claude যেভাবে ভাবে তা আপনার পছন্দ হলে Claude Code বেশি মানায়। আগে থেকেই ChatGPT ব্যবহার করলে, বা default-এ আরও কড়া sandbox চাইলে Codex বেশি মানায়।
+
+### Claude Code আর Codex-এর পার্থক্য কী?
+
+পার্থক্য মূলত model আর default-এ। Codex command চালায় OS-এর জোরে বাঁধা একটা sandbox-এ, network বন্ধ রেখে, আর তার বাইরে যাওয়ার আগে জিজ্ঞেস করে। Claude Code প্রতিটা কাজ যাচাই করে তার permission mode দিয়ে: auto mode-এ দ্বিতীয় একটা model দিয়ে, নয়তো আপনাকে জিজ্ঞেস করে। প্রতিটা tool চলে নিজের lab-এর model-এ।
+
+### Codex কি Claude Code-এর চেয়ে সস্তা?
+
+শুরু করতে, হ্যাঁ। ChatGPT Free-তে আর মাসে $8-এর Go-তে Codex-এর সীমিত সুযোগ আছে, আর Claude Code-এর জন্য লাগে মাসে $20-এর Claude Pro বা একটা API key। নিয়মিত ব্যবহারে দুটোরই খরচ মাসে $20, ChatGPT Plus আর Claude Pro-তে।
+
+### Claude Code আর Codex কি একসঙ্গে ব্যবহার করা যায়?
+
+হ্যাঁ। Codex AGENTS.md পড়ে, আর repo-তে CLAUDE.md না থাকলে Claude Code-ও তা পড়ে, তাই একটা instruction file দিয়েই দুটোর কাজ চলে।
+
+### Codex কি local-এ চলে, নাকি cloud-এ?
+
+দুই জায়গাতেই। Codex CLI, IDE extension আর ChatGPT desktop app চলে আপনার কম্পিউটারে, আর Codex cloud কাজ চালায় দূরে, তাই কয়েকটা কাজ একসঙ্গে দিয়ে রাখা যায়।
+
+### Claude Code আর Codex-এর মধ্যে setup সরানো কতটা কঠিন?
+
+Codex-এ Claude Code-এর জিনিসগুলোই আছে অন্য নামে: একটা instruction file, hook, skill আর memory। আপনাকে শূন্য থেকে শুরু করতে হবে না, setup-টা সরিয়ে নিতে হবে, তবে তাতে সপ্তাহখানেক লাগবে ধরে রাখুন।

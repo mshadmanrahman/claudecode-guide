@@ -74,7 +74,7 @@ Reset-এর সময় চার জায়গায় দেখা যা
 
 Claude Code 2.1.312-তে "session limit"-এর নাম বদলে "5-hour limit" করা হয়েছে। সময়সীমা একই, নামটা আরও পরিষ্কার।
 
-Model বদলানোর আগে একটা খরচের কথা জেনে রাখুন: প্রতিটা model নিজের আলাদা prompt cache রাখে। তাই নতুন model-এর প্রথম request-এ পুরো conversation আবার পড়তে হয়, cache ছাড়া দামে। কারণটা বোঝানো আছে [prompt caching](/docs/foundations/prompt-caching)-এ।
+Model বদলানোর আগে একটা খরচের কথা জেনে রাখুন: প্রতিটা model নিজের আলাদা prompt cache রাখে। তাই নতুন model-এর প্রথম request-এ পুরো conversation আবার পড়তে হয়, cache ছাড়া দামে। কারণটা বোঝানো আছে [prompt caching](/bn/docs/foundations/prompt-caching)-এ।
 
 Max আর Ultra-তে Fable-এর জন্য আলাদা একটা সাপ্তাহিক limit-ও আছে, Anthropic-এর pricing page অনুযায়ী যা আপনার সাপ্তাহিক limit-এর অর্ধেক পর্যন্ত। শুধু সেটা শেষ হলে সাপ্তাহিক limit-এর বাকিটা Opus আর Sonnet-এর জন্য তখনো থাকে।
 
@@ -154,7 +154,7 @@ Credits চালু করার সময়ই মাসিক খরচে�
 
 `/usage` চালান। Subscription-এ এটা দেখায় আপনার বরাদ্দ কোথায় খরচ হয়েছে (skills, subagents, plugins, MCP servers), আর সাম্প্রতিক usage-এর ১০% বা তার বেশি যেটার পেছনে গেছে, সেটার জন্য কী বদলানো যায় তা বলে। নিচে `f to fix 2 of 3`-এর মতো একটা ইঙ্গিত দেখালে `f` চাপুন, Claude Code যেগুলো নিজে পারে সেগুলো করে দেবে।
 
-সাধারণত দোষী তিনটা: লম্বা session যা কখনো clear করা হয় না, কয়েক মিনিট পরপর চলা কোনো scheduled task, আর `max`-এ ফেলে রাখা effort। আরও গভীরে যেতে চাইলে [Cost optimization](/bn/docs/foundations/cost-optimization) আর [prompt caching](/docs/foundations/prompt-caching) পড়ুন।
+সাধারণত দোষী তিনটা: লম্বা session যা কখনো clear করা হয় না, কয়েক মিনিট পরপর চলা কোনো scheduled task, আর `max`-এ ফেলে রাখা effort। আরও গভীরে যেতে চাইলে [Cost optimization](/bn/docs/foundations/cost-optimization) আর [prompt caching](/bn/docs/foundations/prompt-caching) পড়ুন।
 
 ## আরও পড়ুন
 

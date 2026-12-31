@@ -53,7 +53,7 @@ import { FaqSchema } from '@/components/faq-schema';
 
 প্রতিটা message-এর সঙ্গে পুরো conversation আবার পাঠানো হয়। আপনি কাজ চালিয়ে গেলে তার বেশিরভাগটা prompt cache থেকে কম দামে পড়া হয়। একটা ফাঁকের পর cache-এর মেয়াদ শেষ হয়ে যায়: Claude subscription-এ plan-এর usage-এর ভেতরে থাকলে প্রায় এক ঘণ্টা, আর API key, cloud provider বা usage credits-এ পাঁচ মিনিট। এর চেয়ে লম্বা ফাঁকের পর আপনার প্রথম message পুরো context আবার স্বাভাবিক দামে process করে, তাই সেটা ধীর হয় আর খরচও বেশি পড়ে।
 
-পুরোনো session-এ `/compact` এ জন্যই দামি: cache আর নেই, তাই summary-র request পুরো ইতিহাসটা cache ছাড়া input হিসেবে আবার process করে। লম্বা বিরতির পর বড় কোনো session-এ ফিরে এসে যদি পুরোনো ইতিহাস না লাগে, `/clear` চালানোই সস্তা। দাম, মেয়াদ আর সেগুলো বদলানোর উপায় আছে [prompt caching page](/docs/foundations/prompt-caching)-এ (ইংরেজিতে)।
+পুরোনো session-এ `/compact` এ জন্যই দামি: cache আর নেই, তাই summary-র request পুরো ইতিহাসটা cache ছাড়া input হিসেবে আবার process করে। লম্বা বিরতির পর বড় কোনো session-এ ফিরে এসে যদি পুরোনো ইতিহাস না লাগে, `/clear` চালানোই সস্তা। দাম, মেয়াদ আর সেগুলো বদলানোর উপায় আছে [prompt caching page](/bn/docs/foundations/prompt-caching)-এ।
 
 ## Context window আসলে কী?
 
@@ -167,7 +167,7 @@ When you are using compact, please focus on test output and code changes
 
 **যা হারায়:** file-এর ভেতরের লেখা, error message-এর খুঁটিনাটি, সূক্ষ্ম যুক্তিতর্কের আদান-প্রদান, আর আগে কোনো hook যা যোগ করেছিল (বাকি সবকিছুর সঙ্গে সেটারও summary হয়ে যায়)। Path ধরে বাঁধা rule আর subfolder-এর `CLAUDE.md` তখনই আবার load হয়, যখন Claude মিলে যাওয়া কোনো file-এ আবার কাজ করে। তাই যা compaction পেরিয়ে টিকে থাকতেই হবে, তা project root-এর `CLAUDE.md`-তে রাখুন।
 
-**আপনি দূরে থাকার সময়ও idle compaction হতে পারে।** এক ঘণ্টার prompt cache-এ, 200,000 বা তার বেশি token-এর conversation প্রায় এক ঘণ্টা অলস পড়ে থাকলে compact হয়ে যায়, ফলে আপনার পরের message পুরো conversation-এর বদলে একটা summary পাঠায়। এটা চলে terminal-এ, VS Code-এর chat panel-এ আর desktop app-এর Code tab-এ, আর শুধু যতক্ষণ আপনার কম্পিউটার জেগে থাকে। `CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS` দিয়ে ওই 200K সীমা সরানো যায় (সবচেয়ে কম 100,000), আর `settings.json`-এ `"idleCompaction": false` লিখলে এটা বন্ধ হয় (v2.1.290 বা পরের version)। v2.1.302 থেকে `/config`-এও Idle compaction নামে একটা সারি আছে। ফিরে এসে যদি দেখেন summary আপনার ধারণার চেয়ে ছোট, কারণ এটাই। এক ঘণ্টার cache কীভাবে কাজ করে তা [prompt caching](/docs/foundations/prompt-caching)-এ আছে (ইংরেজিতে)।
+**আপনি দূরে থাকার সময়ও idle compaction হতে পারে।** এক ঘণ্টার prompt cache-এ, 200,000 বা তার বেশি token-এর conversation প্রায় এক ঘণ্টা অলস পড়ে থাকলে compact হয়ে যায়, ফলে আপনার পরের message পুরো conversation-এর বদলে একটা summary পাঠায়। এটা চলে terminal-এ, VS Code-এর chat panel-এ আর desktop app-এর Code tab-এ, আর শুধু যতক্ষণ আপনার কম্পিউটার জেগে থাকে। `CLAUDE_CODE_IDLE_COMPACT_MIN_TOKENS` দিয়ে ওই 200K সীমা সরানো যায় (সবচেয়ে কম 100,000), আর `settings.json`-এ `"idleCompaction": false` লিখলে এটা বন্ধ হয় (v2.1.290 বা পরের version)। v2.1.302 থেকে `/config`-এও Idle compaction নামে একটা সারি আছে। ফিরে এসে যদি দেখেন summary আপনার ধারণার চেয়ে ছোট, কারণ এটাই। এক ঘণ্টার cache কীভাবে কাজ করে তা [prompt caching](/bn/docs/foundations/prompt-caching)-এ আছে।
 
 ## সীমার নিচে থাকার কৌশল
 
@@ -179,7 +179,7 @@ When you are using compact, please focus on test output and code changes
 
 তিন ঘণ্টার একটা session-এর বদলে ৩০-৬০ মিনিটের গোছানো ভাগে কাজ করুন। প্রতিটা ভাগ শেষ করুন একটা handoff দিয়ে (কী হলো, এরপর কী)। তারপর নতুন session খুলুন, যা শুধু handoff-টা পড়ে। প্রতিবার তাজা context।
 
-Handoff লেখার নিয়ম আছে [session lifecycle guide](/docs/foundations/session-lifecycle)-এ (ইংরেজিতে)।
+Handoff লেখার নিয়ম আছে [session lifecycle guide](/bn/docs/foundations/session-lifecycle)-এ।
 
 ### ৩. File paste না করে file-টা দেখিয়ে দিন
 
@@ -254,7 +254,7 @@ Fable 5.2, Opus 5.6, Sonnet 5.6 আর Haiku 5.5, সবগুলোই 1,000,00
 
 ### বিরতির পর আমার প্রথম message-এ খরচ বেশি হয় কেন?
 
-Prompt cache-এর মেয়াদ শেষ হয়ে গেছে, তাই পুরো conversation cache-এর কম দামের বদলে স্বাভাবিক দামে আবার process হয়। Cache টেকে subscription-এ plan-এর usage-এর ভেতরে প্রায় এক ঘণ্টা, আর API key, cloud provider বা usage credits-এ পাঁচ মিনিট। পুরোনো ইতিহাস না লাগলে আগে `/clear` চালান। বিস্তারিত আছে [prompt caching page](/docs/foundations/prompt-caching)-এ (ইংরেজিতে)।
+Prompt cache-এর মেয়াদ শেষ হয়ে গেছে, তাই পুরো conversation cache-এর কম দামের বদলে স্বাভাবিক দামে আবার process হয়। Cache টেকে subscription-এ plan-এর usage-এর ভেতরে প্রায় এক ঘণ্টা, আর API key, cloud provider বা usage credits-এ পাঁচ মিনিট। পুরোনো ইতিহাস না লাগলে আগে `/clear` চালান। বিস্তারিত আছে [prompt caching page](/bn/docs/foundations/prompt-caching)-এ।
 
 ### /context command কী করে?
 

@@ -1,0 +1,303 @@
+---
+title: "Claude Code-এর session lifecycle"
+seoTitle: "Claude Code session: resume, compact, clear, rewind"
+description: "Claude Code-এর session কীভাবে শুরু করবেন, নাম দেবেন, resume, compact, clear, rewind আর শেষ করবেন, হুবহু command সহ, আর কোনটার পর কী টিকে থাকে।"
+checkedOn: "2026-12-31"
+sources:
+  - title: "Manage sessions"
+    url: "https://code.claude.com/docs/en/sessions"
+  - title: "Checkpointing"
+    url: "https://code.claude.com/docs/en/checkpointing"
+  - title: "Explore the context window"
+    url: "https://code.claude.com/docs/en/context-window"
+  - title: "CLI reference"
+    url: "https://code.claude.com/docs/en/cli-reference"
+  - title: "Claude Code commands"
+    url: "https://code.claude.com/docs/en/commands"
+  - title: "Interactive mode"
+    url: "https://code.claude.com/docs/en/interactive-mode"
+  - title: "Best practices"
+    url: "https://code.claude.com/docs/en/best-practices"
+  - title: "Claude Code changelog"
+    url: "https://code.claude.com/docs/en/changelog"
+sourceHash: "2db0c6d07eb94ffa"
+translatedAt: "2026-12-31"
+---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+Claude Code-এর session হলো একটা project folder-এর সঙ্গে বাঁধা, জমিয়ে রাখা একটা conversation। শুরু করুন `claude` দিয়ে। সবচেয়ে সাম্প্রতিকটা আবার ধরুন `claude --continue` দিয়ে, অথবা `claude --resume` দিয়ে তালিকা থেকে বেছে নিন। Session-এর ভেতরে `/compact` history ছোট করে একটা summary বানায়, `/clear` খালি একটা conversation শুরু করে, আর `/rewind` (বা দুবার `Esc`) Claude-এর edit ফিরিয়ে নেয়। Terminal বন্ধ করলে কিছুই হারায় না: কাজ চলার সঙ্গে সঙ্গে conversation disk-এ জমা হয়, আর default-এ ৩০ দিন থাকে।
+
+এই page terminal নিয়ে। VS Code extension একই conversation history ব্যবহার করে, আর desktop app terminal-এর session resume করতে পারে।
+
+## Session-এর সব command, আর কোনটার পর কী টেকে
+
+| আপনি চান | চালান | Conversation | Claude-এর file edit | CLAUDE.md আর memory |
+|---|---|---|---|---|
+| একটা session শুরু করতে | `claude` | নতুন আর খালি | যেমন ছিল তেমন | Disk থেকে load হয় |
+| নাম দিয়ে শুরু করতে | `claude -n auth-refactor` | নতুন আর খালি | যেমন ছিল তেমন | Disk থেকে load হয় |
+| এই folder-এর সবচেয়ে সাম্প্রতিক session আবার খুলতে | `claude --continue` (বা `-c`) | ফিরে আসে | যেমন ছিল তেমন | Disk থেকে load হয় |
+| আগের কোনো session বেছে নিতে | `claude --resume` (বা `-r`), অথবা session-এর ভেতরে `/resume` | ফিরে আসে | যেমন ছিল তেমন | Disk থেকে load হয় |
+| একই conversation রেখে context খালি করতে | `/compact` | তার জায়গায় একটা summary বসে | যেমন ছিল তেমন | Disk থেকে আবার load হয় |
+| নতুন কাজে নতুন করে শুরু করতে | `/clear` | নতুন আর খালি। পুরোনোটা জমা থাকে | যেমন ছিল তেমন | Load হয়েই থাকে |
+| Claude যা করেছে তা ফিরিয়ে নিতে | `/rewind`, অথবা খালি prompt-এ দুবার `Esc` | আপনি বেছে নেন | আপনি বেছে নেন | যেমন ছিল তেমন |
+| আসলটা রেখে অন্য একটা পথ চেষ্টা করতে | `/branch` | নতুন একটা session-এ নকল হয় | যেমন ছিল তেমন | Load হয়েই থাকে |
+| বেরিয়ে যেতে | `/exit`, অথবা দুবার `Ctrl+D` | Disk-এ জমা থাকে | যেমন ছিল তেমন | যেমন ছিল তেমন |
+
+Memory file আর CLAUDE.md থাকে disk-এ, তাই session-এর কোনো command এগুলো মোছে না। এগুলো কীভাবে load হয় তা আছে [memory system](/bn/docs/foundations/memory-system)-এ।
+
+## Session শুরু করা আর নাম দেওয়া
+
+নিজের project folder-এ `claude` চালান। Session জমা থাকে project folder ধরে, তাই কোন folder-এ শুরু করছেন তার ওপরই ঠিক হয়, পরে `--continue` আর `--resume` কোন session-গুলো দেখতে পাবে।
+
+যে session-এ আবার ফিরবেন মনে হয়, তার একটা নাম দিন:
+
+- **শুরুতেই:** `claude -n auth-refactor`
+- **Session চলার সময়:** `/rename auth-refactor`। নামটা prompt bar-এও দেখায়।
+- **Session picker থেকে:** একটা session-এর ওপর গিয়ে `Ctrl+R` চাপুন।
+
+নাম না দিলে Claude Code আপনার প্রথম prompt থেকে ছোট একটা title লিখে নেয়। [Plan mode](/bn/docs/foundations/plan-mode)-এ একটা plan মেনে নিলে ওই title বদলে plan-এর ভিত্তিতে নতুন একটা হয়। দুই রকম title-ই `--resume`-এ কাজ করে।
+
+## Session resume করা
+
+| Command | কী করে |
+|---|---|
+| `claude --continue` | এখনকার folder-এর সবচেয়ে সাম্প্রতিক session আবার খোলে |
+| `claude --resume` | Session picker খোলে |
+| `claude --resume auth-refactor` | ওই নামের session resume করে |
+| `claude --resume <session-id>` | ID ধরে resume করে, যেকোনো folder থেকে |
+| `claude --from-pr 123` | Picker খোলে, শুধু ওই pull request-এর সঙ্গে যুক্ত session-গুলো নিয়ে |
+| `/resume` | একটা session-এর ভেতর থেকে অন্য session-এ যায় |
+
+Picker-এ লিখে খোঁজা যায়, `Space` চাপলে একটা session-এর preview দেখা যায়, `Ctrl+B` শুধু এখনকার git branch-এর session দেখায়, আর `Ctrl+A` দেখায় এই কম্পিউটারের সব project-এর session।
+
+**যা ফিরে আসে:** tool call আর result সহ পুরো message history, session যে model ব্যবহার করছিল, আর বেশিরভাগ ক্ষেত্রে permission mode। Session আগে compact হয়ে থাকলে Claude শেষ summary আর তার পরের সবকিছু থেকে কাজ চালিয়ে যায়। Checkpoint-ও ফিরে আসে, তাই resume করার পরও `/rewind` করা যায়।
+
+**যা ফিরে আসে না:** background-এর shell command আর background subagent, যেগুলো পুরোনো process-এর সঙ্গেই শেষ হয়ে গেছে। Transcript-এ এগুলো দেখায় একটা নোট হিসেবে, যাতে লেখা থাকে সেগুলো শেষ হয়নি। যে session bypass-permissions mode-এ শেষ হয়েছিল, সেটা resume হয় সেই mode-এ, যে mode-এ নতুন একটা session শুরু হতো।
+
+**যে flag আবার দিতে হয়:** `--add-dir`, `--mcp-config`, `--plugin-dir`, `--settings`, `--fallback-model`, আর tool ব্যবহারের flag-গুলো (`--tools`, `--allowedTools`, `--disallowedTools`) ফিরে আসে না। এগুলো আবার লিখুন, যেমন `claude --continue --add-dir ../shared`।
+
+তিনটা সতর্কতা:
+
+- `claude --continue` বাদ দেয় `claude -p` বা Agent SDK দিয়ে তৈরি session, আর যে session-এর প্রথম prompt ছিল `/loop`। এগুলো ID ধরে resume করুন।
+- লম্বা বিরতির পর, বা অন্য একটা model-এ, লম্বা কোনো conversation resume করলে Pro, Max আর Ultra plan-এ "Resume this conversation?" লেখা একটা dialog দেখতে পারেন। জমানো conversation আপনার ৫ ঘণ্টার usage limit-এর কতটা খাবে, এটা তার একটা আন্দাজ দেয়। পরের কাজে পুরোনোটা না লাগলে **Start a new conversation** বেছে নিন।
+- একই session একসঙ্গে দুটো terminal-এ resume করবেন না। দুটোই একটাই transcript-এ লেখে, ফলে message হারিয়ে যেতে পারে। দুটোই রাখতে চাইলে প্রতিটা command-এ `--fork-session` যোগ করুন।
+
+## /compact: conversation থাকে, history ছোট হয়
+
+`/compact` history-র জায়গায় একটা summary বসায়, যাতে আপনি একই session-এ কাজ চালিয়ে যেতে পারেন। কী রাখতে হবে, তা বলে দেওয়া যায়:
+
+```text
+/compact keep the API changes and the test commands
+```
+
+Conversation auto-compact window-র কাছাকাছি এলে Claude Code নিজে থেকেও compact করে, তাই লম্বা conversation-এ আপনার session শেষ হয়ে যায় না। ওই জায়গাটা নিজে ঠিক করতে `/autocompact 500k` চালান, আর আপনার model-এর default-এ ফিরতে `/autocompact auto`।
+
+Compaction-এর পর কী টেকে:
+
+| জিনিস | Compaction-এর পর |
+|---|---|
+| Project root-এর CLAUDE.md আর `paths` ছাড়া rules | Disk থেকে আবার load হয় |
+| Auto memory | Disk থেকে আবার load হয় |
+| Plan mode-এ Claude যে plan লিখেছিল | Disk থেকে আবার load হয় |
+| Background command আর background subagent | চলতেই থাকে |
+| `paths` সহ rules, আর subdirectory-র CLAUDE.md | থাকে না, যতক্ষণ না Claude মিলে যাওয়া কোনো file আবার ছোঁয় |
+| Claude যে file পড়েছে বা edit করেছে | v2.1.345 বা পরের version-এ Claude সম্প্রতি বদলানো সর্বোচ্চ পাঁচটা file-এর path রেখে দেয়, যাতে সেগুলো আবার পড়তে পারে |
+| আপনি যে skill চালিয়েছেন | একটা token limit পর্যন্ত আবার যোগ হয়, সবচেয়ে পুরোনোটা আগে বাদ পড়ে |
+| যে instruction আপনি শুধু chat-এ লিখেছেন | বাকি সবকিছুর সঙ্গে summary-তে মিশে যায় |
+
+শেষ সারিটাই ভোগায়। কোনো instruction compaction-এর পরও টিকিয়ে রাখতে চাইলে CLAUDE.md-তে লিখুন। Window আদৌ ভরে কীভাবে, তা দেখুন [context window](/bn/docs/foundations/context-window)-তে।
+
+## /clear: একই terminal, খালি conversation
+
+`/clear` খালি context নিয়ে একটা নতুন conversation শুরু করে। একই command-এর অন্য নাম `/reset` আর `/new`। পুরোনো conversation মুছে যায় না। সেটা ফেরত পাবেন `/resume` দিয়ে, অথবা Claude Code চালু থাকা অবস্থায় `/rewind` menu-র সবচেয়ে ওপরের সারি থেকে।
+
+যে session ছেড়ে যাচ্ছেন, পরে খুঁজে পেতে তার একটা নাম দিয়ে দিন:
+
+```text
+/clear oauth-migration
+```
+
+একটার সঙ্গে আরেকটার সম্পর্ক নেই এমন দুই কাজের মাঝে `/clear` ব্যবহার করুন, যাতে আগের কাজের history পরের কাজে বয়ে না যায়। যে session বারবার ভুল পথে যাচ্ছে, তার জন্য Anthropic-এর পরামর্শও একই: দুবার শুধরে দিয়েও কাজ না হলে তৃতীয়বার না শুধরে `/clear` চালান, আর আরও ভালো একটা prompt লিখুন।
+
+### /compact, /clear নাকি নতুন terminal?
+
+| অবস্থা | যা ব্যবহার করবেন |
+|---|---|
+| কাজ একই, context ভরে আসছে | `/compact`, সঙ্গে কোনটা রাখতে হবে তার instruction |
+| নতুন, সম্পর্কহীন একটা কাজ | `/clear` |
+| আপনি দুবার শুধরে দেওয়ার পরও Claude একই ভুল করছে | `/clear`, তারপর আরও ভালো একটা প্রথম prompt |
+| একটা আদান-প্রদান ভুল পথে গেছে, আর আপনি সেটা বাদ দিতে চান | `/rewind` |
+| প্রথমটা রেখে দ্বিতীয় একটা পথ চেষ্টা করতে চান | `/branch` |
+
+## /rewind: edit ফিরিয়ে নিন আর conversation পিছিয়ে দিন
+
+আপনি যতবার একটা prompt পাঠান, Claude Code একটা checkpoint বানায়। `/rewind` চালান (অন্য নাম `/undo` আর `/checkpoint`), অথবা prompt খালি থাকা অবস্থায় দুবার `Esc` চাপুন। আপনার prompt-গুলোর তালিকা খুলবে। একটা বেছে নিন, তারপর ঠিক করুন:
+
+- **Restore code and conversation**: দুটোই ওই জায়গায় ফিরে যায়
+- **Restore conversation**: chat ফিরে যায়, আপনার file যেমন আছে তেমন থাকে
+- **Restore code**: file ফিরে যায়, chat থাকে
+- **Summarize from here** বা **Summarize up to here**: conversation-এর একটা অংশ ছোট করে, বেছে নেওয়া অংশে চালানো `/compact`-এর মতো
+
+<Callout type="warn" title="Checkpoint শুধু Claude-এর file edit ধরে রাখে">
+যে file শুধু একটা Bash command বদলেছে (যেমন `rm`, `mv` বা `sed -i`), সেটার হিসাব রাখা হয় না, আর `/rewind` সেটা যেমন আছে তেমনই রেখে দেয়। Subagent-এর বেশিরভাগ edit-ও ফেরে না। একটা session-এর সবচেয়ে সাম্প্রতিক 100টা prompt-এর checkpoint রাখা হয়, আর তাদের snapshot প্রায় ৩০ দিন পর মুছে যায়। যা হারানো আপনার চলবে না, তার জন্য Git ব্যবহার করুন।
+</Callout>
+
+Code restore করলে এমন বদলও মুছে যেতে পারে, যা আপনি বা অন্য কোনো session করেছিলেন Claude-এর edit করা কোনো file-এ। একই file-এ আপনার নিজের বদল থাকলে আগে commit করে নিন।
+
+## /branch: একটা session থেকে আরেকটা বের করা
+
+`/branch try-streaming-approach` এ পর্যন্ত হওয়া conversation নতুন একটা session-এ নকল করে, আর আপনাকে সেখানে নিয়ে যায়। আসলটা বদলায় না, picker-এও থেকে যায়। Shell থেকে একই কাজ হয় এভাবে:
+
+```bash
+claude --continue --fork-session
+```
+
+একই সময়ে code-এর আলাদা আলাদা copy-তে দুটো session চালাতে চাইলে [git worktree](/docs/patterns/git-worktrees) ব্যবহার করুন (ইংরেজিতে)।
+
+## Session শেষ করা
+
+`/exit` (বা `/quit`) লিখুন, অথবা দুবার `Ctrl+D` চাপুন। খালি prompt-এ দুবার `Ctrl+C` চাপলেও বেরিয়ে যায়। আলাদা করে save করার কোনো ধাপ নেই। Transcript আগে থেকেই disk-এ আছে।
+
+বেরোনোর সময় দুটো জিনিস ঘটে, যা সহজেই চোখ এড়ায়। v2.1.300 থেকে, Claude Code থামতে বলার 1.5 সেকেন্ড পরও যে background command চলছে, সেটা জোর করে বন্ধ করে দেওয়া হয়। তাই session থেকে চালু করা dev server বা watcher session-এর পর আর বেঁচে থাকে না (আগে fullscreen mode-এ এগুলো চলতেই থেকে যেত)। আর local transcript-এ এখন প্রতিটা API request-এর system prompt, tool আর parameter-ও লেখা থাকে, তাই আপনি যে transcript ভাগ করেন তা থেকে একটা request হুবহু আবার বানানো যায়। কাউকে পাঠানোর আগে পড়ে নিন।
+
+কোনটা কোথায় যায়:
+
+- **Transcript:** `~/.claude/projects/<project>/<session-id>.jsonl`, প্রতিটা session-এর জন্য একটা file।
+- **কত দিন থাকে:** default-এ ৩০ দিন পর মুছে যায়। `settings.json`-এ `cleanupPeriodDays` দিয়ে বদলান।
+- **পড়ার মতো একটা copy:** `/export` conversation-টা আপনার clipboard-এ নেয়, অথবা plain text হিসেবে জমায়।
+- **আগেই মুছতে চাইলে:** shell-এ `claude purge` চালালে একটা project-এর transcript আর তার সঙ্গের state মুছে যায়।
+
+খোলা রেখে যাওয়া terminal-এ ফিরে এলে, আপনি অন্তত তিন মিনিট দূরে থাকলে, Claude Code session-এর এক লাইনের একটা recap দেখায়। যখন চান তখন পেতে `/recap` চালান।
+
+## প্রতিটা session-এর প্রথম message-এ যদি বোঝাতে হয় আপনি কী নিয়ে কাজ করছেন, তাহলে ১০ মিনিট নষ্ট হচ্ছে।
+
+এটা AI-এর সীমাবদ্ধতা না। এটা workflow-র সমস্যা। আর এটা পুরোপুরি ঠিক করা যায়।
+
+এই system-টা আমি বানিয়েছি, যখন খেয়াল করলাম প্রতিটা session-এর শুরুতে একই তিন প্যারা লিখছি: কোন project, কোন ধাপে আছি, এইমাত্র কী হলো। সেটা বন্ধ করার পর session-গুলো চোখে পড়ার মতো দ্রুত হলো। Claude Code আরও বুদ্ধিমান হয়েছে বলে না, আমি প্রতিবার এটাকে প্রথম দেখার মতো করে নেওয়া বন্ধ করেছি বলে।
+
+`claude --continue` গতকালের conversation ফিরিয়ে আনে, history সহ সবটা। এটা চটজলদি সমাধান। অন্য উপায় হলো একটা handoff note: নতুন, ছোট একটা context, যা তবু জানে আপনি কোথায় থেমেছিলেন। পুরোনো session না থাকলে, অন্য কম্পিউটারে গেলে, বা দলের কেউ কাজটা ধরলেও এটা কাজ করে।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'dashboard feature-টা চালিয়ে যান' },
+  { kind: 'thinking', verb: 'Recalling', ms: 900 },
+  { kind: 'tool', name: 'Read', arg: 'handoffs/dashboard.md', result: 'Read 28 lines' },
+  { kind: 'say', text: 'Layout আর 3টা component হয়ে গেছে; এরপর chart।\nDashboardChart.tsx থেকে শুরু করছি।' },
+]} />
+
+নতুন করে কিছু বোঝাতে হলো না: memory আর গতকালের handoff-ই context বয়ে এনেছে।
+
+### শুরু (ঠান্ডা অবস্থায় শুরু করবেন না)
+
+Claude Code প্রতিটা session-এর শুরুতে না বলতেই আপনার CLAUDE.md file আর auto memory load করে। আপনার handoff note-এর খবর সে জানে না। ওগুলো আপনার নিজের file, তাই CLAUDE.md-কেই সেদিকে দেখিয়ে দিতে হয়:
+
+```markdown
+## Session Lifecycle
+
+**Starting**: Check handoffs/ for the latest handoff. Resume context.
+**Ending**: Write a handoff if work is in-progress.
+```
+
+সে যেখানে থেমেছিলেন সেখান থেকে ধরে, আর আপনি চার প্যারা না লিখে শুধু বলেন "continue with the dashboard feature"।
+
+### কাজ
+
+Session চলার সময়ের দুটো অভ্যাস পরের session সহজ করে:
+
+**বানানোর আগে plan করুন।** কাজে দুইয়ের বেশি ধাপ থাকলে [plan mode](/bn/docs/foundations/plan-mode)-এ ঢুকুন, কোন পথে যাবেন তা মিলিয়ে নিন, তারপর কাজ শুরু করুন।
+
+**প্রতিটা শুধরে দেওয়া ভুল ধরে রাখুন।** Claude Code ভুল করলে আর আপনি তা ঠিক করে দিলে, তাকে সেটা মনে রাখতে বলুন। না হলে পরের session-এ: সেই একই ভুল।
+
+### শেষ (দুই মিনিট, যা দশ মিনিট বাঁচায়)
+
+Session বন্ধ করার আগে:
+
+1. কাজ মাঝপথে থাকলে **একটা handoff লিখুন**। লম্বা হওয়ার দরকার নেই। তিনটা bullet point:
+   - কী হয়েছে
+   - এরপর কী
+   - কোনো সিদ্ধান্ত বা আটকে থাকার কারণ
+
+2. Claude Code এমন ভুল করে থাকলে যা আপনাকে ঠিক করতে হয়েছে, **সেগুলো memory-তে জমান**।
+
+Handoff-এর একটা template:
+
+```markdown
+# Dashboard Feature - 2026-03-29
+
+## What was done
+- Layout component finished, responsive grid working
+- Chart component 80% done, missing tooltip
+
+## Key decisions
+- Went with Recharts over Chart.js (better React integration)
+- Using server components for the data layer
+
+## What's next
+- Finish chart tooltips
+- Add loading skeleton
+- Wire up real API data
+```
+
+এটা Claude-কে দিয়েই লিখিয়ে নিতে পারেন: "write a handoff for this session to handoffs/dashboard.md"। আগামীকালের session এটা পড়ে নেয়, আর "কোথায় যেন ছিলাম" বলে হাতড়াতে হয় না।
+
+## এখনই সাজিয়ে নিন
+
+- [ ] `/rename` দিয়ে আজকের session-এর একটা নাম দিন, যাতে আবার খুঁজে পান
+- [ ] আগামীকাল ঠান্ডা অবস্থায় শুরু না করে `claude --continue` চালান
+- [ ] নিজের CLAUDE.md-তে session lifecycle-এর অংশটা যোগ করুন
+- [ ] একটা `handoffs/` directory বানান
+- [ ] আজকের session-এর শেষে তিন লাইনের একটা handoff লিখুন
+
+Memory-তে কী রাখবেন আর কী রাখবেন না, তা আছে [memory system](/bn/docs/foundations/memory-system)-এ। আসল সমস্যা যদি হয় Claude আপনার project-টাই চেনে না, তাহলে শুরু করুন [Stop Re-Explaining Your Project Every Session](/docs/workflows/stop-reexplaining-your-project) দিয়ে (ইংরেজিতে)।
+
+## Claude Code-এর session নিয়ে প্রশ্ন
+
+<FaqSchema
+  items={[
+    {
+      question: 'Claude Code-এর session কীভাবে resume করব?',
+      answer:
+        'এখনকার folder-এর সবচেয়ে সাম্প্রতিক session আবার খুলতে claude --continue চালান, অথবা তালিকা থেকে বেছে নিতে claude --resume। Session-এর ভেতরে /resume দিয়ে অন্য session-এ যাওয়া যায়। নাম বা ID ধরেও resume করা যায়, যেমন claude --resume auth-refactor।',
+    },
+    {
+      question: 'Claude Code-এ /clear আর /compact-এর পার্থক্য কী?',
+      answer:
+        '/compact আপনাকে একই conversation-এ রাখে আর context খালি করতে history-র জায়গায় একটা summary বসায়। /clear খালি context নিয়ে একটা নতুন conversation শুরু করে। পুরোনো conversation জমা থাকে, আর /resume দিয়ে তাতে ফেরা যায়। একটা কাজ চালিয়ে যেতে /compact, আর কাজ বদলাতে /clear ব্যবহার করুন।',
+    },
+    {
+      question: 'Terminal বন্ধ করলে কি আমার Claude Code-এর conversation হারিয়ে যায়?',
+      answer:
+        'না। কাজ চলার সঙ্গে সঙ্গে Claude Code conversation-টা একটা local transcript file-এ জমায়। আবার খুলতে একই folder-এ claude --continue চালান। Transcript default-এ ৩০ দিন পর মুছে যায়, আর যে background command চলছিল সেগুলো ফিরে আসে না।',
+    },
+    {
+      question: 'Claude Code যা বদলেছে তা কীভাবে ফিরিয়ে নেব?',
+      answer:
+        '/rewind চালান, অথবা খালি prompt-এ দুবার Esc চাপুন, যে prompt-এ ফিরতে চান সেটা বেছে নিন, তারপর Restore code, Restore conversation বা দুটোই বেছে নিন। Checkpoint শুধু Claude-এর file editing tool দিয়ে করা edit ধরে রাখে। যে file শুধু একটা shell command বদলেছে তার হিসাব রাখা হয় না, তাই তার জন্য Git ব্যবহার করুন।',
+    },
+    {
+      question: 'Claude Code-এর session কোথায় জমা থাকে?',
+      answer:
+        'আপনার কম্পিউটারে ~/.claude/projects/<project>/-এর নিচে JSONL transcript file হিসেবে, প্রতিটা session-এর জন্য একটা file। Default-এ এগুলো ৩০ দিন থাকে। cleanupPeriodDays setting দিয়ে তা বদলানো যায়, অথবা claude purge দিয়ে একটা project-এর transcript আগেই মুছে ফেলা যায়।',
+    },
+  ]}
+/>
+
+### Claude Code-এর session কীভাবে resume করব?
+
+এখনকার folder-এর সবচেয়ে সাম্প্রতিক session আবার খুলতে `claude --continue` চালান, অথবা তালিকা থেকে বেছে নিতে `claude --resume`। Session-এর ভেতরে `/resume` দিয়ে অন্য session-এ যাওয়া যায়। নাম বা ID ধরেও resume করা যায়, যেমন `claude --resume auth-refactor`।
+
+### Claude Code-এ /clear আর /compact-এর পার্থক্য কী?
+
+`/compact` আপনাকে একই conversation-এ রাখে আর context খালি করতে history-র জায়গায় একটা summary বসায়। `/clear` খালি context নিয়ে একটা নতুন conversation শুরু করে। পুরোনো conversation জমা থাকে, আর `/resume` দিয়ে তাতে ফেরা যায়। একটা কাজ চালিয়ে যেতে `/compact`, আর কাজ বদলাতে `/clear` ব্যবহার করুন।
+
+### Terminal বন্ধ করলে কি আমার Claude Code-এর conversation হারিয়ে যায়?
+
+না। কাজ চলার সঙ্গে সঙ্গে Claude Code conversation-টা একটা local transcript file-এ জমায়। আবার খুলতে একই folder-এ `claude --continue` চালান। Transcript default-এ ৩০ দিন পর মুছে যায়, আর যে background command চলছিল সেগুলো ফিরে আসে না।
+
+### Claude Code যা বদলেছে তা কীভাবে ফিরিয়ে নেব?
+
+`/rewind` চালান, অথবা খালি prompt-এ দুবার `Esc` চাপুন, যে prompt-এ ফিরতে চান সেটা বেছে নিন, তারপর **Restore code**, **Restore conversation** বা দুটোই বেছে নিন। Checkpoint শুধু Claude-এর file editing tool দিয়ে করা edit ধরে রাখে। যে file শুধু একটা shell command বদলেছে তার হিসাব রাখা হয় না, তাই তার জন্য Git ব্যবহার করুন।
+
+### Claude Code-এর session কোথায় জমা থাকে?
+
+আপনার কম্পিউটারে `~/.claude/projects/<project>/`-এর নিচে JSONL transcript file হিসেবে, প্রতিটা session-এর জন্য একটা file। Default-এ এগুলো ৩০ দিন থাকে। `cleanupPeriodDays` setting দিয়ে তা বদলানো যায়, অথবা `claude purge` দিয়ে একটা project-এর transcript আগেই মুছে ফেলা যায়।
