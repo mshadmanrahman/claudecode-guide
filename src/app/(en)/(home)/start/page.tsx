@@ -6,7 +6,7 @@ import type { Metadata } from 'next';
 import { ogImage } from '@/lib/og/image';
 
 export const metadata: Metadata = {
-  title: 'Start Here: Claude for Your Job, Then Your First Project',
+  title: { absolute: 'Start Here: Claude for Your Job, Then Your First Project' },
   description: 'Pick your job first. Teachers, marketers, HR, designers and office workers start in the normal Claude app with nothing to install. Developers set up Claude Code next.',
   alternates: { canonical: 'https://claudecodeguide.dev/start' },
   openGraph: { images: [ogImage('start', 'Start here')] },
