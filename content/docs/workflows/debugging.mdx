@@ -1,7 +1,39 @@
 ---
 title: "Debugging with Claude Code"
-description: "Give it evidence, not guesses. How to use Claude Code as a real investigator instead of a code slot machine."
+seoTitle: "Debugging with Claude Code: A Method and Prompts to Copy"
+description: "Give Claude Code the exact error and the command that reproduces it, ask for the root cause before any fix, then make it prove the fix. Prompts and tools."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Common workflows"
+    url: "https://code.claude.com/docs/en/common-workflows"
+  - title: "Best practices for Claude Code"
+    url: "https://code.claude.com/docs/en/best-practices"
+  - title: "Interactive mode"
+    url: "https://code.claude.com/docs/en/interactive-mode"
+  - title: "Checkpointing"
+    url: "https://code.claude.com/docs/en/checkpointing"
+  - title: "Use Claude Code with Chrome"
+    url: "https://code.claude.com/docs/en/chrome"
+  - title: "Code intelligence plugins"
+    url: "https://code.claude.com/docs/en/plugins/code-intelligence"
+  - title: "Claude Code commands"
+    url: "https://code.claude.com/docs/en/commands"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+To debug with Claude Code, give it three things: the exact error, the command that reproduces it, and an instruction to find the root cause before it changes any code. Then have it rerun the same command to prove the fix. This prompt does all of that:
+
+```text
+Running `npm test -- checkout` fails with the error below. It fails every time.
+Reproduce it first. Then find the root cause and explain it to me before you
+change any code. Check what changed recently in the files involved.
+When I approve, make the smallest fix and rerun the command to show it passes.
+
+[paste the full error and stack trace here]
+```
+
+Swap in your own command and error. The rest of this page is the method behind that prompt, the Claude Code tools that help, and prompts for the common cases.
 
 ## Most debugging mistakes happen in the first 30 seconds.
 
@@ -25,7 +57,12 @@ Claude Code is at its best when you treat debugging as an investigation. Give it
 
 ### 1. Reproduce
 
-Before anything else, confirm you can trigger the bug consistently. If you can't reproduce it, you can't verify your fix. Tell Claude Code exactly how: the URL, the input, the sequence of clicks.
+Before anything else, confirm you can trigger the bug consistently. If you can't reproduce it, you can't verify your fix. Tell Claude Code exactly how: the URL, the input, the sequence of clicks. Anthropic's own tips for this say the same: give Claude the command that reproduces the issue, and say whether the error is intermittent or consistent.
+
+```text
+Run `pytest tests/test_orders.py::test_refund` and show me the failure.
+It fails about one run in five, so run it 10 times and report how many fail.
+```
 
 ### 2. Isolate
 
@@ -33,11 +70,24 @@ Narrow it down. Frontend or backend? Your code or a dependency? Dev only or also
 
 Claude Code is excellent at this step. Ask it to trace the data flow from the entry point through the codebase. It can read multiple files simultaneously and map the entire path.
 
+```text
+Trace a checkout request from the pay button to the database write.
+List each file and function it passes through. Don't change anything.
+```
+
+To be sure nothing gets edited while it looks, press `Shift+Tab` until the status bar shows plan mode. In [plan mode](/docs/foundations/plan-mode), edits through Claude's file tools wait for your approval. A shell command it runs while exploring can still change files, so read what it asks to run.
+
 ### 3. Read the Logs
 
 This sounds obvious but most people skip it. Logs tell you what actually happened, not what you think happened.
 
 Share the full error output with Claude Code. The entire stack trace. Don't summarize it, don't paraphrase it. Paste the exact output. The root cause is often 3-4 frames deep, and the top-level error is frequently a symptom.
+
+Three ways to get output in front of Claude without retyping it:
+
+- **Run it inside the session.** Type `! npm test` at the prompt. The `!` runs the command yourself, puts the output in the conversation, and Claude responds to it.
+- **Pipe it in.** From your shell: `cat logs.txt | claude -p "explain the first error and its likely cause"`.
+- **Paste a screenshot.** Copy the image and press `Ctrl+V` in the terminal (`Alt+V` on Windows and WSL), or drag it into the window.
 
 If there are no logs, that's your first problem. Add logging at the boundaries (API entry/exit, database calls, external services) before continuing.
 
@@ -45,15 +95,47 @@ If there are no logs, that's your first problem. Add logging at the boundaries (
 
 Based on the evidence, not your gut: what's causing this? Claude Code can analyze the code path, check recent changes with `git log` and `git diff`, and look for common patterns that cause the type of error you're seeing.
 
+```text
+Give me your top three hypotheses for this failure, most likely first.
+For each one, say what evidence supports it and what quick check would rule it out.
+Run the checks. Don't fix anything yet.
+```
+
 ### 5. Test the Fix
 
 Make the smallest possible change. One thing. Run the reproduction steps. See if behavior changes.
 
 Do not refactor three files while fixing a bug. That's how you turn one bug into three.
 
+If the fix makes things worse, run `/rewind` (or press `Esc` twice on an empty prompt) and restore the code to the point before it. One limit: `/rewind` tracks files Claude changed with its editing tools. A file that only a shell command changed stays as it is, so commit before a risky debugging session and use git for those.
+
 ### 6. Verify
 
 Confirm the fix works AND hasn't broken anything else. Run your test suite. Check related functionality. If the bug was in an API endpoint, test other endpoints sharing the same code path.
+
+Ask for evidence, not a summary. "All tests pass" tells you very little. The command it ran and its output tells you a lot.
+
+```text
+Rerun the command that failed, then the full test suite. Show me the output of both.
+Add a test that fails without your fix and passes with it.
+```
+
+## Claude Code tools that help with debugging
+
+| Tool | What it does for a bug hunt | Caveat |
+|---|---|---|
+| `!` prefix | Runs a shell command yourself and adds the output to the conversation | With sandboxing on, these commands usually run outside the sandbox |
+| `Ctrl+B` | Moves a running command to the background, so a dev server keeps going while Claude works | Press twice in tmux |
+| Plan mode (`Shift+Tab`) | Claude investigates and proposes before it edits | Shell commands can still change files |
+| `/rewind` | Restores code, conversation or both to an earlier point | Does not track files changed only by shell commands |
+| Subagents | Investigate in a separate context and report back a summary | Each one uses its own tokens |
+| `/verify` | Builds and runs your app to confirm the change works, not only that tests pass | Works best on projects with a standard launch |
+| `/goal` | Keeps Claude working across turns until a condition holds, such as "all tests in tests/auth pass" | Mostly useful for long unattended runs |
+| `/code-review` | Reviews the diff for bugs in a fresh subagent that has not seen your conversation | Alias: `/review` |
+| `claude --chrome` | Lets Claude open your page and read the browser console | Needs the Claude in Chrome extension and a paid Claude plan. Not supported with an API key, on third-party cloud providers, or in WSL |
+| Code intelligence plugin | Claude sees type errors and missing imports right after its own edits, through a language server | Terminal sessions only. You install the language server yourself |
+
+One name that misleads people: `/debug` does not debug your code. It turns on debug logging for Claude Code itself and reads that log, for when Claude Code is the thing misbehaving. For that, see [troubleshooting](/docs/foundations/troubleshooting).
 
 ## The Hits: Common Debugging Scenarios
 
@@ -63,11 +145,24 @@ Start with server logs. A 500 means an unhandled exception somewhere. Share the 
 
 Common culprits: missing env vars, null where an object is expected, database connection failures, unhandled promise rejections.
 
+```text
+POST /api/orders returns 500. Here is the stack trace from the server log: [paste]
+Read the file and line in the top frame of our own code, then walk backward
+to where the bad value comes from. Explain the cause before you fix it.
+```
+
 ### "Why is my component not rendering?"
 
 Browser console first. React and friends surface rendering errors there. Share the console output.
 
 Common causes: parent not passing the right props, conditional rendering excluding it, data fetch returning undefined. Ask Claude Code to read both the component and its parent to trace props and state.
+
+If you started with `claude --chrome`, Claude can read the console itself:
+
+```text
+Open localhost:3000/dashboard and check the console for errors when the page loads.
+Then read OrderList and its parent and tell me why the list renders empty.
+```
 
 ### "Why is the test failing?"
 
@@ -75,15 +170,32 @@ Paste the full test output. Not just the error line. Claude Code needs expected 
 
 Often the test is correct and the implementation has a subtle bug. Sometimes the test is outdated. Ask Claude Code to read both files. It usually spots the mismatch fast.
 
+```text
+`npm test -- auth.test.ts` fails. Read the test and the code it covers.
+Tell me whether the test or the implementation is wrong, and why, before changing either.
+```
+
+### "It worked yesterday"
+
+A lot of bugs come from recent commits, so make the history the evidence.
+
+```text
+This passed on the commit tagged v2.3.0 and fails on main.
+Look at `git log v2.3.0..main` for the files in the stack trace and tell me
+which commit most likely caused it and why.
+```
+
 <ClaudeCodeMock steps={[
   { kind: 'prompt', text: 'login button does nothing when clicked' },
   { kind: 'thinking', verb: 'Planning', ms: 700 },
-  { kind: 'tool', name: 'Task', arg: 'Investigate login frontend', result: 'Done (9 tool uses · 21.4k tokens · 34s)' },
-  { kind: 'tool', name: 'Task', arg: 'Investigate login backend', result: 'Done (12 tool uses · 27.8k tokens · 41s)' },
+  { kind: 'tool', name: 'Agent', arg: 'Investigate login frontend', result: 'Done (9 tool uses · 21.4k tokens · 34s)' },
+  { kind: 'tool', name: 'Agent', arg: 'Investigate login backend', result: 'Done (12 tool uses · 27.8k tokens · 41s)' },
   { kind: 'say', text: 'Frontend is fine: the click fires and fetch() gets a 200 with an empty body.\nBackend: no session cookie, because SESSION_SECRET is empty in .env.local.' },
   { kind: 'tool', name: 'Update', arg: '.env.local', result: 'Updated .env.local with 1 addition' },
   { kind: 'say', text: 'Login works again.' },
 ]} />
+
+Two subagents looked at the frontend and the backend at the same time, and only their findings came back to the main conversation.
 
 ## Tips That Make the Difference
 
@@ -91,8 +203,64 @@ Often the test is correct and the implementation has a subtle bug. Sometimes the
 
 **Let Claude Code read the files.** Don't paste snippets and ask "what's wrong?" Let it read the full file with context. Bugs come from interactions between functions, not single lines.
 
-**Use sub-agents for parallel investigation.** Not sure if it's frontend or backend? Spawn two agents: one checks API logs, one checks browser console output. Faster than sequential guessing.
+**Use sub-agents for parallel investigation.** Not sure if it's frontend or backend? Spawn two agents: one checks API logs, one checks browser console output. Faster than sequential guessing. The prompt can be as plain as "use a subagent to investigate how our auth system handles token refresh." The reading happens in the subagent's own context window, so your main conversation stays small. See [subagents](/docs/patterns/agents).
 
 **Check recent changes.** A lot of bugs come from recent commits. Ask Claude Code to run `git log` and `git diff` on the affected files. The culprit is usually in the last few commits.
 
+**Give it a check to run.** A test, a build, a linter: anything that comes back pass or fail. With that, Claude can make a change, run the check, read the output and try again without you watching each step.
+
 **Do not change code until you understand the problem.** This is the hardest discipline. The urge to "try something" is strong. Resist it. Understand first, then fix. A fix you don't understand isn't a fix. It's a time bomb.
+
+**Start fresh when the session gets muddled.** After several failed attempts, the conversation is full of wrong guesses. Ask Claude to summarize what is known and ruled out, run `/clear`, and paste the summary into the new conversation. More in [the context window guide](/docs/foundations/context-window).
+
+## Debugging questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'How do I debug with Claude Code?',
+      answer:
+        'Give it the exact error and the command that reproduces it, and ask it to find and explain the root cause before changing any code. Once you agree with the diagnosis, have it make the smallest fix and rerun the same command to show the result.',
+    },
+    {
+      question: 'What does the /debug command do in Claude Code?',
+      answer:
+        '/debug troubleshoots Claude Code itself, not your project. It turns on debug logging for the current session and reads the session debug log. To debug your own code, describe the bug to Claude in a normal prompt.',
+    },
+    {
+      question: 'Can Claude Code read my browser console errors?',
+      answer:
+        'Yes, with the Claude in Chrome extension. Start Claude Code with claude --chrome and ask it to open the page and check the console. It needs a paid Claude plan and is not supported with an API key, on third-party cloud providers, or in WSL. Without it, copy the console output and paste it in.',
+    },
+    {
+      question: 'How do I undo a fix Claude Code made that did not work?',
+      answer:
+        'Run /rewind, or press Esc twice on an empty prompt, and restore the code to an earlier point. It only tracks files Claude changed with its file editing tools. A file changed only by a shell command is not restored, so use git for those.',
+    },
+    {
+      question: 'How do I stop Claude Code from changing code while it investigates?',
+      answer:
+        'Say so in the prompt, and switch to plan mode by pressing Shift+Tab until the status bar shows plan mode on. In plan mode, edits through its file tools wait for your approval. Shell commands it runs can still change files, so review them.',
+    },
+  ]}
+/>
+
+### How do I debug with Claude Code?
+
+Give it the exact error and the command that reproduces it, and ask it to explain the root cause before changing any code. Then have it make the smallest fix and rerun the same command.
+
+### What does the /debug command do?
+
+It troubleshoots Claude Code itself, not your project. It turns on debug logging for the session and reads that log. To debug your own code, describe the bug in a normal prompt.
+
+### Can Claude Code read my browser console errors?
+
+Yes, with the Claude in Chrome extension: start with `claude --chrome` and ask it to check the console. It needs a paid Claude plan and does not work with an API key, on third-party cloud providers, or in WSL. Otherwise, paste the console output in.
+
+### How do I undo a fix that did not work?
+
+Run `/rewind`, or press `Esc` twice on an empty prompt, and restore the code to an earlier point. Files changed only by a shell command are not restored, so use git for those.
+
+### How do I stop Claude Code from changing code while it investigates?
+
+Say so in the prompt and press `Shift+Tab` until the status bar shows plan mode. File edits then wait for your approval. Shell commands can still change files, so review them.
