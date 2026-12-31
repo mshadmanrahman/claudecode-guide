@@ -37,6 +37,19 @@ Key differences from interactive mode: nobody is there to click Allow, so any to
 
 For CI, add `--bare`. It skips auto-discovery of hooks, skills, plugins, MCP servers, auto memory and `CLAUDE.md`, so the run starts faster and behaves the same on every machine. Without it, a `-p` run in a cloned repo runs that repo's hooks and connects its MCP servers, even in a folder you never trusted. Bare mode needs `ANTHROPIC_API_KEY` set.
 
+### Read the whole answer from JSON output
+
+With `--output-format json`, the answer is in the `result` field. If Claude started background work and that work triggered another turn, `result` holds only the last turn's text. Since v2.1.353, the earlier answers are in an `earlier_results` array, oldest first. The array is there only when Claude answered in an earlier turn, so read both:
+
+```bash
+claude -p "Run the test suite in the background and report the result" \
+  --allowedTools "Bash" \
+  --output-format json \
+  | jq -r '.earlier_results[]?, .result'
+```
+
+Source: Anthropic's [headless page](https://code.claude.com/docs/en/headless#read-answers-when-background-work-starts-another-turn), read December 31, 2026.
+
 ### Restricted mode for evaluation harnesses
 
 `claude --restricted -p "query"` (v2.1.248 or later) removes WebFetch and built-in tools that run commands or code. It confines built-in file tools to working directories and some of Claude Code's own files, loads only managed settings and `--settings`, and refuses bypass permissions and new cloud sessions.

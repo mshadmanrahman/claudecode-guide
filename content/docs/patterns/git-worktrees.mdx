@@ -124,5 +124,6 @@ claude --resume
 
 - **Name worktree directories clearly.** `../my-app-hotfix` is better than `../worktree-1`. You'll thank yourself when you have four of them open.
 - **Clean up when done.** Abandoned worktrees clutter your filesystem. `git worktree prune` removes stale ones.
+- **Copy out `.env` before you archive a Desktop session.** Archiving a session in the Claude desktop app can delete its worktree. Files Git ignores, such as `.env`, don't count as changes, so they can go with it. Copy them to a folder outside the worktree first. This also applies if you turned on auto-archive after a PR merges. Source: Anthropic's [desktop page](https://code.claude.com/docs/en/desktop#keep-uncommitted-changes-when-a-session-is-archived), read December 31, 2026.
 - **One branch per worktree.** You can't check out the same branch in two worktrees. Git enforces this.
 - **Worktrees share `.git`.** Commits, tags, and remote refs are shared. Untracked files and working directory state are not.

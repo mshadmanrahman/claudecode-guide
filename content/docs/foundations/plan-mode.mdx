@@ -24,11 +24,17 @@ Before the Write, Claude showed a five-step plan and changed nothing; you added 
 
 Three ways:
 
-**Shift+Tab** is the one to memorize. Toggles plan mode on/off. When it's active you'll see an indicator in the prompt.
+**Shift+Tab** is the one to memorize. It cycles through the permission modes, so press it until the status bar reads `plan mode on`. Typing `/plan` does the same in one go.
 
 **Type "plan" or "think about" in your prompt.** Including either phrase nudges Claude Code toward planning behavior even without the toggle. Useful when you just want one-off planning without changing the mode.
 
 **CLAUDE.md instruction.** Add `Always plan before implementing changes that touch more than 2 files` to your project config and planning becomes the automatic default for anything substantial.
+
+<Callout type="warn" title="In a wide fullscreen terminal, /plan may not be plan mode">
+Since v2.1.346, `/plan` can open the plan in a sidebar instead. You see it only when the session starts in fullscreen mode in a terminal at least 110 columns wide. In that session you stay in your current permission mode, so Claude can still edit files while it plans if that mode allows edits, and `Shift+Tab` skips plan mode.
+
+To get plan mode back for one session, start with `claude --permission-mode plan`. To get it back for good, run `/plugin`, find `cc-plugin-plan` in the **Built-in** tab, and disable it. Source: Anthropic's [permission modes page](https://code.claude.com/docs/en/permission-modes#plan-in-a-sidebar), read December 31, 2026.
+</Callout>
 
 ## When Plan Mode Is Worth It
 

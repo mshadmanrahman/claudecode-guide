@@ -2,10 +2,12 @@
 title: "Claude Code Environment Variables: How to Set Them, and the 32 Worth Knowing"
 seoTitle: "Claude Code Environment Variables: Setup and 32 Key Ones"
 description: "Where to set Claude Code environment variables, which value wins, and what CLAUDE_CODE_DISABLE_1M_CONTEXT and BASH_DEFAULT_TIMEOUT_MS do."
-checkedOn: "2026-12-02"
+checkedOn: "2026-12-31"
 sources:
   - title: "Claude Code environment variables reference"
     url: "https://code.claude.com/docs/en/env-vars"
+  - title: "Time limits for background commands"
+    url: "https://code.claude.com/docs/en/tools-reference#time-limit-for-background-commands"
   - title: "Claude Code changelog"
     url: "https://code.claude.com/docs/en/changelog"
 ---
@@ -121,20 +123,22 @@ For switches, `1`, `true`, `yes` and `on` turn a feature on, and `0`, `false`, `
 
 | Variable | Default | What it does |
 |---|---|---|
-| `BASH_DEFAULT_TIMEOUT_MS` | 120000 (2 min) | How long a foreground shell command runs before it's stopped |
+| `BASH_DEFAULT_TIMEOUT_MS` | 120000 (2 min) | How long a foreground shell command runs before Claude Code moves it to the background or stops it |
 | `BASH_MAX_TIMEOUT_MS` | 600000 (10 min) | The longest timeout Claude may ask for on one command |
 | `API_TIMEOUT_MS` | 600000 (10 min) | How long each API request attempt has to receive its response headers. It doesn't cap a streaming response after that. Raise it on slow networks or proxies; `0` removes the limit (v2.1.305 or later). |
 | `MCP_TIMEOUT` | 30000 (30 s) | How long an MCP server gets to start |
 | `MAX_MCP_OUTPUT_TOKENS` | 25000 | The largest MCP tool response Claude accepts. A warning shows past 10,000. |
 | `CLAUDE_CODE_OVERLOADED_RETRY_MAX_DELAY_MS` | 32000 (32 s) | Ceiling on the backoff between retries of a `529` overloaded error. Whole milliseconds from 32000 to 300000 (above 64000 needs v2.1.323 or later). No effect in fast mode or with the retry watchdog on. |
 
-If your test suite takes four minutes, `BASH_DEFAULT_TIMEOUT_MS` is the one that has been killing it at two.
+If your test suite takes four minutes, `BASH_DEFAULT_TIMEOUT_MS` is the one that has been cutting it off at two.
+
+**Background commands have their own limit, but only in unattended sessions.** In `claude -p`, Agent SDK, CI and cloud sessions, a background command stops after 30 minutes by default (10 minutes in a `-p` run with a text prompt), and Claude can ask for up to 2 hours. The same two Bash variables raise those limits: set `BASH_DEFAULT_TIMEOUT_MS` above `1800000` for the default, or above `600000` in that kind of `-p` run, and `BASH_MAX_TIMEOUT_MS` above `7200000` for the maximum. They can't shorten a limit. A local session you work in from a terminal, the desktop app or VS Code has no limit on background commands.
 
 ### Network, privacy and updates
 
 | Variable | What it does |
 |---|---|
-| `ANTHROPIC_BASE_URL` | Sends requests through a proxy or gateway. On a non-Anthropic host, MCP tool search turns off by default. |
+| `ANTHROPIC_BASE_URL` | Sends requests through a proxy or gateway. Since v2.1.304, MCP tool search stays on by default behind one. |
 | `CLAUDE_CODE_DISABLE_REPLAYED_THINKING_PROBE` | Behind a gateway or proxy, Claude Code retries an unrecognized `400` or `422` error up to twice: once unchanged, then without the thinking blocks from earlier turns. Set to `1` to turn off both retries. Direct connections to the Claude API don't retry this way. Since v2.1.334. |
 | `HTTPS_PROXY` | HTTPS proxy for all network connections |
 | `DISABLE_TELEMETRY` | Opts out of telemetry. Events never include your code, file paths or commands. Any non-empty value counts. |
