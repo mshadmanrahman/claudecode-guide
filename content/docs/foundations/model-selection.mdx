@@ -104,6 +104,7 @@ Claude Code 2.1.354 moves saved Opus and Sonnet 5.5 picks to 5.6. Model IDs writ
 
 - Effort resets to `medium` on both models. Sonnet 5.5 defaulted to `high`. {/* factory:allow-5.5 */}
 - A saved effort level or auto-compact window for 5.5 does not carry over. Set them again with `/effort` and `/autocompact`.
+- An `effortLevel` key in your user settings (`~/.claude/settings.json`) is ignored on Opus 5.5, Sonnet 5.5, Haiku 5.5, Fable 5.2 and newer models. Use `/effort` to save a level for each model. The key still works in project, local and managed settings. Source: Anthropic's [model configuration page](https://code.claude.com/docs/en/model-config#set-the-effort-level).{/* factory:allow-5.5 */}
 - Sonnet 5.6 always thinks. Thinking can't be turned off.
 - On Enterprise, 5.6 is off until an admin enables it.
 - A session in fast mode stays on Opus 5.5 where Opus 5.6 can't run fast. {/* factory:allow-5.5 */}

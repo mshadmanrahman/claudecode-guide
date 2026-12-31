@@ -31,6 +31,8 @@ claude -p --output-format json "list all TODO comments in src/"
 
 No interactive UI and nobody to click Allow, so any tool that would normally ask is denied. Pre-approve what the job needs with `--allowedTools` (for example `--allowedTools "Read,Bash(git diff *)"`), and add `--bare` in CI so the run skips the repo's hooks, plugins and MCP servers.
 
+If your pipeline parses the JSON, don't read `result` alone. When background work starts another turn, `result` holds only the last turn's text. Since v2.1.353, earlier answers are in `earlier_results`, so use `jq -r '.earlier_results[]?, .result'`. See [headless mode](/docs/patterns/headless-mode) for the full command.
+
 ## GitHub Actions: The Starter Workflow
 
 Here's a practical workflow that adds Claude Code to your PR process:

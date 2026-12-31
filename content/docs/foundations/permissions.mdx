@@ -2,7 +2,7 @@
 title: "Claude Code Permissions: Stop Clicking 'Allow' on Everything"
 seoTitle: "Claude Code Permissions: How to Allow All Commands Safely"
 description: "Stop clicking Allow on every command. Allow rules for the safe ones, auto mode for fewer prompts, and when bypass mode is too risky. What to set and why."
-checkedOn: "2026-11-29"
+checkedOn: "2026-12-31"
 sources:
   - title: "Claude Code permissions"
     url: "https://code.claude.com/docs/en/permissions"
@@ -66,6 +66,11 @@ Here's a solid starting config:
 Read operations are always safe. Your test and lint commands are safe. Anything that deletes files or pushes to remote: always keep human review on those.
 
 Mind the space before the `*`. `Bash(ls *)` matches `ls -la` but not `lsof`. `Bash(ls*)` with no space matches both.
+
+Two recent changes can make a command you already allowed ask again:
+
+- **`xargs` can fall outside your rule.** Since v2.1.347, allow rules such as `Bash(rm *)` and `Bash(sed *)` no longer cover those commands when `xargs` runs them. They ask first, or are refused in `claude -p`.
+- **Git in another repository asks first.** Since v2.1.325, read-only git commands such as `git status` can prompt in a repository that isn't your project's or one you trusted. To run them without prompts, start with `claude --add-dir <path>`. The `additionalDirectories` setting doesn't stop this prompt.
 
 When rules overlap, deny wins, then ask, then allow. A deny rule like `Bash(rm -rf *)` blocks the command even if a broader allow rule also matches it.
 
