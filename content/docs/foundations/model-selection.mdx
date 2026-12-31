@@ -131,7 +131,7 @@ In the app, use the picker beside the send button, as in the session above. In t
 /model opus     # Back to the default
 ```
 
-You can do this mid-conversation, mid-task. The context carries over. One cost to know: Anthropic's docs say changing effort between requests invalidates the prompt cache, so set it at the start of a session where you can.
+You can do this mid-conversation, mid-task. The context carries over. One cost to know: switching models makes the next turn reread the whole session without the cache, so pick the model at the start where you can. Changing effort keeps the cache on the current models in most setups. The exceptions are on the [prompt caching page](/docs/foundations/prompt-caching).
 
 ## Which Plan Should I Get?
 

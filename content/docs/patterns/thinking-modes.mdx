@@ -2,7 +2,7 @@
 title: "Claude Code Thinking Modes and Effort"
 seoTitle: "Claude Thinking Mode and Effort: How to Change Them"
 description: "Change how hard Claude thinks, even mid-chat: the Effort menu in the Claude app, or /effort, ultrathink and plan mode in Claude Code. When each mode is worth it."
-checkedOn: "2026-11-16"
+checkedOn: "2026-12-31"
 sources:
   - title: "Claude Code model configuration"
     url: "https://code.claude.com/docs/en/model-config"
@@ -60,6 +60,8 @@ Plan mode is the most practical thinking feature for daily use. Instead of divin
 
 **Turn it on:** press `Shift+Tab` in the terminal until the mode reads plan (the key cycles through the permission modes), or type `/plan`.
 
+**Check the status bar first.** Since v2.1.346, `/plan` can open a sidebar instead of plan mode when the session starts in fullscreen mode in a terminal at least 110 columns wide. Claude then stays in your current permission mode and can edit files while it plans, if that mode allows edits. For real plan mode, start with `claude --permission-mode plan`. The [plan mode page](/docs/foundations/plan-mode) shows how to turn the sidebar off.
+
 **What happens:**
 1. You give Claude a task
 2. Claude proposes a step-by-step plan
@@ -115,7 +117,7 @@ You can also move the effort slider with the arrow keys inside `/model`, set `CL
 
 **Moving from Opus 5?** Opus 5.5 defaults one level lower than Opus 5 did, and Anthropic's testing puts Opus 5.5 at `medium` level with or ahead of Opus 5 at `high` on coding. At the same level name it also thinks more per turn. So start at `medium` instead of carrying your old setting over, and save `xhigh` and `max` for work where you've seen them help. {/* factory:allow-5.5 */}
 
-**On older models, change it at the start, not mid-session.** On most models each effort level has its own prompt cache, so changing effort mid-conversation recomputes the whole request, and Claude Code may show a cache warning first. On Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5, changing effort keeps the cache when you're signed in with a Claude subscription or an API key. {/* factory:allow-5.5 */}
+**On older models, change it at the start, not mid-session.** On most models each effort level has its own prompt cache, so changing effort mid-conversation recomputes the whole request, and Claude Code may show a cache warning first. On Fable 5.1 and later, Opus 5.5, Sonnet 5.5 and Haiku 5.5, changing effort keeps the cache by default when you're signed in with a Claude subscription or an API key. On Amazon Bedrock and Google Cloud, that needs v2.1.347 or later. {/* factory:allow-5.5 */}
 
 The `/effort` menu also lists `ultracode`. That is a Claude Code setting rather than a model level: with it on, Claude orchestrates a multi-agent workflow for each substantive task. Turning it on from `/effort` leaves your effort level where it was; the `--effort ultracode` flag also sets the level to `xhigh`. Expect it to spend far more tokens.
 
