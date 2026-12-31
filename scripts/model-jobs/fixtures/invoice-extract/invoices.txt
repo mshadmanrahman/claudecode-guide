@@ -1,0 +1,141 @@
+==================== DOCUMENT 1 ====================
+NORDLYS PAPIR AS
+Storgata 14, 0155 Oslo
+Faktura / Invoice No: INV-2041
+Invoice date (DD.MM.YYYY): 03.11.2026
+Bill to: Fjordline Studio
+
+Description                 Qty    Price     Amount
+A4 paper, 80 g, box         12     75,00     900,00
+Envelopes C5, 500 pcs        3    100,00     300,00
+
+Subtotal                                   1 200,00 NOK
+VAT 25 %                                     300,00 NOK
+Total due                                  1 500,00 NOK
+Due date: 17.11.2026
+
+==================== DOCUMENT 2 ====================
+Brightline Logistics LLC
+2200 Harbor Way, Oakland, CA
+INVOICE #88213
+Date: November 7, 2026
+Terms: Net 30
+
+Freight, pallet x 4 ................ $1,980.00
+Fuel surcharge ........................ $210.50
+Liftgate service ...................... $150.00
+
+AMOUNT DUE (USD) .................... $2,340.50
+
+==================== DOCUMENT 3 ====================
+Müller & Söhne GmbH · Industriestraße 8 · 70565 Stuttgart
+Rechnung Nr. R-7781
+Rechnungsdatum: 12.11.2026
+Leistung: Wartung Druckmaschine, Oktober 2026
+
+Nettobetrag:        1.037,39 EUR
+USt. 19 %:            197,11 EUR
+Gesamtbetrag:       1.234,50 EUR
+Zahlbar bis 26.11.2026 ohne Abzug.
+
+==================== DOCUMENT 4 ====================
+From: accounts@harrowtraining.example
+Subject: Invoice for the October workshop
+
+Hi Dana,
+
+Thanks again for having us. Our invoice 2026-0457, dated 2 Nov 2026,
+covers the two-day facilitation workshop. The fee is £750.00, and with
+travel costs of £110.00 the total comes to £860.00. VAT is not charged
+because we are below the threshold.
+
+Payment within 14 days, please.
+
+Kind regards,
+Harrow Training Ltd
+
+==================== DOCUMENT 5 ====================
+Kestrel Cloud Services Inc.
+Invoice number: KCS-110-4471
+Invoice date (MM/DD/YYYY): 11/05/2026
+Billing period: 10/01/2026 to 10/31/2026
+
+Compute hours                       USD 3,412.80
+Storage                             USD   286.15
+Support plan                        USD   400.00
+Invoice total                       USD 4,098.95
+Payments received                   USD 1,000.00
+Balance due                         USD 3,098.95
+
+==================== DOCUMENT 6 ====================
+Atelier Lumière SARL — 9 rue des Tanneurs, 69005 Lyon
+FACTURE N° FA-2026-318
+Date de facturation : 28/10/2026
+Objet : Séance photo produits (demi-journée)
+
+Total HT ............ 640,00 €
+TVA 20 % ............ 128,00 €
+Total TTC ........... 768,00 €
+
+==================== DOCUMENT 7 ====================
+Sakura Office Supply K.K.
+請求書 / Invoice
+Invoice No.: SO-55902
+Date: 2026/11/09
+Item: Toner cartridges x 6
+Subtotal: ¥48,000
+Consumption tax (10%): ¥4,800
+Total: ¥52,800 (JPY)
+
+==================== DOCUMENT 8 ====================
+Greenfield Catering Co.
+CREDIT NOTE CN-0092
+Date: 10 November 2026
+Refers to invoice GC-3310 (cancelled lunch order, 14 people)
+
+Credit amount: -420.00 GBP
+This amount will be deducted from your next invoice.
+
+==================== DOCUMENT 9 ====================
+Tavares & Lima Contabilidade Ltda
+Nota fiscal / Invoice: NF-000871
+Data de emissão: 05/11/2026 (dia/mês/ano)
+Serviço: Fechamento contábil mensal
+
+Valor dos serviços:     R$ 2.800,00
+Retenções:              R$   172,20
+Valor líquido a pagar:  R$ 2.627,80
+Valor total da nota:    R$ 2.800,00
+
+==================== DOCUMENT 10 ====================
+Polaris Print Shop
+Receipt / Tax invoice 7719-B
+Issued 2026-11-11
+500 x flyers A5, double sided
+Price incl. GST: AUD 385.00
+GST included in price: AUD 35.00
+Paid by card. Thank you.
+
+==================== DOCUMENT 11 ====================
+Van der Berg Transport B.V.
+Factuurnummer: 26-11-0043
+Factuurdatum: 6 november 2026
+Omschrijving: Koeriersdiensten week 44
+
+Subtotaal excl. btw    € 1.050,00
+Btw 21%                €   220,50
+Totaal incl. btw       € 1.270,50
+
+==================== DOCUMENT 12 ====================
+Summit Legal Partners LLP
+Statement of account, not an invoice: see attached invoice below.
+
+INVOICE SLP/2026/1187
+Dated: 30 October 2026
+Professional fees: contract review (6.5 hours at CHF 320.00)
+Fees ..................... CHF 2,080.00
+Disbursements ............ CHF    45.00
+VAT 8.1% ................. CHF   172.13
+Total .................... CHF 2,297.13
+Previous balance carried forward: CHF 1,150.00
+Total now outstanding on account: CHF 3,447.13

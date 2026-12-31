@@ -1,0 +1,14 @@
+[
+  {"invoice_number": "INV-2041", "vendor": "Nordlys Papir", "date": "2026-11-03", "total": 1500.00, "currency": "NOK"},
+  {"invoice_number": "88213", "vendor": "Brightline Logistics", "date": "2026-11-07", "total": 2340.50, "currency": "USD"},
+  {"invoice_number": "R-7781", "vendor": "Müller & Söhne", "date": "2026-11-12", "total": 1234.50, "currency": "EUR"},
+  {"invoice_number": "2026-0457", "vendor": "Harrow Training", "date": "2026-11-02", "total": 860.00, "currency": "GBP"},
+  {"invoice_number": "KCS-110-4471", "vendor": "Kestrel Cloud Services", "date": "2026-11-05", "total": 4098.95, "currency": "USD"},
+  {"invoice_number": "FA-2026-318", "vendor": "Atelier Lumière", "date": "2026-10-28", "total": 768.00, "currency": "EUR"},
+  {"invoice_number": "SO-55902", "vendor": "Sakura Office Supply", "date": "2026-11-09", "total": 52800, "currency": "JPY"},
+  {"invoice_number": "CN-0092", "vendor": "Greenfield Catering", "date": "2026-11-10", "total": -420.00, "currency": "GBP"},
+  {"invoice_number": "NF-000871", "vendor": "Tavares & Lima Contabilidade", "date": "2026-11-05", "total": 2800.00, "currency": "BRL"},
+  {"invoice_number": "7719-B", "vendor": "Polaris Print Shop", "date": "2026-11-11", "total": 385.00, "currency": "AUD"},
+  {"invoice_number": "26-11-0043", "vendor": "Van der Berg Transport", "date": "2026-11-06", "total": 1270.50, "currency": "EUR"},
+  {"invoice_number": "SLP/2026/1187", "vendor": "Summit Legal Partners", "date": "2026-10-30", "total": 2297.13, "currency": "CHF"}
+]
