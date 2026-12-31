@@ -19,6 +19,7 @@ import { SITE_URL } from "@/lib/schema";
 import { source, sourceBn } from "@/lib/source";
 import { pmPilotSource } from "@/lib/source-pm-pilot";
 import { TEACHER_GUIDES } from "@/lib/teacher-guides";
+import { toolHref, TOOLS } from "@/lib/tools";
 import { TUTORIALS } from "@/lib/tutorials";
 
 export interface SitePage {
@@ -35,6 +36,31 @@ export interface SitePage {
   outline: () => { headings: Array<{ id?: string; content: string }>; text: string };
 }
 
+/** Pages with no Markdown copy that people and assistants look for by name. */
+export const HUBS: Array<[path: string, locale: SitePage["locale"], title: string, description: string]> = [
+  ["/start", "en", "Start here", "Which Claude to use for your job, with nothing to install for office work."],
+  ["/tools", "en", "Free tools", "Error lookup, CLAUDE.md generator and context calculator."],
+  ...TOOLS.map((t): [string, "en", string, string] => [toolHref(t.slug), "en", t.name, t.blurb]),
+  ["/for-teachers", "en", "Claude for teachers", "Lesson plans, quizzes, rubrics, feedback and parent emails."],
+  ["/for-marketers", "en", "Claude for marketers", "Brand voice, campaigns, ads, SEO and reporting."],
+  ["/for-hr", "en", "Claude for HR", "Job descriptions, interviews, onboarding and policies."],
+  ["/for-designers", "en", "Claude for designers", "Briefs, critique, UX writing and design systems."],
+  ["/for-microsoft", "en", "Claude for Word, Excel and PowerPoint", "Claude inside Microsoft Office."],
+  ["/for-chrome", "en", "Claude in Chrome", "Claude as an extension in the Chrome browser."],
+  ["/tutorials", "en", "Tutorials", "Step-by-step Claude Code projects."],
+  ["/certification", "en", "Claude certification", "The Claude exams: prices, format, exam guide and booking."],
+  ["/skills", "en", "Skills to download", "Free Claude skills you can install."],
+  ["/videos", "en", "Videos", "Claude Code video lessons."],
+  ["/capabilities", "en", "What Claude Code can do", "Features by level, from first session to automation."],
+  ["/about", "en", "About the author", "Who writes this guide."],
+  ["/pm-pilot", "en", "PM Pilot", "Free, open source skills for product managers."],
+  ["/bn", "bn", "Claude বাংলায়", "Claude কী, খরচ কত, কোথা থেকে শুরু করবেন।"],
+  ["/bn/pricing", "bn", "Claude-এর দাম", "Claude-এর প্ল্যান, দাম, আর বাংলাদেশ থেকে কীভাবে pay করবেন।"],
+  ["/bn/for-teachers", "bn", "শিক্ষকদের জন্য Claude", "লেসন প্ল্যান, কুইজ, ফিডব্যাক।"],
+  ["/bn/for-marketers", "bn", "Marketer-দের জন্য Claude", "ব্র্যান্ড ভয়েস, ক্যাম্পেইন, বিজ্ঞাপন।"],
+  ["/bn/for-designers", "bn", "ডিজাইনারদের জন্য Claude", "ব্রিফ, ডিজাইন রিভিউ, UX রাইটিং।"],
+];
+
 const DOC_SECTIONS: Record<string, string> = {
   foundations: "Claude Code foundations",
   patterns: "Claude Code patterns",
@@ -42,6 +68,7 @@ const DOC_SECTIONS: Record<string, string> = {
   comparisons: "Comparisons",
   frameworks: "Frameworks",
   templates: "CLAUDE.md templates",
+  tests: "Tests with public data",
 };
 
 interface MdxPage {

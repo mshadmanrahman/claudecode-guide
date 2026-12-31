@@ -17,6 +17,7 @@ import { ogImage } from "@/lib/og/image";
 import { seoTitle } from "@/lib/seo-title";
 import { X_HANDLE } from "@/lib/site";
 import { ArticleSchema } from "@/components/article-schema";
+import { datasetJsonLd } from "@/lib/schema";
 import { mdxComponents } from "@/components/docs/mdx-components";
 
 interface PageProps {
@@ -95,6 +96,12 @@ export default async function Page(props: PageProps) {
           { name: data.title, path },
         ]}
       />
+      {data.dataset && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(datasetJsonLd(data.dataset, path)) }}
+        />
+      )}
       <DocsPage
         toc={toc}
         breadcrumb={{ enabled: false }}
