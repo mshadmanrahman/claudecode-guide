@@ -15,6 +15,8 @@ const docsSchema = frontmatterSchema.extend({
   // `sources`. Set it only after a real check; the docs page prints both.
   checkedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   sources: z.array(z.object({ title: z.string(), url: z.string().url() })).optional(),
+  // A page that publishes its own measurements: the raw data file in public/, for Dataset JSON-LD.
+  dataset: z.object({ name: z.string(), description: z.string().min(50), file: z.string().startsWith("/data/") }).optional(),
 });
 
 export const docs = defineDocs({
