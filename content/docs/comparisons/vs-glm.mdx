@@ -23,11 +23,11 @@ GLM is a family of models from Zhipu AI (z.ai), and the current one is GLM-5.4. 
 
 ## The benchmark was real. The conclusion needs context.
 
-In June 2026, a viral tweet showed GLM-5.2 outperforming GPT-5.5 xHigh and matching Opus 4.8 xHigh on a coding task. 30,000 people saw it. The reaction was immediate: "China just won AI."
+In June 2026, a viral tweet showed GLM-5.2 outperforming GPT-5.5 xHigh and matching Opus 4.8 xHigh on a coding task. A lot of people read it as proof that GLM had passed Claude.
 
 The benchmark was genuine. The task was building a castle siege scene in a voxel engine from scratch, testing terrain math, limb anatomy, causal staging, frozen-pose motion, and spatial reasoning in a single prompt. GLM-5.2 nailed it. That is not a fluke.
 
-But the benchmark was also one specific thing. The original poster said the same day: "I have to check on backend tasks, can't say for now if it outclasses Opus 4.8 in all areas." Zhipu AI shipped GLM-5.2 with no published SWE-bench numbers, no HumanEval, no LiveCodeBench. Z.ai has since published its own numbers, including 62.1 on SWE-bench Pro. The spatial benchmark was compelling, but it was still one task.
+But the benchmark was also one specific thing. It tested a single spatial task and no backend work. Zhipu AI shipped GLM-5.2 with no published SWE-bench numbers, no HumanEval, no LiveCodeBench. Z.ai has since published its own numbers, including 62.1 on SWE-bench Pro. The spatial benchmark was compelling, but it was still one task.
 
 Here is what we actually know, and what it means for choosing between Claude Code and GLM.
 
@@ -75,7 +75,7 @@ That distinction matters because the benchmark that went viral was about one-sho
 
 **Proven benchmarks.** GLM-5.2 had no published numbers at launch. Claude's Opus models have a long public track record on real-world software engineering tasks. The spatial benchmark was one dimension.
 
-**Plan limits can run out fast.** The benchmark poster said they used about 25% of their weekly Pro quota in roughly 10 prompts. At that rate a week's quota is about 40 prompts (10 prompts / 25%). Z.ai's Coding Plans now count usage in credits with 5-hour and weekly limits, so check the current limits before you budget for heavy daily use.
+**Plan limits apply here too.** Z.ai's Coding Plans count usage in credits with 5-hour and weekly limits, so check the current limits before you budget for heavy daily use.
 
 | | GLM (Z.ai) | Claude Code |
 |---|---|---|

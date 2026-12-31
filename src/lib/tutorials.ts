@@ -2453,7 +2453,7 @@ forget it exists.'"`,
     description:
       "Turn a messy list of names and roles into a structured stakeholder map, communication plan, and outreach messages. No spreadsheet required.",
     intro:
-      "Every PM, consultant, and white-collar professional builds stakeholder maps manually. You open a doc, start typing names, and two hours later you have a chart nobody reads. Let's use Claude to do the thinking. You bring the context, Claude builds the structure.",
+      "Every PM, consultant, and white-collar professional builds stakeholder maps manually. You open a doc, start typing names, and a long while later you have a chart nobody reads. Let's use Claude to do the thinking. You bring the context, Claude builds the structure.",
     steps: [
       {
         title: "Open Claude.ai and give it your project context",
@@ -3107,7 +3107,7 @@ When asked for "email format":
     description:
       "Paste your messy notes about a team member. Walk away with a structured, balanced, specific review ready to submit.",
     intro:
-      'Performance reviews are painful because they require translating months of memory into structured written feedback, fairly, specifically, and constructively. Most managers either write something vague ("great collaborator!") or spend two hours agonising over phrasing. Claude handles the structure. You provide the truth.',
+      'Performance reviews are painful because they require translating months of memory into structured written feedback, fairly, specifically, and constructively. It is easy to write something vague ("great collaborator!") or to spend hours agonising over phrasing. Claude handles the structure. You provide the truth.',
     steps: [
       {
         title: "Give Claude the context",
@@ -3581,7 +3581,7 @@ When asked for "email format":
     description:
       "Paste your sources (links, PDFs, copied text) and get a structured briefing doc with key insights, tensions, and implications.",
     intro:
-      'Reading five articles and synthesising them into a coherent brief used to take two hours. The scanning, the note-taking, the "what does this mean for us" thinking. Claude can do the synthesis in minutes. You spend your time on the thinking that only you can do.',
+      'Reading five articles and synthesising them into a coherent brief is slow by hand. The scanning, the note-taking, the "what does this mean for us" thinking. Claude can do the synthesis in minutes. You spend your time on the thinking that only you can do.',
     steps: [
       {
         title: "Define your research question",
@@ -3900,7 +3900,7 @@ When asked for "email format":
     description:
       "Spend one evening letting Claude interview you into a master file and CV. After that, each application is a tailored pack built in minutes.",
     intro:
-      "Yes, Claude can build your CV, cover letters and interview prep, as long as every fact comes from you. Spend one evening letting Claude interview you, save that record, and reuse it for every application.\n\nMost people tailor each application from scratch, so each one takes an hour and the CV drifts a little further from the truth every time. Turn it around. Give Claude one evening to interview you and write down everything you've done, then build one master CV you're happy with. Every job after that is the same move: paste the post, get a pack built only from your own record.\n\nBefore you start: this uses the Code tab in the Claude desktop app (download it at claude.ai/download), which needs a paid plan from $20 a month. Step 1 sets up the folder where Claude saves every file in this tutorial.\n\nThat folder is the difference from pasting into ChatGPT. Your record lives in files on your computer, so application number seven reads the same master file as number one, and you never paste your CV or explain your career again. Pick your role below to see the examples in your field.",
+      "Yes, Claude can build your CV, cover letters and interview prep, as long as every fact comes from you. Spend one evening letting Claude interview you, save that record, and reuse it for every application.\n\nMost people tailor each application from scratch, so each one is slow and the CV drifts a little further from the truth every time. Turn it around. Give Claude one evening to interview you and write down everything you've done, then build one master CV you're happy with. Every job after that is the same move: paste the post, get a pack built only from your own record.\n\nBefore you start: this uses the Code tab in the Claude desktop app (download it at claude.ai/download), which needs a paid plan from $20 a month. Step 1 sets up the folder where Claude saves every file in this tutorial.\n\nThat folder is the difference from pasting into ChatGPT. Your record lives in files on your computer, so application number seven reads the same master file as number one, and you never paste your CV or explain your career again. Pick your role below to see the examples in your field.",
     steps: [
       {
         title: "Set up your folder",

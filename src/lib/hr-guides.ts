@@ -43,7 +43,7 @@ export const HR_GUIDES: Record<string, HrGuide> = {
         "After this guide you will have a job description that is honest about the role, specific about requirements, and readable by the kind of candidate you actually want.",
     },
     outcomes: [
-      "A complete job description in under 10 minutes",
+      "A complete job description from your intake notes",
       "A reusable prompt template for any future hire",
       "Fewer irrelevant applications to screen",
     ],
@@ -132,7 +132,7 @@ Format: short "About the role" intro, 6-8 responsibility bullets, requirements s
         "After this guide you will have a structured question bank with behavioral, situational, and role-specific questions, plus follow-up probes for each.",
     },
     outcomes: [
-      "A full question bank in under 10 minutes",
+      "A full question bank for the role",
       "Questions mapped to the competencies that matter for this role",
       "Follow-up probes that surface real evidence, not rehearsed answers",
     ],
@@ -359,7 +359,7 @@ Write a review with three sections: Strengths (what to keep doing and why it mat
     description:
       "Write clear, usable HR policy documents — from PTO and remote work to code of conduct — without the legal-department wall of text that no one reads.",
     intro:
-      "Most HR policies are written for legal protection, not employee use. The result is a document that is technically complete and practically ignored. Claude can help you write policies that are readable, clear about what actually applies, and honest about the reasoning behind the rules. You still need legal review for anything compliance-critical, but the first draft can be far better than what most teams start with.",
+      "Most HR policies are written for legal protection, not employee use. The result is a document that is technically complete and practically ignored. Claude can help you write policies that are readable, clear about what actually applies, and honest about the reasoning behind the rules. You still need legal review for anything compliance-critical, but the first draft can be clearer than a policy written only for legal cover.",
     situation: {
       scene:
         "You need to create or update a policy document. It might be a new PTO policy, a remote work framework, or a code of conduct that has not been touched since 2018.",
@@ -367,7 +367,7 @@ Write a review with three sections: Strengths (what to keep doing and why it mat
         "After this guide you will have a draft policy that is clear, readable, and structured in a way employees will actually follow.",
     },
     outcomes: [
-      "A clear, readable policy draft in under 20 minutes",
+      "A clear, readable policy draft",
       "A structure that answers the questions employees actually have",
       "Language that sounds human, not like a legal disclaimer",
     ],
@@ -435,7 +435,7 @@ Tone: clear and direct, written for the employee reading it, not for legal prote
         "After this guide you will have a communication that says what needs to be said, anticipates the questions employees will have, and does not sound like it was written by a committee.",
     },
     outcomes: [
-      "A draft communication ready to send in under 15 minutes",
+      "A draft communication ready for your review",
       "A version that is honest about the change and its impact",
       "Anticipates the top 2-3 questions employees will have",
     ],
@@ -510,7 +510,7 @@ The message should be honest about the difficulty of the situation without being
     description:
       "Turn exit interview notes into a structured analysis: recurring themes, real signal versus noise, and what the data says about retention risk.",
     intro:
-      "Exit interview notes are one of the most underused sources of organizational signal. Most teams collect them and do nothing — the notes sit in a folder, the themes stay invisible. Claude can read a batch of exit notes and find patterns quickly, but the output is only as good as the notes. This guide shows how to structure the analysis.",
+      "Exit interview notes are one of the most underused sources of organizational signal. They are often collected and then left alone: the notes sit in a folder, the themes stay invisible. Claude can read a batch of exit notes and find patterns quickly, but the output is only as good as the notes. This guide shows how to structure the analysis.",
     situation: {
       scene:
         'You have exit interview notes from the past 6-12 months and you want to understand what they actually show — not just count "left for money" vs "left for growth."',
@@ -518,7 +518,7 @@ The message should be honest about the difficulty of the situation without being
         "After this guide you will have a structured analysis identifying the top themes, the split between controllable and uncontrollable attrition, and a short list of specific things worth investigating.",
     },
     outcomes: [
-      "A themed analysis of your exit notes in under 20 minutes",
+      "A themed analysis of your exit notes",
       "Separation of signal from noise (exit interview hygiene is imperfect)",
       "A short list of specific retention risks to investigate further",
     ],
