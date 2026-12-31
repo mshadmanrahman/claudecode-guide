@@ -1,0 +1,194 @@
+---
+title: "Claude Code-এর শব্দকোষ"
+seoTitle: "Claude Code-এর সব শব্দ বাংলায়: token, context, MCP, skill"
+description: "Claude Code-এর প্রতিটা শব্দ সহজ বাংলায়। কঠিন কথা নেই, আগে থেকে কিছু জানা লাগবে না। Bookmark করে রাখুন, কিছু না বুঝলেই ফিরে আসবেন।"
+sourceHash: "381bac303ab699bb"
+translatedAt: "2026-12-31"
+---
+
+## এখানে কঠিন কথা নেই
+
+Claude Code-এর নিজস্ব কিছু শব্দ আছে, আর তার কয়েকটা শুনতে যতটা ভয়ের, আসলে ততটা না। এই page-এ প্রতিটা শব্দ সহজ বাংলায় ভেঙে বলা আছে। শব্দগুলো ইংরেজিতেই রাখা হয়েছে, কারণ app-এ, tutorial-এ আর অন্যদের মুখে আপনি এগুলো ইংরেজিতেই শুনবেন।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'login-এর bug-টা ঠিক করুন' },
+  { kind: 'thinking', verb: 'Exploring', ms: 900 },
+  { kind: 'tool', name: 'Task', arg: 'Review the auth flow', result: 'Done (9 tool uses · 21.4k tokens · 28s)' },
+  { kind: 'tool', name: 'Update', arg: 'src/auth/login.tsx', result: 'Updated src/auth/login.tsx with 6 additions and 2 removals' },
+  { kind: 'say', text: 'login.tsx-এর redirect ঠিক করেছি।\nআপনার CLAUDE.md-তে আগে auth test চালাতে বলা আছে, তাই চালিয়েছি। সব pass করেছে।' },
+  { kind: 'prompt', text: '/context' },
+  { kind: 'output', text: 'claude-opus-5-6 · 230k/1000k tokens (23%)' },
+]} />
+
+ওপরের পুরো কথাবার্তাটা একটা session। CLAUDE.md-এর নাম কেউ নেয়নি, তবু উত্তরটা তার নিয়ম মেনেই এসেছে। Task লেখা লাইনটা হলো একটা agent, যে একটা কাজ করছে। আর `/context` দেখাচ্ছে context window কতটা ভরেছে।
+
+## একদম গোড়ার শব্দ
+
+### Claude Code
+একটা command-line tool, যা দিয়ে আপনি সরাসরি terminal-এ Claude AI-এর সঙ্গে কাজ করতে পারেন। ChatGPT বা Claude.ai-এর মতো chat app-এ আপনি জিনিস paste করেন আর উত্তর copy করে নিয়ে যান। Claude Code তা না: এটা চলে আপনার code, file আর tool-এর ঠিক পাশে। এটা file পড়ে, code লেখে, command চালায়, আর আপনার project-এ সত্যি সত্যি কাজ করে। শুধু পরামর্শ না। কাজ।
+
+### CLAUDE.md
+একটা file, যা Claude Code-কে বলে দেয় কীভাবে চলতে হবে। সাধারণত এটা থাকে project-এর একদম গোড়ায় (`./CLAUDE.md` বা `./.claude/CLAUDE.md`), আর নিজের জন্য আলাদা একটা রাখতে পারেন `~/.claude/CLAUDE.md`-তে। Claude Code যতগুলো খুঁজে পায়, সব load করে। এটাকে ভাবুন "বাড়ির নিয়ম" লেখা একটা কাগজ হিসেবে: আপনার coding-এর মান, কথা বলার ধরন, কাজের pattern। প্রতিটা session-এর শুরুতে Claude Code এটা পড়ে। এটা না থাকলে Claude Code আন্দাজে চলে। ভালো একটা লিখে রাখলে সে হয়ে যায় এমন একজন নতুন সহকর্মী, যে onboarding-এর পুরো document পড়ে এসেছে। বিস্তারিত: [CLAUDE.md গাইড](/bn/docs/foundations/claude-md)।
+
+### Session
+Claude Code-এর সঙ্গে একবারের কথাবার্তা। খুললেন, কিছু কাজ করলেন, বন্ধ করলেন। এটাই একটা session। মূল কথা হলো: memory আর handoff না থাকলে প্রতিটা session একদম শূন্য থেকে শুরু হয়। থাকলে একটা session আগেরটার ওপর দাঁড়িয়ে এগোয়।
+
+### Context Window
+Claude একবারে কতটা তথ্য "দেখতে" পায়। কাজ করার সময়ের স্মৃতি বলা যায়। Window বড় হলে সে একসঙ্গে বেশি file আর আগের কথা মাথায় রাখতে পারে, তবে token-ও বেশি খরচ হয়। "Context ভরে যাচ্ছে" শুনলে বুঝবেন, এই session-এ Claude-এর কাজের স্মৃতি ফুরিয়ে আসছে।
+
+### Prompt
+Claude Code-কে কী করতে হবে তা বলতে আপনি যা type করেন। একটা প্রশ্ন, একটা কাজ, একটা command। আপনার prompt যেমন, output-ও তেমন হয়। তবে একটা জিনিস বেশিরভাগ মানুষ খেয়াল করেন না: চালাক একটা prompt-এর চেয়ে ভালো একটা CLAUDE.md বেশি জরুরি। চালাকির চেয়ে context সব সময় এগিয়ে। আরও জানতে: [prompt কীভাবে লিখবেন](/bn/docs/foundations/prompting)।
+
+## Memory আর মনে রাখা
+
+### Memory System
+File দিয়ে বানানো একটা ব্যবস্থা, যার কারণে Claude Code এক session থেকে আরেক session-এ জিনিস মনে রাখতে পারে। আপনার role, আপনার project, আপনার preference, আপনি যা যা শুধরে দিয়েছেন। এটা না থাকলে প্রতিটা session সাদা খাতা। থাকলে Claude Code সময়ের সঙ্গে আরও ভালো হয়। অনেকটা team-এর একজনকে কাজ শেখানোর মতো, শুধু এখানে শেখানো জিনিস সত্যিই মনে থাকে।
+
+### Handoff
+Session-এর শেষে লেখা একটা document, যেখানে থাকে কী করা হলো, কী সিদ্ধান্ত হলো, আর এরপর কী। পরের session এটা পড়ে ঠিক সেখান থেকে শুরু করে, যেখানে আপনি থেমেছিলেন। সোজা কথায়, ভবিষ্যতের আপনি আর ভবিষ্যতের Claude Code session-এর জন্য রেখে যাওয়া একটা চিরকুট। লিখতে দুই মিনিট লাগে, বাঁচে দশ মিনিট।
+
+### Product Brain
+একটা folder, যেখানে প্রতিটা project-এর এখনকার অবস্থা লেখা document থাকে, আর সেগুলো নিয়মিত বদলায়। ছয় মাস আগের বাসি PRD না। প্রতিটা meeting আর সিদ্ধান্তের পর update হওয়া document। আসলে কী চলছে, তা জানার ভরসার জায়গা।
+
+## Automation আর শক্তিশালী feature
+
+### Skill
+বারবার ব্যবহার করার মতো একটা কাজের ধারা, যা একটা markdown file-এ লিখে রাখা হয়। কয়েক ধাপের একটা কাজ প্রতিবার বুঝিয়ে বলার বদলে একবার লিখে রাখুন, তারপর keyword বা command দিয়ে চালু করুন। যেমন একটা `/meeting-prep` skill, যা যেকোনো meeting-এর আগে দরকারি context নিজেই জোগাড় করে আনে। "AI ব্যবহার করা" আর "নিজের একটা system থাকা"-র মধ্যে পার্থক্য গড়ে দেয় skill।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: '/meeting-prep Sarah' },
+  { kind: 'thinking', verb: 'Searching', ms: 800 },
+  { kind: 'tool', name: 'slack - search_messages (MCP)', arg: 'query: "from:@sarah"', result: 'Found 6 messages' },
+  { kind: 'tool', name: 'Read', arg: 'notes/dashboard-v2.md', result: 'Read 31 lines' },
+  { kind: 'say', text: '1. Dashboard deploy আটকে আছে API review-এর জন্য\n2. আগামী সপ্তাহে ওঁর ছুটি, একটা handoff লাগবে\n3. খোলা প্রশ্ন: Redis নাকি Edge Config' },
+]} />
+
+### Hook
+একটা script, যা নির্দিষ্ট মুহূর্তে নিজে থেকেই চলে। কোনো tool চলার আগে, tool চলার পরে, session শুরু হওয়ার সময়। এগুলো এমন automation-এর নিয়ম, যা চালু হতে আপনার কিছু মনে রাখার দরকার পড়ে না। Claude code লেখার পর সেটা নিজে থেকে format হয়ে যাবে। Commit-এর আগে নিজে থেকে security check চলবে।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'এই change-গুলো commit করুন' },
+  { kind: 'thinking', verb: 'Thinking', ms: 800 },
+  { kind: 'tool', name: 'Bash', arg: 'git commit -m "Add billing config"', result: 'Error: PreToolUse:Bash hook error: hardcoded API key in src/config.ts:14' },
+  { kind: 'tool', name: 'Update', arg: 'src/config.ts', result: 'Updated src/config.ts with 1 addition and 1 removal' },
+  { kind: 'tool', name: 'Bash', arg: 'git commit -m "Add billing config"', result: '[main 3f2a91c] Add billing config' },
+  { kind: 'say', text: 'আপনার hook config.ts-এ একটা API key ধরে ফেলেছে।\nআমি সেটা .env.local-এ সরিয়ে দিয়েছি, তারপর commit হয়ে গেছে।' },
+]} />
+
+### Sub-Agent
+আলাদা একটা Claude Code, যে একটাই নির্দিষ্ট কাজ সামলায়। আপনার মূল conversation কাজ ভাগ করে দেয় agent-দের হাতে, তারা নিজের মতো কাজ করে এসে ফল জানায়। একটা agent-এ research, আরেকটায় code review, তৃতীয়টায় testing। এতে আপনার মূল session পরিষ্কার থাকে, আর মন থাকে সিদ্ধান্ত নেওয়ায়।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'auth module-টা refactor করুন' },
+  { kind: 'thinking', verb: 'Planning', ms: 900 },
+  { kind: 'tool', name: 'Task', arg: 'Security review of auth', result: 'Done (12 tool uses · 31.2k tokens · 44s)' },
+  { kind: 'tool', name: 'Task', arg: 'Write tests for new auth flow', result: 'Done (18 tool uses · 42.7k tokens · 1m 12s)' },
+  { kind: 'tool', name: 'Task', arg: 'Research OAuth 2.1 practices', result: 'Done (7 tool uses · 19.8k tokens · 35s)' },
+  { kind: 'say', text: '২টা vulnerability পাওয়া গেছে, ১৪টা test লেখা হয়েছে, আর পরামর্শ এসেছে Clerk আর middleware ব্যবহারের।\nএগুলো এখন refactor plan-এ মিলিয়ে নিচ্ছি।' },
+]} />
+
+তিনটা agent একসঙ্গে চলেছে, আর মূল session-এ ফিরেছে শুধু তাদের summary।
+
+### MCP (Model Context Protocol)
+Claude Code-কে বাইরের tool-এর সঙ্গে যুক্ত করার একটা standard। GitHub, Slack, Jira, database। MCP server-গুলোকে plugin-এর মতো ভাবুন, যেগুলো Claude Code-কে শুধু নিজের কম্পিউটারের file পড়া আর লেখার বাইরেও ক্ষমতা দেয়।
+
+### MCP Server
+ছোট একটা program, যা Claude Code আর বাইরের কোনো service-এর মধ্যে দোভাষীর কাজ করে। প্রতিটা server Claude Code-কে নির্দিষ্ট কিছু ক্ষমতা দেয়: GitHub-এর PR পড়া, Slack-এর message খোঁজা, Jira ticket বানানো। এগুলো `.mcp.json`-এ ঠিক করে দিতে হয়, আর দরকার পড়লে Claude Code নিজেই ব্যবহার করে।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'কোন PR-গুলো আমার review-এর অপেক্ষায় আছে?' },
+  { kind: 'thinking', verb: 'Searching', ms: 800 },
+  { kind: 'tool', name: 'github - search_pull_requests (MCP)', arg: 'query: "is:open review-requested:@me"', result: 'Found 3 pull requests' },
+  { kind: 'say', text: '#142 Fix auth redirect loop (Sarah)\n#145 Add dark mode toggle (Marcus)\n#147 Upgrade to Next.js 16 (bot)' },
+  { kind: 'prompt', text: '#142 review করে comment দিন' },
+  { kind: 'tool', name: 'github - create_pull_request_review (MCP)', arg: 'pull_number: 142', result: 'Review submitted with 2 comments' },
+]} />
+
+## Plan আর দাম
+
+### Claude Pro
+$20/মাস (বছরে একবারে bill করলে $17/মাস)। শুরু করার জন্য আর রোজকার মাঝারি ব্যবহারের জন্য ভালো। Claude Code এতে আছে। Pro Free plan-এর limit বাড়ায়, কিন্তু তুলে দেয় না: usage প্রতি ৫ ঘণ্টায় reset হয়, তার ওপরে একটা সাপ্তাহিক limit থাকে। বেশিরভাগ মানুষ এখান থেকেই শুরু করেন।
+
+### Claude Max
+যাঁরা অনেক বেশি ব্যবহার করেন, তাঁদের plan। $100/মাসে পাবেন Pro-এর 5x usage, প্রতি ৫ ঘণ্টায় আর প্রতি সপ্তাহে। যাঁদের কাছে Claude Code কাজের প্রধান tool হয়ে গেছে, তাঁদের জন্য। Pro-তে সপ্তাহে দুবারের বেশি usage limit-এ আটকালে এই upgrade-এ টাকাটা উঠে আসে।
+
+### Claude Ultra
+$200/মাস। Pro-এর 10x সাপ্তাহিক usage, আর verified account-এ ৫ ঘণ্টার limit নেই। সঙ্গে মাসে $200-এর API credit। সবচেয়ে লম্বা আর ভারী কাজের জন্য।
+
+তিনটার বিস্তারিত তুলনা: [Pro, Max নাকি Ultra](/bn/docs/comparisons/pro-vs-max)। বাংলাদেশ থেকে payment: [দামের page](/bn/pricing)।
+
+### Tokens
+Claude কতটা পড়ল আর লিখল, তা মাপার একক। মোটামুটি ৪টা অক্ষর মিলে ১টা token। আপনার plan-এ usage-এর একটা বরাদ্দ থাকে, যা প্রতি ৫ ঘণ্টায় আর প্রতি সপ্তাহে reset হয়। Context window বড় হলে আর conversation লম্বা হলে token বেশি খরচ হয়। "Token usage optimize করুন" শুনলে বুঝবেন, কথাটার মানে শুধু "Claude-এর কাজের স্মৃতি হিসাব করে খরচ করুন।"
+
+### Rate Limit
+আপনার plan-এর ৫ ঘণ্টার বা সাপ্তাহিক বরাদ্দ শেষ হয়ে গেলে Claude reset না হওয়া পর্যন্ত থেমে থাকে। এটাই rate limit। এর মানে হয় আপনার plan-টা ছোট, নয়তো আপনি context হিসাব ছাড়া খরচ করছেন (clear না করে লম্বা session চালানো, file দেখিয়ে না দিয়ে পুরো file paste করা)।
+
+## কাজের ধরন নিয়ে শব্দ
+
+### Plan Mode
+এমন একটা mode, যেখানে Claude Code কিছু করার আগে বলে নেয় সে কীভাবে এগোবে। সঙ্গে সঙ্গে code লিখে ফেলার বদলে (যা ভুলও হতে পারে) সে আগে একটা plan দেয়। আপনি দেখেন, দরকার হলে বদলান, তারপর সে কাজ শুরু করে। এতে token বাঁচে, ভুল দিকে কাজ এগোয় না, আর ফলও ভালো হয়।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'user notification যোগ করুন' },
+  { kind: 'thinking', verb: 'Planning', ms: 1000 },
+  { kind: 'tool', name: 'Glob', arg: 'src/**/*.ts', result: 'Found 42 files' },
+  { kind: 'tool', name: 'Read', arg: 'src/app/layout.tsx', result: 'Read 64 lines' },
+  { kind: 'tool', name: 'Write', arg: 'lib/notification-service.ts', result: 'Wrote 58 lines to lib/notification-service.ts' },
+  { kind: 'say', text: '৫টার মধ্যে ১ নম্বর ধাপ শেষ: NotificationService এখন lib/-এ আছে।\nআপনার কথামতো toast-এ Sonner ব্যবহার হবে।' },
+]} />
+
+Read আর Write-এর মাঝখানে Claude পাঁচ ধাপের একটা plan দেখিয়ে অপেক্ষা করেছিল। আপনি একটা বদল দিয়ে সেটা approve করেছেন: নিজের বানানো toast-এর বদলে Sonner।
+
+### Autonomous Loop
+Claude Code একটা কাজ চালায়, শেষ করে, আর আপনি কিছু না বললেও নিজেই পরের দফা শুরু করে। একই ধরনের কাজ বারবার করার জন্য এটা একটা advanced pattern, যেমন পুরো codebase-এর linting error ঠিক করা বা একটা checklist ধরে ধরে এগোনো। শক্তিশালী, তবে সীমা বেঁধে দিয়ে ব্যবহার করুন।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'src/-এর সব ESLint error ঠিক করুন' },
+  { kind: 'thinking', verb: 'Thinking', ms: 800 },
+  { kind: 'tool', name: 'Bash', arg: 'npm run lint', result: '> app@0.1.0 lint' },
+  { kind: 'tool', name: 'Update', arg: 'src/auth.ts', result: 'Updated src/auth.ts with 1 removal' },
+  { kind: 'tool', name: 'Update', arg: 'src/components/UserList.tsx', result: 'Updated src/components/UserList.tsx with 1 addition and 1 removal' },
+  { kind: 'tool', name: 'Bash', arg: 'npm run lint', result: '> app@0.1.0 lint' },
+  { kind: 'say', text: '১১টা file-এর ২৩টা error-ই ঠিক করেছি। Lint এখন পরিষ্কার pass করছে।' },
+]} />
+
+দুবার lint চালানোর মাঝখানে Claude আপনার জন্য অপেক্ষা না করেই ২৩টা fix শেষ করেছে।
+
+### Orchestration
+আপনার CLAUDE.md-এর সেই নিয়মগুলো, যা ঠিক করে Claude Code কীভাবে কাজ করবে। কখন আগে plan করবে। কখন agent ব্যবহার করবে। কখন ফল যাচাই করবে। এই নিয়ম না থাকলে Claude Code শুধু যা বলা হয় তার জবাবে কাজ করে। থাকলে সে একটা নিয়ম মেনে গুছিয়ে কাজ করে।
+
+## File-এর ধরন
+
+### Markdown (`.md` file)
+সাধারণ অক্ষর দিয়েই সাজানো লেখা তৈরির একটা হালকা উপায়। `**bold**` লিখলে হয় **bold**। `# Heading` লিখলে হয় বড় একটা heading। ব্যস, এটুকুই। `.md` extension-এর একটা সাধারণ text file।
+
+এটা জানা দরকার কেন? Claude Code-এর দুনিয়ায় প্রায় সবকিছুই markdown file। CLAUDE.md একটা। Skill একটা। Handoff একটা। Memory file একটা। `.md` শুধু জানান দেয়, "এই file-এ মানুষের পড়ার মতো লেখা আছে, হালকা formatting সহ।" ভয়ের কিছু নেই।
+
+> **কাজের টিপ:** আপনি কখনো bullet list লিখে থাকলে markdown-এর ৮০% আগেই জানেন। লাইনের শুরুতে শুধু `- ` দিন, হয়ে গেল।
+
+### Environment Variables (`.env` file)
+আপনার app চলার সময় যে গোপন setting লাগে: যেমন API key, database-এর password আর service-এর URL। এগুলো code-এর বাইরে থাকে, যাতে আপনি ভুল করে নিজের password GitHub-এ তুলে না ফেলেন।
+
+একটা `.env` file দেখতে এ রকম:
+
+```
+DATABASE_URL=postgresql://localhost:5432/myapp
+OPENAI_API_KEY=sk-abc123...
+PORT=3000
+```
+
+আপনার code এগুলো পড়ে `process.env.DATABASE_URL` দিয়ে (Node.js-এ)। File-টা কখনো git-এ commit করা হয় না। প্রায় প্রতিটা project-এর `.gitignore`-এ `.env` লেখা দেখবেন।
+
+> **Claude Code যদি `.env`-এ কিছু যোগ করতে বলে:** এর মানে "project-এর গোড়ায় `.env` নামে একটা file বানান আর এই লাইনটা সেখানে paste করুন।" এটুকুই। যেকোনো text editor-এ করতে পারেন, অথবা শুধু বলুন "আমার জন্য .env file-টা বানিয়ে দিন", Claude করে দেবে।
+
+### `.claude/`
+আপনার project-এর একটা লুকানো folder, যেখানে Claude Code-এর config থাকে: settings, hook, skill আর agent-এর সংজ্ঞা। `.git/`-এর মতোই ভাবুন, শুধু এটা Claude Code-এর জন্য।
+
+### `MEMORY.md`
+আপনার memory system-এর সূচি file। সব memory file-এর তালিকা থাকে এখানে, প্রতিটার এক লাইনের summary সহ। কোন কোন memory আছে আর কোনটা load করতে হবে, তা জানতে Claude Code এটা পড়ে।
+
+### `.mcp.json`
+যে configuration file ঠিক করে দেয় Claude Code কোন কোন MCP server-এর সঙ্গে যুক্ত হবে। GitHub, Slack ইত্যাদির "plugin" আপনি এখানেই বসান।
+
+### `settings.json`
+Claude Code-এর configuration file। সবার সঙ্গে ভাগ করা project-এর copy থাকে `.claude/settings.json`-এ, আপনার নিজের default থাকে `~/.claude/settings.json`-এ, আর শুধু এই কম্পিউটারের জন্য project-এর আলাদা setting থাকে `.claude/settings.local.json`-এ। এখানে hook, permission আর tool-এর setting ঠিক করা হয়। এটা যন্ত্রের দিকের config, আর CLAUDE.md হলো আচরণের দিকের config।

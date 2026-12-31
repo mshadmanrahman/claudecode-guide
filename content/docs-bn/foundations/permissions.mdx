@@ -1,0 +1,155 @@
+---
+title: "Claude Code permission: সবকিছুতে 'Allow' click করা বন্ধ করুন"
+seoTitle: "Claude Code permission: নিরাপদে সব command allow করার উপায়"
+description: "প্রতিটা command-এ Allow click করা বন্ধ করুন। নিরাপদ command-এর জন্য allow rule, কম prompt-এর জন্য auto mode, আর bypass mode কখন বেশি ঝুঁকির। কী set করবেন আর কেন।"
+checkedOn: "2026-12-31"
+sources:
+  - title: "Claude Code permissions"
+    url: "https://code.claude.com/docs/en/permissions"
+  - title: "Permission modes"
+    url: "https://code.claude.com/docs/en/permission-modes"
+  - title: "Claude Code changelog"
+    url: "https://code.claude.com/docs/en/changelog"
+sourceHash: "f6aa4972a62bdfb7"
+translatedAt: "2026-12-31"
+---
+
+## আসল কাজ শুরুর আগেই পাঁচটা click।
+
+Manual mode-এ Claude Code ঠিক এ রকমই লাগে। আপনি একটা test ঠিক করতে বললেন। সে file edit করতে চায়। Allow। Test চালাবে। Allow। আরেকটা লাইন ঠিক করবে। Allow। আবার test চালাবে। Allow। যেন এমন একজন assistant, যে অফিসের কোনো কিছু ছোঁয়ার আগে প্রতিবার অনুমতি চায়।
+
+এটা ঠিক করতে পাঁচ মিনিট লাগে। একবার configure করবেন। তারপর নিজে থেকেই চলবে।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'auth.test.ts-এর ভাঙা test-টা ঠিক করুন' },
+  { kind: 'thinking', verb: 'Reading', ms: 800 },
+  { kind: 'tool', name: 'Read', arg: 'auth.test.ts', result: 'Read 86 lines' },
+  { kind: 'tool', name: 'Read', arg: 'src/auth.ts', result: 'Read 142 lines' },
+  { kind: 'tool', name: 'Update', arg: 'auth.test.ts', result: 'Updated auth.test.ts with 1 addition and 1 removal' },
+  { kind: 'tool', name: 'Bash', arg: 'npm test', result: '> app@0.1.0 test' },
+  { kind: 'say', text: 'Test-টা 401 আশা করছিল, কিন্তু role না থাকলে 403 আসাটাই ঠিক।\nAssertion ঠিক করেছি। সব test pass করেছে।' },
+]} />
+
+Permission rule ঠিক করা থাকায় ওপরের কোনো ধাপই জিজ্ঞেস করতে থামেনি। Rule ছাড়া Manual mode-এ প্রতিটা edit আর test চালানো আগে আপনার অনুমতির অপেক্ষায় থাকে। (v2.1.283 থেকে interactive terminal আর VS Code session শুরু হয় auto mode-এ, যা অনেক কম জিজ্ঞেস করে।)
+
+## Permission rule ঠিক করা
+
+Config থাকে `settings.json`-এ। রাখার জায়গা দুটো:
+
+**Project-এর জন্য** (আপনার repo-র `.claude/settings.json`): git-এ যায়, team-এর সবার সঙ্গে ভাগ হয়। Project-এর নিজস্ব tool, যেমন আপনার test runner বা lint command-এর জন্য ভালো।
+
+**নিজের জন্য** (`~/.claude/settings.json`): আপনি যত project-এ কাজ করেন, সবখানে আপনার নিজের default।
+
+শুরু করার মতো ভালো একটা config:
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Bash(npm test *)",
+      "Bash(npm run lint *)",
+      "Bash(npx tsc *)",
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Bash(git push --force *)",
+      "Bash(git reset --hard *)"
+    ]
+  }
+}
+```
+
+পড়ার কাজ সব সময় নিরাপদ। আপনার test আর lint command নিরাপদ। যা file মুছে ফেলে বা remote-এ push করে, সেখানে সব সময় একজন মানুষের চোখ রাখুন।
+
+`*`-এর আগের space-টা খেয়াল করুন। `Bash(ls *)` মেলে `ls -la`-এর সঙ্গে, কিন্তু `lsof`-এর সঙ্গে না। Space ছাড়া `Bash(ls*)` দুটোর সঙ্গেই মেলে।
+
+সাম্প্রতিক দুটো পরিবর্তনের কারণে আগে allow করা command আবার জিজ্ঞেস করতে পারে:
+
+- **`xargs` আপনার rule-এর বাইরে পড়তে পারে।** v2.1.347 থেকে `Bash(rm *)` আর `Bash(sed *)`-এর মতো allow rule ওই command-গুলোকে আর ধরে না, যখন সেগুলো `xargs` দিয়ে চলে। তখন আগে জিজ্ঞেস করে, অথবা `claude -p`-তে ফিরিয়ে দেয়।
+- **অন্য repository-তে git আগে জিজ্ঞেস করে।** v2.1.325 থেকে `git status`-এর মতো শুধু পড়ার git command-ও prompt দেখাতে পারে, যদি repository-টা আপনার project-এর না হয় বা আপনি সেটাকে trust না করে থাকেন। Prompt ছাড়া চালাতে `claude --add-dir <path>` দিয়ে শুরু করুন। `additionalDirectories` setting এই prompt থামায় না।
+
+Rule একটার ওপর আরেকটা পড়লে আগে জেতে deny, তারপর ask, তারপর allow। `Bash(rm -rf *)`-এর মতো একটা deny rule command-টাকে আটকে দেয়, তার সঙ্গে আরও বড় কোনো allow rule মিললেও।
+
+Settings-এর সব স্তর আর CLI flag-এর rule একসঙ্গে মিলে কাজ করে, আর যেকোনো স্তরের deny অন্য যেকোনো স্তরের allow-কে হারিয়ে দেয়। নিজের স্তরের deny project-এর allow-কে আটকায়, আর project-এর deny নিজের স্তরের allow-কে আটকায়। `--allowedTools` কোনো deny বদলাতে পারে না, managed settings-এর deny সহ, আর `--disallowedTools` managed settings-এর ওপরে আরও বিধিনিষেধ যোগ করতে পারে। সীমানার পুরো নিয়ম, hook আর mod সহ, আছে [settings precedence](https://code.claude.com/docs/en/permissions#settings-precedence)-এ।
+
+দুটো ব্যতিক্রমে বদলে যায় কী load হবে। Project-এর allow rule অপেক্ষা করে [workspace trust](https://code.claude.com/docs/en/permissions#project-allow-rules-and-workspace-trust)-এর জন্য, অথচ project-এর deny আর ask rule সঙ্গে সঙ্গেই খাটে। আর একজন admin `allowManagedPermissionRulesOnly` set করতে পারেন, যাতে permission rule-এর একমাত্র উৎস হয় [managed settings](https://code.claude.com/docs/en/permissions#managed-settings)।
+
+Rule রাখার তৃতীয় একটা জায়গাও আছে: `.claude/settings.local.json` একটা project-এ খাটে আর আপনার কম্পিউটারেই থাকে, git-এর বাইরে।
+
+## /permissions command
+
+Session-এর মাঝখানে click করতে করতে ক্লান্ত? `/permissions` লিখুন, চলতি অবস্থাতেই সামলে নিন।
+
+এটা আপনার allow, ask আর deny rule-গুলো খোলে। সেখানে হাতে `settings.json` edit না করেই rule যোগ করতে বা সরাতে পারেন।
+
+## কোনটা নিজে থেকে চলবে, কোনটা সব সময় দেখে নেবেন
+
+**সব সময় নিজে থেকে চলতে দিন:**
+- `Read`: file পড়লে আক্ষরিক অর্থেই কিছু বদলায় না
+- `Glob`: file-এর নাম খোঁজা, কোনো ক্ষতি নেই
+- `Grep`: file-এর ভেতরে খোঁজা, কোনো ক্ষতি নেই
+- `Bash(git status *)`, `Bash(git diff *)`, `Bash(git log *)`: শুধু পড়ার git command
+
+**Pattern দিয়ে নিজে থেকে চলতে দিন (মোটামুটি নিরাপদ):**
+- `Bash(npm test *)`: আপনার test চালানো
+- `Bash(npm run lint *)`: linter চালানো
+- `Bash(npx tsc *)`: type check
+- `Edit`: এক সপ্তাহ Claude Code ব্যবহার করার পর edit-এর মানের ওপর ভরসা এলে বেশিরভাগ মানুষ এটা যোগ করেন
+
+**সব সময় দেখে নিন:**
+- `Bash(rm *)`: file মুছে ফেলা
+- `Bash(git push *)`: remote-এ push করা
+- `Bash(git checkout *)`: branch বদলানো
+- `Bash(git reset *)`: পরিবর্তন reset করা
+- `Bash(npm publish *)`: package publish করা
+- `Bash(curl *)`: network request পাঠানো
+- Production-এ হাত পড়ে এমন যেকোনো কিছু
+
+## ধাপে ধাপে ভরসা বাড়ানো
+
+প্রথম দিনেই সব নিখুঁত করে configure করার চেষ্টা করবেন না। আপনার workflow-তে Claude Code আসলে কী কী করে, তা আপনি এখনো জানেন না।
+
+সপ্তাহ ১: শুধু পড়ার কাজ নিজে থেকে চলতে দিন। প্রতিটা কাজের আগে দেখুন সে আসলে কী করছে।
+
+সপ্তাহ ২: Test আর lint command যোগ করুন। এতদিনে যথেষ্ট দেখেছেন, বুঝে গেছেন সে উদ্ভট কোনো shell command চালাচ্ছে না।
+
+সপ্তাহ ৩: Edit-এর মানের ওপর ভরসা থাকলে `Edit` যোগ করুন। বেশিরভাগ মানুষ এ পর্যন্ত আসেন।
+
+সপ্তাহ ৪ থেকে: আপনি এখন দেখছেন শুধু সেই কাজগুলো, যা কিছু নষ্ট করতে পারে, আর network call। এটাই সবচেয়ে ভালো জায়গা: ৯০% কাজ না থেমে চলে, আর যে ১০%-এ সত্যিই দরকার, সেখানে একজন মানুষের চোখ থাকে।
+
+```json
+{
+  "permissions": {
+    "allow": ["Read", "Glob", "Grep", "Edit", "Bash(npm test *)", "Bash(npm run lint *)"],
+    "ask": ["Bash(git push *)", "Bash(rm *)", "Bash(curl *)", "WebFetch"]
+  }
+}
+```
+
+## Auto mode, plan mode আর headless run
+
+Rule ঠিক করে একেকটা tool call-এর ভাগ্য। আর কোনো rule না মিললে কী হবে, তা ঠিক করে permission mode। সাম্প্রতিক পাঁচটা পরিবর্তন জেনে রাখার মতো:
+
+- **Headless run শুরু হয় Manual mode-এ।** v2.1.302 থেকে permission mode না দেওয়া প্রতিটা `claude -p` আর Agent SDK run শুরু হয় Manual mode-এ, settings আর SDK option-এ যার নাম `default`। তার আগে third-party provider-এ বা telemetry বন্ধ থাকলে run শুরু হতো auto-তে। Manual mode-এ Allow click করার কেউ থাকে না। তাই যে call-এ অনুমতি লাগে, সেটা বাতিল হয়ে যায়, যদি না কোনো allow rule, hook, `canUseTool` callback বা `--permission-prompt-tool` সেটা অনুমোদন করে। Script বা cron job-এর জন্য, যে call-গুলো হবে বলে জানেন সেগুলোর জন্য `--allowedTools "Bash(npm test)"` দিন, অথবা classifier-কে সিদ্ধান্ত নিতে দিতে `--permission-mode auto` দিন।
+- **Classifier-এর model আপনি বেছে নিতে পারেন।** `CLAUDE_CODE_AUTO_MODE_MODEL` (v2.1.302) ঠিক করে দেয়, client-side auto mode classifier কোন model ব্যবহার করবে। Server-side auto mode-এর model এতে বদলায় না।
+- **লম্বা conversation আর auto mode আটকে দেয় না।** Server-side classifier-এ, safety check-এর জন্য বেশি লম্বা হয়ে যাওয়া conversation এখন compact করা হয় (v2.1.302)। আগে check করা প্রতিটা tool call বাতিল হতো।
+- **Plan mode জিজ্ঞেস না করলে একবার সতর্ক করে।** Bypass permissions পাওয়া গেলে plan mode বেশিরভাগ edit বা command-এর আগে জিজ্ঞেস করে না, আর v2.1.299 থেকে Claude Code প্রথমবার আপনাকে সেটা জানিয়ে দেয়।
+- **Bypass mode-এও গুরুত্বপূর্ণ path-এ `rm` আটকায়, যদি না আপনি সেটা বন্ধ করেন।** `bypassPermissions` mode-এও আপনার home folder-এর মতো গুরুত্বপূর্ণ কোনো path-এর দিকে তাক করা `rm` আর `rmdir` একটা prompt দেখায়, আর কোনো allow rule বা PreToolUse hook সেটা অনুমোদন করতে পারে না। Desktop app আর VS Code-এ command-টা সঙ্গে সঙ্গে বাতিল হয়, নতুন করে লেখার একটা ইঙ্গিত দিয়ে (v2.1.309)। v2.1.311 থেকে আপনি shell-এ `CLAUDE_CODE_EVEN_MORE_DANGEROUSLY_SKIP_PERMISSIONS=1` set করে Claude Code চালু করলে prompt-টা বন্ধ করা যায়। এটা কাজ করে শুধু চালু করার সময়ের environment থেকে: settings file-এর `env` block-এ দিলে Claude Code এটা ধরে না, আর desktop app বা VS Code-এর chat panel-এ এর কোনো প্রভাব নেই। এটা চালু থাকলে `rm -rf ~`-এর মতো command না জিজ্ঞেস করেই চলতে পারে। তাই এটা রাখুন শুধু ফেলে দেওয়ার মতো container আর VM-এ।
+
+## আরেকটা কথা: Accept button
+
+Permission prompt যখন আসেই, তখন শুধু "হ্যাঁ" ছাড়াও আপনার হাতে আরও পথ থাকে:
+
+- **Yes**: এই একবারের জন্য অনুমতি
+- **Yes, and don't ask again**: অনুমতি দেয় আর একটা rule save করে, ফলে এই project-এ এই command-এর জন্য Claude Code আর জিজ্ঞেস করে না
+- **Yes, and switch to auto mode**: অনুমতি দেয় আর session-এর permission mode বদলে auto করে
+- **No**: এই request বাতিল
+- **Escape** চাপলে বাতিল হয়, আর **Tab** দিয়ে request-টা বদলে নেওয়া যায়
+
+"Don't ask again" যতটা কাজের, মানুষ ততটা ব্যবহার করেন না। Shell command-এর ক্ষেত্রে Claude Code rule-টা লেখে `.claude/settings.local.json`-এ, ফলে কাজ করতে করতেই আপনার allow list তৈরি হয়ে যায়। মাঝেমধ্যে file-টা খুলে দেখে নিন কী কী অনুমোদন করেছেন।

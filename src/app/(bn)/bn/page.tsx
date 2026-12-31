@@ -532,6 +532,66 @@ export default function BengaliGuidePage() {
               </div>
               <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
             </Link>
+            <Link
+              href="/bn/docs/foundations/basics-quick-reference"
+              className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
+            >
+              <div>
+                <p className="font-medium text-fd-foreground">গোড়ার আটটা শব্দ</p>
+                <p className="text-sm text-fd-muted-foreground">প্রথম এক ঘণ্টায় যা যা সামনে আসবে</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/bn/docs/foundations/glossary"
+              className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
+            >
+              <div>
+                <p className="font-medium text-fd-foreground">শব্দকোষ</p>
+                <p className="text-sm text-fd-muted-foreground">token, context, MCP, skill: সব শব্দ সহজ বাংলায়</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/bn/docs/foundations/prompting"
+              className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
+            >
+              <div>
+                <p className="font-medium text-fd-foreground">Prompt কীভাবে লিখবেন</p>
+                <p className="text-sm text-fd-muted-foreground">তিনটা নিয়ম, উদাহরণসহ</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/bn/docs/foundations/model-selection"
+              className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
+            >
+              <div>
+                <p className="font-medium text-fd-foreground">কোন model ব্যবহার করব?</p>
+                <p className="text-sm text-fd-muted-foreground">Opus, Sonnet, Haiku নাকি Fable</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/bn/docs/comparisons/pro-vs-max"
+              className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
+            >
+              <div>
+                <p className="font-medium text-fd-foreground">Pro, Max নাকি Ultra</p>
+                <p className="text-sm text-fd-muted-foreground">কোন plan কখন নেবেন</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
+            </Link>
+            <Link
+              href="/bn/docs/foundations/permissions"
+              className="group flex items-center justify-between rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4 transition-colors hover:bg-[var(--code)]"
+            >
+              <div>
+                <p className="font-medium text-fd-foreground">Permission ঠিক করা</p>
+                <p className="text-sm text-fd-muted-foreground">বারবার Allow click করা বন্ধ করুন</p>
+              </div>
+              <ArrowRight className="h-4 w-4 text-fd-muted-foreground transition-transform motion-reduce:transition-none group-hover:translate-x-1" />
+            </Link>
           </div>
 
           <div className="mt-10 rounded-xl border border-fd-border bg-[var(--code)] p-6 text-center">

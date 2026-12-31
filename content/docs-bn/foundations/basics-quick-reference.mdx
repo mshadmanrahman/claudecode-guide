@@ -1,0 +1,231 @@
+---
+title: "Claude Code-এর গোড়ার কথা: চটজলদি reference"
+description: "প্রথম এক ঘণ্টায় যে আটটা শব্দ আপনার সামনে আসবে। সহজ বাংলায়, চট করে বোঝানো, যাতে বাকি গাইডগুলো পড়ে বুঝতে পারেন।"
+sourceHash: "b7fb1b550bd5c94c"
+translatedAt: "2026-12-31"
+---
+
+## এখান থেকে শুরু করুন
+
+Claude Code ব্যবহার করতে গেলে আটটা জিনিসের কথা বারবার শুনবেন। এই page-এ সবগুলো চট করে বোঝানো আছে।
+
+সবকিছু গভীরে গিয়ে জানার দরকার নেই। এটা হাতের কাছে রাখার মতো একটা ছোট নোট।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'আমার auth module-টা refactor করুন' },
+  { kind: 'thinking', verb: 'Reading', ms: 900 },
+  { kind: 'tool', name: 'Read', arg: 'src/auth/session.ts', result: 'Read 142 lines' },
+  { kind: 'tool', name: 'Update', arg: 'src/auth/session.ts', result: 'Updated src/auth/session.ts with 18 additions and 41 removals' },
+  { kind: 'say', text: 'session.ts ভেঙে token আর cookie-র আলাদা helper করেছি।\nআপনার CLAUDE.md বলছে আগে test, তাই auth.test.ts-এ দুটো case যোগ করেছি।' },
+]} />
+
+ওপরের banner-এ লেখা থাকে কোন model কাজটা করছে। আপনি CLAUDE.md-এর নাম না নিলেও উত্তরটা তার নিয়ম মেনে এসেছে। এই page-এর প্রতিটা শব্দ এ রকম একটা session-এই দেখা যায়।
+
+---
+
+## CLAUDE.md কী?
+
+**আপনার project-এর নির্দেশিকা।** README-র মতোই, শুধু এটা Claude প্রতিটা session-এর শুরুতে সত্যিই পড়ে।
+
+CLAUDE.md না থাকলে Claude Code আন্দাজে চলে। আপনার stack, আপনার style, আপনার নিয়ম, কোন ভুল এড়াতে হবে, সবই তাকে প্রতিবার ধরে নিতে হয়। ভালো একটা থাকলে সে হয় এমন একজন সহকর্মী, যে onboarding-এর document সত্যিই পড়ে এসেছে।
+
+যে কথাগুলো নইলে প্রতিটা conversation-এ আবার বলতে হতো, সেগুলো CLAUDE.md-তে রাখুন। Coding style, tech stack, Claude বারবার যা ভুল করে। File-টা থাকে project-এর একদম গোড়ায়। যেকোনো সময় `/init` চালালে আপনার codebase দেখে শুরু করার মতো একটা version তৈরি হয়ে যায়।
+
+```markdown
+# CLAUDE.md
+
+## Stack
+Next.js 15, TypeScript, Tailwind CSS, Supabase
+
+## Coding Rules
+- Never use `any` types in TypeScript
+- Always write a test before implementing a feature
+- Prefer server components unless the user needs interactivity
+
+## Tone
+This is a children's education app. Keep copy friendly and age-appropriate.
+```
+
+আরও জানুন: [CLAUDE.md-এর পুরো গাইড](/bn/docs/foundations/claude-md)
+
+---
+
+## Slash command কী?
+
+**যে shortcut আপনি সরাসরি Claude Code-এ type করেন।** `/` দিয়ে শুরু করুন, আগে থেকে তৈরি একটা কাজ সঙ্গে সঙ্গে চালু হবে।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: '/init' },
+  { kind: 'thinking', verb: 'Analyzing', ms: 900 },
+  { kind: 'tool', name: 'Write', arg: 'CLAUDE.md', result: 'Wrote 38 lines to CLAUDE.md' },
+  { kind: 'say', text: 'আপনার stack, script আর folder-এর বিন্যাস দিয়ে CLAUDE.md বানিয়েছি।' },
+  { kind: 'prompt', text: '/model haiku' },
+  { kind: 'output', text: 'Set model to Haiku 5.5' },
+  { kind: 'prompt', text: '/compact' },
+  { kind: 'output', text: 'Compacted (ctrl+o to see full summary)' },
+]} />
+
+প্রথম দিনেই যেগুলো জানা দরকার:
+
+- `/help`: কী কী আছে সব দেখুন
+- `/clear`: নতুন করে শুরু (আগের conversation মুছে যায়)
+- `/compact`: Claude যা বুঝেছে তা না হারিয়ে context ছোট করে আনে (`/clear`-এর আগে এটা ব্যবহার করুন)
+- `/cost`: এই session-এ কত খরচ হলো দেখুন
+- `/model opus` / `/model sonnet` / `/model haiku`: session-এর মাঝখানেই AI model বদলান
+- `/init`: আপনার project-এর জন্য নিজে থেকে একটা CLAUDE.md বানিয়ে দেয়
+- `/rewind`: conversation-এর শেষ ধাপটা ফিরিয়ে নেয়
+
+আরও জানুন: [Command-এর পুরো cheatsheet](/docs/foundations/shortcuts) (ইংরেজিতে)
+
+### React design system publish করা
+
+`/design-sync [hint]` (যেমন `/design-sync Acme DS`) Claude Code-এর সঙ্গেই আসা একটা skill, যা আপনার repo-র React design system-কে claude.ai-তে একটা Design System artifact হিসেবে publish করে। এটা আপনার component-গুলো upload করে। তাই এটাকে নিজের কম্পিউটারে preview দেখা ভাববেন না, এটা publish করা।
+
+Artifact sync করতে লাগে Claude Code v2.1.329 বা তার পরের version, feature-flag fetching চালু থাকা, আর এমন একটা local session যেখানে [artifact পাওয়া যায়](https://code.claude.com/docs/en/artifacts#availability)। Third-party provider-এ বা Claude apps gateway দিয়ে গেলে command-টা পাওয়া যায় না, আর cloud session বা `claude remote-control` session থেকে artifact-এ sync করা যায় না। Team আর Enterprise-এ organization-এর setting খাটে (Design systems toggle আর custom-role capability সহ), আর আগে থেকে থাকা artifact update করতে owner বা editor access লাগে, public link ছাড়া।
+
+এই শর্তগুলো না মিললে sync থেমে যায়, অথবা local build করার প্রস্তাব দেয়। আলাদা claude.ai/design বন্ধ হয়েছে December 14, 2026-এ। তাই 2.1.349 থেকে `/design-sync` শুধু Design System artifact-এই publish করে, আর `/design-login` সরিয়ে দেওয়া হয়েছে। পুরো ধাপগুলো আছে [Sync a design system from your repository](https://code.claude.com/docs/en/artifacts#sync-a-design-system-from-your-repository)-এ।
+
+---
+
+## Skill কী?
+
+**নিজের বানানো slash command, যা তৈরি হয় একটা Markdown file দিয়ে।** কোনো code লাগে না।
+
+Skill হলো একটা `.md` file, যেখানে একটা কাজের ধারা লেখা থাকে। এটা `~/.claude/skills/`-এ রাখলে প্রতিটা session-এ সেটা একটা `/skill-name` command হয়ে যায়। Project-এর `.claude/skills/` folder-এ রাখলে সেটা শুধু ওই project-এর থাকে।
+
+একদম ছোট একটা উদাহরণ। `commit.md` নামে একটা file বানান:
+
+```markdown
+# Commit
+
+Stage all changes, write a conventional commit message based on the diff,
+and commit. Always include a short summary of what changed and why.
+```
+
+এখন যেকোনো session-এ `/commit` লিখুন, Claude ওই কাজটা করে ফেলবে, আপনাকে গোড়া থেকে কিছু বোঝাতে হবে না। প্রতিবার।
+
+"AI ব্যবহার করা" আর "নিজের একটা system থাকা"-র মধ্যে পার্থক্য গড়ে দেয় skill। একবার setup, তারপর যতবার খুশি ব্যবহার।
+
+আরও জানুন: [আপনার প্রথম skill বানানো](/docs/patterns/skills) (ইংরেজিতে)
+
+---
+
+## Hook কী?
+
+**যে shell command Claude কিছু করার আগে বা পরে নিজে থেকে চলে।** Git hook-এর মতোই, শুধু এগুলো Claude Code-এর কাজের জন্য।
+
+এগুলো ঠিক করতে হয় `.claude/settings.json`-এ। চালু হতে আপনার কিছু মনে রাখা লাগে না।
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [{
+      "matcher": "Write",
+      "command": "prettier --write $FILE_PATH"
+    }],
+    "PreToolUse": [{
+      "matcher": "Bash",
+      "command": "bash .claude/hooks/check-alerts.sh"
+    }]
+  }
+}
+```
+
+চারটা মুহূর্তে hook বসাতে পারেন:
+
+- `PreToolUse`: Claude কোনো tool (Read, Write, Bash ইত্যাদি) চালানোর আগে
+- `PostToolUse`: কোনো tool-এর কাজ শেষ হওয়ার পরে
+- `SessionStart`: নতুন session খোলার সময়
+- `SessionEnd`: session বন্ধ হওয়ার সময়
+
+সাধারণ ব্যবহার: Claude file লেখার পর সেটা নিজে থেকে format করা, commit-এর আগে security scan চালানো, CI-তে Claude কী করছে তার log রাখা।
+
+আরও জানুন: [Hook-এর গাইড](/docs/patterns/hooks) (ইংরেজিতে)
+
+---
+
+## MCP কী?
+
+**আপনার কম্পিউটারের file-এর বাইরের tool-এর সঙ্গে Claude যেভাবে যুক্ত হয়।** MCP-র পুরো নাম Model Context Protocol। এটা একটা standard, যা দিয়ে Claude কথা বলতে পারে GitHub, Slack, Jira, database আর আরও অনেক service-এর সঙ্গে।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'কোন PR-গুলো আমার review-এর অপেক্ষায় আছে?' },
+  { kind: 'thinking', verb: 'Searching', ms: 800 },
+  { kind: 'tool', name: 'github - search_pull_requests (MCP)', arg: 'query: "is:open review-requested:@me"', result: 'Found 2 pull requests' },
+  { kind: 'say', text: 'দুটো PR আপনার অপেক্ষায় আছে:\n#142 Fix login redirect loop (Sarah)\n#145 Add dark mode (Marcus)' },
+  { kind: 'prompt', text: '#142 review করে inline comment দিন' },
+  { kind: 'tool', name: 'github - create_pull_request_review (MCP)', arg: 'pull_number: 142', result: 'Review submitted with 3 comments' },
+]} />
+
+MCP server ঠিক করতে হয় `.mcp.json`-এ। প্রতিটা server Claude-কে কিছু ক্ষমতা দেয়: GitHub-এর PR পড়া, Slack-এ message দেওয়া, আপনার database-এ query চালানো। আপনি কী চাইছেন তা দেখে Claude ঠিক server-টা বেছে নেয়।
+
+আরও জানুন: [MCP setup-এর গাইড](/docs/patterns/mcp-servers) (ইংরেজিতে)
+
+---
+
+## Context window কী?
+
+**Claude একবারে কতটা "দেখতে" পায়।** কাজ করার সময়ের স্মৃতি। Claude যে file পড়ে, আপনি যে message পাঠান, সে যে output তৈরি করে, session চলার সময় এর সবই context window-এর ভেতরে থাকে।
+
+এখনকার model-গুলো ১০ লাখ token পর্যন্ত নিতে পারে (মোটামুটি ৭,৫০,০০০ ইংরেজি শব্দ)। শুনতে বিশাল, আর সত্যিই তাই। কিন্তু অনেক file নিয়ে লম্বা session যতটা ভাবছেন তার চেয়ে তাড়াতাড়ি ভরে যায়।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: '/context' },
+  { kind: 'output', text: 'claude-opus-5-6 · 710k/1000k tokens (71%)' },
+  { kind: 'prompt', text: '/compact' },
+  { kind: 'thinking', verb: 'Compacting conversation', ms: 1400 },
+  { kind: 'output', text: 'Compacted (ctrl+o to see full summary)' },
+  { kind: 'prompt', text: '/context' },
+  { kind: 'output', text: 'claude-opus-5-6 · 64k/1000k tokens (6%)' },
+]} />
+
+Context ভরে গেলে Claude Code নিজে থেকেই conversation ছোট করে আনে। অথবা আপনি নিজে `/compact` দিয়ে করতে পারেন। এতে জরুরি অংশগুলো থাকে, বাকিটার summary হয়ে যায়। কতটা ভরেছে দেখতে `/context` ব্যবহার করুন।
+
+আরও জানুন: [Context window বিস্তারিত](/docs/foundations/context-window) (ইংরেজিতে)
+
+---
+
+## Model কী?
+
+**আসল AI মগজ, যে কাজটা করে।** Claude Code চলে তিনটা model-এ, যাদের গতি, ক্ষমতা আর খরচ আলাদা।
+
+| Model | গতি | কোন কাজে সবচেয়ে ভালো |
+|---|---|---|
+| **Opus 5.6** | মাঝারি | জটিল সিদ্ধান্ত, architecture, অনেক file জুড়ে refactor। এটাই default। |
+| **Sonnet 5.6** | দ্রুত | রোজকার বেশিরভাগ কাজ, Opus-এর অর্ধেক দামে |
+| **Haiku 5.5** | সবচেয়ে দ্রুত | ছোটখাটো edit, সহজ প্রশ্ন, linting |
+
+Claude Code শুরু হয় Opus 5.6-এ, `medium` effort-এ। খরচ কমাতে চাইলে রোজকার কাজে Sonnet-এ নেমে আসুন, আর সমস্যা সত্যিই কঠিন হলে `/effort` দিয়ে effort বাড়ান। কাজ একদম সামান্য হলে আর গভীরতার চেয়ে গতি বেশি জরুরি হলে Haiku-তে যান।
+
+```
+/model opus     # Big task? Bring in the senior model.
+/model sonnet   # Back to the daily driver.
+/model haiku    # Just checking a typo? Use the fast one.
+```
+
+Session-এর মাঝখানে যেকোনো সময় বদলাতে পারেন। Conversation না থেমেই চলতে থাকে।
+
+আরও জানুন: [কোন Claude model ব্যবহার করব?](/bn/docs/foundations/model-selection)
+
+---
+
+## Memory system কী?
+
+**Claude যেভাবে এক session থেকে আরেক session-এ জিনিস মনে রাখে।** এমনিতে প্রতিটা session একদম ফাঁকা অবস্থায় শুরু হয়। Memory system এই সমস্যাটা মেটায়।
+
+Claude Code-এর memory file দিয়ে তৈরি: সাধারণ Markdown file, যা Claude session-এর শুরুতে পড়ে। দুটো স্তর আছে:
+
+**Project memory** (`CLAUDE.md` আর `.claude/`-এর file-গুলো): এই নির্দিষ্ট project নিয়ে Claude যা জানে। Tech stack, নিয়ম, এখনকার অবস্থা।
+
+**User memory** (`~/.claude/MEMORY.md`): সব project মিলিয়ে আপনার সম্পর্কে Claude যা জানে। Preference, লেখার style, আগে আপনি যা শুধরে দিয়েছেন।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'গতকালের API-র কাজটা চালিয়ে যান' },
+  { kind: 'thinking', verb: 'Recalling', ms: 900 },
+  { kind: 'tool', name: 'Read', arg: '.claude/memory/current-sprint.md', result: 'Read 24 lines' },
+  { kind: 'say', text: 'API refactor প্রায় ৬০% হয়েছে, আর আটকে আছে auth middleware-এ।\nওখান থেকেই ধরছি, শুরু করছি middleware.ts-এর token check দিয়ে।' },
+]} />
+
+Memory না থাকলে প্রতিটা session-এ একই কথা আবার বলতে হয়। থাকলে Claude Code-এর কাজ জমতে থাকে: যত দিন ব্যবহার করবেন, তত বেশি কাজে লাগবে।
+
+আরও জানুন: [Memory system-এর গাইড](/docs/foundations/memory-system) (ইংরেজিতে)
