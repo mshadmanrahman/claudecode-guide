@@ -34,6 +34,7 @@ const COLUMNS: ReadonlyArray<FooterColumn> = [
       { label: "Docs", href: "/docs" },
       { label: "Tutorials", href: "/tutorials" },
       { label: "Recipes", href: "/docs/workflows/daily-practice" },
+      { label: "Free tools", href: "/tools" },
       { label: "Primitives", href: "/primitives" },
       { label: "Skills", href: "/skills" },
       { label: "Certification", href: "/certification" },
