@@ -1,9 +1,30 @@
 ---
 title: "Claude Code কী?"
-description: "ChatGPT আপনাকে বলে দেয় কী করতে হবে। Claude Code কাজটা নিজেই করে দেয়। এটা কী, কোন কাজে সত্যিই ভালো, আর আপনার সময় দেওয়ার মতো কি না, এখানে দেখুন।"
-sourceHash: "7a987132af7cb56e"
-translatedAt: "2026-12-21"
+seoTitle: "Claude Code কী? খরচ, কাজ আর কোথায় চলে"
+description: "Claude Code হলো Anthropic-এর AI agent, যা আপনার file edit করে আর আপনার হয়ে command চালায়। এটা কাদের জন্য, খরচ কত (এটা free না), আর কোথায় চলে।"
+checkedOn: "2026-12-31"
+sources:
+  - title: "Claude Code overview"
+    url: "https://code.claude.com/docs/en/overview"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Claude Code model configuration"
+    url: "https://code.claude.com/docs/en/model-config"
+  - title: "Claude API pricing"
+    url: "https://platform.claude.com/docs/en/about-claude/pricing"
+  - title: "Claude Code advanced setup"
+    url: "https://code.claude.com/docs/en/setup"
+  - title: "Computer use in Claude Code"
+    url: "https://code.claude.com/docs/en/computer-use"
+  - title: "Agent teams"
+    url: "https://code.claude.com/docs/en/agent-teams"
+sourceHash: "716c4dfcfe752967"
+translatedAt: "2026-12-31"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+Claude Code হলো Anthropic-এর একটা AI agent, যা আপনার কম্পিউটারের একটা folder-এর ভেতরে কাজ করে। আপনি সহজ ভাষায় বলেন, আর সে আপনার file পড়ে, সেগুলো edit করে, command চালায় আর ফল মিলিয়ে দেখে। এটা free না: প্রতিটা paid Claude plan-এর সঙ্গে এটা আসে, যার শুরু মাসে $20-এর Pro দিয়ে, আর এটা চলে terminal-এ, desktop app-এ, VS Code-এ, JetBrains-এ আর web browser-এ।
 
 ## ৩০ সেকেন্ডে মূল কথা
 
@@ -22,32 +43,39 @@ ChatGPT যদি এমন কেউ হয় যাকে আপনি পর
 
 ## ChatGPT-এর সঙ্গে এর পার্থক্য কী?
 
-সবাই এই প্রশ্নটাই করে। সোজাসাপ্টা উত্তর:
+সবাই এই প্রশ্নটাই করে। সোজাসাপ্টা উত্তর: chat app, সেটা ChatGPT হোক বা Claude-এর নিজের app, কাজ করে একটা conversation-এর ভেতরে। Claude Code কাজ করে আপনার folder-এ।
 
-| | ChatGPT | Claude Code |
+| | Chat app | Claude Code |
 |---|---|---|
-| **কোথায় চলে** | browser tab-এ বা ChatGPT app-এ | আপনার কম্পিউটারে (অথবা browser-এ) |
-| **কী দেখতে পায়** | আপনি যা paste বা upload করেন, আর যে app connect করেন (যেমন Gmail) | আপনার পুরো project folder |
-| **কী করতে পারে** | text-এ উত্তর দেয় | file পড়ে, file লেখে, command চালায়, code test করে, deploy করে |
-| **Memory** | Memory চালু থাকলে আপনার preference আর আগের chat-এর details মনে রাখে | আপনার preference, project আর আগের সিদ্ধান্তগুলো মনে রাখে |
-| **Output** | text, যা আপনি copy-paste করেন | আপনার কম্পিউটারে আসল file |
-| **সবচেয়ে ভালো যেখানে** | প্রশ্ন আর brainstorming | আসল জিনিস বানানো, ঠিক করা আর ship করা |
+| **কাজটা কোথায় হয়** | Conversation-এর ভেতরে | আপনার কম্পিউটারের একটা folder-এ, অথবা আপনার code-এর একটা cloud copy-তে |
+| **কী দেখতে পায়** | আপনি যা paste, upload বা connect করেন | যে folder-এ এটা খোলেন, তার file-গুলো |
+| **আপনি কী ফেরত পান** | একটা উত্তর, অথবা download করার মতো একটা file | বদলে যাওয়া file, আগেই save করা, সঙ্গে সে যেসব command চালিয়েছে |
+| **ধাপগুলো কে করে** | আপনি ফলটা copy করে নিজে বসান | সে পরিবর্তনটা করে, তারপর আপনি দেখে নেন |
+| **সবচেয়ে ভালো যেখানে** | প্রশ্ন, লেখালেখি আর brainstorming | অনেক file জুড়ে বানানো, ঠিক করা আর কাজ automate করা |
 
 কোনোটাই "বেশি ভালো" না। দুটো আলাদা কাজের জন্য আলাদা tool।
 
 Browse করার সময় চট করে একটা উত্তর দরকার? ChatGPT। কিছু বানাতে হবে, একটা bug ঠিক করতে হবে, বা কোনো workflow automate করতে হবে? Claude Code।
+
+পাশাপাশি পুরো তুলনা দেখতে পড়ুন [Claude Code নাকি ChatGPT](/bn/docs/comparisons/vs-chatgpt)।
+
+### Claude Code আর Claude কি একই জিনিস?
+
+একই company, একই model, একই subscription, কিন্তু দুটো আলাদা tool। Claude (claude.ai-এর app, desktop-এ আর আপনার phone-এ) হলো chat করা, লেখা আর document বানানোর জায়গা। Claude Code হলো সেই জায়গা, যেখানে Claude আপনার file নিয়ে কাজ করে আর command চালায়। একটাই paid plan-এ দুটোই পাওয়া যায়, আর দুটোই একই usage-এর বরাদ্দ থেকে খরচ করে।
+
+পার্থক্যগুলো আর কোনটা বেছে নেবেন, তা আছে [Claude নাকি Claude Code](/bn/docs/comparisons/vs-claude-web)-এ।
 
 ## আসলে এটা কী কী করতে পারে?
 
 মানুষ প্রতিদিন যেসব আসল কাজে এটা ব্যবহার করে, তার কয়েকটা নিচে দেখুন।
 
 ### আপনি যদি একদম নতুন হন
-- **একটা personal website বানান** একদম শূন্য থেকে, মোটামুটি ৩০ মিনিটে
+- **একটা personal website বানান** একদম শূন্য থেকে
 - **বিরক্তিকর কাজ automate করুন**, যেমন file rename করা, folder গোছানো বা spreadsheet process করা
 - **Code করা শিখুন**, Claude পাশে থেকে বুঝিয়ে দেবে আর আপনার সঙ্গে বানাবে
 
 ### আপনি যদি প্রোডাক্ট ম্যানেজার হন
-- **Meeting notes থেকে Jira ticket বানান** কয়েক সেকেন্ডে
+- **Meeting notes থেকে Jira ticket বানান**, Jira connect করে নেওয়ার পর
 - **Competitive analysis লিখুন**, বিভিন্ন product নিয়ে research আর তুলনা করে
 - **Slide deck outline আর status report বানান** আপনার project data থেকে
 
@@ -69,7 +97,11 @@ Claude Code শুরু হয়েছিল developer-দের tool হি�
 
 এই site-এর tutorial-গুলো এমন মানুষের জন্য লেখা, যারা কখনো code ছুঁয়েও দেখেননি। আপনি কী চান সেটা বুঝিয়ে বলতে পারলেই Claude Code দিয়ে বানাতে পারবেন।
 
+একটা সৎ সতর্কতা: আপনার কাজ যদি লেখালেখি, plan করা বা document নিয়ে হয়, folder-এর file নিয়ে না, তাহলে সাধারণ Claude app-ই হয়তো আপনার জন্য যথেষ্ট। বেছে নিতে সাহায্য করবে [কোন Claude interface ব্যবহার করবেন](/bn/docs/foundations/which-interface)।
+
 ## খরচ কত?
+
+Claude Code free না। Free plan-এ এটা নেই, আর এর আলাদা কোনো দামও নেই: যেকোনো paid Claude plan-এর সঙ্গেই এটা পাবেন।
 
 | Plan | দাম | কী পাবেন |
 |---|---|---|
@@ -77,33 +109,54 @@ Claude Code শুরু হয়েছিল developer-দের tool হি�
 | **Pro** | $20/মাস (বছরে একবারে bill করলে $17/মাস) | Claude Code সহ। বেশিরভাগ মানুষের জন্য এটাই যথেষ্ট। |
 | **Max** | $100/মাস | প্রতি ৫ ঘণ্টায় আর প্রতি সপ্তাহে Pro-এর 5x usage। যারা সারাদিন Claude ব্যবহার করেন, তাদের জন্য। |
 | **Ultra** | $200/মাস | Pro-এর 10x weekly usage, verified account-এ ৫ ঘণ্টার কোনো limit নেই। সবচেয়ে লম্বা কাজের জন্য। |
-| **API** | যতটুকু ব্যবহার, ততটুকু দাম | যে developer-রা Claude-এর ওপর নিজেদের কিছু বানান, তাদের জন্য। |
+| **Team** | Standard seat-এ প্রতি seat $25/মাস (বছরের bill-এ $20) | Claude Code সহ, সঙ্গে এক জায়গা থেকে billing আর admin control। 2 থেকে 150 জনের দলের জন্য। |
+| **Enterprise** | প্রতি seat $20/মাস, সঙ্গে API-র দরে usage | বড় প্রতিষ্ঠানের জন্য। Claude Code পাবেন কি না তা নির্ভর করে আপনার seat আর role-এর ওপর। |
+| **API** | যতটুকু ব্যবহার, ততটুকু দাম | যে developer-রা Claude-এর ওপর নিজেদের কিছু বানান, তাদের জন্য। Claude Console account দিয়েও Claude Code-এ sign in করে ব্যবহার অনুযায়ী টাকা দেওয়া যায়, কোনো subscription ছাড়া। |
 
-Anthropic-এর [pricing page](https://claude.com/pricing) থেকে নেওয়া, December 2026-এ যাচাই করা।
+Anthropic-এর [pricing page](https://claude.com/pricing) থেকে নেওয়া, December 2026-এ যাচাই করা। দামে tax ধরা নেই। বাংলাদেশ থেকে টাকা দেওয়ার উপায় আছে [দাম আর payment-এর page](/bn/pricing)-এ।
 
 বেশিরভাগ মানুষ Pro দিয়ে শুরু করেন। দাম আর সুবিধার হিসেবে এটাই সবচেয়ে মানানসই।
 
 **আপনার জন্য কোন plan ঠিক?** [বিস্তারিত তুলনা](/bn/docs/comparisons/pro-vs-max) পড়ে দেখুন।
 
+## এটা কোথায় চলে?
+
+Claude Code একটাই engine, যার কয়েকটা দরজা। আপনার settings আর project-এর instruction সবগুলোতেই একই থাকে।
+
+| কোথায় | এটা কী | Terminal লাগে? |
+|---|---|---|
+| **Terminal** | আসল command-line tool, Mac, Windows আর Linux-এ | হ্যাঁ |
+| **Desktop app** | Claude app-এর **Code** tab, Mac আর Windows-এ। Linux-এ beta চলছে। | না |
+| **VS Code** | একটা extension, যা আপনার file-এর পাশে একটা chat panel যোগ করে। Cursor-এও চলে। | না |
+| **JetBrains** | IntelliJ IDEA, PyCharm, WebStorm আর অন্যগুলোর জন্য একটা plugin | হ্যাঁ। এটা terminal-এর সংস্করণটাই ব্যবহার করে। |
+| **Web আর phone** | Browser-এ claude.ai/code, অথবা iOS আর Android-এর Claude app। এটা Anthropic-এর server-এ চলে, GitHub repository-তে থাকা code-এর ওপর। | না |
+
+যেকোনোটা setup করতে দেখুন [Claude Code install করার নিয়ম](/bn/docs/foundations/installation)। বেছে নিতে সাহায্য লাগলে দেখুন [কোন Claude interface ব্যবহার করবেন](/bn/docs/foundations/which-interface)।
+
 ## এর পেছনের model-গুলো
 
-Claude Code চলে তিনটা AI model-এ। আপনাকে হাতে বেছে নিতে হবে না: Pro, Max আর Team-এ এটা Opus 5.6 দিয়ে `medium` effort-এ শুরু হয় (Enterprise-এ admin 5.6 চালু না করা পর্যন্ত Opus 5.5-ই থাকে), আর `/model` দিয়ে বদলাতে পারেন। {/* factory:allow-5.5 */} তবে কী নিয়ে কাজ করছেন তা জানা থাকলে সুবিধা হয়:
+Claude Code চলে Anthropic-এর Claude model-এ। আপনাকে হাতে বেছে নিতে হবে না: Pro, Max, Ultra আর Team-এ এটা Opus 5.6 দিয়ে `medium` effort-এ শুরু হয় (Enterprise-এ admin 5.6 চালু না করা পর্যন্ত Opus 5.5-ই থাকে), আর `/model` দিয়ে বদলাতে পারেন। {/* factory:allow-5.5 */}
 
-- **Claude Opus 5.6**: সবচেয়ে গভীরভাবে চিন্তা করে, আর এটাই default। 1M <VocabBridge term="token" explanation="text-এর ছোট একটা টুকরো (মোটামুটি একটা শব্দ), যা দিয়ে AI model মাপে সে কতটা পড়ল আর লিখল।">token</VocabBridge> <VocabBridge term="context window" explanation="AI একবারে কতটা text 'দেখতে' পায়: অনেকটা যেন একসঙ্গে মাথায় কত পাতা ধরে রাখতে পারে।">context window</VocabBridge>। সমস্যা সত্যিই কঠিন হলে আর প্রথমবারেই ঠিক উত্তর লাগলে এটা ব্যবহার করুন।
-- **Claude Sonnet 5.6**: দ্রুত আর দক্ষ। Opus-এর অর্ধেক দামে প্রতিদিনের বেশিরভাগ কাজ সামলায়।
+তবে কী নিয়ে কাজ করছেন তা জানা থাকলে সুবিধা হয়:
+
+- **Claude Opus 5.6**: এটাই default, তাই না বদলালে আপনি এটাই ব্যবহার করছেন। 1M <VocabBridge term="token" explanation="text-এর ছোট একটা টুকরো (মোটামুটি একটা শব্দ), যা দিয়ে AI model মাপে সে কতটা পড়ল আর লিখল।">token</VocabBridge> <VocabBridge term="context window" explanation="AI একবারে কতটা text 'দেখতে' পায়: অনেকটা যেন একসঙ্গে মাথায় কত পাতা ধরে রাখতে পারে।">context window</VocabBridge>।
+- **Claude Sonnet 5.6**: দ্রুত আর দক্ষ। API-তে Opus-এর অর্ধেক দামে প্রতিদিনের বেশিরভাগ কাজ সামলায়।
 - **Claude Haiku 5.5**: সবচেয়ে দ্রুত আর সবচেয়ে সস্তা; 100K token পর্যন্ত prompt-এ Sonnet-এর দামের বিশ ভাগের এক ভাগ ($2 / $0.10 = 20)। ছোটখাটো edit, summary আর সহজ lookup-এর জন্য দারুণ।
+- **Claude Fable 5.2**: Claude Code-এর সবচেয়ে সক্ষম model, এক বসায় শেষ হয় না এমন বড় কাজের জন্য বানানো। এটা কখনো default থাকে না। `/model fable` দিয়ে আপনি নিজে বেছে নেন। Pro-তে এর দাম দিতে হয় plan-এর ওপরে usage credits দিয়ে। Max আর Ultra-তে এটা ধরা আছে, সাপ্তাহিক limit-এর অর্ধেক পর্যন্ত।
+
+কোনটা কখন কাজে লাগে তা আছে [কোন model ব্যবহার করব](/bn/docs/foundations/model-selection)-এ।
 
 ## 2026-এ নতুন কী?
 
 সম্প্রতি Claude Code-এ অনেক কিছু এসেছে। এর মধ্যে যেগুলো জানা দরকার:
 
-- **Computer Use** (March 2026): Claude আপনার screen দেখতে পারে, button-এ click করতে পারে আর বিভিন্ন app-এর ভেতরে ঘুরে কাজ করতে পারে। আপনি চালু না করা পর্যন্ত এটা বন্ধ থাকে: desktop app-এ **Settings > Capabilities** থেকে, অথবা terminal-এ `/mcp` দিয়ে চালু করুন। Mac-এ এর সঙ্গে Accessibility আর Screen Recording permission-ও দিতে হয়। Pro, Max আর Ultra-তে পাওয়া যায়, আর Team ও Enterprise-এ Owner চালু করলে beta হিসেবে পাওয়া যায়।
-- **Desktop App**: Mac, Windows আর Linux-এ পুরোদস্তুর native app। Terminal লাগে না।
-- **Web App**: claude.ai/code-এ Claude Code ব্যবহার করুন। কিছুই install করতে হয় না।
+- **Computer Use**: Claude আপনার screen দেখতে পারে, button-এ click করতে পারে আর বিভিন্ন app-এর ভেতরে ঘুরে কাজ করতে পারে। আপনি চালু না করা পর্যন্ত এটা বন্ধ থাকে: desktop app-এ **Settings > Capabilities** থেকে, অথবা terminal-এ `/mcp` দিয়ে চালু করুন (ওখানে শুধু Mac-এ)। Mac-এ এর সঙ্গে Accessibility আর Screen Recording permission-ও দিতে হয়। Pro, Max আর Ultra-তে পাওয়া যায়, আর Team ও Enterprise-এ Owner চালু করলে beta হিসেবে পাওয়া যায়।
+- **Desktop App**: Mac আর Windows-এ পুরোদস্তুর native app, সঙ্গে Ubuntu আর Debian-এর জন্য একটা Linux beta। Terminal লাগে না।
+- **Web App**: claude.ai/code-এ Claude Code ব্যবহার করুন। কিছুই install করতে হয় না। এটা GitHub repository-তে থাকা code নিয়ে কাজ করে।
 - **1M Token Context**: Opus আর Sonnet দুটোই এক session-এ বিশাল project সামলাতে পারে।
 - **Skills**: একটা সাধারণ Markdown file দিয়ে নিজের custom <VocabBridge term="slash commands" explanation="/ দিয়ে শুরু হওয়া shortcut, যা লিখলে নির্দিষ্ট একটা কাজ চালু হয়, যেমন /commit বা /review।">slash commands</VocabBridge> বানান। কোনো code লাগে না।
-- **Agent Teams**: একসঙ্গে একাধিক Claude session চালান, প্রতিটা আলাদা একটা কাজে মন দেয়।
-- **<VocabBridge term="MCP" explanation="Model Context Protocol: একটা standard, যা দিয়ে Claude অন্য tool-এর সঙ্গে যুক্ত হতে পারে, যেমন GitHub, Slack বা database।">MCP</VocabBridge> Protocol**: Claude-কে GitHub, Slack, Jira, database আর আরও 50+ tool-এর সঙ্গে যুক্ত করুন।
+- **Agent Teams**: একসঙ্গে একাধিক Claude session চালান, প্রতিটা আলাদা একটা কাজে মন দেয়। এটা এখনো পরীক্ষামূলক আর default-এ বন্ধ, আর এক session-এর চেয়ে আপনার বরাদ্দ অনেক বেশি খরচ করে।
+- **<VocabBridge term="MCP" explanation="Model Context Protocol: একটা standard, যা দিয়ে Claude অন্য tool-এর সঙ্গে যুক্ত হতে পারে, যেমন GitHub, Slack বা database।">MCP</VocabBridge> Protocol**: Claude-কে GitHub, Slack, Jira, database আর অন্য tool-এর সঙ্গে যুক্ত করুন।
 
 ## কোথা থেকে শুরু করবেন
 
@@ -114,3 +167,55 @@ Claude Code চলে তিনটা AI model-এ। আপনাকে হা�
 3. **আমি শুধু install করতে চাই**: [Installation Guide](/bn/docs/foundations/installation)।
 
 যেকোনো একটা বেছে নিন আর শুরু করে দিন।
+
+## Claude Code নিয়ে প্রায়ই যা জিজ্ঞেস করা হয়
+
+<FaqSchema
+  items={[
+    {
+      question: 'Claude Code কি free?',
+      answer:
+        'না। Free Claude plan-এ Claude Code নেই। যেকোনো paid plan-এর সঙ্গে এটা পাবেন, যার শুরু মাসে $20-এর Claude Pro দিয়ে (বছরের bill-এ মাসে $17), অথবা Claude Console account দিয়ে ব্যবহার অনুযায়ী টাকা দিয়ে।',
+    },
+    {
+      question: 'Claude আর Claude Code-এর মধ্যে পার্থক্য কী?',
+      answer:
+        'Claude হলো claude.ai-এর chat app, desktop-এ আর mobile-এ, যেখানে আপনি প্রশ্ন করেন, লেখেন আর document বানান। Claude Code একটা agent, যা একটা folder-এর file নিয়ে কাজ করে আর আপনার হয়ে command চালায়। দুটোই একই model আর একই paid plan ব্যবহার করে।',
+    },
+    {
+      question: 'Claude Code ব্যবহার করতে কি code জানতে হয়?',
+      answer:
+        'না। আপনি সহজ ভাষায় বলেন কী চান, আর সে যা বানায় তা দেখে নেন। Desktop app আর web-এর সংস্করণে terminal লাগে না। বড় project-এ কিছুটা code জানা থাকলে তার কাজ মিলিয়ে দেখতে সুবিধা হয়।',
+    },
+    {
+      question: 'Claude Code কি Windows-এ চলে?',
+      answer:
+        'হ্যাঁ। এটা Windows 10 version 1809 বা তার পরের version-এ চলে, সরাসরি PowerShell বা CMD-তে, অথবা WSL-এর ভেতরে। এটা macOS 13 বা তার পরের version-এ আর Linux-এও চলে, আর desktop app পাওয়া যায় Windows আর Mac-এর জন্য।',
+    },
+    {
+      question: 'Claude Code কে বানায়?',
+      answer:
+        'Anthropic, যে company Claude model বানায়। Claude Code হলো file আর code নিয়ে কাজ করার জন্য তার agent, আর Claude app-এর একই subscription-এ এটা ধরা আছে।',
+    },
+  ]}
+/>
+
+### Claude Code কি free?
+
+না। Free Claude plan-এ Claude Code নেই। যেকোনো paid plan-এর সঙ্গে এটা পাবেন, যার শুরু মাসে $20-এর Claude Pro দিয়ে (বছরের bill-এ মাসে $17), অথবা Claude Console account দিয়ে ব্যবহার অনুযায়ী টাকা দিয়ে।
+
+### Claude আর Claude Code-এর মধ্যে পার্থক্য কী?
+
+Claude হলো claude.ai-এর chat app, desktop-এ আর mobile-এ, যেখানে আপনি প্রশ্ন করেন, লেখেন আর document বানান। Claude Code একটা agent, যা একটা folder-এর file নিয়ে কাজ করে আর আপনার হয়ে command চালায়। দুটোই একই model আর একই paid plan ব্যবহার করে।
+
+### Claude Code ব্যবহার করতে কি code জানতে হয়?
+
+না। আপনি সহজ ভাষায় বলেন কী চান, আর সে যা বানায় তা দেখে নেন। Desktop app আর web-এর সংস্করণে terminal লাগে না। বড় project-এ কিছুটা code জানা থাকলে তার কাজ মিলিয়ে দেখতে সুবিধা হয়।
+
+### Claude Code কি Windows-এ চলে?
+
+হ্যাঁ। এটা Windows 10 version 1809 বা তার পরের version-এ চলে, সরাসরি PowerShell বা CMD-তে, অথবা WSL-এর ভেতরে। এটা macOS 13 বা তার পরের version-এ আর Linux-এও চলে, আর desktop app পাওয়া যায় Windows আর Mac-এর জন্য।
+
+### Claude Code কে বানায়?
+
+Anthropic, যে company Claude model বানায়। Claude Code হলো file আর code নিয়ে কাজ করার জন্য তার agent, আর Claude app-এর একই subscription-এ এটা ধরা আছে।

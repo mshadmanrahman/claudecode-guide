@@ -118,7 +118,11 @@ export function RootDocument({ lang, children }: RootDocumentProps) {
             attribute: "class",
             enableSystem: true,
           }}
-          search={{ options: { api: lang === "bn" ? "/api/search?locale=bn" : "/api/search" } }}
+          // preload: false keeps the search code off every page load. It arrives when someone opens search.
+          search={{
+            preload: false,
+            options: { api: lang === "bn" ? "/api/search?locale=bn" : "/api/search" },
+          }}
         >
           {children}
         </RootProvider>

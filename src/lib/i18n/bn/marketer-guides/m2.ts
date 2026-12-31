@@ -3,8 +3,8 @@ import type { Translation } from "@/lib/i18n/bn/tutorials";
 
 export const BN_MARKETER_GUIDES_M2: Partial<Record<string, Translation<MarketerGuide>>> = {
   "write-ad-copy-with-claude": {
-    sourceHash: "8bc5a584485d1d0e",
-    translatedAt: "2026-12-25",
+    sourceHash: "2ba01ab989368c76",
+    translatedAt: "2026-12-31",
     content: {
       title: "Claude দিয়ে ad copy লিখুন",
       slug: "write-ad-copy-with-claude",
@@ -18,7 +18,7 @@ export const BN_MARKETER_GUIDES_M2: Partial<Record<string, Translation<MarketerG
         scene:
           "আগামী সপ্তাহে campaign live হবে। A/B test-এর জন্য ৫টা ad variation লাগবে, আর আপনি একটা খালি doc-এর দিকে তাকিয়ে আছেন।",
         outcome:
-          "এই guide শেষ করলে ১০ মিনিটে আপনার হাতে যত ad copy variation থাকবে, বেশিরভাগ মানুষ সারা দিনেও তত লেখে না।",
+          "এই guide শেষ করলে আপনার হাতে থাকবে test করার মতো ad copy variation-এর পুরো একটা set, একটাই brief থেকে লেখা।",
       },
       outcomes: [
         "A/B test-এর জন্য তৈরি কয়েকটা ad variation",
@@ -62,7 +62,7 @@ export const BN_MARKETER_GUIDES_M2: Partial<Record<string, Translation<MarketerG
         {
           title: "Claude-কে দিয়েই তার লেখা যাচাই করান",
           description:
-            "Variation-গুলো পাওয়ার পর জিজ্ঞেস করুন: \"এর মধ্যে আপনি কোনটায় click করতেন, কেন? সবচেয়ে দুর্বল কোনটা, কেন?\" দুর্বল hook বা যে দাবিটা মনে ধরে না, Claude প্রায়ই সেটা ধরে ফেলে। সময় লাগে ৩০ সেকেন্ড, আর আসল সমস্যাটা অনেক সময় ad account-এ যাওয়ার আগেই বের হয়ে আসে।",
+            "Variation-গুলো পাওয়ার পর জিজ্ঞেস করুন: \"এর মধ্যে আপনি কোনটায় click করতেন, কেন? সবচেয়ে দুর্বল কোনটা, কেন?\" দুর্বল hook বা যে দাবিটা মনে ধরে না, Claude প্রায়ই সেটা ধরে ফেলে। এতে লাগে বাড়তি একটা prompt, আর আসল সমস্যাটা ad account-এ যাওয়ার আগেই বের হয়ে আসতে পারে।",
         },
       ],
       nextLink: {
@@ -142,8 +142,8 @@ export const BN_MARKETER_GUIDES_M2: Partial<Record<string, Translation<MarketerG
   },
 
   "do-market-research-with-claude": {
-    sourceHash: "a4d898bd6ce0a26e",
-    translatedAt: "2026-12-25",
+    sourceHash: "dd4304d917d8945e",
+    translatedAt: "2026-12-31",
     content: {
       title: "Claude দিয়ে market research করুন",
       slug: "do-market-research-with-claude",
@@ -160,7 +160,7 @@ export const BN_MARKETER_GUIDES_M2: Partial<Record<string, Translation<MarketerG
           "এই guide শেষ করলে আপনার হাতে থাকবে market research-এর একটা workflow। একদম শূন্য থেকে শুরু করতে হবে না, যাচাই করার মতো ভালো একটা first draft পেয়ে যাবেন।",
       },
       outcomes: [
-        "৩০ মিনিটের কম সময়ে competitor-দের পুরো ছবি",
+        "Competitor-দের পুরো ছবির একটা summary, যা মিলিয়ে দেখে তার ওপর কাজ এগোনো যায়",
         "Customer persona-র draft, যেটা আসল data দিয়ে মিলিয়ে নেবেন",
         "শুধু খোলা প্রশ্ন না, test করার মতো research hypothesis",
       ],

@@ -1088,8 +1088,8 @@ EOF`,
   },
 
   "research-briefing": {
-    sourceHash: "838591ef5af47703",
-    translatedAt: "2026-10-06",
+    sourceHash: "5ecdbaecdcfdf06b",
+    translatedAt: "2026-12-31",
     content: {
       title: "৫টা article থেকে একটা Research Briefing Doc বানান",
       slug: "research-briefing",
@@ -1099,7 +1099,7 @@ EOF`,
       description:
         "আপনার source-গুলো paste করুন (link, PDF, copy করা text), আর পেয়ে যান key insight, tension আর implication সহ একটা structured briefing doc।",
       intro:
-        'পাঁচটা article পড়ে সেগুলো মিলিয়ে একটা গোছানো brief বানাতে আগে দুই ঘণ্টা লাগত। চোখ বুলানো, note নেওয়া, "এর মানে আমাদের জন্য কী" নিয়ে ভাবা। Claude কয়েক মিনিটেই synthesis করে দিতে পারে। আপনার সময় যাবে সেই চিন্তায়, যেটা শুধু আপনিই করতে পারেন।',
+        'পাঁচটা article পড়ে সেগুলো মিলিয়ে একটা গোছানো brief হাতে বানানো ধীর কাজ। চোখ বুলানো, note নেওয়া, "এর মানে আমাদের জন্য কী" নিয়ে ভাবা। Claude কয়েক মিনিটেই synthesis করে দিতে পারে। আপনার সময় যাবে সেই চিন্তায়, যেটা শুধু আপনিই করতে পারেন।',
       steps: [
         {
           title: "আপনার research question ঠিক করুন",
