@@ -13,6 +13,7 @@ import { BN_TUTORIALS } from "@/lib/i18n/bn/tutorials";
 import { BN_DESIGNER_GUIDES } from "@/lib/i18n/bn/designer-guides";
 import { BN_TEACHER_GUIDES } from "@/lib/i18n/bn/teacher-guides";
 import { BN_MARKETER_GUIDES } from "@/lib/i18n/bn/marketer-guides";
+import { contentDates } from "@/lib/content-dates";
 
 const baseUrl = "https://claudecodeguide.dev";
 
@@ -63,12 +64,26 @@ function docPriority(url: string): number {
   return 0.8;
 }
 
+/** Bangla pages built from data files carry the day they were translated. */
+const BN_TRANSLATED: ReadonlyArray<[string, Partial<Record<string, { translatedAt: string }>>]> = [
+  ["tutorials", BN_TUTORIALS],
+  ["for-designers", BN_DESIGNER_GUIDES],
+  ["for-teachers", BN_TEACHER_GUIDES],
+  ["for-marketers", BN_MARKETER_GUIDES],
+];
+
+function lastModified(url: string): string | undefined {
+  const path = url.slice(baseUrl.length);
+  const [, bn, section, slug] = path.split("/");
+  const translated =
+    bn === "bn" && slug ? BN_TRANSLATED.find(([hub]) => hub === section)?.[1][slug]?.translatedAt : undefined;
+  return translated ?? contentDates(path)?.modified;
+}
+
 /**
- * `lastModified` is deliberately omitted wherever there is no real
- * modification date to report. It used to be `new Date()` on every entry,
- * so all 193 URLs claimed to have changed today, every day, which teaches
- * Google to ignore the field entirely. Blog posts are the one place a real
- * date exists.
+ * `lastModified` is the day the page's words last changed, from git (scripts/content-dates.ts).
+ * It used to be `new Date()` on every entry, so every URL claimed to have changed every day,
+ * which teaches a search engine to ignore the field. A page with no known date gets none.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const standalonePages: Entry[] = STANDALONE.map(({ path, priority }) => ({
@@ -153,13 +168,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...blogPosts.map((post) => ({
       url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: new Date(post.date),
       changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
   ];
 
-  return [
+  const pages = [
     ...standalonePages,
     ...docPages,
     ...verticalPages,
@@ -167,4 +181,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...blogPages,
     ...pmPilotPages,
   ];
+  return pages.map((page) => ({ ...page, lastModified: lastModified(page.url) }));
 }

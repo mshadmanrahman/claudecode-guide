@@ -1,0 +1,958 @@
+{
+  "/blog/10-claude-code-features-you-didnt-know-existed": {
+    "published": "2026-03-29",
+    "modified": "2026-11-07"
+  },
+  "/blog/12-slash-commands-that-save-hours-per-week": {
+    "published": "2026-03-29",
+    "modified": "2026-11-07"
+  },
+  "/blog/3-prompts-that-changed-everything": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/3-skills-you-can-build-in-under-10-minutes": {
+    "published": "2026-03-29",
+    "modified": "2026-11-07"
+  },
+  "/blog/4-mcp-servers-every-developer-should-connect": {
+    "published": "2026-03-29",
+    "modified": "2026-11-07"
+  },
+  "/blog/5-claude-md-mistakes": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/5-signs-you-should-upgrade-to-claude-max": {
+    "published": "2026-03-29",
+    "modified": "2026-11-07"
+  },
+  "/blog/6-autonomous-loop-ideas-to-run-overnight": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/7-claude-md-sections-every-project-needs": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/8-ways-pms-use-claude-code-without-writing-code": {
+    "published": "2026-03-29",
+    "modified": "2026-10-12"
+  },
+  "/blog/9-mistakes-killing-your-claude-code-productivity": {
+    "published": "2026-03-29",
+    "modified": "2026-11-07"
+  },
+  "/blog/claude-5-prompting-rules-fact-check": {
+    "published": "2026-09-03",
+    "modified": "2026-10-12"
+  },
+  "/blog/claude-code-cost-calculator": {
+    "published": "2026-03-29",
+    "modified": "2026-12-17"
+  },
+  "/blog/claude-code-for-non-engineers": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/claude-code-memory-at-scale-966-files": {
+    "published": "2026-09-20",
+    "modified": "2026-10-12"
+  },
+  "/blog/claude-code-overnight": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/claude-code-vs-chatgpt": {
+    "published": "2026-03-29",
+    "modified": "2026-11-16"
+  },
+  "/blog/claude-for-teachers-reclaim-planning-time": {
+    "published": "2026-05-18",
+    "modified": "2026-09-27"
+  },
+  "/blog/claude-md-is-not-optional": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/context-beats-cleverness": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/cursor-vs-claude-code": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/handoff-protocol-saves-10-minutes": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/hooks-set-it-up-once": {
+    "published": "2026-03-29",
+    "modified": "2026-11-16"
+  },
+  "/blog/how-to-debug-with-claude-code": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/how-to-mod-claude-code": {
+    "published": "2026-10-04",
+    "modified": "2026-11-07"
+  },
+  "/blog/how-to-use-claude-in-chrome-browser": {
+    "published": "2026-05-18",
+    "modified": "2026-10-12"
+  },
+  "/blog/how-to-use-claude-to-write-excel-formulas": {
+    "published": "2026-05-18",
+    "modified": "2026-10-12"
+  },
+  "/blog/keyboard-shortcuts-youre-missing": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/mcp-servers-explained": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/memory-system-that-compounds": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/plan-mode-saves-tokens": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/pm-shipped-feature-without-code": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/product-discovery-in-two-days": {
+    "published": "2026-05-06",
+    "modified": "2026-09-27"
+  },
+  "/blog/prompting-fable-5-2": {
+    "published": "2026-11-16",
+    "modified": "2026-12-17"
+  },
+  "/blog/rules-that-follow-claude-everywhere": {
+    "published": "2026-05-05",
+    "modified": "2026-09-27"
+  },
+  "/blog/skills-vs-prompts": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/stating-a-rule-twice-does-not-help": {
+    "published": "2026-08-17",
+    "modified": "2026-10-12"
+  },
+  "/blog/sub-agents-the-feature-nobody-uses": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/team-adoption-what-works": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/the-cold-start-problem": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/the-compound-effect-30-days": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/top-5-claude-code-workflows-for-solo-founders": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/weekly-status-writes-itself": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/why-most-people-use-claude-code-wrong": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/blog/you-dont-need-settings-json-hacks": {
+    "published": "2026-04-13",
+    "modified": "2026-10-12"
+  },
+  "/blog/your-first-hour-with-claude-code": {
+    "published": "2026-03-29",
+    "modified": "2026-12-17"
+  },
+  "/bn/docs/comparisons/claude-vs-chatgpt-vs-gemini": {
+    "published": "2026-12-24",
+    "modified": "2026-12-24"
+  },
+  "/bn/docs/comparisons/vs-claude-web": {
+    "published": "2026-11-16",
+    "modified": "2026-12-24"
+  },
+  "/bn/docs/foundations/claude-md": {
+    "published": "2026-11-16",
+    "modified": "2026-11-29"
+  },
+  "/bn/docs/foundations/installation": {
+    "published": "2026-11-16",
+    "modified": "2026-12-17"
+  },
+  "/bn/docs/foundations/what-is-claude-code": {
+    "published": "2026-11-16",
+    "modified": "2026-12-21"
+  },
+  "/bn/docs/foundations/which-interface": {
+    "published": "2026-11-16",
+    "modified": "2026-12-17"
+  },
+  "/docs/comparisons/claude-vs-chatgpt-vs-gemini": {
+    "published": "2026-12-24",
+    "modified": "2026-12-24"
+  },
+  "/docs/comparisons/pro-vs-max": {
+    "published": "2026-03-28",
+    "modified": "2026-12-21"
+  },
+  "/docs/comparisons/vs-aider": {
+    "published": "2026-04-08",
+    "modified": "2026-11-16"
+  },
+  "/docs/comparisons/vs-antigravity": {
+    "published": "2026-12-24",
+    "modified": "2026-12-24"
+  },
+  "/docs/comparisons/vs-chatgpt": {
+    "published": "2026-04-08",
+    "modified": "2026-12-24"
+  },
+  "/docs/comparisons/vs-claude-web": {
+    "published": "2026-04-08",
+    "modified": "2026-12-24"
+  },
+  "/docs/comparisons/vs-codex": {
+    "published": "2026-03-28",
+    "modified": "2026-12-24"
+  },
+  "/docs/comparisons/vs-copilot": {
+    "published": "2026-03-28",
+    "modified": "2026-12-17"
+  },
+  "/docs/comparisons/vs-cursor": {
+    "published": "2026-03-28",
+    "modified": "2026-12-21"
+  },
+  "/docs/comparisons/vs-deepseek": {
+    "published": "2026-08-01",
+    "modified": "2026-12-21"
+  },
+  "/docs/comparisons/vs-devin": {
+    "published": "2026-04-08",
+    "modified": "2026-12-17"
+  },
+  "/docs/comparisons/vs-gemini-cli": {
+    "published": "2026-03-29",
+    "modified": "2026-12-24"
+  },
+  "/docs/comparisons/vs-glm": {
+    "published": "2026-08-01",
+    "modified": "2026-12-21"
+  },
+  "/docs/comparisons/vs-windsurf": {
+    "published": "2026-03-28",
+    "modified": "2026-12-17"
+  },
+  "/docs/foundations/alternative-models": {
+    "published": "2026-08-01",
+    "modified": "2026-12-21"
+  },
+  "/docs/foundations/basics-quick-reference": {
+    "published": "2026-04-13",
+    "modified": "2026-12-21"
+  },
+  "/docs/foundations/changelog": {
+    "published": "2026-10-08",
+    "modified": "2026-12-21"
+  },
+  "/docs/foundations/claude-md": {
+    "published": "2026-03-28",
+    "modified": "2026-11-29"
+  },
+  "/docs/foundations/context-window": {
+    "published": "2026-03-28",
+    "modified": "2026-12-21"
+  },
+  "/docs/foundations/cost-optimization": {
+    "published": "2026-03-28",
+    "modified": "2026-12-21"
+  },
+  "/docs/foundations/environment-variables": {
+    "published": "2026-10-08",
+    "modified": "2026-12-31"
+  },
+  "/docs/foundations/fast-mode": {
+    "published": "2026-11-16",
+    "modified": "2026-12-21"
+  },
+  "/docs/foundations/glossary": {
+    "published": "2026-03-28",
+    "modified": "2026-12-21"
+  },
+  "/docs/foundations/installation": {
+    "published": "2026-03-28",
+    "modified": "2026-12-17"
+  },
+  "/docs/foundations/memory-router": {
+    "published": "2026-06-14",
+    "modified": "2026-09-28"
+  },
+  "/docs/foundations/memory-system": {
+    "published": "2026-03-28",
+    "modified": "2026-11-16"
+  },
+  "/docs/foundations/model-selection": {
+    "published": "2026-04-08",
+    "modified": "2026-12-31"
+  },
+  "/docs/foundations/permissions": {
+    "published": "2026-03-29",
+    "modified": "2026-12-31"
+  },
+  "/docs/foundations/plan-mode": {
+    "published": "2026-03-29",
+    "modified": "2026-12-31"
+  },
+  "/docs/foundations/prompt-caching": {
+    "published": "2026-10-08",
+    "modified": "2026-12-31"
+  },
+  "/docs/foundations/prompting": {
+    "published": "2026-03-29",
+    "modified": "2026-12-21"
+  },
+  "/docs/foundations/separate-contexts": {
+    "published": "2026-04-23",
+    "modified": "2026-12-17"
+  },
+  "/docs/foundations/session-lifecycle": {
+    "published": "2026-03-28",
+    "modified": "2026-10-19"
+  },
+  "/docs/foundations/shortcuts": {
+    "published": "2026-03-29",
+    "modified": "2026-12-31"
+  },
+  "/docs/foundations/subagent-context-isolation": {
+    "published": "2026-06-26",
+    "modified": "2026-10-19"
+  },
+  "/docs/foundations/troubleshooting": {
+    "published": "2026-03-28",
+    "modified": "2026-12-17"
+  },
+  "/docs/foundations/usage-limits": {
+    "published": "2026-11-16",
+    "modified": "2026-12-17"
+  },
+  "/docs/foundations/what-is-claude-code": {
+    "published": "2026-04-08",
+    "modified": "2026-12-21"
+  },
+  "/docs/foundations/which-interface": {
+    "published": "2026-03-29",
+    "modified": "2026-12-17"
+  },
+  "/docs/foundations/working-with-claude-5": {
+    "published": "2026-10-04",
+    "modified": "2026-12-21"
+  },
+  "/docs/frameworks/5c-loop": {
+    "published": "2026-06-15",
+    "modified": "2026-11-10"
+  },
+  "/docs/frameworks/for-chrome": {
+    "published": "2026-06-15",
+    "modified": "2026-12-02"
+  },
+  "/docs/frameworks/for-designers": {
+    "published": "2026-06-15",
+    "modified": "2026-12-02"
+  },
+  "/docs/frameworks/for-hr": {
+    "published": "2026-06-17",
+    "modified": "2026-11-10"
+  },
+  "/docs/frameworks/for-marketers": {
+    "published": "2026-06-15",
+    "modified": "2026-11-10"
+  },
+  "/docs/frameworks/for-microsoft": {
+    "published": "2026-06-15",
+    "modified": "2026-12-02"
+  },
+  "/docs/frameworks/for-operations": {
+    "published": "2026-06-15",
+    "modified": "2026-11-10"
+  },
+  "/docs/frameworks/for-pms": {
+    "published": "2026-06-15",
+    "modified": "2026-11-10"
+  },
+  "/docs/frameworks/for-teachers": {
+    "published": "2026-06-15",
+    "modified": "2026-11-10"
+  },
+  "/docs/patterns/agents": {
+    "published": "2026-03-28",
+    "modified": "2026-10-20"
+  },
+  "/docs/patterns/autonomous-loops": {
+    "published": "2026-03-28",
+    "modified": "2026-09-28"
+  },
+  "/docs/patterns/crucible": {
+    "published": "2026-04-20",
+    "modified": "2026-09-28"
+  },
+  "/docs/patterns/git-worktrees": {
+    "published": "2026-04-08",
+    "modified": "2026-12-31"
+  },
+  "/docs/patterns/headless-mode": {
+    "published": "2026-04-08",
+    "modified": "2026-12-31"
+  },
+  "/docs/patterns/hooks": {
+    "published": "2026-03-28",
+    "modified": "2026-12-31"
+  },
+  "/docs/patterns/mcp-servers": {
+    "published": "2026-03-28",
+    "modified": "2026-12-31"
+  },
+  "/docs/patterns/projects": {
+    "published": "2026-12-02",
+    "modified": "2026-12-02"
+  },
+  "/docs/patterns/skills": {
+    "published": "2026-03-28",
+    "modified": "2026-12-31"
+  },
+  "/docs/patterns/thinking-modes": {
+    "published": "2026-04-08",
+    "modified": "2026-12-31"
+  },
+  "/docs/patterns/unattended-runs": {
+    "published": "2026-11-16",
+    "modified": "2026-12-17"
+  },
+  "/docs/templates": {
+    "published": "2026-03-28",
+    "modified": "2026-11-29"
+  },
+  "/docs/templates/monorepo": {
+    "published": "2026-03-28",
+    "modified": "2026-09-28"
+  },
+  "/docs/templates/nextjs-app": {
+    "published": "2026-03-28",
+    "modified": "2026-09-28"
+  },
+  "/docs/templates/pm-workspace": {
+    "published": "2026-03-28",
+    "modified": "2026-09-28"
+  },
+  "/docs/templates/python-project": {
+    "published": "2026-03-28",
+    "modified": "2026-09-28"
+  },
+  "/docs/workflows/catch-up-on-a-codebase-after-a-week-away": {
+    "published": "2026-05-06",
+    "modified": "2026-10-12"
+  },
+  "/docs/workflows/ci-cd": {
+    "published": "2026-03-29",
+    "modified": "2026-12-31"
+  },
+  "/docs/workflows/daily-practice": {
+    "published": "2026-03-28",
+    "modified": "2026-09-28"
+  },
+  "/docs/workflows/debugging": {
+    "published": "2026-03-28",
+    "modified": "2026-09-28"
+  },
+  "/docs/workflows/dev-environments": {
+    "published": "2026-08-01",
+    "modified": "2026-12-17"
+  },
+  "/docs/workflows/pm-workflow": {
+    "published": "2026-03-28",
+    "modified": "2026-10-12"
+  },
+  "/docs/workflows/prepare-for-a-design-review": {
+    "published": "2026-05-06",
+    "modified": "2026-10-12"
+  },
+  "/docs/workflows/prepare-for-a-roadmap-review": {
+    "published": "2026-05-06",
+    "modified": "2026-10-12"
+  },
+  "/docs/workflows/review-your-branch-before-pushing": {
+    "published": "2026-05-06",
+    "modified": "2026-10-12"
+  },
+  "/docs/workflows/run-a-product-discovery-sprint": {
+    "published": "2026-05-06",
+    "modified": "2026-10-12"
+  },
+  "/docs/workflows/stop-claude-from-agreeing-with-everything": {
+    "published": "2026-05-01",
+    "modified": "2026-10-12"
+  },
+  "/docs/workflows/stop-reexplaining-your-project": {
+    "published": "2026-04-30",
+    "modified": "2026-10-12"
+  },
+  "/docs/workflows/synthesize-user-research-into-findings": {
+    "published": "2026-05-06",
+    "modified": "2026-10-12"
+  },
+  "/docs/workflows/team-adoption": {
+    "published": "2026-03-28",
+    "modified": "2026-09-28"
+  },
+  "/docs/workflows/triage-bug-reports-without-losing-your-morning": {
+    "published": "2026-05-06",
+    "modified": "2026-05-06"
+  },
+  "/docs/workflows/turn-a-jira-ticket-into-a-working-pr": {
+    "published": "2026-05-06",
+    "modified": "2026-10-12"
+  },
+  "/docs/workflows/turn-retro-notes-into-commitments": {
+    "published": "2026-05-06",
+    "modified": "2026-10-12"
+  },
+  "/docs/workflows/walk-into-your-1on1-prepared": {
+    "published": "2026-04-30",
+    "modified": "2026-10-12"
+  },
+  "/docs/workflows/write-a-design-brief": {
+    "published": "2026-05-06",
+    "modified": "2026-10-12"
+  },
+  "/docs/workflows/write-a-prd-from-rough-notes": {
+    "published": "2026-05-06",
+    "modified": "2026-10-12"
+  },
+  "/for-chrome/get-started-with-claude-in-your-browser": {
+    "published": "2026-05-18",
+    "modified": "2026-12-17"
+  },
+  "/for-chrome/install-a-claude-chrome-extension": {
+    "published": "2026-05-18",
+    "modified": "2026-12-17"
+  },
+  "/for-chrome/research-any-topic-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/for-chrome/summarize-any-webpage-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-12-17"
+  },
+  "/for-chrome/use-claude-with-google-docs": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/for-chrome/write-better-emails-in-gmail-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/for-designers/automate-design-tasks": {
+    "published": "2026-05-10",
+    "modified": "2026-09-27"
+  },
+  "/for-designers/build-your-first-flow": {
+    "published": "2026-05-10",
+    "modified": "2026-11-07"
+  },
+  "/for-designers/decode-a-brief": {
+    "published": "2026-05-10",
+    "modified": "2026-09-27"
+  },
+  "/for-designers/evaluate-your-designs": {
+    "published": "2026-05-10",
+    "modified": "2026-09-27"
+  },
+  "/for-designers/figma-for-ai-handoff": {
+    "published": "2026-05-10",
+    "modified": "2026-09-27"
+  },
+  "/for-designers/get-started-with-claude-design": {
+    "published": "2026-05-10",
+    "modified": "2026-10-12"
+  },
+  "/for-designers/git-for-designers": {
+    "published": "2026-05-10",
+    "modified": "2026-11-07"
+  },
+  "/for-designers/heuristic-evaluation": {
+    "published": "2026-05-10",
+    "modified": "2026-09-27"
+  },
+  "/for-designers/research-synthesis": {
+    "published": "2026-05-10",
+    "modified": "2026-10-12"
+  },
+  "/for-designers/set-up-claude": {
+    "published": "2026-05-10",
+    "modified": "2026-09-27"
+  },
+  "/for-designers/spacing": {
+    "published": "2026-05-10",
+    "modified": "2026-05-10"
+  },
+  "/for-designers/typography": {
+    "published": "2026-05-10",
+    "modified": "2026-05-10"
+  },
+  "/for-designers/write-a-sharper-brief": {
+    "published": "2026-05-10",
+    "modified": "2026-10-12"
+  },
+  "/for-hr/analyze-exit-interviews-with-claude": {
+    "published": "2026-06-17",
+    "modified": "2026-10-12"
+  },
+  "/for-hr/create-onboarding-plans-with-claude": {
+    "published": "2026-06-17",
+    "modified": "2026-06-17"
+  },
+  "/for-hr/draft-performance-reviews-with-claude": {
+    "published": "2026-06-17",
+    "modified": "2026-09-27"
+  },
+  "/for-hr/generate-interview-questions-with-claude": {
+    "published": "2026-06-17",
+    "modified": "2026-09-27"
+  },
+  "/for-hr/write-employee-communications-with-claude": {
+    "published": "2026-06-17",
+    "modified": "2026-09-27"
+  },
+  "/for-hr/write-hr-policies-with-claude": {
+    "published": "2026-06-17",
+    "modified": "2026-09-27"
+  },
+  "/for-hr/write-job-descriptions-with-claude": {
+    "published": "2026-06-17",
+    "modified": "2026-06-17"
+  },
+  "/for-marketers/do-market-research-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-11-16"
+  },
+  "/for-marketers/give-claude-your-brand-voice": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/for-marketers/repurpose-content-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/for-marketers/write-ad-copy-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/for-marketers/write-blog-posts-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/for-marketers/write-email-campaigns-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/for-marketers/write-social-media-posts-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-11-16"
+  },
+  "/for-microsoft/analyze-data-in-excel-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/for-microsoft/create-excel-formulas-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-10-12"
+  },
+  "/for-microsoft/create-presentations-with-claude-for-powerpoint": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/for-microsoft/draft-outlook-emails-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/for-microsoft/edit-and-improve-word-documents-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/for-microsoft/improve-powerpoint-slides-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/for-microsoft/write-faster-in-word-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-12-17"
+  },
+  "/for-teachers/create-quiz-questions-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/for-teachers/differentiate-instruction-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/for-teachers/give-student-feedback-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/for-teachers/improve-your-course-batch-by-batch": {
+    "published": "2026-10-30",
+    "modified": "2026-11-10"
+  },
+  "/for-teachers/write-grading-rubrics-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/for-teachers/write-lesson-plans-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/for-teachers/write-parent-emails-with-claude": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/pm-pilot/guide": {
+    "published": "2026-05-18",
+    "modified": "2026-11-07"
+  },
+  "/pm-pilot/guide/content-writing/market-research": {
+    "published": "2026-05-18",
+    "modified": "2026-11-10"
+  },
+  "/pm-pilot/guide/content-writing/writing-style": {
+    "published": "2026-05-18",
+    "modified": "2026-11-10"
+  },
+  "/pm-pilot/guide/content-writing/writing-substack": {
+    "published": "2026-05-18",
+    "modified": "2026-11-10"
+  },
+  "/pm-pilot/guide/dev/search-first": {
+    "published": "2026-05-18",
+    "modified": "2026-11-10"
+  },
+  "/pm-pilot/guide/dev/security-review": {
+    "published": "2026-05-18",
+    "modified": "2026-11-10"
+  },
+  "/pm-pilot/guide/dev/tdd-workflow": {
+    "published": "2026-05-18",
+    "modified": "2026-11-10"
+  },
+  "/pm-pilot/guide/dev/verification-loop": {
+    "published": "2026-05-18",
+    "modified": "2026-11-10"
+  },
+  "/pm-pilot/guide/getting-started": {
+    "published": "2026-05-18",
+    "modified": "2026-11-10"
+  },
+  "/pm-pilot/guide/integrations": {
+    "published": "2026-05-18",
+    "modified": "2026-09-27"
+  },
+  "/pm-pilot/guide/memory-system": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/pm-pilot/guide/productivity/handoff-doc": {
+    "published": "2026-05-18",
+    "modified": "2026-11-10"
+  },
+  "/pm-pilot/guide/productivity/manifest-reader": {
+    "published": "2026-05-18",
+    "modified": "2026-11-10"
+  },
+  "/pm-pilot/guide/productivity/meta-observer": {
+    "published": "2026-05-18",
+    "modified": "2026-11-10"
+  },
+  "/pm-pilot/guide/productivity/orchestrator": {
+    "published": "2026-05-18",
+    "modified": "2026-11-10"
+  },
+  "/pm-pilot/guide/productivity/session-init": {
+    "published": "2026-05-18",
+    "modified": "2026-11-10"
+  },
+  "/pm-pilot/guide/productivity/strategic-compact": {
+    "published": "2026-05-18",
+    "modified": "2026-11-10"
+  },
+  "/pm-pilot/guide/skills/ask-company": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/pm-pilot/guide/skills/critique": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/pm-pilot/guide/skills/deep-context": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/pm-pilot/guide/skills/dogfood": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/pm-pilot/guide/skills/lenny-podcast": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/pm-pilot/guide/skills/market-sizing": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/pm-pilot/guide/skills/meeting-prep": {
+    "published": "2026-05-18",
+    "modified": "2026-11-07"
+  },
+  "/pm-pilot/guide/skills/people-sync": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/pm-pilot/guide/skills/prd": {
+    "published": "2026-05-18",
+    "modified": "2026-11-07"
+  },
+  "/pm-pilot/guide/skills/prioritize": {
+    "published": "2026-05-18",
+    "modified": "2026-05-18"
+  },
+  "/pm-pilot/guide/skills/synthesize-interviews": {
+    "published": "2026-05-18",
+    "modified": "2026-11-10"
+  },
+  "/pm-pilot/guide/skills/weekly-status": {
+    "published": "2026-05-18",
+    "modified": "2026-11-07"
+  },
+  "/tutorials/coming-from-chatgpt": {
+    "published": "2026-04-13",
+    "modified": "2026-12-17"
+  },
+  "/tutorials/competitive-analysis": {
+    "published": "2026-04-06",
+    "modified": "2026-04-13"
+  },
+  "/tutorials/computer-use": {
+    "published": "2026-04-08",
+    "modified": "2026-12-17"
+  },
+  "/tutorials/debug-and-refactor": {
+    "published": "2026-04-13",
+    "modified": "2026-10-12"
+  },
+  "/tutorials/decision-memo": {
+    "published": "2026-04-06",
+    "modified": "2026-12-17"
+  },
+  "/tutorials/give-claude-a-whole-task": {
+    "published": "2026-12-17",
+    "modified": "2026-12-17"
+  },
+  "/tutorials/job-application-assistant": {
+    "published": "2026-04-06",
+    "modified": "2026-12-17"
+  },
+  "/tutorials/meeting-to-jira": {
+    "published": "2026-03-29",
+    "modified": "2026-09-28"
+  },
+  "/tutorials/meme-generator": {
+    "published": "2026-04-13",
+    "modified": "2026-04-13"
+  },
+  "/tutorials/newsletter-automator": {
+    "published": "2026-04-06",
+    "modified": "2026-04-13"
+  },
+  "/tutorials/nextjs-with-claude": {
+    "published": "2026-04-13",
+    "modified": "2026-04-13"
+  },
+  "/tutorials/performance-review": {
+    "published": "2026-04-06",
+    "modified": "2026-04-06"
+  },
+  "/tutorials/personal-finance-manager": {
+    "published": "2026-04-06",
+    "modified": "2026-04-13"
+  },
+  "/tutorials/pinecone-semantic-search": {
+    "published": "2026-12-05",
+    "modified": "2026-12-05"
+  },
+  "/tutorials/playlist-analyzer": {
+    "published": "2026-04-13",
+    "modified": "2026-04-13"
+  },
+  "/tutorials/pr-review-workflow": {
+    "published": "2026-04-13",
+    "modified": "2026-04-13"
+  },
+  "/tutorials/product-discovery-ost": {
+    "published": "2026-04-02",
+    "modified": "2026-09-28"
+  },
+  "/tutorials/quiz-game": {
+    "published": "2026-04-13",
+    "modified": "2026-10-30"
+  },
+  "/tutorials/research-briefing": {
+    "published": "2026-04-06",
+    "modified": "2026-09-27"
+  },
+  "/tutorials/ship-a-landing-page": {
+    "published": "2026-03-29",
+    "modified": "2026-12-02"
+  },
+  "/tutorials/slide-deck-outline": {
+    "published": "2026-04-06",
+    "modified": "2026-04-13"
+  },
+  "/tutorials/stakeholder-map": {
+    "published": "2026-04-06",
+    "modified": "2026-04-13"
+  },
+  "/tutorials/weekly-status": {
+    "published": "2026-03-29",
+    "modified": "2026-12-17"
+  },
+  "/tutorials/what-is-safe-to-paste": {
+    "published": "2026-12-17",
+    "modified": "2026-12-17"
+  },
+  "/tutorials/your-first-claude-md": {
+    "published": "2026-03-29",
+    "modified": "2026-09-27"
+  },
+  "/tutorials/your-first-skill": {
+    "published": "2026-03-29",
+    "modified": "2026-09-28"
+  }
+}
