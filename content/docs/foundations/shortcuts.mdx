@@ -56,7 +56,7 @@ Type these directly into the Claude Code prompt.
 | Command | What it does |
 |---------|-------------|
 | `/review` | Review recent changes for issues |
-| `/plan` | Enter plan mode (Claude proposes before doing) |
+| `/plan` | Enter plan mode (Claude proposes before doing). In a wide fullscreen terminal it can open a sidebar instead, and Claude can still edit files if your current mode allows it. See [plan mode](/docs/foundations/plan-mode) |
 | `/agents` | List and manage active sub-agents |
 | `/mcp` | View connected MCP servers and tools |
 | `/context` | Show what's loaded in the context window |
@@ -88,7 +88,7 @@ Any `.md` file in `~/.claude/skills/` or your project's `.claude/skills/` become
 
 | Shortcut | What it does |
 |----------|-------------|
-| **Shift+Tab** | Toggle plan mode on/off |
+| **Shift+Tab** | Cycle through the permission modes, including plan mode (skipped in sessions where `/plan` opens a sidebar) |
 | **Tab** | Accept autocomplete suggestion |
 | **Ctrl+R** | Search through prompt history |
 | **`!`** | Prefix to run a shell command directly (e.g., `! git status`) |

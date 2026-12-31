@@ -3,7 +3,9 @@ import { AuthorBio } from '@/components/author-bio';
 
 import { KineticText } from '@/components/kinetic-text';
 import { ogImage } from '@/lib/og/image';
-import { SAME_AS, SOCIAL } from "@/lib/site";
+import { PERSON } from "@/lib/schema";
+import { SOCIAL } from "@/lib/site";
+
 export const metadata: Metadata = {
   title: { absolute: 'About Shadman Rahman' },
   description:
@@ -12,13 +14,11 @@ export const metadata: Metadata = {
   openGraph: { images: [ogImage('about', 'About Shadman Rahman')] },
 };
 
-const personJsonLd = {
+const profileJsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Shadman Rahman',
-  jobTitle: 'Principal Product Manager',
-  url: 'https://claudecodeguide.dev/about',
-  sameAs: SAME_AS,
+  '@type': 'ProfilePage',
+  url: PERSON.url,
+  mainEntity: PERSON,
 };
 
 interface Tool {
@@ -57,7 +57,7 @@ export default function AboutPage() {
     <main>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }}
       />
 
       <section className="px-6 pt-16 pb-8 sm:pt-24">

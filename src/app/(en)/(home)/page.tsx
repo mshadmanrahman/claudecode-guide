@@ -51,38 +51,6 @@ export const metadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": "https://claudecodeguide.dev/#website",
-      url: "https://claudecodeguide.dev",
-      name: "Claude Code Guide",
-      description: heroMetaDescription,
-      publisher: { "@id": "https://claudecodeguide.dev/#organization" },
-      author: { "@id": "https://claudecodeguide.dev/about#person" },
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://claudecodeguide.dev/#organization",
-      name: "Claude Code Guide",
-      url: "https://claudecodeguide.dev",
-      logo: {
-        "@type": "ImageObject",
-        url: "https://claudecodeguide.dev/logo.png",
-      },
-    },
-    {
-      "@type": "Person",
-      "@id": "https://claudecodeguide.dev/about#person",
-      name: "Shadman Rahman",
-      jobTitle: "Principal Product Manager",
-      url: "https://claudecodeguide.dev/about",
-    },
-  ],
-};
-
 const JOURNEY_HREF = "/start";
 const ESSAY_HREF = "/blog/claude-code-memory-at-scale-966-files";
 
@@ -213,11 +181,6 @@ export default async function HomePage() {
   const latest = posts[0];
   return (
     <div className="overflow-x-clip text-[var(--ink)]">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-
       {/* 1. Hero: the line, then the jobs, all on the first screen */}
       <section
         aria-labelledby="home-title"
