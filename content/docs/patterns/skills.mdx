@@ -78,6 +78,26 @@ That is also why a vague description fails silently. "Helps with meetings" match
 skill never fires, and Claude Code gives no error, because as far as it is concerned nothing went
 wrong.
 
+### Skip approval prompts with allowed-tools
+
+`allowed-tools` is an optional frontmatter field. It lists the tools Claude can use without asking you while it runs the skill:
+
+```markdown
+---
+name: commit
+description: Stage and commit the current changes
+allowed-tools: Bash(git add *) Bash(git commit *) Bash(git status *)
+---
+```
+
+- **It adds permission and doesn't restrict.** Claude can still call tools you didn't list, under your normal permission settings. To block tools while a skill is active, use `disallowed-tools`.
+- **It wears off.** In the main conversation, the grant clears when you send your next message after the skill's turn ends. For a lasting rule, use your [permission settings](/docs/foundations/permissions).
+- **Auto mode can still say no.** Its safety check can block a Bash or PowerShell command you listed.
+
+<Callout type="warn" title="Read this field in any repo you clone">
+A project skill can grant itself broad access, and Claude Code applies the field in a `claude -p` run even in a folder you never trusted. Check `allowed-tools` in `.claude/skills/` before you run Claude Code there. Source: Anthropic's [skills page](https://code.claude.com/docs/en/skills#pre-approve-tools-for-a-skill), read December 31, 2026.
+</Callout>
+
 ## How to build your first one
 
 **Step 1: Find a task you repeat.** Anything you've explained to Claude Code more than twice. PR descriptions. Test suites. Status reports. If you keep saying "remember, do it like last time," that's a skill waiting to be written.
