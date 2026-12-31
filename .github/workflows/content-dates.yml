@@ -1,0 +1,36 @@
+name: Content dates
+
+# Nightly: reads from git which pages changed, updates src/data/content-dates.json (sitemap lastmod and
+# Article dates). Commits only when a date moved.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: content-dates
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Read dates from git
+        run: node --no-warnings scripts/content-dates.ts --changed
+      - name: Commit
+        run: |
+          git diff --quiet -- src/data/content-dates.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh content dates" -- src/data/content-dates.json
+          git push

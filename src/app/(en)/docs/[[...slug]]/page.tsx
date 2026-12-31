@@ -16,7 +16,7 @@ import type { Metadata } from "next";
 import { ogImage } from "@/lib/og/image";
 import { seoTitle } from "@/lib/seo-title";
 import { X_HANDLE } from "@/lib/site";
-import { BreadcrumbSchema } from "@/components/breadcrumb-schema";
+import { ArticleSchema } from "@/components/article-schema";
 import { mdxComponents } from "@/components/docs/mdx-components";
 
 interface PageProps {
@@ -79,34 +79,20 @@ export default async function Page(props: PageProps) {
       })
     : null;
 
-  const canonicalUrl = `https://claudecodeguide.dev/docs/${params.slug.join("/")}`;
-  const bnHref = sourceBn.getPage(params.slug) ? `/bn/docs/${params.slug.join("/")}` : null;
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: data.title,
-    description: data.description ?? "",
-    url: canonicalUrl,
-    author: { "@type": "Person", name: "Shadman Rahman" },
-    ...(checkedOn ? { dateModified: checkedOn } : {}),
-    publisher: {
-      "@type": "Organization",
-      name: "Claude Code Guide",
-      url: "https://claudecodeguide.dev",
-    },
-  };
+  const path = `/docs/${params.slug.join("/")}`;
+  const bnHref = sourceBn.getPage(params.slug) ? `/bn${path}` : null;
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
-      <BreadcrumbSchema
+      <ArticleSchema
+        headline={data.title}
+        description={data.description ?? ""}
+        url={`https://claudecodeguide.dev${path}`}
+        checkedOn={checkedOn}
         crumbs={[
           { name: "Home", path: "/" },
           { name: "Docs", path: "/docs" },
-          { name: data.title, path: `/docs/${params.slug.join("/")}` },
+          { name: data.title, path },
         ]}
       />
       <DocsPage
