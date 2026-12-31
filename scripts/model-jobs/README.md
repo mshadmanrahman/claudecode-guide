@@ -33,7 +33,7 @@ node scripts/model-jobs/run.mjs --models haiku --runs 1 --jobs sales-csv
 | `sales-csv` | a 240-row CSV | 4 regional totals, top product, best month, refund count |
 | `handbook-qa` | a 1,000-word handbook, 10 questions | 8 facts and 2 questions the handbook does not answer |
 | `email-rewrite` | a 300-word email | length, 6 facts kept, 2 banned things absent |
-| `invoice-extract` | 12 invoices in 8 languages and formats | 5 fields per invoice |
+| `invoice-extract` | 12 documents (11 invoices, 1 credit note) in several languages and formats | 5 fields per document |
 | `policy-cases` | the same handbook, 12 edge cases | 12 answers that need two rules or a boundary |
 | `reconcile` | a ledger and a bank statement | 11 planted problems, with harmless noise around them |
 
