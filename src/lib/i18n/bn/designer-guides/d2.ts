@@ -3,8 +3,8 @@ import type { Translation } from "@/lib/i18n/bn/tutorials";
 
 export const BN_DESIGNER_GUIDES_D2: Partial<Record<string, Translation<DesignerGuide>>> = {
   'figma-for-ai-handoff': {
-    sourceHash: "0d077267d4d71622",
-    translatedAt: "2026-10-06",
+    sourceHash: "1f31ace69882ef9d",
+    translatedAt: "2026-12-31",
     content: {
       title: 'AI handoff-এর জন্য আপনার Figma file গুছিয়ে নিন',
       slug: 'figma-for-ai-handoff',
@@ -46,7 +46,7 @@ icon/chevron-right`,
           appDemo: {
             steps: [
               { role: 'user', text: 'Figma-তে আমার একটা payment screen আছে। Layer-গুলোর নাম "Frame 14", "Group 7", "Rectangle 3" এই টাইপের। Claude Code ব্যবহার করে এমন dev-কে এটা দিলে Claude আসলে কী দেখে?' },
-              { role: 'claude', text: 'Claude দেখে "Frame 14", তারপর আন্দাজ করতে হয় জিনিসটা কী। Context (position, size, color) দেখে একটা ধারণা করে নেয়, কিন্তু সেই ধারণা প্রায়ই ভুল হয়, বিশেষ করে complex component-এ।\n\nসমাধান সহজ: layer-এর নাম দিন সেটার কাজ দেখে। এই pattern ব্যবহার করুন: component/state/variant।\n\nযে "Frame 14"-এর ভেতরে pay button আছে, সেটা হবে: button/primary/default\nযে "Rectangle 3" আসলে amount input, সেটা হবে: input/amount/default\nযে "Group 7" একটা error message, সেটা হবে: alert/error/inline\n\nHandoff-এর আগে Figma-তে rename pass-টা করে নিন। ২০ মিনিট লাগে, আর developer-এর ২ ঘণ্টার আসা-যাওয়া বাঁচে।' },
+              { role: 'claude', text: 'Claude দেখে "Frame 14", তারপর আন্দাজ করতে হয় জিনিসটা কী। Context (position, size, color) দেখে একটা ধারণা করে নেয়, কিন্তু সেই ধারণা প্রায়ই ভুল হয়, বিশেষ করে complex component-এ।\n\nসমাধান সহজ: layer-এর নাম দিন সেটার কাজ দেখে। এই pattern ব্যবহার করুন: component/state/variant।\n\nযে "Frame 14"-এর ভেতরে pay button আছে, সেটা হবে: button/primary/default\nযে "Rectangle 3" আসলে amount input, সেটা হবে: input/amount/default\nযে "Group 7" একটা error message, সেটা হবে: alert/error/inline\n\nHandoff-এর আগে Figma-তে rename pass-টা করে নিন। এতে পরে developer-এর সঙ্গে আসা-যাওয়া বাঁচে।' },
             ],
           },
           desktopDemo: {
@@ -147,8 +147,8 @@ input/bkash-number/default
   },
 
   'build-your-first-flow': {
-    sourceHash: "b4f54c6abdaa87e4",
-    translatedAt: "2026-11-07",
+    sourceHash: "4aad6043d9384f0b",
+    translatedAt: "2026-12-31",
     content: {
       title: 'Claude Code দিয়ে আপনার প্রথম flow বানান',
       slug: 'build-your-first-flow',
@@ -271,7 +271,7 @@ Padding একটু বাড়ান, আর checkmark icon-টা 4px বড
           description: 'প্রথম flow বানানোর সময় এই চারটা ভুল সবচেয়ে বেশি হয়।',
           list: [
             'পুরো screen একবারে বানাতে Claude-কে বলা। বড় request দিলে বড়, পড়া যায় না এমন output আসে। Build-টা ভাগ করে নিন: আগে shell, তারপর validation, তারপর interaction state। প্রতিটা step-এর পর এমন কিছু থাকা উচিত যা browser-এ খুলে verify করা যায়।',
-            'শুরুর আগে DESIGN.md না লেখা। লেখা description না থাকলে Claude-কে আপনার prompt থেকে তখনই তখনই আপনার intent আন্দাজ করতে হয়। Prompt-এ প্রতিটা অস্পষ্ট জায়গার জন্য এক দফা correction লাগে। আগে description লিখুন; ১০ মিনিট লাগে, আর ৩০ মিনিট বাঁচে।',
+            'শুরুর আগে DESIGN.md না লেখা। লেখা description না থাকলে Claude-কে আপনার prompt থেকে তখনই তখনই আপনার intent আন্দাজ করতে হয়। Prompt-এ প্রতিটা অস্পষ্ট জায়গার জন্য এক দফা correction লাগে। আগে description লিখুন; তাতে পরের correction-এর দফাগুলো বাঁচে।',
             'Prompt দিয়ে change না চেয়ে নিজে code edit করা। Generate হওয়া file খুলে হাতে edit করলে feedback loop ভেঙে যায়। আপনি কী বদলেছেন Claude জানে না, তাই পরের prompt-এ আপনার edit মুছে যেতে পারে। Change-টা সহজ ভাষায় বলুন, Claude-কে করতে দিন।',
             'Prototype-কে production code ভাবা। Design description থেকে Claude যে code বানায়, সেটা চালু prototype, production-ready নয়। Ship করার আগে Claude-কে বলুন TypeScript type যোগ করতে, placeholder API call-এর জায়গায় আসল call বসাতে, আর prototype যে edge case বাদ দিয়েছে সেগুলো handle করতে।',
           ],
@@ -503,8 +503,8 @@ Note-এ নেই এমন কোনো theme বানাবেন না।`
   },
 
   'automate-design-tasks': {
-    sourceHash: "77aa0eb9eaa3c737",
-    translatedAt: "2026-10-06",
+    sourceHash: "7be4a3dcd77fadcd",
+    translatedAt: "2026-12-31",
     content: {
       title: 'বারবার করা design-এর কাজ automate করুন',
       slug: 'automate-design-tasks',
@@ -517,7 +517,7 @@ Note-এ নেই এমন কোনো theme বানাবেন না।`
         'এই guide সেই UX আর UI designer-দের জন্য, যাদের প্রতি সপ্তাহে একই ধাঁচের mechanical কাজে সময় যায়: microcopy variant লেখা, spec format করা, accessibility checklist বানানো। পড়া শেষে আপনি বের করতে পারবেন কোন কাজগুলো সবচেয়ে বেশি repeat হয়, নিজের একটা prompt library বানাতে পারবেন, আর প্রতিটা কাজ কয়েক মিনিটের বদলে কয়েক সেকেন্ডে সারতে পারবেন। সম্ভবত প্রতিটা project-এ আপনি একই পাঁচটা কাজ করেন: microcopy variant লেখা, design spec format করা, accessibility check করা, handoff note লেখা, আর placeholder content বানানো। এগুলো creative কাজ নয়। Mechanical কাজ। Precise prompt দিলে Claude এগুলো কয়েক সেকেন্ডেই করে দেয়। এই guide-এর accessibility prompt-এ যে key term-গুলো আছে: WCAG AA (color contrast আর interaction-এর accessibility standard), ARIA label (interactive element-এর জন্য screen reader যে text label পড়ে শোনায়), CTA (call-to-action button বা link), focus order (keyboard user-রা যে ক্রমে interactive element-গুলোর মধ্যে যান)।',
       situation: {
         scene: 'প্রতি সপ্তাহে আপনার এক ঘণ্টা যায় একই ধরনের content লিখতে: error message-এর variant, accessibility rationale, handoff note। কাজগুলো mechanical, বারবার একই, আর প্রতিটা project-এ লাগে।',
-        outcome: 'সবচেয়ে বেশি repeat হওয়া পাঁচটা কাজের জন্য আপনি নিজের একটা prompt library বানাবেন, আর প্রতিটা ৩০ সেকেন্ডের কম সময়ে চালাবেন।',
+        outcome: 'সবচেয়ে বেশি repeat হওয়া পাঁচটা কাজের জন্য আপনি নিজের একটা prompt library বানাবেন, আর প্রতিটা একবার paste করেই চালাবেন।',
       },
       outcomes: [
         'সবচেয়ে বেশি repeat হওয়া পাঁচটা design-এর কাজ, reusable prompt template হিসেবে',
@@ -624,8 +624,8 @@ ARIA label, keyboard nav, focus order।
   },
 
   'git-for-designers': {
-    sourceHash: "d3d20cdbfaf3c7c7",
-    translatedAt: "2026-11-07",
+    sourceHash: "68e1886058c46119",
+    translatedAt: "2026-12-31",
     content: {
       title: 'Designer-দের জন্য Git',
       slug: 'git-for-designers',
@@ -642,7 +642,7 @@ ARIA label, keyboard nav, focus order।
         outcome: 'Claude Code নিয়ে নিশ্চিন্তে কাজ করার মতো Git আপনি বুঝে যাবেন: কাজ save করা, ভুল undo করা, আর command মুখস্থ না করেই developer-এর সঙ্গে file share করা।',
       },
       outcomes: [
-        'একটা চালু Git repo, setup করে GitHub-এর সঙ্গে connect করা, ৫ মিনিটের মধ্যে',
+        'একটা চালু Git repo, setup করে GitHub-এর সঙ্গে connect করা',
         'যে ছয়টা Git concept আপনার সত্যিই লাগবে: repo, commit, push, pull, undo আর pull request',
         'Claude Code কী করছে বুঝতে আর আপনি কী চান সেটা বলতে যতটুকু শব্দ জানা দরকার',
       ],
