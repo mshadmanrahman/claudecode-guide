@@ -1,0 +1,19 @@
+{
+  "actual_eur": {
+    "Engineering": 1003131,
+    "Marketing": 744500,
+    "Sales": 274780,
+    "Operations": 457711
+  },
+  "budget_eur": {
+    "Engineering": 982000,
+    "Marketing": 775000,
+    "Sales": 315000,
+    "Operations": 467000
+  },
+  "over_budget": [
+    "Engineering"
+  ],
+  "total_variance_eur": -58878,
+  "sales_actual_eur_unrounded": 274779.58488700003
+}

@@ -1,0 +1,55 @@
+date,category,description,amount
+2026-01-01,Facilities,"Rent, Kiln Road",14250.00
+2026-01-09,Utilities,"Utilities 379",1884.12
+2026-01-23,Utilities,"Utilities 695",4777.99
+2026-01-28,Equipment,"Equipment 766",6639.79
+2026-02-01,Facilities,"Rent, Kiln Road",14250.00
+2026-02-07,Utilities,"Utilities 952",3348.61
+2026-02-08,Insurance,"Insurance 636",8966.65
+2026-02-11,Insurance,"Insurance 619",11064.42
+2026-03-01,Facilities,"Rent, Kiln Road",14250.00
+2026-03-03,Facilities,"Facilities 371",10585.72
+2026-03-19,Insurance,"Insurance 134",13479.72
+2026-03-19,Insurance,"Insurance premium refund",-3100.00
+2026-03-25,Utilities,"Utilities 618",1545.39
+2026-04-01,Facilities,"Rent, Kiln Road",14250.00
+2026-04-07,Facilities,"Facilities 455",12276.52
+2026-04-08,Insurance,"Insurance 947",6433.48
+2026-04-11,Facilities,"Facilities 994",13700.89
+2026-05-01,Facilities,"Rent, Kiln Road",14250.00
+2026-05-07,Equipment,"Equipment 647",11411.44
+2026-05-08,Utilities,"Utilities 187",9385.24
+2026-05-26,Facilities,"Facilities 434",10855.82
+2026-06-01,Facilities,"Rent, Kiln Road",14250.00
+2026-06-08,Logistics,"Logistics supplier credit note",-1825.50
+2026-06-10,Insurance,"Insurance 283",6148.01
+2026-06-13,Equipment,"Equipment 151",9243.46
+2026-06-27,Equipment,"Equipment 723",5898.92
+2026-07-01,Facilities,"Rent, Kiln Road",14250.00
+2026-07-13,Utilities,"Utilities 143",3767.68
+2026-07-18,Utilities,"Utilities 696",2214.12
+2026-07-25,Equipment,"Equipment 363",6110.23
+2026-08-01,Facilities,"Rent, Kiln Road",14250.00
+2026-08-12,Insurance,"Insurance 369",9131.22
+2026-08-14,Facilities,"Roof repair, Kiln Road",18700.00
+2026-08-14,Facilities,"Roof repair, Kiln Road",18700.00
+2026-08-23,Utilities,"Utilities 993",6341.70
+2026-08-25,Utilities,"Utilities 515",12680.84
+2026-09-01,Facilities,"Rent, Kiln Road",14250.00
+2026-09-05,Equipment,"Equipment 720",8468.96
+2026-09-07,Facilities,"Facilities 582",3124.57
+2026-09-22,Insurance,"Insurance 794",4250.38
+2026-09-23,Utilities,"Utilities overbilling credit",-964.00
+2026-10-01,Facilities,"Rent, Kiln Road",14250.00
+2026-10-05,Insurance,"Insurance 281",8426.37
+2026-10-12,Insurance,"Insurance 947",13431.33
+2026-10-27,Insurance,"Insurance 709",13616.41
+2026-11-01,Facilities,"Rent, Kiln Road",14250.00
+2026-11-03,Utilities,"Utilities 605",4982.44
+2026-11-17,Insurance,"Insurance 545",12338.78
+2026-11-25,Logistics,"Logistics 228",7978.33
+2026-12-01,Facilities,"Rent, Kiln Road",14250.00
+2026-12-11,Equipment,"Equipment trade-in credit",-4200.00
+2026-12-17,Utilities,"Utilities 857",3450.58
+2026-12-25,Insurance,"Insurance 514",7469.78
+2026-12-28,Logistics,"Logistics 275",2670.88

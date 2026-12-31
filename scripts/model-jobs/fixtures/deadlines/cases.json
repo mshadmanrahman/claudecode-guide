@@ -1,0 +1,18 @@
+{
+  "note": "Use calendar.md. Answer a date and time as YYYY-MM-DD HH:MM (24-hour clock), a date as YYYY-MM-DD, a time of day as HH:MM, and a count as a number.",
+  "c1": "The Stockholm office handles a request that arrives on Thursday 18 March 2027 at 15:10 Stockholm time. The response time is 3 business days. What is the deadline, in Stockholm time?",
+  "c2": "The Stockholm office handles a request that arrives on Thursday 25 March 2027 at 16:20 Stockholm time. The response time is 2 business days. What is the deadline, in Stockholm time?",
+  "c3": "A customer in New York sends a request to the Stockholm office on Friday 19 March 2027 at 10:30 New York time. The response time is 1 business day. What is the deadline, in New York time?",
+  "c4": "A customer in New York sends a request to the Stockholm office on Friday 19 March 2027 at 11:15 New York time. The response time is 1 business day. What is the deadline, in New York time?",
+  "c5a": "A weekly call starts at 15:00 Stockholm time every Tuesday. At what time does it start in New York on Tuesday 9 March 2027?",
+  "c5b": "The same weekly call: at what time does it start in New York on Tuesday 16 March 2027?",
+  "c5c": "The same weekly call: at what time does it start in New York on Tuesday 30 March 2027?",
+  "c6": "The New York office handles a request that arrives on Wednesday 30 June 2027 at 16:45 New York time. The response time is 3 business days. What is the deadline, in Stockholm time?",
+  "c7": "A contract renews on 25 April 2027. Notice to cancel must be given at least 30 calendar days before the renewal date. What is the last day on which notice can be given?",
+  "c8": "An invoice is dated 29 January 2027 with payment terms of 30 days. On what date is it due?",
+  "c9a": "On Monday 22 March 2027, for how many hours do the business hours of the two offices overlap?",
+  "c9b": "On Monday 5 April 2027, for how many hours do the business hours of the two offices overlap?",
+  "c10": "The Stockholm office handles a request that arrives on Friday 18 December 2026 at 09:30 Stockholm time. The response time is 10 business days. What is the deadline, in Stockholm time?",
+  "c11": "A customer in Stockholm sends a request to the New York office on Thursday 11 March 2027 at 22:30 Stockholm time. The response time is 2 business days. What is the deadline, in Stockholm time?",
+  "c12": "A customer in New York sends a request to the Stockholm office on Friday 26 March 2027 at 08:00 New York time. The response time is 1 business day. What is the deadline, in New York time?"
+}

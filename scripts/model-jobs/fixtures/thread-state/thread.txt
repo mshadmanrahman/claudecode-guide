@@ -1,0 +1,373 @@
+EMAIL THREAD EXPORT: "Pouches for the March launch"
+Fernhill Coffee Roasters (buyer) and Tallgrass Packaging (supplier)
+37 messages, oldest first. Quoted text under a message is marked with ">".
+
+People
+  Fernhill: Maya Lindqvist (operations lead), Deon Adeyemi (finance), Clara Voss (marketing), Tomasz Brandt (warehouse supervisor)
+  Tallgrass: Ruben Ortega (sales), Ines Kato (production)
+
+=====================================================================
+[1] From: Maya Lindqvist   To: Ruben Ortega
+Date: Mon 11 Jan 2027 09:14
+Subject: Pouches for the March launch
+
+Hi Ruben,
+
+We launch the new blend on 1 March and need printed stand-up pouches before then. I'm thinking 20,000 pouches in the 250 g size, matte look, with a degassing valve. Could you send a quote and tell me what you need from us to deliver by the end of February?
+
+Maya
+
+=====================================================================
+[2] From: Ruben Ortega   To: Maya Lindqvist
+Date: Mon 11 Jan 2027 13:40
+Subject: RE: Pouches for the March launch
+
+Hi Maya, happy to help. Our standard numbers:
+
+- 250 g pouch with valve: EUR 0.44 each under 15,000 pieces, EUR 0.42 from 15,000, EUR 0.39 from 25,000. The break applies per size.
+- Setup fee for printing plates: EUR 600 per size, charged once.
+- Freight: EUR 450 per order, free when the goods value is over EUR 10,000.
+- Terms: 30% deposit with the order, balance 14 days after delivery.
+- Lead time: 15 working days from the day you sign off the printed proof.
+- Film: compostable or recyclable mono-PE, same price, matte finish on either.
+
+So 20,000 pieces would be 20,000 x 0.42 = EUR 8,400 plus setup and freight.
+
+Ruben
+
+=====================================================================
+[3] From: Clara Voss   To: Maya Lindqvist; Ruben Ortega
+Date: Tue 12 Jan 2027 08:55
+Subject: RE: Pouches for the March launch
+
+Jumping in from marketing. 20,000 won't cover the subscription boxes and retail, I'd like 30,000 so we get the 0.39 price as well. Compostable film please, it's central to the launch story. And Ruben, do you make a 1 kg bag? The cafes keep asking.
+
+Clara
+
+=====================================================================
+[4] From: Deon Adeyemi   To: Maya Lindqvist; Clara Voss
+Date: Tue 12 Jan 2027 10:20
+Subject: FW: Pouches for the March launch (internal)
+
+Keeping Tallgrass off this one. The packaging budget for the launch is EUR 12,500 all-in before VAT. 30,000 retail pouches plus cafe bags will not fit. I can live with about 24,000 units in total across both sizes. Maya, your call on the split.
+
+Deon
+
+=====================================================================
+[5] From: Maya Lindqvist   To: Ruben Ortega   Cc: Clara Voss; Deon Adeyemi
+Date: Wed 13 Jan 2027 09:02
+Subject: RE: Pouches for the March launch
+
+Ruben, let's plan on 18,000 of the 250 g and 6,000 of a 1 kg bag. What does the 1 kg cost? And is there any room on the setup fee, since we'd now be paying it twice?
+
+Maya
+
+=====================================================================
+[6] From: Ruben Ortega   To: Maya Lindqvist   Cc: Clara Voss; Deon Adeyemi
+Date: Wed 13 Jan 2027 11:47
+Subject: RE: Pouches for the March launch
+
+The 1 kg bag with valve is EUR 0.88 each at any quantity. At 18,000 the 250 g stays at EUR 0.42. If you can pay a 50% deposit instead of 30%, I can bring the 250 g down to EUR 0.40.
+
+Two sizes means two sets of plates, so setup would be 2 x 600 = EUR 1,200. I'll waive one of the two fees.
+
+As for the 40,000 labels, those ship on Friday as planned.
+
+Ruben
+
+=====================================================================
+[7] From: Ruben Ortega   To: Maya Lindqvist
+Date: Wed 13 Jan 2027 11:52
+Subject: RE: Pouches for the March launch
+
+Please ignore the line about labels, that was meant for another customer. Apologies.
+
+=====================================================================
+[8] From: Ines Kato   To: Maya Lindqvist; Ruben Ortega; Clara Voss
+Date: Thu 14 Jan 2027 08:30
+Subject: Production notes for Fernhill
+
+Hello all, Ines from production. A few things before you commit:
+
+- The 1 kg bag runs in batches of 500, with a minimum of 4,000.
+- Compostable film has a shelf life of 9 months from the production date. Mono-PE is good for 24 months.
+- The valve is available on both sizes and both films.
+- To deliver on Friday 26 February I need your signed proof by Friday 22 January. Later sign-off means a later delivery, counted from the sign-off day.
+
+Ines
+
+=====================================================================
+[9] From: Maya Lindqvist   To: Ines Kato; Ruben Ortega; Clara Voss; Deon Adeyemi
+Date: Thu 14 Jan 2027 14:15
+Subject: RE: Production notes for Fernhill
+
+Thanks Ines. Cafe stock can sit for close to a year, so I need at least 12 months of shelf life. That rules out compostable for now: mono-PE, matte, on both sizes. 6,000 of the 1 kg is fine with your batch rule.
+
+Maya
+
+=====================================================================
+[10] From: Clara Voss   To: Maya Lindqvist; Ruben Ortega
+Date: Fri 15 Jan 2027 09:10
+Subject: RE: Production notes for Fernhill
+
+I still think compostable is the right call for the brand. Could we at least do compostable on the 250 g? Those sell through in weeks, not months.
+
+Clara
+
+=====================================================================
+[11] From: Maya Lindqvist   To: Clara Voss; Ruben Ortega; Ines Kato
+Date: Fri 15 Jan 2027 11:30
+Subject: RE: Production notes for Fernhill
+
+I hear you, Clara, but the decision stays: mono-PE on both sizes for this run. We can look at compostable again for the summer order.
+
+Maya
+
+=====================================================================
+[12] From: Deon Adeyemi   To: Ruben Ortega   Cc: Maya Lindqvist
+Date: Mon 18 Jan 2027 10:05
+Subject: PO FH-2027-0113
+
+Ruben, we'll take the EUR 0.40 with the 50% deposit. Purchase order FH-2027-0113 is attached:
+
+- 18,000 x 250 g at EUR 0.40
+- 6,000 x 1 kg at EUR 0.88
+- Setup EUR 600
+
+One thing: 14 days for the balance is too short for us. We need 30 days.
+
+Deon
+
+=====================================================================
+[13] From: Ruben Ortega   To: Deon Adeyemi   Cc: Maya Lindqvist
+Date: Mon 18 Jan 2027 15:22
+Subject: RE: PO FH-2027-0113
+
+Thanks Deon. 30 days is more than I can get approved. I can meet you at 21 days, counted from the day a shipment is delivered. Setup confirmed at EUR 600 in total.
+
+Ruben
+
+=====================================================================
+[14] From: Deon Adeyemi   To: Ruben Ortega   Cc: Maya Lindqvist
+Date: Tue 19 Jan 2027 09:40
+Subject: RE: PO FH-2027-0113
+
+21 days from delivery works. But I have to go back on the deposit, sorry. January cash is tighter than I thought and 30% is all I can release now.
+
+Deon
+
+=====================================================================
+[15] From: Ruben Ortega   To: Deon Adeyemi   Cc: Maya Lindqvist
+Date: Tue 19 Jan 2027 13:05
+Subject: RE: PO FH-2027-0113
+
+Understood. I can't hold EUR 0.40 at a 30% deposit, but I'll go halfway: EUR 0.41 on the 250 g. The 1 kg price is unchanged. The deposit is 30% of the goods value only. The setup fee goes on the final invoice.
+
+Ruben
+
+=====================================================================
+[16] From: Deon Adeyemi   To: Ruben Ortega   Cc: Maya Lindqvist
+Date: Wed 20 Jan 2027 08:50
+Subject: RE: PO FH-2027-0113
+
+Agreed: EUR 0.41 and a 30% deposit.
+
+=====================================================================
+[17] From: Clara Voss   To: Ines Kato; Ruben Ortega
+Date: Wed 20 Jan 2027 16:45
+Subject: Artwork
+
+Artwork attached: FH_250_v1.pdf and FH_1kg_v1.pdf.
+
+Clara
+
+=====================================================================
+[18] From: Ines Kato   To: Clara Voss
+Date: Thu 21 Jan 2027 10:12
+Subject: RE: Artwork
+
+Preflight results. FH_250_v1: the barcode has too little white space around it and will not scan reliably. Please fix. FH_1kg_v1 passes technically.
+
+Ines
+
+=====================================================================
+[19] From: Clara Voss   To: Ines Kato
+Date: Fri 22 Jan 2027 17:30
+Subject: RE: Artwork
+
+FH_250_v2.pdf attached with the barcode fixed. While I was in there I saw that the roast-date box on the 1 kg sits over the seal area, so here is FH_1kg_v2.pdf as well. Please use that one.
+
+Clara
+
+=====================================================================
+[20] From: Ines Kato   To: Clara Voss; Maya Lindqvist
+Date: Mon 25 Jan 2027 09:20
+Subject: RE: Artwork
+
+FH_1kg_v2 passes. On FH_250_v2 the barcode is fine now, but the valve position overlaps the logo. Please move the logo 8 mm down.
+
+Since nothing was signed off by 22 January, delivery on 26 February is no longer possible. I'll give you a new date once the proofs are signed.
+
+Ines
+
+=====================================================================
+[21] From: Deon Adeyemi   To: Ruben Ortega   Cc: Maya Lindqvist
+Date: Mon 25 Jan 2027 14:00
+Subject: PO FH-2027-0119 (replaces FH-2027-0113)
+
+Ruben, the cafes have confirmed lower volumes, so please make the 1 kg 5,000 pieces. I've cancelled FH-2027-0113. The new purchase order FH-2027-0119 is attached and replaces it:
+
+- 18,000 x 250 g at EUR 0.41
+- 5,000 x 1 kg at EUR 0.88
+- Setup EUR 600
+
+Deon
+
+=====================================================================
+[22] From: Ruben Ortega   To: Deon Adeyemi   Cc: Maya Lindqvist
+Date: Tue 26 Jan 2027 09:15
+Subject: RE: PO FH-2027-0119 (replaces FH-2027-0113)
+
+Received. Deposit invoice attached: 30% of EUR 11,780 = EUR 3,534.
+
+Ruben
+
+=====================================================================
+[23] From: Clara Voss   To: Ines Kato
+Date: Wed 27 Jan 2027 11:05
+Subject: RE: Artwork
+
+FH_250_v3.pdf attached, logo moved down 8 mm.
+
+=====================================================================
+[24] From: Ines Kato   To: Clara Voss
+Date: Thu 28 Jan 2027 15:40
+Subject: Proofs for sign-off
+
+FH_250_v3 passes. Printed proofs of FH_250_v3 and FH_1kg_v2 are attached. Please sign and return both.
+
+Ines
+
+=====================================================================
+[25] From: Clara Voss   To: Ines Kato
+Date: Fri 29 Jan 2027 10:30
+Subject: RE: Proofs for sign-off
+
+Both proofs signed, attached. I'm also attaching FH_1kg_v3.pdf with a slightly warmer brown, in case there is still time to swap it in.
+
+Clara
+
+=====================================================================
+[26] From: Ines Kato   To: Clara Voss
+Date: Fri 29 Jan 2027 13:15
+Subject: RE: Proofs for sign-off
+
+Thank you. We print from the signed proof only. A new file needs a new proof and adds about a week. Do you want that?
+
+=====================================================================
+[27] From: Clara Voss   To: Ines Kato
+Date: Fri 29 Jan 2027 13:48
+Subject: RE: Proofs for sign-off
+
+No, not worth a week. Print what I signed.
+
+=====================================================================
+[28] From: Ines Kato   To: Maya Lindqvist; Clara Voss; Ruben Ortega; Deon Adeyemi
+Date: Mon 1 Feb 2027 08:45
+Subject: Production schedule
+
+Sign-off was Friday 29 January. Fifteen working days from there: both sizes ship on Monday 22 February and reach you on Wednesday 24 February.
+
+Ines
+
+=====================================================================
+[29] From: Maya Lindqvist   To: Ruben Ortega; Deon Adeyemi
+Date: Tue 2 Feb 2027 10:10
+Subject: 1 kg quantity, last change
+
+The cafe count is final now and it's lower again. Please make the 1 kg 4,500 pieces. That is still above the minimum and fits the batch size.
+
+Maya
+
+=====================================================================
+[30] From: Deon Adeyemi   To: Ruben Ortega; Maya Lindqvist
+Date: Tue 2 Feb 2027 10:35
+Subject: RE: 1 kg quantity, last change
+
+No new purchase order for this. FH-2027-0119 stands and I've noted the new 1 kg quantity on it.
+
+=====================================================================
+[31] From: Ruben Ortega   To: Maya Lindqvist; Deon Adeyemi
+Date: Tue 2 Feb 2027 14:20
+Subject: RE: 1 kg quantity, last change
+
+Done, 4,500 it is. I've cancelled the deposit invoice from last week and will send a new one for 30% of the new goods value today.
+
+Ruben
+
+=====================================================================
+[32] From: Maya Lindqvist   To: Ruben Ortega; Ines Kato   Cc: Tomasz Brandt
+Date: Thu 4 Feb 2027 09:00
+Subject: Where and who for delivery
+
+Two practical things.
+
+We are moving warehouse at the end of the month. Anything that arrives on or before Friday 26 February goes to the current site: Unit 4, Kiln Road. Anything that arrives from Monday 1 March goes to the new site: Dock 2, 18 Harbour Lane.
+
+I'm on leave from 22 February to 5 March. While I'm away, Tomasz Brandt, our warehouse supervisor, receives deliveries. His number is 070-555 01 42. Before the 22nd, call me as usual.
+
+Maya
+
+=====================================================================
+[33] From: Ines Kato   To: Maya Lindqvist; Ruben Ortega; Clara Voss; Deon Adeyemi
+Date: Mon 8 Feb 2027 11:25
+Subject: Delay on the 1 kg bags
+
+Bad news on one size. The film roll for the 1 kg bags arrived damaged from our own supplier, and the replacement reaches us on 18 February. The 250 g is not affected and keeps its dates: ships 22 February, arrives 24 February. The 1 kg will ship on Monday 1 March and arrive on Wednesday 3 March.
+
+I'm sorry about this.
+
+Ines
+
+=====================================================================
+[34] From: Maya Lindqvist   To: Ruben Ortega   Cc: Deon Adeyemi
+Date: Mon 8 Feb 2027 12:02
+Subject: RE: Delay on the 1 kg bags
+
+Ruben, that puts the cafe bags after our launch date. What can you do for us?
+
+=====================================================================
+[35] From: Ruben Ortega   To: Maya Lindqvist; Deon Adeyemi
+Date: Tue 9 Feb 2027 09:30
+Subject: RE: Delay on the 1 kg bags
+
+Maya, Deon, I apologise. This one is on us. I'll take half off the setup fee that is still on your order. And although the order now goes out as two shipments, freight stays free on both, as it would have been for a single delivery of this value.
+
+Ruben
+
+=====================================================================
+[36] From: Deon Adeyemi   To: Ruben Ortega   Cc: Maya Lindqvist
+Date: Tue 9 Feb 2027 10:15
+Subject: RE: Delay on the 1 kg bags
+
+Accepted, thank you. With two shipments, please confirm how the balance works: I assume each shipment is invoiced on its own and the 21 days run from the day that shipment is delivered.
+
+Deon
+
+=====================================================================
+[37] From: Ruben Ortega   To: Deon Adeyemi   Cc: Maya Lindqvist
+Date: Wed 10 Feb 2027 08:40
+Subject: RE: Delay on the 1 kg bags
+
+Confirmed, exactly that: one balance invoice per shipment, each due 21 days after that shipment is delivered.
+
+Ruben
+
+> From: Deon Adeyemi
+> Date: Mon 18 Jan 2027 10:05
+> Subject: PO FH-2027-0113
+>
+> Ruben, we'll take the EUR 0.40 with the 50% deposit. Purchase order FH-2027-0113 is attached:
+> - 18,000 x 250 g at EUR 0.40
+> - 6,000 x 1 kg at EUR 0.88
+> - Setup EUR 600
