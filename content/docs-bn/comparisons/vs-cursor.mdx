@@ -1,0 +1,209 @@
+---
+title: "Claude Code নাকি Cursor (এখন Grok Build)"
+seoTitle: "Claude Code নাকি Cursor (Grok Build): দাম আর রায়"
+description: "Cursor-এর নাম এখন Grok Build। আগে রায়, তারপর দাম, model, limit আর কোথায় চলে তার যাচাই করা table, আর কখন Claude Code নেওয়াই ভালো।"
+targetKeyword: "claude code vs cursor"
+comparisonEntities:
+  - "Claude Code"
+  - "Grok Build (formerly Cursor)"
+relatedLinks:
+  - title: "Claude Code নাকি ChatGPT"
+    href: "/bn/docs/comparisons/vs-chatgpt"
+    description: "Chat app ChatGPT আর agent Claude Code-এর তুলনা, দাম সহ।"
+  - title: "Claude Pro, Max নাকি Ultra"
+    href: "/bn/docs/comparisons/pro-vs-max"
+    description: "পুরো দলে tool-টা চালু করার আগে ঠিক Claude plan বেছে নিন।"
+  - title: "কোন Claude interface ব্যবহার করবেন?"
+    href: "/bn/docs/foundations/which-interface"
+    description: "Terminal, desktop আর web, কোনটা কখন আপনার কাজে মানায়।"
+  - title: "Claude Code vs GitHub Copilot (ইংরেজিতে)"
+    href: "/docs/comparisons/vs-copilot"
+    description: "Copilot-এর CLI আর cloud agent-এর সঙ্গে Claude Code-এর তুলনা।"
+checkedOn: "2026-12-31"
+sources:
+  - title: "Grok pricing (The X Subscription, includes Grok Build)"
+    url: "https://grok.com/pricing"
+  - title: "Grok Build product page"
+    url: "https://grok.com/product/build"
+  - title: "Grok Build: Models and pricing"
+    url: "https://docs.grok.com/build/agents-window/models-and-pricing"
+  - title: "Grok Build: Legacy plans"
+    url: "https://docs.grok.com/build/agents-window/account/pricing/legacy-cursor-plans"
+  - title: "Grok Build: Rules"
+    url: "https://docs.grok.com/build/agents-window/rules"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Claude Code overview"
+    url: "https://code.claude.com/docs/en/overview"
+  - title: "Claude Code model configuration"
+    url: "https://code.claude.com/docs/en/model-config"
+sourceHash: "59aed620638d0551"
+translatedAt: "2026-12-31"
+---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+Cursor-এর নাম এখন Grok Build, আর cursor.com/pricing খুললে Grok-এর দামের page-এ নিয়ে যায়। Plan-এর ভেতরেই usage সহ Claude-এর model চাইলে Claude Code নিন (Claude Pro-তে মাসে $20)। Free plan বা $8-এ শুরু, নিজস্ব desktop app-এ Tab completion চাইলে আর Grok-এর model-এ আপনার চলে গেলে Grok Build নিন: ওখানে Claude-এর model-এর জন্য লাগে $30-এর Premium plan, আর তার bill হয় আলাদা করে, API-র list price-এ।
+
+## এক নজরে Claude Code আর Grok Build
+
+প্রতিটা ঘর December 31, 2026-এ Sources-এ দেওয়া vendor page-গুলোর সঙ্গে মিলিয়ে দেখা।
+
+| | Claude Code | Grok Build (আগের Cursor) |
+|---|---|---|
+| **দাম** | Free plan নেই। Pro $20/মাস (বছরের জন্য একবারে $200 দিলে $17/মাস), Max $100, Ultra $200। Team seat মাসে $20 বা $100, বছরের bill-এ, অথবা API key দিয়ে token ধরে টাকা | Free $0, Plus $8, Premium $30, Super $100, Ultra $200, মাসে। একটাই subscription-এ Grok chat আর X-এর সুবিধাও আছে |
+| **কোথায় চলে** | Terminal, VS Code আর JetBrains extension, desktop app, web-এ claude.ai/code, iOS আর Android-এর Claude app | Editor আর Tab completion সহ desktop app, একটা terminal UI, cloud agent, iOS আর Android app, Slack আর Teams |
+| **কোন কাজে সবচেয়ে ভালো** | Usage সহ Claude-এর model, আপনি যে editor আগে থেকেই ব্যবহার করেন তার পাশে কাজ করা | কম খরচে শুরু, Tab completion, আর এমন cloud agent যার প্রতিটা নিজের আলাদা virtual machine পায় |
+| **Limit** | একটা ৫ ঘণ্টার limit আর একটা সাপ্তাহিক limit। Max-এ Pro-এর 5x usage, Ultra-তে Pro-এর 10x সাপ্তাহিক, আর verified account-এ ৫ ঘণ্টার limit নেই | একটাই সাপ্তাহিক ভাগ, যা Grok chat-এর সঙ্গে ভাগাভাগি হয়। Premium-এ Plus-এর 4x usage, Super-এ 15x, Ultra-তে 50x। বাড়তি usage-এর টাকা যায় prepaid credit থেকে |
+| **Model** | Opus 5.6 (default), Sonnet 5.6, Haiku 5.5 আর Fable 5.2। Pro-তে Fable-এর দাম usage credits দিয়ে দিতে হয় | Grok 4.7, 4.6, 4.5 আর Composer 2.5 plan-এর ভেতরেই। Claude, GPT আর Gemini model-এর জন্য Premium বা তার ওপরের plan লাগে, আর bill হয় API-র list price-এ |
+| **Project-এর instruction** | `CLAUDE.md`, অথবা repo-তে `CLAUDE.md` না থাকলে `AGENTS.md` | `.cursor/rules` আর `AGENTS.md`। Terminal UI `.grok/rules` আর `.claude/rules`-ও পড়ে |
+
+Grok Build-এর column নিয়ে দুটো সতর্কতা। Cloud agent, automation আর Bugbot code review শুরু হয় Premium ($30) থেকে, Plus থেকে না। আর Plus-এ চলে শুধু Grok Build-এর নিজের model।
+
+দাম US dollar-এ, tax ছাড়া। বাংলাদেশ থেকে Claude-এর plan-এর টাকা কীভাবে দেবেন, তা আছে [দাম আর payment-এর page](/bn/pricing)-এ।
+
+## কী বদলেছে
+
+Cursor শুরু হয়েছিল একটা AI code editor হিসেবে, VS Code-এর একটা fork, যার পরিচিতি ছিল tab completion আর লাইনের ভেতরেই edit-এর জন্য। এখন এটা Grok Build (আগের Cursor)। Product-টা editor ছাড়িয়ে বড় হয়েছে: এতে আছে পুরো project জুড়ে কাজ করা agent, একটা command-line tool, project, automation, আর এমন cloud agent যা আপনি অন্য কাজ করার সময়ও চলতে থাকে। আপনি এখনো পুরোনো কোনো Cursor plan-এর টাকা দিলে সেটা চলতে থাকবে। Grok-এর docs বলছে, পুরোনো plan-গুলো "keep working as they are", আর নতুন subscription-এ যাওয়া ঐচ্ছিক, তবে একবার গেলে ফেরা যায় না।
+
+এতে এই page-এর পুরোনো প্রশ্নটা বদলে যায়। আগে প্রশ্ন ছিল "autocomplete, নাকি agent?" এখন দুটো tool-ই agent। আসল পার্থক্য এখন model, agent-কে ঘিরে থাকা setup, আর দামে।
+
+**Grok Build** বেড়ে উঠেছে একটা editor থেকে, তাই নিজের চোখে দেখে code edit আর review করা এখনো এর কেন্দ্রের কাছাকাছি। Agent, CLI আর cloud agent বসে তার ওপরে।
+
+**Claude Code** চলে আপনার terminal-এ, desktop app-এ, web-এ, IDE extension-এ আর Claude-এর mobile app-এ। আপনি সহজ ভাষায় বলেন কী চান। সে আপনার codebase পড়ে, কাজটা plan করে, file লেখে, test চালায়, output মিলিয়ে দেখে, আর শেষ হলে আপনাকে জানায়। এটা চলে Claude-এর model-এ, আর আপনি একে নিজের মতো গড়ে নেন `CLAUDE.md`, hook, skill, subagent আর MCP server দিয়ে।
+
+<ClaudeCodeMock steps={[
+  { kind: 'prompt', text: 'signup flow-তে email validation যোগ করুন' },
+  { kind: 'thinking', verb: 'Exploring', ms: 900 },
+  { kind: 'tool', name: 'Grep', arg: 'signup', result: 'Found 3 files' },
+  { kind: 'tool', name: 'Write', arg: 'lib/validation.ts', result: 'Wrote 18 lines to lib/validation.ts' },
+  { kind: 'tool', name: 'Update', arg: 'app/signup/page.tsx', result: 'Updated app/signup/page.tsx with 14 additions and 2 removals' },
+  { kind: 'tool', name: 'Update', arg: 'app/api/signup/route.ts', result: 'Updated app/api/signup/route.ts with 6 additions' },
+  { kind: 'tool', name: 'Bash', arg: 'npx vitest run validation', result: 'Tests  3 passed (3)' },
+  { kind: 'say', text: 'Signup এখন form-এ আর API route-এ, দুই জায়গাতেই email যাচাই করে।\n3টা নতুন test, সবগুলো pass করেছে।' },
+]} />
+
+## দুটোতেই যা এক
+
+এগুলো দেখে বাছবেন না, কারণ দুটো tool-এই আছে: একটা plan mode, hook, skill, subagent, MCP server, repo-তে রাখা একটা rules file, আর cloud-এ চলা agent। Grok Build `AGENTS.md`-ও পড়ে, আর repo-তে `CLAUDE.md` না থাকলে Claude Code-ও তাই করে, তাই একটাই instruction file দুটোর কাজ চালাতে পারে। Claude-এর দিকে শুরু করুন [CLAUDE.md](/bn/docs/foundations/claude-md) দিয়ে, তারপর [hook](/docs/patterns/hooks) আর [skill](/docs/patterns/skills) (দুটোই ইংরেজিতে)।
+
+## যেখানে Grok Build এগিয়ে
+
+**কেন্দ্রে একটা editor।** এটা Cursor-এর editor থেকে বেড়ে উঠেছে, তাই যেখানে code লেখেন সেখানেই লাইন ধরে ধরে পরিবর্তন পড়ে মেনে নিতে পারেন, আর লেখার সময় Tab completion পান। Claude Code নিজের desktop app আর IDE extension-এ diff দেখায়, কিন্তু editor এই product-এর কেন্দ্র না, আর Anthropic-এর docs-এ এর জন্য কোনো Tab completion-এর কথা নেই।
+
+**কম খরচে শুরু।** সীমিত agent request সহ একটা free plan আছে, আর Plus-এর দাম মাসে $8। Claude Code-এর জন্য লাগে মাসে $20-এর Claude Pro, অথবা একটা paid API account।
+
+**এক জায়গায় বেশি model।** Premium আর তার ওপরে একই tool-এ Grok, Claude, GPT আর Gemini model-এর মধ্যে বদলাতে পারেন। Claude Code চলে Claude-এর model-এ।
+
+**Cursor ব্যবহার করে থাকলে নতুন করে শেখার কিছু নেই।** পুরোনো Cursor plan চলতে থাকে, আর editor-টা আপনার চেনাটাই।
+
+## যেখানে Claude Code এগিয়ে
+
+**API-র bill ছাড়া Claude-এর model।** Grok Build-এ Claude-এর model-এর জন্য Premium ($30/মাস) বা তার ওপরের plan লাগে, আর bill হয় prepaid credit থেকে, API-র list price-এ। Claude-এর plan-এ আপনার Claude Code-এর কাজ কাটে সেই usage থেকে, যা subscription-এ আগে থেকেই ধরা আছে। ব্যতিক্রম হলো Pro-তে Fable 5.2, যার দাম দিতে হয় usage credits দিয়ে। Max-এ এটা সাপ্তাহিক limit-এর অর্ধেক পর্যন্ত ধরা আছে।
+
+**Workflow automation।** Hook, skill, slash command, subagent। আমি এমন একটা setup বানিয়েছি, যেখানে প্রতিটা commit-এ একটা security review চলে আর প্রতিদিন সকালে একটা project briefing তৈরি হয়। Grok Build-এও এখন automation আছে, তাই দুটোকে মিলিয়ে দেখুন নিজের workflow-র আসল একটা কাজ দিয়ে।
+
+**কোনো editor-এ আটকে থাকা নেই।** Vim, Zed, Emacs, WebStorm, Sublime। Claude Code-এর তাতে কিছু যায় আসে না। এটা চলে terminal-এ, desktop app-এ বা web-এ, আপনি যে editor-ই ব্যবহার করুন তার পাশে।
+
+**নিয়ন্ত্রণের জায়গা হিসেবে CLAUDE.md।** এই file ঠিক করে Claude Code কীভাবে আচরণ করবে, কোন নিয়ম মানবে, আপনার project সম্পর্কে কী জানবে। এটা আপনার repo-তেই থাকে, তাই পুরো দল একই setup পায়।
+
+## দামের তুলনা
+
+Grok Build-এর plan-এর পাশে Claude-এর plan (দাম December 31, 2026-এ যাচাই করা, tax ছাড়া)।
+
+| Plan | খরচ | Claude-এর model? |
+|---|---|---|
+| **Grok Build Free** | $0 | না |
+| **Grok Build Plus** | $8/মাস | না |
+| **Grok Build Premium** | $30/মাস | হ্যাঁ, bill হয় API-র list price-এ |
+| **Grok Build Super** | $100/মাস | হ্যাঁ, bill হয় API-র list price-এ |
+| **Grok Build Ultra** | $200/মাস | হ্যাঁ, bill হয় API-র list price-এ |
+| **Claude Pro** | $20/মাস, অথবা বছরে $200 | হ্যাঁ, usage সহ |
+| **Claude Max** | $100/মাস | হ্যাঁ, Pro-এর 5x usage |
+| **Claude Ultra** | $200/মাস | হ্যাঁ, Pro-এর 10x সাপ্তাহিক usage, verified account-এ ৫ ঘণ্টার limit নেই |
+
+Claude-এর model না লাগলে Grok Build দিয়ে শুরু করা সস্তা। লাগলে তুলনা করুন: $30-এর Grok Build Premium আর তার ওপর API-র দামে Claude-এর usage, বনাম usage সহ $20-এর Claude Pro। Claude-এর দিকটা বিস্তারিত আছে [Claude Pro, Max নাকি Ultra](/bn/docs/comparisons/pro-vs-max)-তে।
+
+## দুটোই কি ব্যবহার করা যায়?
+
+হ্যাঁ। Claude Code যেকোনো terminal-এ চলে, তাই Grok Build-এর editor-এর পাশে কোনো ঝামেলা ছাড়াই কাজ করে। কেউ কেউ editor রাখেন code পড়া আর হাতে একটু-আধটু বদলানোর জন্য, আর বড় কাজগুলো দেন Claude Code-কে: "add tests for this module", "refactor the API layer", "figure out why this endpoint is slow"।
+
+আপনার এখনকার editor-এর পাশে চেষ্টা করে দেখতে (এর জন্য Claude Pro বা তার ওপরের plan, অথবা একটা API key লাগে):
+
+1. একটা terminal খুলুন, যেমন আপনার editor-এর ভেতরেরটা।
+2. Claude Code install করুন। macOS, Linux বা WSL-এ চালান `curl -fsSL https://claude.ai/install.sh | bash`।
+3. `cd your-project` দিয়ে নিজের project folder-এ যান, তারপর `claude` চালান।
+4. জিজ্ঞেস করলে login করুন, তারপর এই সপ্তাহের আসল একটা কাজ দিন।
+
+Windows সহ install-এর অন্য উপায়গুলো আছে [installation page](/bn/docs/foundations/installation)-এ।
+
+## আমার সোজাসাপ্টা মত
+
+টাইপ করার জন্য Cursor আর agent-এর কাজের জন্য Claude Code, পুরোনো এই ভাগ আর খাটে না। এখন দুটোই agent platform।
+
+আপনি যদি editor-কেন্দ্রিক একটা tool চান, যার free plan আর $8-এ শুরুর সুযোগ আছে, আর Claude-এর model আপনার না হলেও চলে, Grok Build একটা বুদ্ধিমানের পছন্দ।
+
+আপনি যদি plan-এর ভেতরেই usage সহ Claude-এর model চান, আর এমন একটা setup (`CLAUDE.md`, hook, skill, MCP) চান যা repo-তে রেখে সময়ের সঙ্গে গড়ে তোলা যায়, Claude Code বেশি মানাবে। Workflow-টা শিখতে নিজেকে সপ্তাহখানেক সময় দিন।
+
+আপনি PM, manager বা developer না হলে Claude Code দিয়ে শুরু করুন। এটা desktop app-এ আর web-এ চলে, তাই ব্যবহার করতে হলে code editor-এ পড়ে থাকতে হয় না।
+
+## Claude Code আর Cursor নিয়ে প্রশ্ন
+
+<FaqSchema
+  items={[
+    {
+      question: 'Cursor-এর নাম কি এখনো Cursor?',
+      answer:
+        'না। Cursor এখন Grok Build, আর cursor.com/pricing খুললে Grok-এর দামের page-এ নিয়ে যায়। এতে agent, একটা terminal UI, project, automation আর cloud agent আছে, আর পুরোনো Cursor plan চলতে থাকে।',
+    },
+    {
+      question: 'Claude Code কি Cursor (Grok Build)-এর চেয়ে ভালো?',
+      answer:
+        'নির্ভর করে আপনার কী দরকার তার ওপর। Grok Build দিয়ে শুরু করা সস্তা, কারণ এর একটা free plan আর $8-এর Plus plan আছে, আর এর কেন্দ্রে Tab completion সহ একটা editor থাকে। $20-এর plan-এর ভেতরেই usage সহ Claude-এর model চাইলে, আর CLAUDE.md, hook, skill ও MCP দিয়ে গড়া setup চাইলে Claude Code বেশি মানায়।',
+    },
+    {
+      question: 'Claude Code-এর তুলনায় Grok Build-এর দাম কত?',
+      answer:
+        'Grok Build-এর একটা free plan আছে, তারপর Plus $8, Premium $30, Super $100 আর Ultra মাসে $200। Claude Code-এর কোনো free plan নেই। এটা আসে মাসে $20-এর Claude Pro, $100-এর Max আর $200-এর Ultra-র সঙ্গে, অথবা API key দিয়ে token ধরে টাকা দেওয়া যায়।',
+    },
+    {
+      question: 'Grok Build-এ কি Claude-এর model ব্যবহার করা যায়?',
+      answer:
+        'হ্যাঁ, Premium ($30/মাস) বা তার ওপরের plan-এ। ওখানে Claude-এর usage-এর bill হয় prepaid credit থেকে API-র list price-এ, plan-এর দামের ওপরে। Claude-এর plan-এ Claude Code-এর usage আপনার subscription-এর ভেতরেই ধরা থাকে।',
+    },
+    {
+      question: 'Grok Build আর Claude Code কি একসঙ্গে ব্যবহার করা যায়?',
+      answer:
+        'হ্যাঁ। Claude Code যেকোনো terminal-এ চলে, তাই Grok Build-এর editor-এর পাশে কাজ করে। দুটোই AGENTS.md file পড়তে পারে, তাই একটা instruction file দিয়ে দুটো tool-এর কাজ চলে।',
+    },
+    {
+      question: 'Claude Code ব্যবহার করতে হলে কি editor বদলাতে হবে?',
+      answer:
+        'না। Claude Code terminal-এ, desktop app-এ আর web-এ চলে, তাই Vim, Zed, Emacs, WebStorm, Sublime বা অন্য যেকোনো editor-এর পাশে কাজ করে।',
+    },
+  ]}
+/>
+
+### Cursor-এর নাম কি এখনো Cursor?
+
+না। Cursor এখন Grok Build, আর cursor.com/pricing খুললে Grok-এর দামের page-এ নিয়ে যায়। এতে agent, একটা terminal UI, project, automation আর cloud agent আছে, আর পুরোনো Cursor plan চলতে থাকে।
+
+### Claude Code কি Cursor (Grok Build)-এর চেয়ে ভালো?
+
+নির্ভর করে আপনার কী দরকার তার ওপর। Grok Build দিয়ে শুরু করা সস্তা, কারণ এর একটা free plan আর $8-এর Plus plan আছে, আর এর কেন্দ্রে Tab completion সহ একটা editor থাকে। $20-এর plan-এর ভেতরেই usage সহ Claude-এর model চাইলে, আর CLAUDE.md, hook, skill ও MCP দিয়ে গড়া setup চাইলে Claude Code বেশি মানায়।
+
+### Claude Code-এর তুলনায় Grok Build-এর দাম কত?
+
+Grok Build-এর একটা free plan আছে, তারপর Plus $8, Premium $30, Super $100 আর Ultra মাসে $200। Claude Code-এর কোনো free plan নেই। এটা আসে মাসে $20-এর Claude Pro, $100-এর Max আর $200-এর Ultra-র সঙ্গে, অথবা API key দিয়ে token ধরে টাকা দেওয়া যায়।
+
+### Grok Build-এ কি Claude-এর model ব্যবহার করা যায়?
+
+হ্যাঁ, Premium ($30/মাস) বা তার ওপরের plan-এ। ওখানে Claude-এর usage-এর bill হয় prepaid credit থেকে API-র list price-এ, plan-এর দামের ওপরে। Claude-এর plan-এ Claude Code-এর usage আপনার subscription-এর ভেতরেই ধরা থাকে।
+
+### Grok Build আর Claude Code কি একসঙ্গে ব্যবহার করা যায়?
+
+হ্যাঁ। Claude Code যেকোনো terminal-এ চলে, তাই Grok Build-এর editor-এর পাশে কাজ করে। দুটোই AGENTS.md file পড়তে পারে, তাই একটা instruction file দিয়ে দুটো tool-এর কাজ চলে।
+
+### Claude Code ব্যবহার করতে হলে কি editor বদলাতে হবে?
+
+না। Claude Code terminal-এ, desktop app-এ আর web-এ চলে, তাই Vim, Zed, Emacs, WebStorm, Sublime বা অন্য যেকোনো editor-এর পাশে কাজ করে।

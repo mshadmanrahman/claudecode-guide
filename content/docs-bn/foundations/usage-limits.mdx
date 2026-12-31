@@ -70,7 +70,7 @@ Reset-এর সময় চার জায়গায় দেখা যা
 | "You've hit your 5-hour limit" (পুরোনো version আর Anthropic-এর docs-এ "session limit") বা "weekly limit" | ওই সময়সীমার জন্য আপনার plan-এর বরাদ্দ শেষ। এটা সব model-এর জন্যই খাটে। | Reset পর্যন্ত অপেক্ষা করুন, অথবা usage credits চালু করুন। Model বদলালে লাভ হবে না। |
 | "You've hit your Opus limit" বা "Sonnet limit" | একটা model family-র ভাগ আপনি শেষ করে ফেলেছেন। | `/model` দিয়ে ওই family-র বাইরের একটা model-এ যান আর কাজ চালিয়ে যান। |
 | "You've hit your monthly spend limit", "individual spend limit" বা "org's monthly spend limit" | আপনি usage credits-এ আছেন, আর সেটা ঠিক করে দেওয়া সীমায় পৌঁছে গেছে। | সীমাটা বাড়ান, অথবা message-এ plan reset-এর সময় লেখা থাকলে সে পর্যন্ত অপেক্ষা করুন। |
-| Context বা auto-compact নিয়ে সতর্কবার্তা | এটা usage limit না। Conversation প্রায় ভরে গেছে। | [context window](/docs/foundations/context-window) দেখুন। |
+| Context বা auto-compact নিয়ে সতর্কবার্তা | এটা usage limit না। Conversation প্রায় ভরে গেছে। | [context window](/bn/docs/foundations/context-window) দেখুন। |
 
 Claude Code 2.1.312-তে "session limit"-এর নাম বদলে "5-hour limit" করা হয়েছে। সময়সীমা একই, নামটা আরও পরিষ্কার।
 
@@ -84,7 +84,7 @@ Max আর Ultra-তে Fable-এর জন্য আলাদা একটা �
 2. **Reset-এর সময় দেখুন।** ২০ মিনিট বাকি থাকলে অপেক্ষা করুন। Session খোলা রাখুন, Claude Code আপনার হয়ে কাজটা চালিয়ে যাবে।
 3. **অপেক্ষা করা না গেলে `/usage-credits` চালান।** Usage credits চালু করুন আর মাসিক খরচের একটা সীমা ঠিক করুন। Plan-এর বাইরে যতটুকু ব্যবহার করবেন, তার জন্য API-র দাম দেবেন।
 4. **প্রায় প্রতি সপ্তাহে এমন হলে নিজের plan-টা দেখুন।** Upgrade কখন পুষিয়ে যায়, তা আছে [Pro নাকি Max](/bn/docs/comparisons/pro-vs-max)-এ। `/upgrade` দিলে upgrade-এর page খোলে।
-5. **তারপর আসল কারণটা ঠিক করুন।** `/usage` চালিয়ে দেখুন বরাদ্দ কোথায় যাচ্ছে। পুরো তালিকা আছে [Cost optimization](/docs/foundations/cost-optimization)-এ।
+5. **তারপর আসল কারণটা ঠিক করুন।** `/usage` চালিয়ে দেখুন বরাদ্দ কোথায় যাচ্ছে। পুরো তালিকা আছে [Cost optimization](/bn/docs/foundations/cost-optimization)-এ।
 
 যেকোনো সময় `/rate-limit-options` চালালে একই পথগুলো একটা menu-তে দেখবেন: অপেক্ষা করে চালিয়ে যাওয়া, usage credits যোগ করা, অথবা upgrade।
 
@@ -154,7 +154,7 @@ Credits চালু করার সময়ই মাসিক খরচে�
 
 `/usage` চালান। Subscription-এ এটা দেখায় আপনার বরাদ্দ কোথায় খরচ হয়েছে (skills, subagents, plugins, MCP servers), আর সাম্প্রতিক usage-এর ১০% বা তার বেশি যেটার পেছনে গেছে, সেটার জন্য কী বদলানো যায় তা বলে। নিচে `f to fix 2 of 3`-এর মতো একটা ইঙ্গিত দেখালে `f` চাপুন, Claude Code যেগুলো নিজে পারে সেগুলো করে দেবে।
 
-সাধারণত দোষী তিনটা: লম্বা session যা কখনো clear করা হয় না, কয়েক মিনিট পরপর চলা কোনো scheduled task, আর `max`-এ ফেলে রাখা effort। আরও গভীরে যেতে চাইলে [Cost optimization](/docs/foundations/cost-optimization) আর [prompt caching](/docs/foundations/prompt-caching) পড়ুন।
+সাধারণত দোষী তিনটা: লম্বা session যা কখনো clear করা হয় না, কয়েক মিনিট পরপর চলা কোনো scheduled task, আর `max`-এ ফেলে রাখা effort। আরও গভীরে যেতে চাইলে [Cost optimization](/bn/docs/foundations/cost-optimization) আর [prompt caching](/docs/foundations/prompt-caching) পড়ুন।
 
 ## আরও পড়ুন
 
