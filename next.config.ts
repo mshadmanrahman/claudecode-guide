@@ -10,6 +10,15 @@ const SHORTS_REDIRECTS: ReadonlyArray<readonly [string, string, string]> = [
   ['/shorts', '/videos', 'shorts'],
 ];
 
+/** Pages that have a Markdown copy, served by src/app/md. */
+const MARKDOWN_PAGES = [
+  '/docs/:path+',
+  '/:section(tutorials|for-[a-z]+|blog)/:slug',
+  '/pm-pilot/guide/:path*',
+  '/bn/docs/:path+',
+  '/bn/:section(tutorials|for-[a-z]+)/:slug',
+];
+
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   trailingSlash: false,
@@ -67,14 +76,24 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async rewrites() {
+    return {
+      // A client that asks for Markdown (Claude Code, Cursor) gets the page as Markdown.
+      beforeFiles: MARKDOWN_PAGES.map((page) => ({
+        source: page,
+        has: [{ type: 'header' as const, key: 'accept', value: '(.*)text/markdown(.*)' }],
+        destination: `/md${page.replace(/\([^)]*\)/, '')}`,
+      })),
+      // Any page address with ".md" added. Files in public/ come first.
+      afterFiles: [{ source: '/:page(.+)\\.md', destination: `/md/:page` }],
+      fallback: [],
+    };
+  },
   async headers() {
     return [
-      // Raw skill files (SKILL.md and its references) are downloads for
-      // Claude, not pages to rank.
-      {
-        source: '/skills/:path(.+\\.md)',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
-      },
+      // Markdown copies and raw skill files are for assistants, not pages to rank.
+      { source: '/:page(.+)\\.md', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
+      { source: '/md/:page*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] },
     ];
   },
 };
