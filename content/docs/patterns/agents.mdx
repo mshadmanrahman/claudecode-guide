@@ -1,7 +1,24 @@
 ---
 title: Claude Code Sub-Agents
-description: "Your main context window is too valuable to burn on a 200-line code review. Delegate to focused agents and get the summary back."
+seoTitle: "Claude Code Subagents: How to Create and Use Them"
+description: "What a Claude Code subagent is, how to create one as a Markdown file in .claude/agents/, the frontmatter fields, the built-in subagents, and when to use one."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Create custom subagents"
+    url: "https://code.claude.com/docs/en/sub-agents"
+  - title: "Run parallel sessions with worktrees"
+    url: "https://code.claude.com/docs/en/worktrees"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+A subagent is a helper that Claude Code starts inside your session to do one task in its own context window. It gets its own system prompt and tool list, does the work, and hands back only a summary, so the files it read and the output it produced never fill up your main conversation. Claude Code ships with a few built-in subagents and uses them without being asked.
+
+To make your own, save a Markdown file with `name` and `description` in its frontmatter to `.claude/agents/` (one project) or `~/.claude/agents/` (every project). Or ask Claude to write the file for you. The steps are in [Building your own agents](#building-your-own-agents).
+
+<Callout type="info" title="The /agents command no longer opens a wizard">
+Older guides tell you to run `/agents` and click through a setup screen. Per Anthropic's docs, `/agents` now prints a reminder to ask Claude or edit the files in `.claude/agents/` and `~/.claude/agents/` directly. The interactive wizard exists only on Claude Code v2.1.197 and earlier.
+</Callout>
 
 ## Your main session is not a dumping ground
 
@@ -9,7 +26,7 @@ I run 8 agents daily. That sounds like a lot until you realize the alternative: 
 
 You needed the 5-line summary. Not the journey.
 
-Sub-agents fix this. They're separate Claude Code instances that handle focused tasks in their own context windows. The security review happens over there. The test generation happens over there. Your main session stays clean and can keep steering.
+Sub-agents fix this. They're separate workers inside your session that handle focused tasks in their own context windows. The security review happens over there. The test generation happens over there. Your main session stays clean and can keep steering.
 
 <ClaudeCodeMock steps={[
   { kind: 'prompt', text: 'ship the new auth feature' },
@@ -32,11 +49,15 @@ Sub-agents fix this. They're separate Claude Code instances that handle focused 
 
 Claude Code ships with a few built-in subagents and uses them on its own when a task fits:
 
-| Agent | What it does | When Claude uses it |
-|---|---|---|
-| **Explore** | Fast, read-only search through your codebase | Finding files and understanding code |
-| **Plan** | Researches the codebase while you're in plan mode | Gathering context before a plan |
-| **General-purpose** | Handles multi-step tasks with the full tool set | Complex work that needs both reading and changes |
+| Agent | What it does | Tools | When Claude uses it |
+|---|---|---|---|
+| **Explore** | Searches and analyzes your codebase | Includes Bash and MCP tools. No Edit, Write or NotebookEdit | Finding files and understanding code without changing anything |
+| **Plan** | Designs an implementation plan | Same limits as Explore | During plan mode |
+| **General-purpose** | Handles multi-step tasks | Every tool available to subagents | Work that needs both exploring and changing things |
+
+Explore and Plan start without your CLAUDE.md files and without the git status snapshot, which keeps research fast and cheap. There are also a few small helper agents: `claude` (a catch-all), `statusline-setup` (runs when you use `/statusline`), `claude-code-guide` (answers questions about Claude Code features) and `web-fetch` (reads web pages in some sessions).
+
+To stop Claude from using one, add a deny rule such as `"Agent(Explore)"` to `permissions.deny` in your settings. Adding plain `"Agent"` there turns off every subagent.
 
 The code-reviewer, security-reviewer and tdd-guide agents in the demo above are custom agents. You write those yourself, as shown below. Once they exist, you can be explicit: "Run the code-reviewer on the files I just changed."
 
@@ -51,6 +72,14 @@ The tool that launches an agent is called `Agent`. It was called `Task` before v
 ## Building your own agents
 
 Custom agents are markdown files with YAML frontmatter. Put them in `.claude/agents/` for one project, or in `~/.claude/agents/` to use them in every project. Only `name` and `description` are required, and the description matters most: Claude reads it to decide when to hand a task to the agent. Without a `name`, Claude Code treats the file as plain documentation and never loads it as an agent.
+
+The short version:
+
+1. **Ask Claude to write it**, and say where to save it. For example: "Create a project subagent in .claude/agents/ that writes pull request descriptions from the git diff. Give it only Read and Bash." You can also create the file by hand.
+2. **Open the file and check the frontmatter.** It needs `name` and `description`. Add `tools` if you want to limit what the agent can touch.
+3. **Use it.** Say "use the pr-writer agent for this branch". Claude Code watches both agents folders and picks up a new or edited file within a few seconds. If Claude can't find the agent, restart Claude Code.
+
+Everything after the closing `---` is the agent's system prompt. A subagent gets that prompt plus basic details such as the working directory. It does not get the full Claude Code system prompt.
 
 Here's one I use constantly:
 
@@ -84,6 +113,51 @@ You generate pull request descriptions from git diffs.
 
 Save it, then invoke it: "Use the PR description writer for this branch." Claude Code reads the file, follows the instructions, delivers the output. Simple as that.
 
+### Frontmatter fields
+
+These are the fields you are most likely to set. Field names are case-sensitive camelCase, and Claude Code ignores a field it doesn't recognize without showing an error, so check your spelling.
+
+| Field | Required | What it does |
+|---|---|---|
+| `name` | Yes | The agent's identifier, such as `code-reviewer`. It can't contain `:`. The file name doesn't have to match |
+| `description` | Yes | When Claude should hand work to this agent |
+| `tools` | No | Tools the agent may use, as a comma-separated list such as `Read, Grep, Bash`. Leave it out and the agent inherits every tool available to subagents |
+| `disallowedTools` | No | Tools to take away from the inherited or listed set |
+| `model` | No | `sonnet`, `opus`, `haiku`, `fable`, a full model ID, or `inherit`. Leave it out and the agent normally runs on the same model as the conversation that started it |
+| `permissionMode` | No | `default`, `acceptEdits`, `auto`, `dontAsk`, `bypassPermissions` or `plan` |
+| `maxTurns` | No | The most turns the agent can take before it stops |
+| `skills` | No | Skills to load in full into the agent's context when it starts |
+| `mcpServers` | No | MCP servers to add for this agent |
+| `hooks` | No | Hooks that run only while this agent is running |
+| `memory` | No | `user`, `project` or `local`. Gives the agent memory that lasts across sessions |
+| `effort` | No | `low`, `medium`, `high`, `xhigh` or `max`, depending on the model |
+| `isolation` | No | Set to `worktree` to run the agent in its own temporary git worktree |
+| `omitClaudeMd` | No | Set to `true` to start the agent without your user, project and local CLAUDE.md files (v2.1.271 or later) |
+| `background` | No | Set to `true` to keep the agent in the background even when Claude asks to wait for it |
+| `color` | No | The agent's display color in the task list and transcript |
+
+Anthropic's [frontmatter reference](https://code.claude.com/docs/en/sub-agents#supported-frontmatter-fields) has the rest, read December 31, 2026. Agents that come from a plugin ignore `hooks`, `mcpServers` and `permissionMode`.
+
+### Where agent files live
+
+When two agents share a name, the one from the higher row wins:
+
+| Location | Who gets it |
+|---|---|
+| Managed settings | Everyone in your organization |
+| `--agents` flag (JSON passed when you launch `claude`) | The current session only |
+| `.claude/agents/` | The current project. Commit it to share with your team |
+| `~/.claude/agents/` | All your projects |
+| A plugin's `agents/` folder | Wherever the plugin is enabled |
+
+### Three ways to call an agent
+
+- **Name it in your prompt.** "Have the code-reviewer subagent look at my recent changes." Claude decides whether to delegate, and usually does.
+- **@-mention it.** Type `@`, pick the agent from the list, then write the task. This tells Claude to run that agent for the task.
+- **Run a whole session as the agent.** Start with `claude --agent code-reviewer`, or set `"agent": "code-reviewer"` in `.claude/settings.json` to make it the project default.
+
+Claude also delegates on its own, based on your request and each agent's `description`. Anthropic's docs suggest putting a phrase like "use proactively" in the description when you want that to happen more often. Keep descriptions short: they sit in your context, and Claude Code warns you when the descriptions of your own agents add up to more than 15,000 tokens.
+
 ## When to delegate vs just do it
 
 Not everything needs an agent. Here's the honest breakdown.
@@ -101,6 +175,8 @@ Not everything needs an agent. Here's the honest breakdown.
 
 The rough rule: if it takes more than a minute and you don't need to babysit it, delegate.
 
+A subagent that isn't a fork starts with none of your conversation, so it can need time to gather context before it is useful. It also sends its own requests, and those count toward the same usage limits as your main conversation. For the reasoning behind this split, and the cases where delegating costs more than it saves, see [the subagent context-isolation pattern](/docs/foundations/subagent-context-isolation).
+
 ## Parallel execution is the real unlock
 
 For complex tasks, launch multiple agents at once:
@@ -114,6 +190,10 @@ Launch 3 agents in parallel:
 
 Each works independently, uses its own context, returns a focused report. This is where sub-agents go from "nice to have" to "I can't work without this."
 
+Two limits to know. Every finished agent's report lands in your main conversation, so many agents that each return a long report can still fill your context. And if several agents edit files at once, their changes can collide. Set `isolation: worktree` on an agent to give each run its own copy of the repo. See [git worktrees](/docs/patterns/git-worktrees).
+
+By default a subagent can start subagents of its own, up to three layers below the main conversation. From v2.1.349 a session can run 64 subagents at once on a machine with more than 4 GB of memory, and 32 otherwise. If you see `Concurrent subagent limit reached`, Claude can start more once the running ones finish.
+
 Since v2.1.302 the desktop app and VS Code always run the main conversation's subagents in the background, as the terminal already did, so you can keep talking while they work. An Agent call that a subagent makes itself runs in the foreground by default in `claude -p`, the Agent SDK, the desktop app and VS Code.
 
 When you need a subagent's result before anything else happens, ask for it: "run the reviewer subagent and wait for its report". `claude -p` and the Agent SDK honor that out of the box. In the terminal, VS Code and the desktop app, Claude can only wait once fork mode is off (see below). Background subagents also get a smaller built-in tool set than foreground ones, and their permission prompts show up in your main session. A grant you give there for the rest of the session covers your main conversation too, so read the prompt before you click.
@@ -121,6 +201,8 @@ When you need a subagent's result before anything else happens, ask for it: "run
 ## Forks: agents that keep your conversation
 
 A normal subagent starts with an empty context and only the brief Claude writes for it. A fork (`subagent_type: "fork"`) inherits the conversation so far instead, which suits a side task that needs everything you've already discussed. Claude could spawn forks on its own in the terminal before; since v2.1.302 it can in `claude -p`, the Agent SDK, the desktop app and VS Code too. Fork mode is on by default, and while it's on, Claude can't wait for a subagent in interactive sessions. Set `CLAUDE_CODE_FORK_SUBAGENT=0` (in your shell, or under `env` in `settings.json`) to turn forks off and let Claude wait again, then restart `claude` or open a new VS Code conversation.
+
+You can start a fork yourself with `/subtask` followed by the task, for example `/subtask draft unit tests for the parser changes so far`. It runs in the background and its result arrives as a message in your main conversation. `/subtask` isn't available when agent view is turned off. In that case `/fork` starts the forked subagent instead.
 
 ## Things I learned the hard way
 
@@ -133,3 +215,55 @@ A normal subagent starts with an empty context and only the brief Claude writes 
 **Start with the built-ins.** Let Explore and General-purpose handle delegation for a week before writing custom agents. You'll learn what you actually need, not what you think you need.
 
 **Keep agent files short.** 20-40 lines is the sweet spot. If your agent file hits 200 lines, you've encoded multiple agents into one. Break it up.
+
+## Claude Code subagent questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'What is a subagent in Claude Code?',
+      answer:
+        'A subagent is a specialized helper that Claude Code runs inside your session. It has its own context window, its own system prompt and its own tool list. It does one task and returns a summary, so the files it reads and the output it produces stay out of your main conversation.',
+    },
+    {
+      question: 'How do I create a subagent in Claude Code?',
+      answer:
+        'Save a Markdown file with YAML frontmatter in .claude/agents/ for one project or ~/.claude/agents/ for all projects. The frontmatter needs a name and a description, and the text below it becomes the system prompt. You can also ask Claude to write the file for you. Claude Code picks up new files within a few seconds.',
+    },
+    {
+      question: 'Does the /agents command still create subagents?',
+      answer:
+        'Not anymore. According to Anthropic\'s documentation, /agents now prints a reminder to ask Claude or edit the files in .claude/agents/ and ~/.claude/agents/ directly. The interactive wizard exists only in Claude Code v2.1.197 and earlier.',
+    },
+    {
+      question: 'What built-in subagents does Claude Code have?',
+      answer:
+        'The main three are Explore (searches and analyzes code without editing files), Plan (designs an implementation plan during plan mode) and general-purpose (multi-step work with every tool available to subagents). There are also small helpers such as claude, statusline-setup, claude-code-guide and web-fetch.',
+    },
+    {
+      question: 'Do subagents use more tokens?',
+      answer:
+        'Each subagent sends its own requests, and they count toward the same usage limits as your main conversation. What a subagent saves is space in your main context window, because only its summary comes back. Running many subagents that each return long reports can still fill your context.',
+    },
+  ]}
+/>
+
+### What is a subagent in Claude Code?
+
+A subagent is a specialized helper that Claude Code runs inside your session. It has its own context window, its own system prompt and its own tool list. It does one task and returns a summary, so the files it reads and the output it produces stay out of your main conversation.
+
+### How do I create a subagent in Claude Code?
+
+Save a Markdown file with YAML frontmatter in `.claude/agents/` for one project or `~/.claude/agents/` for all projects. The frontmatter needs a `name` and a `description`, and the text below it becomes the system prompt. You can also ask Claude to write the file for you. Claude Code picks up new files within a few seconds.
+
+### Does the /agents command still create subagents?
+
+Not anymore. According to Anthropic's documentation, `/agents` now prints a reminder to ask Claude or edit the files in `.claude/agents/` and `~/.claude/agents/` directly. The interactive wizard exists only in Claude Code v2.1.197 and earlier.
+
+### What built-in subagents does Claude Code have?
+
+The main three are Explore (searches and analyzes code without editing files), Plan (designs an implementation plan during plan mode) and general-purpose (multi-step work with every tool available to subagents). There are also small helpers such as `claude`, `statusline-setup`, `claude-code-guide` and `web-fetch`.
+
+### Do subagents use more tokens?
+
+Each subagent sends its own requests, and they count toward the same usage limits as your main conversation. What a subagent saves is space in your main context window, because only its summary comes back. Running many subagents that each return long reports can still fill your context.

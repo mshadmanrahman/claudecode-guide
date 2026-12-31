@@ -1,7 +1,46 @@
 ---
 title: Claude Code Hooks
-description: "Configure a behavior once and it runs on its own: format on every edit, block secrets before they commit, load context at session start."
+seoTitle: "Claude Code Hooks: Setup, Events and Examples"
+description: "What Claude Code hooks are, a copy-paste hook for settings.json, a table of every hook event, matcher syntax, exit codes and how to block a tool call."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Hooks reference"
+    url: "https://code.claude.com/docs/en/hooks"
+  - title: "Automate actions with hooks"
+    url: "https://code.claude.com/docs/en/hooks-guide"
+  - title: "Claude Code changelog"
+    url: "https://code.claude.com/docs/en/changelog"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+A hook is a command that Claude Code runs by itself at a fixed point in a session: before a tool call, after a file edit, when a session starts, when Claude finishes a reply. You define hooks under a `hooks` key in a settings file, usually `.claude/settings.json`. A hook that exits with code 2 blocks the action on events that can be blocked.
+
+Here is a working one. It runs Prettier on every file Claude edits. Paste it into `.claude/settings.json` in your project:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=$(jq -r '.tool_input.file_path') && npx prettier --write --ignore-unknown \"$f\""
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+1. Save the file. Claude Code normally picks up the change without a restart.
+2. Type `/hooks` in Claude Code. Your hook should be listed under `PostToolUse`. The menu is read-only: to change a hook, edit the settings file.
+3. Ask Claude to edit a file, then open it. The hook prints nothing when it works, so the reformatted file is your proof.
+
+The command needs [`jq`](https://jqlang.org/) installed (`brew install jq` on macOS, `apt-get install jq` on Debian and Ubuntu), because Claude Code sends the details of the tool call to the hook as JSON on stdin. The full list of events is in the [table below](#every-hook-event).
 
 ## You keep forgetting. Hooks don't.
 
@@ -41,13 +80,57 @@ Auto-format code after every edit. Run a linter on new files. Log tool usage for
 
 ### SessionStart
 
-Fires **when a session begins**. This is your context loader.
+Fires **when a session begins or resumes**. This is your context loader.
 
 Remind Claude Code to read memory files. Check that env vars are set. Load the latest handoff so you never start a session cold. This one is criminally underused.
 
 Three more worth knowing early: **Stop** fires when Claude finishes responding, **UserPromptSubmit** fires before Claude reads each prompt you send, and **Interrupt** (added in v2.1.335) fires when a turn is interrupted. Stop hooks don't run when you press Esc to stop Claude. Use an Interrupt hook for that case. It also says whether a person, another session or the system stopped the turn.
 
 Since v2.1.299, UserPromptSubmit also fires before a skill or custom slash command expands. A hook that blocks the prompt now stops the command's embedded shell commands as well. One exception: a UserPromptSubmit hook defined in a skill's own frontmatter first runs on the prompt after the one that invoked the skill.
+
+## Every hook event
+
+This is the full list from Anthropic's [hooks reference](https://code.claude.com/docs/en/hooks), read December 31, 2026. "Blocks" means an exit code of 2 stops the action. Where it says no, the thing has already happened or can't be prevented, and exit 2 at most shows your stderr message.
+
+| Event | When it fires | Exit 2 blocks? |
+|---|---|---|
+| `SessionStart` | A session begins or resumes | No |
+| `Setup` | You start Claude Code with `--init-only`, or with `--init` or `--maintenance` in `-p` mode | No |
+| `InstructionsLoaded` | A CLAUDE.md or `.claude/rules/*.md` file is loaded into context | No |
+| `UserPromptSubmit` | A prompt is submitted, before Claude processes it | Yes, blocks the prompt |
+| `UserPromptExpansion` | A command you typed expands into a prompt | Yes, blocks the expansion |
+| `PreSkillShellCommand` | Before a skill's injected shell command runs | Yes, blocks the command |
+| `PreToolUse` | Before a tool call runs | Yes, blocks the tool call |
+| `PermissionRequest` | A tool call needs a permission decision | No, deny through JSON output instead |
+| `PermissionDenied` | Auto mode denies a tool call | No |
+| `PostToolUse` | After a tool call succeeds | No, Claude sees your stderr |
+| `PostToolUseFailure` | After a tool call fails | No, Claude sees your stderr |
+| `PostToolBatch` | After a batch of parallel tool calls resolves | Yes, stops before the next model call |
+| `Notification` | Claude Code sends a notification | No |
+| `MessageDisplay` | While assistant message text is displayed | No |
+| `SubagentStart` | A subagent is spawned | No |
+| `SubagentStop` | A subagent finishes | Yes, the subagent keeps working |
+| `TaskCreated` | A task is being created | Yes, rolls the task back |
+| `TaskCompleted` | A task is being marked as completed | Yes, it stays open |
+| `Stop` | Claude finishes responding | Yes, Claude keeps going |
+| `StopFailure` | The turn ends because of an API error | No |
+| `Interrupt` | An interrupt ends the main conversation's turn | No |
+| `TeammateIdle` | An agent team teammate is about to go idle | Yes, it keeps working |
+| `ConfigChange` | A configuration file changes during a session | Yes, blocks the reload (not for managed policy settings) |
+| `CwdChanged` | The working directory changes | No |
+| `DirectoryAdded` | A working directory is added mid-session | No |
+| `FileChanged` | A watched file changes on disk | No |
+| `WorktreeCreate` | A worktree is being created. Replaces the default git behavior | Yes, any non-zero exit fails creation |
+| `WorktreeRemove` | A worktree made by a `WorktreeCreate` hook is being removed | Yes, any non-zero exit fails removal if the directory is still there |
+| `PreCompact` | Before context compaction | Yes, blocks compaction |
+| `PostCompact` | After context compaction | No |
+| `PreModelSwitch` | Before a model switch you or a client requested | Yes, blocks the switch |
+| `PostModelSwitch` | After the session's model changes | No |
+| `Elicitation` | An MCP server asks for user input during a tool call | Yes, declines the request |
+| `ElicitationResult` | After you answer an MCP elicitation | Yes, the answer becomes a decline |
+| `SessionEnd` | A session ends | No |
+
+Two of these matter for [git worktrees](/docs/patterns/git-worktrees): `WorktreeCreate` and `WorktreeRemove` let you use worktree isolation with a version control system other than git.
 
 ## How to configure them
 
@@ -89,6 +172,28 @@ Your hook gets the details of the tool call as JSON on stdin, not as environment
 
 If your settings file already has a `hooks` key, add the new event next to the existing ones. Don't replace the whole object.
 
+### Matcher syntax
+
+How Claude Code reads a matcher depends on the characters in it:
+
+| Matcher | How it is read |
+|---|---|
+| `"*"`, `""`, or left out | Matches everything, so the hook fires every time the event does |
+| Only letters, digits, `_`, `-`, spaces, commas and pipes | An exact name, or a list of exact names: `Bash`, `Edit\|Write`, `Edit, Write` |
+| Anything else | A JavaScript regular expression that can match anywhere in the value: `^Notebook`, `mcp__memory__.*` |
+
+Three things trip people up:
+
+- **Matchers are case-sensitive.** `bash` does not match the `Bash` tool.
+- **A regex matches anywhere.** `Edit.*` also matches `NotebookEdit`. Write `^Edit$` when you mean the whole name.
+- **The matcher filters a different field on each event.** On tool events it is the tool name. On `SessionStart` it is how the session started: `startup`, `resume`, `clear`, `compact` or `fork`. Some events, including `UserPromptSubmit` and `Stop`, have no matcher, and one you add there is silently ignored.
+
+To filter on the arguments too, add an `if` field next to `"type"`. It takes one permission rule, such as `"if": "Bash(git *)"` or `"if": "Edit(*.ts)"`, and it is only evaluated on tool events and `PreSkillShellCommand`. On any other event, a hook with `if` set doesn't run. Anthropic calls this filter best-effort, so use [permission rules](/docs/foundations/permissions) when you need a hard allow or deny.
+
+### Hook types
+
+`"type": "command"` runs a shell command and is the one you will use most. There are four more: `"http"` posts the event's JSON to a URL, `"mcp_tool"` calls a tool on an MCP server you have configured, `"prompt"` asks a Claude model for a one-turn decision, and `"agent"` starts a subagent that can read files before it decides. Anthropic labels agent hooks experimental. `SessionStart` accepts only `command` and `mcp_tool` hooks.
+
 ## Your first hook (30 seconds, huge payoff)
 
 The single highest-value hook ensures Claude Code never starts a session cold. I've used this one for months and it's saved me more time than any other single config change.
@@ -118,6 +223,8 @@ Session startup checklist:
 ```
 
 No more "wait, you forgot about what we did yesterday." Done.
+
+`SessionStart` also fires when you resume a session, run `/clear`, or the context is compacted. To run a hook only on a brand-new session, add `"matcher": "startup"` to the group.
 
 ## Auto-format on every edit
 
@@ -150,6 +257,61 @@ The `|| true` keeps things moving if Prettier can't handle a file type. Always a
 
 The SessionStart hook's checklist told Claude to open the latest handoff, so it knew about PR #142 without you explaining it.
 
+## Block a tool call before it runs
+
+A `PreToolUse` hook that exits with code 2 stops the tool call, and Claude reads whatever the hook wrote to stderr. This is the example from Anthropic's hooks guide. It stops the `Edit` and `Write` tools from touching `.env`, `package-lock.json` or anything in `.git/`.
+
+1. Save this as `.claude/hooks/protect-files.sh`:
+
+```bash
+#!/bin/bash
+INPUT=$(cat)
+
+# Exit 2 if jq can't read the input.
+FILE_PATH=$(echo "$INPUT" | jq -er '.tool_input.file_path // ""') || { echo "Blocked: can't read hook input" >&2; exit 2; }
+
+# Normalize Windows backslash separators so the patterns below match
+FILE_PATH="${FILE_PATH//\\//}"
+
+PROTECTED_PATTERNS=(".env" "package-lock.json" ".git/")
+
+for pattern in "${PROTECTED_PATTERNS[@]}"; do
+  if [[ "$FILE_PATH" == *"$pattern"* ]]; then
+    echo "Blocked: $FILE_PATH matches protected pattern '$pattern'" >&2
+    exit 2
+  fi
+done
+
+exit 0
+```
+
+2. Make it executable: `chmod +x .claude/hooks/protect-files.sh`
+3. Register it in `.claude/settings.json`:
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$CLAUDE_PROJECT_DIR\"/.claude/hooks/protect-files.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+4. Ask Claude to add a comment to your `.env` file. The edit should be blocked, with the script's message passed back to Claude.
+
+<Callout type="warn" title="A hook on Edit and Write is not a full lock">
+Claude can still change those files with a shell command, because this hook only watches two tools. Anthropic's guide says to add an `Edit` deny rule per path under `permissions.deny`, and to use the sandbox if you need to limit what commands can write. See [permissions](/docs/foundations/permissions).
+</Callout>
+
 ## Tips that actually matter
 
 **Keep hooks fast.** They block the action they're attached to. A 10-second hook means Claude Code pauses 10 seconds before every tool call. Under 1 second is the target. Profile your hooks if they feel slow. Prompt and agent hooks (`"type": "prompt"` and `"type": "agent"`) run at most 12 per event at a time since v2.1.302, and the rest wait their turn. A waiting hook's timeout starts only when that hook starts.
@@ -173,3 +335,65 @@ The SessionStart hook's checklist told Claude to open the latest handoff, so it 
 **A PostToolUse hook can rewrite what Claude reads.** Return `updatedToolOutput` inside `hookSpecificOutput` to replace a tool's result, for example to redact a secret from command output. The value must match that tool's output shape. For Bash, that is an object with `stdout`, `stderr`, `interrupted` and `isImage`. It only changes what Claude sees: the command has already run, and telemetry still records the original output. To stop the action itself, use a PreToolUse hook. Source: [PostToolUse decision control](https://code.claude.com/docs/en/hooks#posttooluse-decision-control).
 
 **Handle failures gracefully.** Add `2>/dev/null || true` to non-critical hooks like formatters, so a file type Prettier can't handle doesn't throw an error after every edit. Test commands on their own before adding them to config.
+
+## When a hook doesn't fire
+
+- Run `/hooks` and check that the hook is listed under the event you meant. `PreToolUse` runs before the tool, `PostToolUse` after.
+- Check the matcher's spelling and capital letters against the tool name.
+- If you see a `hook failed` notice in the transcript, the hook ran and errored, and the action went ahead anyway. The lines under the notice are your hook's stderr.
+- Start Claude Code with `claude --debug` to get a debug log with more detail.
+- To switch every hook off for a while without deleting them, set `"disableAllHooks": true` in a settings file. There is no switch for a single hook, and this setting can't turn off hooks your organization set through managed settings.
+
+Hooks from your settings files also run inside [subagents](/docs/patterns/agents) when they call tools. For reusable instructions instead of automatic commands, see [skills](/docs/patterns/skills).
+
+## Claude Code hooks questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'What are hooks in Claude Code?',
+      answer:
+        'Hooks are commands that Claude Code runs automatically at fixed points in a session, such as before a tool call, after a file edit, or when a session starts. You define them under a hooks key in a settings file. They can format code, block risky actions, add context for Claude, or send notifications.',
+    },
+    {
+      question: 'Where do I put Claude Code hooks?',
+      answer:
+        'In a settings file. Use ~/.claude/settings.json for hooks that run in every project, .claude/settings.json for one project (you can commit it for your team), and .claude/settings.local.json for one project on your machine only. Plugins, skills and subagents can also carry their own hooks.',
+    },
+    {
+      question: 'How do I block a command with a Claude Code hook?',
+      answer:
+        'Use a PreToolUse hook and exit with code 2. Claude Code cancels the tool call and passes what your hook wrote to stderr back to Claude. Exit code 1 does not block. It counts as a non-blocking error and the action goes ahead.',
+    },
+    {
+      question: 'What do exit codes mean in Claude Code hooks?',
+      answer:
+        'Exit 0 means success. Exit 2 means block, on events that can be blocked, such as PreToolUse and UserPromptSubmit. Any other exit code is a non-blocking error: the action continues and you see a hook failed notice, unless the hook sets onFailure to block.',
+    },
+    {
+      question: 'Why is my Claude Code hook not running?',
+      answer:
+        'Type /hooks to confirm the hook is listed under the right event. Then check the matcher: it is case-sensitive and must match the tool name, for example Bash, Edit or Write. If the hook is listed but seems to do nothing, start Claude Code with claude --debug and read the debug log.',
+    },
+  ]}
+/>
+
+### What are hooks in Claude Code?
+
+Hooks are commands that Claude Code runs automatically at fixed points in a session, such as before a tool call, after a file edit, or when a session starts. You define them under a `hooks` key in a settings file. They can format code, block risky actions, add context for Claude, or send notifications.
+
+### Where do I put Claude Code hooks?
+
+In a settings file. Use `~/.claude/settings.json` for hooks that run in every project, `.claude/settings.json` for one project (you can commit it for your team), and `.claude/settings.local.json` for one project on your machine only. Plugins, skills and subagents can also carry their own hooks.
+
+### How do I block a command with a Claude Code hook?
+
+Use a `PreToolUse` hook and exit with code 2. Claude Code cancels the tool call and passes what your hook wrote to stderr back to Claude. Exit code 1 does not block. It counts as a non-blocking error and the action goes ahead.
+
+### What do exit codes mean in Claude Code hooks?
+
+Exit 0 means success. Exit 2 means block, on events that can be blocked, such as `PreToolUse` and `UserPromptSubmit`. Any other exit code is a non-blocking error: the action continues and you see a `hook failed` notice, unless the hook sets `onFailure` to `"block"`.
+
+### Why is my Claude Code hook not running?
+
+Type `/hooks` to confirm the hook is listed under the right event. Then check the matcher: it is case-sensitive and must match the tool name, for example `Bash`, `Edit` or `Write`. If the hook is listed but seems to do nothing, start Claude Code with `claude --debug` and read the debug log.
