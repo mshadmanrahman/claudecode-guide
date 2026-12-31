@@ -1,0 +1,87 @@
+Weekly product sync
+Date: Monday, 2 November 2026
+Present: Amara (product), Jonas (engineering), Leila (design), Tomas (marketing), Priya (support)
+
+Amara: Okay, let's start. Three things today: the checkout redesign, the pricing page test, and the support backlog. Jonas, where are we on checkout?
+
+Jonas: The new address form is merged. Payment step is about seventy percent. The blocker is the tax service. Their sandbox was down most of last week, so we could not test the VAT flow at all.
+
+Amara: Is it back?
+
+Jonas: It came back Friday afternoon. I have not run the test suite against it yet. I will run the VAT tests against the sandbox and post the results by Wednesday.
+
+Amara: Good. Leila, the empty-cart screen?
+
+Leila: I have two versions. One with the illustration and one plain. I would like five customers to look at both before we pick. Priya, can you find five customers who abandoned a cart in October?
+
+Priya: Yes. I can pull that list from the help desk. Give me until tomorrow.
+
+Leila: Then I will run the five sessions this week and bring a recommendation to next Monday's sync.
+
+Amara: Next Monday is the ninth. Fine. Tomas, pricing page.
+
+Tomas: The test has been live for twelve days. Variant B, the one with the annual toggle on by default, is ahead on clicks to checkout, but I do not trust it yet. Traffic was strange during the holiday week.
+
+Amara: How much longer do you need?
+
+Tomas: One more full week. I will call the test on the tenth and send the write-up the same day.
+
+Jonas: One thing on that. The annual toggle has a bug on Safari. The price does not update until you tap twice. That could be hurting variant B, not helping it.
+
+Tomas: That would change the result. Can someone fix it before I call the test?
+
+Jonas: I can look at it. Actually, no, I am on the tax work all week. Leila, it is a front-end state bug in your toggle component. Could you take it?
+
+Leila: I can take it. It is probably the debounce. I will fix the Safari toggle by Thursday.
+
+Amara: Good, so Leila has the Safari fix, not Jonas. Tomas, does Thursday work for you?
+
+Tomas: Thursday is fine. That still leaves five clean days of data.
+
+Amara: Priya, the backlog.
+
+Priya: We are at 412 open tickets, up from 350 two weeks ago. About a third are the same question: people cannot find their invoices after the billing migration. I think a help article would remove most of them.
+
+Amara: Who writes it?
+
+Priya: I will write the article. I can have a draft by Friday.
+
+Tomas: I can review it for tone before it goes out. No deadline needed on that, just send it to me when it is ready.
+
+Amara: Also, we talked last week about adding an invoices link to the account menu. Jonas, is that hard?
+
+Jonas: It is a small change, but I do not want to commit this week. Let's talk about it after the tax work ships.
+
+Amara: Understood, we will park it. I am not assigning that to anyone today.
+
+Priya: One more thing. The help desk contract renews on the thirtieth. If we want to change plans, the vendor needs written notice two weeks before.
+
+Amara: So notice is due by the sixteenth. I will decide on the plan and email the vendor by the thirteenth, so we have a few days of margin.
+
+Leila: Should we also look at other help desk tools?
+
+Amara: Not this quarter. It would be nice, but nobody has time.
+
+Jonas: Back to checkout for a second. If the VAT tests pass, I want to ship the payment step behind a flag. I need someone from support to test a refund on staging first.
+
+Priya: I can do the refund test. When do you need it?
+
+Jonas: By Friday would be good. Actually, the flag goes out Friday morning, so I need it a day earlier. Make it Thursday.
+
+Priya: Thursday then.
+
+Amara: Tomas, anything for the newsletter?
+
+Tomas: I want to announce the new checkout, but only after it ships. I will draft the announcement now and hold it. No date on that until Jonas confirms the release.
+
+Amara: Fine. Last item from me. The quarterly review deck is due to the leadership team on the twentieth. I need one slide from each of you by the eighteenth. Leila, Jonas, Tomas and Priya, that is all four of you.
+
+Jonas: One slide, by the eighteenth. Okay.
+
+Leila: Okay.
+
+Tomas: Noted.
+
+Priya: Will do.
+
+Amara: Then we are done. Thanks, everyone.

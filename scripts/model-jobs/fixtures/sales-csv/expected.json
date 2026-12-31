@@ -1,0 +1,11 @@
+{
+  "revenue_by_region": {
+    "North": 90206.15,
+    "South": 113013.75,
+    "East": 81010.9,
+    "West": 67820.25
+  },
+  "top_product_by_units": "Office chair",
+  "best_month": "2026-07",
+  "refunded_orders": 21
+}
