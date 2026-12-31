@@ -1,27 +1,74 @@
 ---
 title: "Strategic Compact"
 command: "/strategic-compact"
-description: "Reads a long strategy doc and extracts the core: the bet being made, the assumptions behind it, how it could fail, and the three key decisions."
+description: "Watches how full a long Claude Code session is and suggests clearing context at a natural milestone, with a checklist of what to save first."
 ---
+
+/strategic-compact keeps an eye on how much of the context window a long session has used and recommends when to clear it. You get back a short context check: an estimate of usage, the milestone you just reached, a recommendation (compact now, safe to continue or approaching limit), and a checklist of what to save before you clear.
 
 ## What it does
 
-/strategic-compact reads a strategy document and extracts the core: the actual bet being made, the assumptions it rests on, the conditions under which it would fail, and the 3 most important decisions. Everything else is context.
+Long sessions fill the context window, and the skill file's premise is that output gets worse as the window fills. /strategic-compact picks the moment to reset: after a phase of work is finished and written down, not in the middle of a task.
 
-Strategy documents are often long because writing longer feels more rigorous. This skill finds what the document is actually saying and strips everything else.
+Despite the name, this skill does not summarize strategy documents. "Compact" refers to compacting the conversation's context. If you want a long document pressure-tested or boiled down, use [Critique](/pm-pilot/guide/skills/critique).
+
+## What you get back
+
+```
+Context check: ~(percent)% used
+Milestone: (what was just completed)
+Recommendation: (compact now / safe to continue / approaching limit)
+
+Before /clear:
+- [ ] Handoff doc written
+- [ ] Work committed
+- [ ] Todo updated
+```
 
 ## When to use it
 
-- When you receive a lengthy strategy doc and need to understand it fast
-- Before presenting someone else's strategy to your team and you want to internalize the core
-- When you've written a long strategy doc yourself and want to know if the argument is actually there
+- When a session has been running for a long time and answers start feeling slower or less precise
+- After you finish a planning phase and the decisions are written down
+- After implementation is done and before review starts
+- Before you switch to a task that has nothing to do with the current one
 
 ## How to trigger it
 
-Say: `compact this strategy doc` and paste the document
+Say: `compact` or `context getting long`
+
+The skill is also written to speak up on its own when it estimates that context use has passed 60%.
+
+## Example
+
+```
+Context is getting long. Is this a good point to compact?
+```
+
+The reply is the context check shown above, with the checklist filled in for your session.
+
+## How it works
+
+1. **Assess.** It estimates how much context is used and separates what is still load-bearing from what is stale.
+2. **Find the milestone.** It looks for a natural break: decisions locked after planning, code committed and tests passing after implementation, results documented after triage.
+3. **Preserve state.** Before it suggests `/clear`, it checks that the active task and its status are in `tasks/todo.md`, that key decisions are in a handoff doc or `tasks/lessons.md`, that uncommitted work is committed or stashed, and that the paths of files you are editing are written down.
+4. **Suggest.** It prints the context check and the checklist.
+5. **Recover.** After you clear, it points you to [Session Init](/pm-pilot/guide/productivity/session-init) to load the saved state back.
 
 ## What you need
 
-A strategy document. Works without integrations. The output is a one-page summary covering: the core bet, the key assumptions, the failure conditions, and the 3 decisions that matter most. You can paste this into your memory for future reference.
+Claude Code. The skill relies on the same local files as the rest of the productivity set: `tasks/todo.md`, `tasks/lessons.md` and the handoff files that [Handoff Doc](/pm-pilot/guide/productivity/handoff-doc) writes. No external integrations are involved.
+
+## Limits
+
+- It only suggests. It never clears or compacts the conversation for you.
+- The percentage is an estimate made by the model, not a meter reading. Treat it as a prompt to check, not a measurement.
+- It will not recommend compacting in the middle of a task. It waits for a milestone.
+- It always wants a handoff doc written first, so expect that step before the suggestion to clear.
+- It leans toward compacting early. The skill file's stated reason is that the last fifth of the window produces weaker output. That is the author's rule of thumb, not a published measurement.
+
+## Related
+
+- [The context window](/docs/foundations/context-window) in the main guide, for what fills it and what clearing does
+- [Handoff Doc](/pm-pilot/guide/productivity/handoff-doc) and [Session Init](/pm-pilot/guide/productivity/session-init), the save and restore steps around a clear
 
 <GitHubCta skill="strategic-compact" />

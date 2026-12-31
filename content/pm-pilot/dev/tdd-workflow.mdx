@@ -1,8 +1,10 @@
 ---
 title: "TDD Workflow"
 command: "/tdd-workflow"
-description: "Guides a test-first loop in Claude Code: write the failing test, implement until it passes, then refactor, and catch code written before its test."
+description: "Runs a test-first cycle in Claude Code: failing test, minimal code to pass, refactor, then a coverage check against an 80% target."
 ---
+
+/tdd-workflow takes one behavior at a time through a test-first cycle: write a failing test, write the minimum code to pass it, clean up, then check coverage. You get back a five-line record of the cycle showing the test that failed, the implementation that passed it, what was refactored and the coverage figure against an 80% target.
 
 ## What it does
 
@@ -10,10 +12,23 @@ description: "Guides a test-first loop in Claude Code: write the failing test, i
 
 For PMs who write code, this prevents the common pattern of writing implementation that mostly works, then writing tests that confirm the implementation rather than specifying behavior.
 
+## What you get back
+
+```
+TDD Cycle: (feature name)
+RED:   Test written - (test file):(test name) - FAILS as expected
+GREEN: Implementation - (implementation file) - Test PASSES
+IMPROVE: Refactored (what changed)
+Coverage: (percent)% ((above or below) 80% target)
+```
+
+Plus the test file and the implementation themselves, written in that order.
+
 ## When to use it
 
 - When starting any new feature implementation
 - When fixing a bug (write a test that reproduces it before touching the code)
+- When refactoring code that needs test coverage first
 - When you want to build a habit around TDD and need the enforcement
 
 ## How to trigger it
@@ -22,8 +37,41 @@ Say: `tdd [feature description]`
 
 Example: `tdd the impression tracking hook for program banners`
 
+The skill file notes that PM Pilot also has a `/tdd` command that hands the loop to a `tdd-guide` agent. That agent uses this skill as its detailed procedure, so either route follows the same steps.
+
+## Example
+
+```
+tdd a function that validates discount codes: expired codes and codes over the usage limit should be rejected
+```
+
+The reply walks through the phases one behavior at a time and ends each cycle with the five-line record shown above.
+
+## How it works
+
+1. **RED: write a failing test.** It identifies one behavior, writes the test that describes it and runs it. The test must fail. If it passes, either the test is wrong or the feature already exists.
+2. **GREEN: minimal implementation.** It writes the least code that makes the test pass. No extra features, no early optimization. If the test still fails, it fixes the implementation, not the test. Then it runs the full suite to catch regressions.
+3. **IMPROVE: refactor.** It extracts functions, renames variables and removes duplication, and reruns the full test suite after each change.
+4. **COVERAGE.** It runs the coverage command and compares the result with the 80% minimum. If coverage is lower, it finds the uncovered paths and adds tests, with attention to branches and not only lines.
+
+To run tests it tries the common runners in turn: Jest, pytest, `go test` and Maven. Coverage uses `jest --coverage`, `pytest --cov` or Go's cover profile.
+
 ## What you need
 
-Claude Code CLI. The skill creates the test file, runs the failing test to confirm it fails for the right reason, then guides implementation. Works with any test framework your project uses (Jest, Vitest, Playwright, pytest).
+Claude Code CLI in a project that already has a test runner set up. The skill file's commands cover Jest, pytest, Go and Maven. On another runner, tell it the command to use, because the skill file does not list one for it.
+
+## Limits
+
+- It will not write implementation before a failing test exists. If you only want a quick script, this is the wrong skill.
+- It will not edit a test to make it pass. A failing test means the code changes.
+- Each cycle covers one behavior. A large feature becomes many small cycles, which is slower up front.
+- Below 80% coverage, the task is not marked complete. That number is the skill's default, and coverage is not the same as good tests.
+- Passing tests show the code does what the tests say. Whether the tests describe the right behavior is still your call.
+
+## Related
+
+- [Verification Loop](/pm-pilot/guide/dev/verification-loop) to run lint, types, tests and a security scan before you commit
+- [Search First](/pm-pilot/guide/dev/search-first) to check for an existing solution before you start the cycle
+- [Turn a Jira ticket into a working PR](/docs/workflows/turn-a-jira-ticket-into-a-working-pr) in the main guide
 
 <GitHubCta skill="tdd-workflow" />

@@ -1,29 +1,80 @@
 ---
 title: "Meta Observer"
 command: "/meta-observer"
-description: "Logs patterns while you work (skills used, where you get stuck, repeated asks) and writes a reflection report at the end of a session or week."
+description: "Logs each skill you run, what triggered it and whether you had to correct it, then reports which skills are unused, misfiring or missing."
 ---
+
+/meta-observer keeps a log of the skills you use: which one ran, what triggered it, whether it worked and whether you corrected the result. You get back a short observations report that names your most used skills, the ones you keep correcting, the ones you never use, and one suggested improvement.
 
 ## What it does
 
-/meta-observer runs alongside your session and logs behavioral patterns: which skills you use most, where you get stuck, how long tasks take, what you ask for repeatedly. At the end of a session or week, it generates a reflection report.
+/meta-observer logs how your skills perform while you work. For every skill run it notes the skill name, the trigger phrase or condition, the outcome (success, partial or failed), whether you corrected the output, and a rough duration (fast, medium or slow).
 
-The use case is improving your own workflow. If you're asking the same question five times a week, that's a skill you should set up. If you're spending 40% of your time on status updates, that's where automation should go next.
+The use case is improving your own setup. If you correct the same skill every time, it needs editing. If you keep doing something by hand, that's a skill you should set up.
+
+## What you get back
+
+- A running log at `.claude/logs/skill-observations.md`: one table per date with Skill, Trigger, Outcome, Corrections and Notes
+- An observations summary when you ask for one, covering:
+  - **Most used** skills, with counts
+  - **Corrected** skills, with what was wrong
+  - **Unused** skills
+  - **Pattern**: a recurring issue, such as a phrase that triggers the wrong skill
+  - **Suggestion**: one concrete fix
+- Significant findings written to `tasks/lessons.md`: skill gaps, trigger fixes, workflow improvements
 
 ## When to use it
 
-- When you want to understand where your time actually goes
-- When you're setting up PM Pilot for the first time and want to know which skills to prioritize
+- When you want to know which PM Pilot skills are earning their place
+- When a skill keeps firing on the wrong phrase, or not firing at all
 - When you're iterating on your workflow and want data rather than guesses
+- As a weekly review of skill usage
 
 ## How to trigger it
 
-Say: `start meta-observer` at the beginning of a session
+Say: `observe my skills` or `skill performance`
 
-Or review logged data: `what patterns did meta-observer find this week`
+The skill file also describes a passive mode: it logs after any session with three or more skill runs, without being asked.
+
+## Example
+
+```
+Skill performance for the last week
+```
+
+Example of the output shape (placeholders, not real data):
+
+```
+Skill Observations (last 7 days):
+  Most used: (skill) (count), (skill) (count)
+  Corrected: (skill) (count) - (what was wrong)
+  Unused: (skills)
+  Pattern: (recurring issue)
+  Suggestion: (one improvement)
+```
+
+## How it works
+
+1. After a skill runs, it appends a row to the day's table in `.claude/logs/skill-observations.md`. It creates the `.claude/logs/` folder if it does not exist.
+2. It scans the log for four patterns: skills never used (candidates for removal), skills often corrected (need refinement), missing skills (something you repeatedly do by hand) and trigger mismatches (the wrong skill activates).
+3. When you ask, or when a pattern is strong, it prints the observations summary.
+4. It writes significant findings to `tasks/lessons.md`, where [Session Init](/pm-pilot/guide/productivity/session-init) will see them next time.
 
 ## What you need
 
-Claude Code CLI. The observer logs to a local file in your memory directory. Nothing leaves your machine. The weekly reflection report is generated on demand and can be added to your weekly-status output.
+Claude Code CLI. The log is a local markdown file inside your project. No external integrations are involved.
+
+## Limits
+
+- It tracks skills, not your calendar. It will not tell you where your hours went, only which skills ran and how they did.
+- Duration is a rough label (fast, medium, slow), not a timer.
+- It stays quiet unless you ask or a pattern is strong, so a new log will have little to say. Give it a week or two of use.
+- The log is append-only, and the skill treats it as internal. It is not written into documents you share.
+- It suggests changes to skills. It does not edit them for you.
+
+## Related
+
+- [Skills](/docs/patterns/skills) in the main guide, for editing a skill's trigger description once you know what to fix
+- [Memory system](/pm-pilot/guide/memory-system) for where PM Pilot keeps its files
 
 <GitHubCta skill="meta-observer" />

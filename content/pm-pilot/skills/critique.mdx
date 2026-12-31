@@ -1,14 +1,26 @@
 ---
 title: "Critique"
 command: "/critique"
-description: "Pushes back on logic gaps, missing assumptions, and weak arguments. Honest, not polite."
+description: "Pressure-tests a PRD, brief or strategy doc on six dimensions and returns issues ranked by severity, unvalidated assumptions and next steps."
 ---
+
+/critique reads a document and challenges it on logic, assumptions, evidence, completeness, feasibility and alternatives. You get back a structured review: strengths first, then issues ranked Critical, Important and Minor, a table of unvalidated assumptions, and the questions a skeptical reader will ask.
 
 ## What it does
 
 /critique reads a document and finds the weakest parts. Not style issues. Logic gaps, assumptions you haven't stated, arguments that don't hold up under pressure, and things you're avoiding saying.
 
-The output is a list of specific problems with specific questions an adversarial reviewer would ask. If you can answer those questions, your document is ready. If you can't, the critique found the real issue.
+It works on PRDs, briefs, RFCs, strategy docs, proposals, pitches, research syntheses and OKRs. If you can answer the questions it raises, your document is ready. If you can't, the critique found the real issue.
+
+## What you get back
+
+- A header with the review date, the document stage and an overall assessment: Strong, Needs work or Major gaps
+- **Strengths**: what is well done and should be kept
+- **Issues** in three tiers: Critical (blocks shipping), Important (fix before finalizing) and Minor. Each has the problem, where it appears and a suggested fix.
+- **Missing perspectives**: stakeholders, constraints or market realities the document leaves out
+- **Unvalidated assumptions** as a table: the assumption, the risk if it is wrong and how to validate it
+- **Questions the document should answer**, from a skeptic, an engineer and an executive
+- **Recommended next steps**, in priority order
 
 ## When to use it
 
@@ -18,12 +30,50 @@ The output is a list of specific problems with specific questions an adversarial
 
 ## How to trigger it
 
-Say: `critique this doc` and paste the document
+Say: `critique this doc` and paste the document, give a file path, or point to a file in your workspace
 
-Or: `push back on this` if you want a more conversational format
+Other phrases that work: `pressure test this`, `poke holes in this`, `what am I missing`, `devil's advocate`
+
+## Example
+
+```
+Critique this PRD. The audience is an engineering lead who is skeptical of the scope, and we plan to start building next sprint.
+```
+
+Example of the output shape (placeholders, not real data):
+
+```
+# Critique: (document title)
+Reviewed: (date)  Document stage: (early / mid / late)
+Overall assessment: (Strong / Needs work / Major gaps)
+
+## Strengths
+## Issues
+### Critical (blocks shipping)
+### Important (should fix before finalizing)
+### Minor (nice to fix)
+## Missing Perspectives
+## Unvalidated Assumptions
+## Questions the Document Should Answer
+## Recommended Next Steps
+```
+
+## How it works
+
+1. It works out the document type, the audience, the stage and the stakes before it criticizes anything.
+2. It sets the intensity from that. An early exploration gets a light pass on logic, assumptions and missing alternatives. A document that is ready to build gets all six dimensions plus edge cases and risks. A post-launch review is reflective: what worked and what didn't.
+3. It evaluates the document on the six dimensions and writes the review in the structure above.
+4. It closes by pointing to the next skill that fits, for example [PRD](/pm-pilot/guide/skills/prd) to revise, or [Synthesize Interviews](/pm-pilot/guide/skills/synthesize-interviews) when an assumption needs user evidence.
 
 ## What you need
 
 A document, spec, strategy memo, or structured argument. Works without integrations. The skill is sharper when you also tell it who the audience is and what their likely objections are. "Critique this PRD for an engineering lead who's skeptical of the scope" gives more useful output than a generic critique request.
+
+## Limits
+
+- It suggests directions. It does not rewrite the document for you, and the calls stay yours.
+- It leads with strengths and is direct without being harsh. If you want a debate between opposing personas, that is a different PM Pilot plugin: see [Crucible](/docs/patterns/crucible).
+- When it is not sure something is a real problem, it marks the item `[Possible issue, verify]`.
+- It will not demand full evidence from an early brainstorm, so say what stage the document is at.
 
 <GitHubCta skill="critique" />

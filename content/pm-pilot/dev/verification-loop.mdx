@@ -1,18 +1,37 @@
 ---
 title: "Verification Loop"
 command: "/verification-loop"
-description: "Runs TypeScript check, build, tests, and lint in sequence, stops on the first failure, and does not report success until all four pass."
+description: "Runs lint, type check, tests, a dependency security audit and coverage before a commit, then gives a verdict: READY TO COMMIT or BLOCKED."
 ---
+
+/verification-loop runs your project's quality checks in a fixed order before you commit or open a pull request. You get back one line per gate (lint, types, tests, security, coverage) with PASS or FAIL and a count, a verdict of READY TO COMMIT or BLOCKED, and a specific fix for each failure.
 
 ## What it does
 
-/verification-loop runs your full verification chain: TypeScript check, build, test suite, lint. In sequence. It stops on the first failure and surfaces the output clearly. It doesn't declare success until all four pass.
+/verification-loop runs your full verification chain: lint, type check, test suite, dependency security audit and coverage. In sequence. It surfaces the output clearly and does not report "ready" while a blocking gate is failing.
 
-The point is preventing the pattern of making a change, running only the test for the thing you changed, and shipping something that breaks the build or fails lint. The loop runs everything.
+The point is preventing the pattern of making a change, running only the test for the thing you changed, and shipping something that fails lint or breaks another test. The loop runs everything.
+
+## What you get back
+
+```
+Verification: (project name)
+
+  Lint:       PASS | FAIL ((count) issues)
+  Types:      PASS | FAIL ((count) errors)
+  Tests:      PASS | FAIL ((passed) of (total))
+  Security:   PASS | FAIL ((count) vulnerabilities)
+  Coverage:   (percent)% (target: 80%)
+
+Verdict: READY TO COMMIT | BLOCKED ((reason))
+```
+
+For each failing gate, it adds the file and line, the error message and a suggested fix.
 
 ## When to use it
 
 - Before opening a PR
+- Before any commit
 - After a large refactor where you want confidence nothing broke
 - When you've been moving fast and want to check the state of things
 
@@ -20,8 +39,55 @@ The point is preventing the pattern of making a change, running only the test fo
 
 Say: `verify` or `run the verification loop`
 
+Other phrases that work: `pre-commit check`, `check everything`
+
+## Example
+
+```
+Verify before I open the PR
+```
+
+The reply is the gate-by-gate block shown above, filled in from the real command output, followed by fixes for anything that failed.
+
+## How it works
+
+1. **Detect the project type.** It reads your project files to find the tools: `package.json` for npm or yarn scripts, `pyproject.toml` or `setup.py` for Python (ruff, mypy, pytest), `go.mod` for Go (golangci-lint, go vet, go test) and `Cargo.toml` for Rust (clippy, cargo test).
+2. **Run the gates in order.**
+
+| Gate | Typical tools | Severity |
+|------|---------------|----------|
+| Lint | eslint, ruff, golangci-lint | HIGH |
+| Type check | `tsc --noEmit`, mypy, go vet | HIGH |
+| Tests | jest, pytest, go test | CRITICAL |
+| Security | npm audit, pip-audit, cargo audit | CRITICAL |
+| Coverage | `jest --coverage`, `pytest --cov` | HIGH |
+
+3. **Report.** It prints the result of each gate and the verdict.
+4. **Suggest fixes.** Each failure gets the file, line, error and a specific suggestion.
+
+How the severities affect the verdict:
+
+- A **CRITICAL** failure (failing tests, known vulnerabilities) blocks the commit and stops the run.
+- A **HIGH** failure produces a warning. You can commit if you acknowledge it.
+- Anything lower is reported and does not block.
+
 ## What you need
 
-Claude Code CLI. The skill reads your project's package.json or Makefile to find the right commands. If your project has a non-standard verification setup, you can configure the commands in your CLAUDE.md.
+Claude Code CLI in a project with at least some of these tools installed. If a gate's tool is missing, the skill skips that gate with a warning instead of failing the whole run.
+
+## Limits
+
+- A skipped gate is not a passed gate. Read the warnings, because a project with no linter and no type checker can still come back READY TO COMMIT.
+- There is no separate build step in the skill file. If your project needs a production build to prove it works, run that yourself or ask for it.
+- Lint and type failures warn but do not block. If your team treats lint as blocking, say so in the request.
+- It will not auto-fix lint issues without showing you what changed.
+- A process that hangs is stopped after 120 seconds, so a very slow test suite may be cut off.
+- The security gate is a dependency audit. For a review of your own code, use [Security Review](/pm-pilot/guide/dev/security-review).
+
+## Related
+
+- [TDD Workflow](/pm-pilot/guide/dev/tdd-workflow) for writing the tests this loop runs
+- [Review your branch before pushing](/docs/workflows/review-your-branch-before-pushing) in the main guide
+- [Hooks](/docs/patterns/hooks) if you want checks to run automatically instead of on request
 
 <GitHubCta skill="verification-loop" />

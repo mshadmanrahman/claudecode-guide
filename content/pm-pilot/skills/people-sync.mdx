@@ -1,14 +1,23 @@
 ---
 title: "People Sync"
 command: "/people-sync"
-description: "Reads a Granola transcript, then updates your stakeholder files. No manual note-taking."
+description: "Reads a Granola meeting transcript and appends each attendee's positions, pushbacks and commitments to their own stakeholder file."
 ---
+
+/people-sync pulls a meeting transcript from Granola and records what each person said, pushed back on and committed to in a separate file per person. You get back updated stakeholder files plus a short report of what changed, including past commitments that still look unresolved.
 
 ## What it does
 
-After a meeting, /people-sync reads the transcript from Granola, extracts what you learned about each person in the room (their priorities, their concerns, their current context), and writes it to your stakeholder files in memory. The next time you meet with someone, that context loads automatically.
+After a meeting, /people-sync reads the transcript from Granola, extracts what you learned about each person in the room (their positions, their concerns, what they promised), and appends it to that person's file. Each meeting adds a dated entry, so the files build up over time.
 
 This is the skill that makes PM Pilot feel like it actually knows your organization.
+
+## What you get back
+
+- A dated entry under **Meeting History** in each attendee's file, with up to four lines: Positions, Pushbacks, Commitments and an optional Style note. Lines with nothing to record are left out.
+- A warning line in the file when a commitment from an earlier meeting was not mentioned again
+- For someone new, an offer to create a file with their name, role, a few sentences of context and a "how to work with them" note
+- A report in the conversation: how many files were updated, one line per person, and any attendee it could not match to a file
 
 ## When to use it
 
@@ -18,12 +27,56 @@ This is the skill that makes PM Pilot feel like it actually knows your organizat
 
 ## How to trigger it
 
-Say: `sync people from this meeting`
+Say: `sync people from meeting`
 
-Or with a specific transcript: `sync people from my meeting with [name] on [date]`
+Or name the meeting: `sync people from my meeting with [name]`
+
+Other phrases that work: `update stakeholder files`, `update people from meeting`
+
+## Example
+
+```
+Sync people from my roadmap review this morning
+```
+
+Example of what gets appended to one person's file (placeholders, not real data):
+
+```
+## Meeting History
+
+### (meeting title) (date)
+
+Positions: (what they advocated for)
+Pushbacks: (concerns or resistance they raised)
+Commitments: (what they said they would do, with dates if given)
+Style note: (only if something new or notable)
+```
+
+## How it works
+
+1. It finds the meeting. If you named a topic or person, it searches Granola and takes the most recent match. If you named nothing, it lists your last five meetings and asks you to pick.
+2. It fetches the full transcript.
+3. It lists the participants, leaves you out, and checks whether each one has a file at `memory/people/{firstname}-{lastname}.md`. Unmatched people are flagged, and it asks before creating a file.
+4. For each person it extracts positions, pushbacks, commitments, the questions they asked and, when notable, their communication style.
+5. It reads the existing file first, to avoid duplicates and to check whether earlier commitments were met.
+6. It appends the new entry and reports back.
 
 ## What you need
 
-Granola connected for the transcript pull. Without it, paste the meeting notes or transcript manually and the skill will process them the same way. The stakeholder files live in `~/.claude/memory/` as plain markdown files you can read and edit directly.
+Granola connected, since the skill reads the transcript through Granola's tools. The skill file does not define a fallback for other sources, so without Granola the supported path is missing. See [integrations](/pm-pilot/guide/integrations) for setup.
+
+The stakeholder files are plain markdown in `memory/people/`, named in lowercase with hyphens. You can read and edit them directly. The [memory system page](/pm-pilot/guide/memory-system) explains how PM Pilot uses these files.
+
+## Limits
+
+- It only records what is clearly attributable to one person. Ambiguous statements are skipped, because wrong notes about a stakeholder are worse than none.
+- It is append-only. Past entries are never overwritten.
+- It prefers a few accurate signals over many vague ones, so a quiet attendee may get a line saying there were no strong signals.
+- It covers people, not project outcomes. The skill file pairs it with a `/post-meeting` command for the project side.
+
+## Related
+
+- [Meeting Prep](/pm-pilot/guide/skills/meeting-prep), which reads this kind of context before your next meeting
+- [Ask Company](/pm-pilot/guide/skills/ask-company) for ownership questions
 
 <GitHubCta skill="people-sync" />

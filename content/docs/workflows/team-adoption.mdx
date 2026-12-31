@@ -1,7 +1,61 @@
 ---
 title: "Claude Code Team Adoption"
-description: "Your team won't adopt Claude Code because you told them to. Here's the champion-first strategy that actually works."
+seoTitle: "Claude Code for Teams: Rollout Checklist and Shared Setup"
+description: "Roll out Claude Code to a team: pick a plan, commit a shared CLAUDE.md and settings file, start with two or three champions, then add policy. Checklist inside."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Set up Claude Code for your organization"
+    url: "https://code.claude.com/docs/en/admin-setup"
+  - title: "Authentication (team setup)"
+    url: "https://code.claude.com/docs/en/authentication"
+  - title: "Settings files and precedence"
+    url: "https://code.claude.com/docs/en/settings"
+  - title: "Configure server-managed settings"
+    url: "https://code.claude.com/docs/en/server-managed-settings"
+  - title: "Manage Claude Code plugins for your organization"
+    url: "https://code.claude.com/docs/en/plugins/org"
+  - title: "Host and maintain a marketplace"
+    url: "https://code.claude.com/docs/en/plugins/host-marketplace"
+  - title: "Track team usage with analytics"
+    url: "https://code.claude.com/docs/en/analytics"
+  - title: "Enterprise deployment overview"
+    url: "https://code.claude.com/docs/en/third-party-integrations"
+  - title: "Champion kit"
+    url: "https://code.claude.com/docs/en/champion-kit"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+To roll out Claude Code to a team, do four things in this order: put everyone on one plan (Anthropic recommends Claude for Teams or Enterprise for most teams), commit a shared `CLAUDE.md` and `.claude/settings.json` to the repo, let two or three champions use it on real work for a week, then open it to everyone with that setup already in place. Add organization-wide policy through managed settings when you need it, not before.
+
+## Rollout checklist
+
+**Before anyone installs**
+
+- [ ] Choose how the team signs in and pays (table below). For most teams that is a Team plan
+- [ ] Ask your security contact what needs to be true about data handling. On Team, Enterprise, API and cloud provider plans, Anthropic says it does not train models on your code or prompts
+- [ ] Pick 2 or 3 champions
+
+**Champion week**
+
+- [ ] Champions write `CLAUDE.md` in the main repo and commit it
+- [ ] Champions commit `.claude/settings.json` with the team's permission rules
+- [ ] Champions commit `.mcp.json` if the team needs a shared tool connection, such as the issue tracker
+- [ ] Champions turn one repeated procedure into a [skill](/docs/patterns/skills) in `.claude/skills/`
+- [ ] One 10-minute live demo on real work
+
+**Open it up**
+
+- [ ] Invite the team from the admin dashboard and give each person the onboarding checklist further down
+- [ ] Create one channel for questions and for sharing what worked
+- [ ] An admin or owner opens the analytics dashboard at `claude.ai/analytics/claude-code`
+
+**Later, if you need it**
+
+- [ ] Set organization policy with managed settings, and confirm it with `/status`
+- [ ] Package shared skills and hooks as a plugin in your own marketplace
 
 <ClaudeCodeMock steps={[
   { kind: 'prompt', text: 'add a new API route' },
@@ -12,14 +66,30 @@ description: "Your team won't adopt Claude Code because you told them to. Here's
 
 Without the shared file, the same request produced a JavaScript file with an Express-style handler in a TypeScript, App Router codebase.
 
+## Which plan a team needs
+
+Claude Code is included in every paid Claude plan. For a team, the choice is about billing and admin controls. Prices are from Anthropic's pricing page on December 31, 2026, before tax.
+
+| Option | Price | What you get for Claude Code | Choose it when |
+|---|---|---|---|
+| **Team** | Standard seat $20 per month billed annually, or $25 billed monthly. Premium seat $100 annually, or $125 monthly, with 5x the usage of a standard seat | Central billing, admin tools, single sign-on, server-managed settings, usage analytics. For 2 to 150 people. You can mix seat types | Most teams. No infrastructure to run |
+| **Enterprise** | $20 per seat per month billed annually, plus usage at API rates. 20 seat minimum | Everything in Team, plus SCIM, audit logs, role-based access, spend limits per user and org, a compliance API | Larger organizations with security and compliance requirements |
+| **Claude Console (API)** | Pay as you go | Per-user usage and spend in the Console | You are API-first or want usage-based billing |
+| **Amazon Bedrock, Google Cloud, Microsoft Foundry** | Billed by your cloud provider | Your existing cloud compliance controls and billing | You must stay inside your cloud account |
+
+One caveat from Anthropic's admin guide: cloud sessions, cloud scheduled tasks, Code Review, Remote Control and the Chrome extension need a Claude subscription. If you deploy through the Console or a cloud provider, decide whether developers also need Team or Enterprise seats.
+
+Standard and premium seats share the plan's usage limits with the rest of Claude, so heavy Claude Code users are the ones to consider for premium seats. See [usage limits](/docs/foundations/usage-limits).
+
 ## Why Your Team Is Pushing Back (And They're Not Wrong)
 
 Before you evangelize, understand the resistance. It's rarely about the tool.
 
 - **"It will replace me."** The unspoken fear. Address it directly: Claude Code makes devs faster, not unnecessary. The people who adopt AI tools become more valuable, not less.
 - **"I don't have time to learn another tool."** Totally valid. If onboarding takes more than an hour, your rollout plan is broken.
-- **"AI code is sloppy."** Often true, when there's no config. Without a shared CLAUDE.md, Claude Code guesses at your conventions. With one, it follows your exact standards. The "sloppy" complaint is almost always a configuration problem.
+- **"AI code is sloppy."** Often true, when there's no config. Without a shared CLAUDE.md, Claude Code guesses at your conventions. With one, it has your standards in front of it every session. The "sloppy" complaint is almost always a configuration problem.
 - **"I tried ChatGPT once and it was useless."** Claude Code is fundamentally different from a chatbot. It reads your codebase, runs commands, and has persistent context. That comparison doesn't hold, but you need to show that, not argue it.
+- **"Where does my code go?"** A fair question, and one for your admin to answer for your setup. Anthropic's data usage page covers what is collected and retained on each plan.
 
 ## Don't Roll Out to Everyone. Start with Champions.
 
@@ -29,9 +99,11 @@ This is the strategy that actually works. Forget the all-hands demo.
 
 **Step 2: Give them a week to build their workflow.** Real work, not artificial exercises. Let them set up CLAUDE.md, create memory files, and integrate Claude Code into their actual tasks.
 
-**Step 3: Champions demo real wins.** A 10-minute show in a team meeting. Concrete examples: "I debugged this production issue in 15 minutes instead of 2 hours" or "It wrote all the test scaffolding for my feature." This is worth more than any slide deck.
+**Step 3: Champions demo real wins.** A 10-minute show in a team meeting. Concrete examples: "I traced this production issue from the alert to a fix" or "It wrote all the test scaffolding for my feature." This is worth more than any slide deck.
 
 **Step 4: Open it up with a ready-made setup.** Once champions have proven the value, give the rest of the team a shared config to start with. Zero guesswork on day one.
+
+Anthropic publishes a champion kit for exactly this role, with a welcome message for a team channel, starter prompts and short demo scripts. It also ships as a plugin: `/plugin install champion-kit@claude-plugins-official`. Its advice for new users matches the above: start with a bug you have been putting off, and post questions in the channel so the next person finds the answer.
 
 ## The Shared CLAUDE.md Is Everything
 
@@ -45,13 +117,79 @@ Your shared CLAUDE.md should cover:
 - **Architecture patterns:** Where things live, how modules connect
 - **Forbidden patterns:** Things Claude Code should never do (suppress lint, use `any`, add `console.log` in production)
 
-Store it in `.claude/CLAUDE.md` in your repo. Version-controlled. Everyone gets the same config automatically.
+Store it at `CLAUDE.md` in the repo root or at `.claude/CLAUDE.md`. Both work. Version-controlled. Everyone gets the same config automatically. `CLAUDE.md` is guidance that Claude reads, not a rule Claude Code enforces. For rules with no exceptions, use permission rules or hooks. The [CLAUDE.md guide](/docs/foundations/claude-md) covers what to write.
+
+## What to share, and where it goes
+
+`CLAUDE.md` is one of several files a team can share through the repo.
+
+| File | What it shares | Who gets it |
+|---|---|---|
+| `CLAUDE.md` or `.claude/CLAUDE.md` | Conventions, build and test commands, architecture notes | Everyone who clones the repo |
+| `.claude/settings.json` | Permission rules, hooks, plugin settings, environment variables | Everyone who clones the repo, once they trust the folder |
+| `.mcp.json` | Connections to shared tools such as a ticket system or error logs | Everyone who clones the repo |
+| `.claude/skills/` | Team procedures as slash commands | Everyone who clones the repo |
+| `.claude/settings.local.json` | One person's overrides for this project | Only that person. Claude Code keeps it out of git when it creates the file |
+| `CLAUDE.local.md` | One person's notes for this project | Only that person. Add it to `.gitignore` |
+| Managed settings | Organization policy | Everyone the organization deploys it to. Users cannot override it |
+
+A small `.claude/settings.json` to start from. It lets Claude run the lint and test scripts without asking, and keeps it out of the env files:
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint)",
+      "Bash(npm run test *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}
+```
+
+The [permissions guide](/docs/foundations/permissions) explains the rule syntax, and [MCP servers](/docs/patterns/mcp-servers) covers `.mcp.json`.
+
+## Organization policy with managed settings
+
+Repo files are a team agreement. Managed settings are policy: they take precedence over user and project settings, with a few security-related exceptions. Use them for the things that must hold on every machine.
+
+There are two ways to deliver them:
+
+- **Server-managed settings.** Set in the claude.ai admin console. Claude Code fetches them at startup and refreshes them hourly. Needs a Team or Enterprise plan and the Owner or Primary Owner role. No device management required.
+- **Endpoint-managed settings.** A macOS plist, a Windows registry policy, or a `managed-settings.json` file in a system folder (for example `/etc/claude-code/managed-settings.json` on Linux), deployed by your device management tool. Works with any provider.
+
+What teams most often enforce, with the setting names from Anthropic's admin guide:
+
+| Goal | Setting |
+|---|---|
+| Allow or block specific tools and commands | `permissions.allow`, `permissions.deny` |
+| Stop people from skipping permission prompts | `permissions.disableBypassPermissionsMode` |
+| Limit sign-in to your organization | `forceLoginOrgUUID` |
+| Limit which MCP servers can be added | `allowedMcpServers`, `deniedMcpServers` |
+| Limit where plugins can be installed from | `strictKnownMarketplaces`, `blockedMarketplaces` |
+| Limit which models appear in the picker | `availableModels` |
+| Set a minimum Claude Code version | `minimumVersion` |
+
+To check that a policy arrived, have a developer run `/status` in Claude Code and look for `Enterprise managed settings` in the list of setting sources.
+
+## Share skills and hooks as a plugin
+
+Once the champions' setup is worth reusing across repos, package it. A plugin bundles skills, hooks, subagents and MCP servers into one installable unit, and a marketplace is the catalog your team installs from.
+
+1. Put the plugin in a marketplace repo (Anthropic's docs walk through creating one from a `marketplace.json` file).
+2. In a project repo, run `claude plugin marketplace add your-org/your-marketplace --scope project` once and commit the `.claude/settings.json` it writes. Teammates who trust the folder get the marketplace registered.
+3. To require it everywhere, an admin adds the marketplace under `extraKnownMarketplaces` and the plugins under `enabledPlugins` in managed settings. Claude Code installs them at the start of each user's next session.
+
+If the marketplace is a private git repo, each user needs read access to it.
 
 ## Onboarding Checklist (Under 1 Hour)
 
 When someone new needs to get started:
 
-- [ ] Install Claude Code CLI
+- [ ] Install Claude Code (the desktop app or the CLI, see [installation](/docs/foundations/installation)) and sign in with the work account
 - [ ] Clone the repo (shared CLAUDE.md comes with it)
 - [ ] Create personal memory: role, current focus, one preference
 - [ ] First task: ask Claude Code to explain a file they're unfamiliar with
@@ -60,16 +198,22 @@ When someone new needs to get started:
 
 The goal is a working setup, not mastery. Mastery comes from daily use.
 
+A champion can also run `/team-onboarding`. It reads their last 30 days of Claude Code usage and writes a guide a teammate can paste in as a first message.
+
+If sign-in fails, Anthropic's admin guide lists the usual fixes: run `/logout` then `/login` to switch accounts, run `claude update` if the enterprise sign-in option is missing, and restart the terminal after updating.
+
 ## How to Know It's Working
 
 | Metric | How to Measure | Good Signal |
 |--------|---------------|-------------|
-| **Time saved per sprint** | Self-reported by developers | 3-5 hours/week within first month |
+| **Time saved per sprint** | Self-reported by developers | The number goes up over the first month |
 | **PR quality** | Review feedback, CI pass rates | Fewer revisions per PR |
 | **Developer satisfaction** | Quick pulse survey (1-5 scale) | Score increases over 4 weeks |
-| **Adoption rate** | % of team using it weekly | 60%+ after 6 weeks |
+| **Adoption rate** | % of team using it weekly | Still rising after six weeks |
 
 Do not measure lines of code generated. That metric is meaningless and encourages the wrong behavior.
+
+On Team and Enterprise plans, admins and owners get an analytics dashboard at `claude.ai/analytics/claude-code` with daily active users and sessions, suggestion accept rate, and lines of code accepted. Connect GitHub and it adds pull requests shipped with Claude Code's help (public beta, github.com repos only). Read the adoption numbers there, and take the leaderboard with the caution above.
 
 <ClaudeCodeMock steps={[
   { kind: 'prompt', text: 'find the bug from last night\'s alert' },
@@ -82,7 +226,7 @@ Do not measure lines of code generated. That metric is meaningless and encourage
   { kind: 'tool', name: 'Bash', arg: 'gh pr create --fill', result: 'https://github.com/acme/app/pull/891' },
 ]} />
 
-Sarah ran this live in a team meeting, and the team saw alert to open PR in about three minutes. One real demo like this does more than ten slide decks.
+This example goes from an alert to an open PR in two prompts. Run something like it live in a team meeting, on a real issue from your own backlog. One real demo like this does more than ten slide decks. The [debugging guide](/docs/workflows/debugging) has prompts to use.
 
 ## Mistakes That Kill Adoption
 
@@ -94,4 +238,58 @@ Sarah ran this live in a team meeting, and the team saw alert to open PR in abou
 
 **Overcomplicating the setup.** Start with a simple CLAUDE.md covering your top 5 conventions. A 500-line config file on day one scares people off.
 
+**Locking it down first.** Policy before anyone has used the tool means guessing at what to restrict. Start with shared repo settings, and add managed settings for the few rules that must hold everywhere.
+
 **Ignoring the skeptics.** Long story short: the loudest critic often becomes the strongest advocate once they see a real demo. Invite them to watch a champion work. Don't argue in the abstract.
+
+## Team rollout questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'Which Claude plan does a team need for Claude Code?',
+      answer:
+        'Claude Code is included in every paid Claude plan. Anthropic recommends Claude for Teams or Enterprise for most teams. As of December 31, 2026, the Team plan is for 2 to 150 people, with standard seats at $20 per month billed annually or $25 billed monthly, and premium seats at $100 annually or $125 monthly. Enterprise is $20 per seat per month billed annually plus usage at API rates, with a 20 seat minimum.',
+    },
+    {
+      question: 'How do I share Claude Code settings with my team?',
+      answer:
+        'Commit them to the repository. CLAUDE.md shares conventions, .claude/settings.json shares permission rules, hooks and plugin settings, .mcp.json shares tool connections, and .claude/skills/ shares procedures. Each person keeps personal overrides in .claude/settings.local.json, which stays out of git.',
+    },
+    {
+      question: 'What are managed settings in Claude Code?',
+      answer:
+        'Managed settings are organization policy that takes precedence over user and project settings. Admins deliver them from the claude.ai admin console on a Team or Enterprise plan, or through device management as a plist, registry policy or managed-settings.json file. A developer can confirm they apply by running /status.',
+    },
+    {
+      question: 'How do I track Claude Code usage across a team?',
+      answer:
+        'On Team and Enterprise plans, admins and owners can open the analytics dashboard at claude.ai/analytics/claude-code for daily active users, sessions, accept rate and lines of code accepted. Connecting GitHub adds pull request metrics. Console customers get usage and spend at platform.claude.com/claude-code.',
+    },
+    {
+      question: 'Does Anthropic train on our code?',
+      answer:
+        'Anthropic\'s admin guide says that on Team, Enterprise, Claude API and cloud provider plans, it does not train models on your code or prompts. Retention and compliance details depend on your provider, so confirm them with your admin and Anthropic\'s data usage page.',
+    },
+  ]}
+/>
+
+### Which Claude plan does a team need for Claude Code?
+
+Claude Code is included in every paid Claude plan, and Anthropic recommends Team or Enterprise for most teams. As of December 31, 2026, Team is for 2 to 150 people: standard seats cost $20 per month billed annually or $25 billed monthly, and premium seats $100 or $125. Enterprise is $20 per seat per month billed annually plus usage at API rates, with a 20 seat minimum.
+
+### How do I share Claude Code settings with my team?
+
+Commit them to the repo: `CLAUDE.md` for conventions, `.claude/settings.json` for permission rules, hooks and plugin settings, `.mcp.json` for tool connections, and `.claude/skills/` for procedures. Personal overrides go in `.claude/settings.local.json`.
+
+### What are managed settings?
+
+Organization policy that takes precedence over user and project settings. Admins deliver them from the claude.ai admin console (Team or Enterprise) or through device management. Run `/status` to confirm they apply.
+
+### How do I track Claude Code usage across a team?
+
+On Team and Enterprise plans, admins and owners open `claude.ai/analytics/claude-code` for active users, sessions, accept rate and lines of code accepted. Connecting GitHub adds pull request metrics.
+
+### Does Anthropic train on our code?
+
+Anthropic's admin guide says that on Team, Enterprise, Claude API and cloud provider plans it does not train models on your code or prompts. Confirm retention details for your setup with your admin.

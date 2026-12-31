@@ -108,7 +108,7 @@ export default async function BlogPostPage(props: PageProps) {
   const post = getPostBySlug(params.slug);
   if (!post) notFound();
 
-  const relatedPosts = getRelatedPosts(params.slug, 3);
+  const relatedPosts = getRelatedPosts(params.slug);
   // Posts open with an inline hero <img>. Lift it out so next/image can size,
   // compress and preload it (it is the LCP element).
   const hero = post.content.match(/^\s*<img src="(\/blog-hero-[^"]+)" alt="([^"]*)"[^>]*\/>/);
