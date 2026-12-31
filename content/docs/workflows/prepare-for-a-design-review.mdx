@@ -1,10 +1,24 @@
 ---
 title: "Walk Into Design Review With a Clear Ask, Not Just 'Feedback Please'"
-seoTitle: "Prepare for a Design Review With a Clear Ask"
-description: "Most design reviews drift because nobody defined a useful outcome. Paste your context into Claude and get a review plan with the key decision framed."
+seoTitle: "How to Prepare for a Design Review With Claude"
+description: "Prepare for a design review with Claude: frame the one decision you need, get the three hardest objections by role, and define a good outcome. Prompt to copy."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Upload files to Claude"
+    url: "https://support.claude.com/en/articles/8241126-uploading-files-to-claude"
+  - title: "Figma connector"
+    url: "https://claude.com/connectors/figma"
 ---
 
+import { FaqSchema } from '@/components/faq-schema';
+
 <UseCaseMeta time="10 minutes" tools={["Claude.ai"]} />
+
+To prepare for a design review, decide the one decision you need from the room before you think about slides. Paste what you're presenting, the trade-offs you made, what you're unsure about and who will attend into Claude. Ask for three things back: the decision written as a question, the hardest objection from each role with a short answer, and what a good outcome sounds like. The prompt below does that.
+
+This works in the normal Claude app on the free plan, on the web, desktop or phone. Nothing to install.
 
 <UseCaseWalkthrough
   steps={[
@@ -45,25 +59,29 @@ description: "Most design reviews drift because nobody defined a useful outcome.
 
 Paste this into Claude.ai the morning before your review. The more specific you are about who's in the room and what you've already decided, the more useful the prep.
 
+Don't count on a pasted Figma link. A private file sits behind your Figma login, so Claude can't see the screens from the link alone. Describe the screens in words, or export them as PNG or PDF and upload them with the prompt (up to 20 files per chat). If the design is under NDA or shows customer data, read [what is safe to paste into Claude](/tutorials/what-is-safe-to-paste) first.
+
 <PromptCard
   id="design-review-primary"
   variant="primary"
   prompt={`Prep me for a design review tomorrow.
 
-What I'm presenting: [describe the design, feature, or flow — a few sentences is fine]
+What I'm presenting: [describe the design, feature, or flow in a few sentences]
 What problem it solves: [the user problem and business context]
 Trade-offs I made in the design: [what I chose and what I didn't choose, and why]
 What I'm still unsure about: [the parts that feel like open questions]
 Who will be in the room: [list roles, e.g. product lead, engineering lead, design lead, stakeholder from marketing]
 
 Help me prepare:
-1. Frame the one decision I need from this review (not "feedback" — an actual decision)
+1. Frame the one decision I need from this review (a real decision, not "feedback")
 2. Anticipate the 3 most likely objections or hard questions, one per stakeholder type
 3. Write a short response to each anticipated objection
 4. Suggest what "done" looks like for this review: what would a good outcome be?`}
 />
 
 ## What you get back
+
+An example of the shape, for a made-up checkout redesign.
 
 <FromClaude>
 
@@ -89,6 +107,16 @@ A good outcome from this review: "We're aligned on single-page structure. Engine
 
 </FromClaude>
 
+## What to check in the result
+
+Claude knows only what you typed. It has never met your stakeholders. Check these before you walk in:
+
+- **Is the decision one the room can make?** If the people who own it won't be there, the framing is wrong. Change the ask to something this group can settle.
+- **Are the objections yours or generic?** "Have we tested this with users?" fits any design. Add what each person argued about last time and ask again.
+- **Did it invent evidence?** Look for data, research or test results in the suggested answers that you never gave it. In the example above, the "drop-off data" line is only usable if you have that data.
+- **Does any answer promise a date or work for another team?** Claude will happily write "engineering will validate by Thursday." Take it out unless engineering agreed.
+- **Is the out-of-scope call yours to make?** Telling a stakeholder "not today" is a judgment about your org. Decide that one yourself.
+
 ## Variations
 
 Same shape, different review types.
@@ -104,7 +132,7 @@ Here are the 3 concepts and the thinking behind each: [describe each direction b
 Help me:
 1. Frame each concept so it's clearly differentiated (not just "here are three options")
 2. Anticipate which direction each stakeholder is likely to prefer, and why
-3. Prepare for the case where the room likes a bit of everything and wants a fourth direction that merges them all (the classic hedge — how do I push back on this without dismissing their input?)`}
+3. Prepare for the case where the room likes a bit of everything and wants a fourth direction that merges them all (the classic hedge). How do I push back on this without dismissing their input?`}
 />
 
 <PromptCard
@@ -131,7 +159,7 @@ Help me:
   prompt={`I just came out of design review. Here are my notes from the session: [paste your notes, the feedback you received, any decisions that were made]
 
 Help me turn this into:
-1. A one-paragraph summary of what was decided (not what was said — what was actually decided)
+1. A one-paragraph summary of what was decided (what was actually decided, not what was said)
 2. A list of changes I need to make to the design, with the rationale for each
 3. Open questions that still need answers before I can move forward
 4. Any feedback I received that I'm planning to not act on, and a brief note on why so I have a record of the decision`}
@@ -139,9 +167,9 @@ Help me turn this into:
 
 ## Tips and gotchas
 
-**The single most useful thing you can do is define the decision before you walk in.** "I'd love your thoughts" leads to a 45-minute discussion that ends with no agreement. "Do we proceed with A or B?" leads to a 20-minute discussion that ends with an answer. Claude will help you find the real decision hiding inside your vague ask.
+**The single most useful thing you can do is define the decision before you walk in.** "I'd love your thoughts" leads to a long discussion that ends with no agreement. "Do we proceed with A or B?" leads to a shorter one that ends with an answer. Claude will help you find the real decision hiding inside your vague ask.
 
-**Prepare the strongest version of each objection, not the weakest.** It's tempting to prepare for objections you can easily dismiss. Claude tends toward steelmanning: take its anticipation of the hard objection seriously, because that's the one that will actually come up.
+**Prepare the strongest version of each objection, not the weakest.** It's tempting to prepare for objections you can easily dismiss. Ask Claude to steelman each one, and take the hard version seriously, because that's the one most likely to come up.
 
 **Know the difference between "I don't like it" and "this won't work."** Both are valid, but they require different responses. "I don't like it" is a taste conversation; get specific about what they'd prefer. "This won't work" is a constraint conversation; ask them to articulate the constraint clearly so you can design around it.
 
@@ -165,5 +193,50 @@ Help me:
 3. Write a short response to each
 4. Suggest what a good outcome looks like for this review`}
 />
+
+Before the review exists, you need the brief: [write a design brief](/docs/workflows/write-a-design-brief). If Claude's prep reads like it agrees with everything you said, [make it push back](/docs/workflows/stop-claude-from-agreeing-with-everything). More design jobs are on the [designer framework page](/docs/frameworks/for-designers).
+
+## Questions people ask
+
+<FaqSchema
+  items={[
+    {
+      question: 'How do I prepare for a design review?',
+      answer:
+        'Write down the one decision you need from the room, the trade-offs you made, and the objection each attendee is most likely to raise. Open the review by stating the decision you want. Claude can draft all three from a short description of the design and the attendee list.',
+    },
+    {
+      question: 'Can Claude look at my Figma file?',
+      answer:
+        'Not from a link alone, because a private file sits behind your Figma login. Export the screens as PNG or PDF and upload them, or describe them in words. There is a Figma connector in the Claude connectors directory, but it is built for generating code and diagrams from Figma, and Figma notes that its screenshot tool returns only a description in Claude.',
+    },
+    {
+      question: 'What should I ask for in a design review instead of feedback?',
+      answer:
+        'Ask for a decision. For example: do we go ahead with the single-page layout or keep the current multi-step flow? A question with two or three named options gives the room something to settle, and it tells people which comments are out of scope today.',
+    },
+    {
+      question: 'Do I need a paid Claude plan for this?',
+      answer:
+        'No. The prompt works in the free Claude app on the web, desktop or phone. A paid plan gives more usage, which matters only if you run many long chats in a day.',
+    },
+  ]}
+/>
+
+### How do I prepare for a design review?
+
+Write down the one decision you need from the room, the trade-offs you made, and the objection each attendee is most likely to raise. Open the review by stating the decision you want. Claude can draft all three from a short description of the design and the attendee list.
+
+### Can Claude look at my Figma file?
+
+Not from a link alone, because a private file sits behind your Figma login. Export the screens as PNG or PDF and upload them, or describe them in words. There is a Figma connector in the Claude connectors directory, but it is built for generating code and diagrams from Figma, and Figma notes that its screenshot tool returns only a description in Claude.
+
+### What should I ask for in a design review instead of feedback?
+
+Ask for a decision. For example: do we go ahead with the single-page layout or keep the current multi-step flow? A question with two or three named options gives the room something to settle, and it tells people which comments are out of scope today.
+
+### Do I need a paid Claude plan for this?
+
+No. The prompt works in the free Claude app on the web, desktop or phone. A paid plan gives more usage, which matters only if you run many long chats in a day.
 
 <AuthorBio />

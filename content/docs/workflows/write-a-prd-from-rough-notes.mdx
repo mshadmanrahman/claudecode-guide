@@ -1,9 +1,18 @@
 ---
 title: "Write a PRD Your Engineering Team Will Actually Read"
-description: "Paste your rough thinking into Claude, answer three questions, and get a PRD with problem statement, user stories and success metrics. No terminal needed."
+seoTitle: "How to Write a PRD With Claude From Rough Notes"
+description: "Paste your rough notes into Claude, answer three questions, and get a PRD with problem, users, solution, metrics, out of scope and open questions."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Claude plans and pricing"
+    url: "https://claude.com/pricing"
 ---
 
+import { FaqSchema } from '@/components/faq-schema';
+
 <UseCaseMeta time="15 minutes" tools={["Claude.ai"]} />
+
+To write a PRD with Claude, paste every rough note you have, let Claude ask three scoping questions, then have it write six sections: problem statement, users affected, proposed solution, success metrics, out of scope and open questions. Tell it to flag gaps instead of guessing, and check that every baseline and target in the draft came from your notes. This works in the normal Claude app on the web, desktop or phone, with no terminal. The Free plan works with limited usage.
 
 <UseCaseWalkthrough
   steps={[
@@ -44,6 +53,8 @@ description: "Paste your rough thinking into Claude, answer three questions, and
 
 Paste this into Claude.ai with your raw notes in the placeholder. The messier your notes, the more useful the questions Claude will ask.
 
+Slack threads and stakeholder notes carry names and unreleased plans. Read [what is safe to paste into Claude](/tutorials/what-is-safe-to-paste) before you paste them.
+
 <PromptCard
   id="prd-from-notes-primary"
   variant="primary"
@@ -60,17 +71,19 @@ Ask me 3 questions to sharpen the scope, then write a PRD with these sections:
 - Out of scope (explicit, so we don't argue about it later)
 - Open questions (decisions we haven't made yet)
 
-Keep the language direct. If something is unclear in my notes, flag it instead of guessing.`}
+Keep the language direct. If something is unclear in my notes, flag it instead of guessing. Use only numbers that are in my notes. If a baseline or target is missing, write "to be measured" and do not invent one.`}
 />
 
 ## What you get back
+
+This is an example for a made-up support tool. In it, the baselines came from the pasted notes.
 
 <FromClaude>
 
 Before I draft, three questions:
 
 1. **Who's the primary user?** Your notes mention "support agents" and "customers" in different places. Are we solving for the agent doing the work, or the customer making the request?
-2. **What does "fast" mean in "faster resolution"?** 30% faster? Under 2 minutes? If you don't have a target yet, I'll write it as a hypothesis we'll validate.
+2. **What does "fast" mean in "faster resolution"?** A percentage? A time limit? If you don't have a target yet, I'll write it as a hypothesis we'll validate.
 3. **Is the integration with Zendesk a hard constraint or a preference?** Affects how I frame the scope.
 
 ---
@@ -107,9 +120,20 @@ A contextual suggestion panel inside the Zendesk sidebar that surfaces relevant 
 
 - Do we surface suggestions automatically, or only when the agent clicks "find relevant content"? (UX decision: recommend user testing before committing)
 - Who owns the knowledge base quality? Stale articles will surface as suggestions. This is a content governance problem, not just a product one.
-- How do we handle the 30% of tickets that are entirely unique? We should not make agents feel the tool failed them.
+- How do we handle tickets that are entirely unique? We should not make agents feel the tool failed them.
 
 </FromClaude>
+
+## What to check in the result
+
+- **Baselines and targets.** A PRD draft with "baseline 62%, target 75%" looks finished. Check that each baseline is in your notes and that someone on your team agreed to each target. If not, change it to "to be measured".
+- **The "assuming" line.** If you did not answer Claude's three questions, it picks answers and says so. Each assumption changes the scope. Confirm or correct every one.
+- **A solution that says how.** The proposed solution should describe what the user gets, not the architecture. Move implementation detail out, or engineering will read it as decided.
+- **Out of scope that is too polite.** Check that the things people will actually ask for are on the list.
+- **Stories for the wrong user.** If your notes mention two kinds of user, make sure the draft picked the one you meant.
+- **Open questions that are really decisions you owe.** Put a name and a date on each.
+
+Then run the check from the tips below: ask Claude for the most important assumption you have not validated.
 
 ## Variations
 
@@ -121,7 +145,10 @@ Same shape, different situations.
   kicker="For a feature your CEO asked for in a meeting"
   prompt={`My CEO asked for [feature] in our all-hands. I don't have much more context than that.
 
-Based on what I know about our product and typical business goals, help me draft a PRD that:
+What our product does and who uses it: [three to five lines]
+What the CEO said, as close to the exact words as I remember: [paste or type it]
+
+Based on that, help me draft a PRD that:
 1. States the most likely business problem this solves
 2. Identifies what we'd need to validate before committing to build
 3. Lists 3 alternative ways we could solve the same problem
@@ -161,6 +188,8 @@ Write a structured document that includes: the case for deprecation, who is affe
 
 **PMs don't need the terminal for this.** Claude.ai is fine. The only reason to use Claude Code is if you want to store PRDs as markdown files in a project folder and query them later: useful, but a different workflow.
 
+**Related.** [The PM workflow](/docs/workflows/pm-workflow) covers the wider routine. If the PRD needs evidence, [synthesize your user research](/docs/workflows/synthesize-user-research-into-findings) first. When a ticket from the PRD reaches engineering, [turn a Jira ticket into a working PR](/docs/workflows/turn-a-jira-ticket-into-a-working-pr) is the other half.
+
 ## Ready to try?
 
 <PromptCard
@@ -180,7 +209,50 @@ Ask me 3 questions to sharpen the scope, then write a PRD with these sections:
 - Out of scope (explicit, so we don't argue about it later)
 - Open questions (decisions we haven't made yet)
 
-Keep the language direct. If something is unclear in my notes, flag it instead of guessing.`}
+Keep the language direct. If something is unclear in my notes, flag it instead of guessing. Use only numbers that are in my notes. If a baseline or target is missing, write "to be measured" and do not invent one.`}
 />
+
+## Questions people ask
+
+<FaqSchema
+  items={[
+    {
+      question: 'How do I write a PRD with Claude?',
+      answer:
+        'Paste all your rough notes into a chat and ask Claude to ask you three scoping questions, then write a PRD with a problem statement, users affected, proposed solution, success metrics, out of scope and open questions. Tell it to flag anything unclear instead of guessing, and check every number against your notes.',
+    },
+    {
+      question: 'What sections should a PRD have?',
+      answer:
+        'The prompt on this page uses six: problem statement, users affected and how, proposed solution, success metrics, out of scope and open questions. Your team may add more, such as timeline or dependencies. Ask Claude to add the sections your template needs.',
+    },
+    {
+      question: 'Will Claude make up metrics in a PRD?',
+      answer:
+        'It can. If your notes have no baseline or target, Claude may write plausible ones. Tell it to use only numbers from your notes and to write to be measured where one is missing, then confirm every figure before you share the document.',
+    },
+    {
+      question: 'Do I need Claude Code to write a PRD?',
+      answer:
+        'No. It is a paste-and-ask job in the normal Claude app on the web, desktop or phone, with nothing to install, and the Free plan works with limited usage. Claude Code only helps if you keep PRDs as files in a project folder.',
+    },
+  ]}
+/>
+
+### How do I write a PRD with Claude?
+
+Paste all your rough notes into a chat and ask Claude to ask you three scoping questions, then write a PRD with a problem statement, users affected, proposed solution, success metrics, out of scope and open questions. Tell it to flag anything unclear instead of guessing, and check every number against your notes.
+
+### What sections should a PRD have?
+
+The prompt on this page uses six: problem statement, users affected and how, proposed solution, success metrics, out of scope and open questions. Your team may add more, such as timeline or dependencies. Ask Claude to add the sections your template needs.
+
+### Will Claude make up metrics in a PRD?
+
+It can. If your notes have no baseline or target, Claude may write plausible ones. Tell it to use only numbers from your notes and to write to be measured where one is missing, then confirm every figure before you share the document.
+
+### Do I need Claude Code to write a PRD?
+
+No. It is a paste-and-ask job in the normal Claude app on the web, desktop or phone, with nothing to install, and the Free plan works with limited usage. Claude Code only helps if you keep PRDs as files in a project folder.
 
 <AuthorBio />

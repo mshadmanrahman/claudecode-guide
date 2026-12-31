@@ -1,9 +1,26 @@
 ---
 title: "Frame Your Roadmap for the Room That's About to Review It"
-description: "The same roadmap lands differently with execs, engineers and customers. Give Claude your draft and audience, and get the reframe and the hard questions."
+seoTitle: "How to Prepare for a Roadmap Review With Claude"
+description: "Prepare for a roadmap review with Claude: paste your roadmap and who is in the room, get it reframed for that audience plus the hard questions to expect."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Upload files to Claude"
+    url: "https://support.claude.com/en/articles/8241126-uploading-files-to-claude"
+  - title: "Connectors directory"
+    url: "https://claude.com/connectors"
+  - title: "Use connectors to extend Claude's capabilities"
+    url: "https://support.claude.com/en/articles/11176164-pre-built-web-connectors-using-remote-mcp"
 ---
 
+import { FaqSchema } from '@/components/faq-schema';
+
 <UseCaseMeta time="15 minutes" tools={["Claude.ai"]} />
+
+To prepare for a roadmap review, give Claude three things: the roadmap as a plain list, who will be in the room and what each person cares about, and what you need from the meeting (approval, input, alignment or awareness). Ask it to rewrite the story for that audience, list the hard question each person is likely to ask with a one-paragraph answer, and name the item most likely to start a debate. The prompt below does that. Every number in the result must come from you.
+
+This works in the normal Claude app on the free plan. Paste the roadmap as text, or upload the file. If the roadmap lives in Jira, Confluence or Notion, those have connectors in Claude's directory, but copying the list into the chat is faster for a one-off and needs no setup.
 
 <UseCaseWalkthrough
   steps={[
@@ -44,14 +61,16 @@ description: "The same roadmap lands differently with execs, engineers and custo
 
 Paste this into Claude.ai with your roadmap and the audience context. You don't need a polished deck. A bulleted list of planned work is enough.
 
+An unreleased roadmap is confidential at most companies. Check your company's AI policy and read [what is safe to paste into Claude](/tutorials/what-is-safe-to-paste) before you paste it.
+
 <PromptCard
   id="roadmap-review-primary"
   variant="primary"
   prompt={`I have a roadmap review coming up and I need to frame it properly for the audience.
 
-My roadmap: [paste your planned work — items, rough quarter, and any known sequencing]
+My roadmap: [paste your planned work: items, rough quarter, and any known sequencing]
 
-Who will be in the room: [list roles and what each person cares about, e.g. "CEO — focused on revenue impact and competitive position," "CTO — concerned about tech debt and team capacity," "Head of Sales — wants to know what to promise customers"]
+Who will be in the room: [list roles and what each person cares about, e.g. "CEO: focused on revenue impact and competitive position," "CTO: concerned about tech debt and team capacity," "Head of Sales: wants to know what to promise customers"]
 
 What I need from this review: [approval to proceed / input on priorities / alignment across teams / executive awareness]
 
@@ -61,10 +80,14 @@ Help me:
 1. Reframe the roadmap narrative for this specific audience (outcomes over features)
 2. Anticipate the 3 most likely hard questions, one per stakeholder
 3. Prepare a one-paragraph answer to each
-4. Identify the one item that's most likely to generate debate and help me pre-empt it`}
+4. Identify the one item that's most likely to generate debate and help me pre-empt it
+
+Use only the numbers I gave you. Where a number would help and I didn't give one, write [NUMBER NEEDED] instead of estimating.`}
 />
 
 ## What you get back
+
+An example of the shape, for a made-up company. The figures in it stand in for numbers the PM supplied. Claude does not know yours.
 
 <FromClaude>
 
@@ -85,7 +108,7 @@ Everything else is execution detail. Don't lead with it.
 
 **CEO:** "Where's the AI feature we talked about in January?" This didn't make the roadmap. Prepare the answer now: "It's on the list and it's the right bet long-term. We pushed it to Q4 because it depends on the retention loop we're building in Q3. Doing it in Q2 would mean building on an unstable base and reworking it. That's the sequencing call." If you don't have a strong sequencing argument, this will be the toughest moment.
 
-**CTO:** "Q3 is aggressive given the migration that's already scheduled." They're right to flag this. Your answer: "The Q3 items are parallel workstreams — the retention loop is frontend-heavy and doesn't conflict with the backend migration. I've scoped them with [engineering lead] and we believe it's feasible. Happy to go deeper on the build plan if that's useful."
+**CTO:** "Q3 is aggressive given the migration that's already scheduled." They're right to flag this. Your answer: "The Q3 items are parallel workstreams: the retention loop is frontend-heavy and doesn't conflict with the backend migration. I've scoped them with [engineering lead] and we believe it's feasible. Happy to go deeper on the build plan if that's useful."
 
 **Head of Sales:** "Can I tell customers we'll have [enterprise feature] in Q3?" No, that's Q4. Prepare for this: "Q4 is when it ships. I'd suggest framing it as 'on the roadmap for second half' in customer conversations rather than a specific quarter, which gives us room if Q3 runs long."
 
@@ -97,13 +120,22 @@ The decision to deprioritize [specific item] will surface. Someone in the room a
 
 </FromClaude>
 
+## What to check in the result
+
+- **Every number.** Revenue, conversion, retention, team size, dates. If you didn't supply it, Claude made it up or estimated it. Replace it with a real figure or delete the sentence.
+- **Commitments made on other people's behalf.** Lines like "I've scoped this with engineering and we believe it's feasible" are only true if you did. Don't read them out otherwise.
+- **The answer to "why isn't X on here?"** Claude writes a smooth rationale for any cut. Make sure it's the real reason, because the person asking usually knows the history.
+- **Quarters and sequencing.** Compare every date in the reframed version against your source list. Rewrites sometimes move an item to a different quarter.
+- **Outcome claims.** "This closes the gap" is a forecast. Say what you expect and how you'll measure it.
+- **What it doesn't know.** Company politics, last quarter's missed promise, who asked for what. Add those yourself.
+
 ## Variations
 
 <PromptCard
   id="roadmap-review-engineering"
   variant="variation"
   kicker="For presenting to engineering leadership"
-  prompt={`I'm presenting my roadmap to engineering leadership. They care about technical feasibility, sequencing dependencies, and team capacity — not just business outcomes.
+  prompt={`I'm presenting my roadmap to engineering leadership. They care about technical feasibility, sequencing dependencies, and team capacity, not just business outcomes.
 
 Here's the roadmap: [paste items and rough sequencing]
 Known technical dependencies: [anything that needs to be built before something else can start]
@@ -152,11 +184,11 @@ Help me:
 
 ## Tips and gotchas
 
-**The audience reframe is the most underused part of this workflow.** Most roadmap reviews fail not because the strategy is wrong but because the framing is built for the PM, not the audience. "We're shipping a notification redesign" means nothing to a CEO. "We're closing the engagement gap that's costing us 18% of 30-day retention" means everything.
+**The audience reframe is the most underused part of this workflow.** Most roadmap reviews fail not because the strategy is wrong but because the framing is built for the PM, not the audience. "We're shipping a notification redesign" means little to a CEO. "We're closing the engagement gap behind our drop in 30-day retention," with your real figure in it, means a lot more.
 
 **Prepare for the things you deprioritized, not just what you're building.** The hardest roadmap review questions are never "why are you building that?" They're "why aren't you building this other thing I care about?" Write down every significant deprioritization decision and have a one-sentence rationale ready for each.
 
-**Name the number.** If you're making a business case, put a number on it. Claude can help you do the back-of-napkin math: "at X users and Y conversion rate, closing this gap is worth approximately Z in ARR." Approximate is fine. Vague is not.
+**Name the number.** If you're making a business case, put a number on it. Claude can help you do the back-of-napkin math: "at X users and Y conversion rate, closing this gap is worth approximately Z in ARR." Give it X and Y from your own data and check the arithmetic. Approximate is fine. Vague is not.
 
 ## Ready to try?
 
@@ -175,7 +207,54 @@ Help me:
 1. Reframe the roadmap narrative for this specific audience (outcomes over features)
 2. Anticipate the 3 most likely hard questions, one per stakeholder
 3. Prepare a one-paragraph answer to each
-4. Identify the one item most likely to generate debate and help me pre-empt it`}
+4. Identify the one item most likely to generate debate and help me pre-empt it
+
+Use only the numbers I gave you. Where a number would help and I didn't give one, write [NUMBER NEEDED] instead of estimating.`}
 />
+
+Related jobs: [write the PRD](/docs/workflows/write-a-prd-from-rough-notes) for the item that got approved, [prepare for the 1:1](/docs/workflows/walk-into-your-1on1-prepared) with the stakeholder who pushed back, and the [PM framework page](/docs/frameworks/for-pms) for the other documents a PM writes every quarter.
+
+## Questions people ask
+
+<FaqSchema
+  items={[
+    {
+      question: 'How do I prepare for a roadmap review?',
+      answer:
+        'Decide what you need from the meeting: approval, input, alignment or awareness. Reframe each item as the outcome it serves for the people in the room, write down every item you cut with a one-sentence reason, and prepare answers to the question each stakeholder is most likely to ask.',
+    },
+    {
+      question: 'How do I present a roadmap to executives?',
+      answer:
+        'Lead with the business problem each item addresses, not the feature. Group the work into a few bets, name what you deprioritized before someone else does, and end with the specific decision you need. Keep delivery detail for questions.',
+    },
+    {
+      question: 'Can Claude read my roadmap from Jira or Notion?',
+      answer:
+        'Yes, if you connect them. Atlassian (Jira and Confluence) and Notion both have connectors in the Claude connectors directory. On Team and Enterprise plans an Owner may need to enable a connector first. For a single review, pasting the list into the chat is quicker.',
+    },
+    {
+      question: 'Will Claude make up numbers for my roadmap?',
+      answer:
+        'It can. If you ask for a business case without giving figures, Claude may estimate them, and an estimate reads just like a fact. Give it your real numbers, tell it to mark gaps instead of guessing, and check every figure before the meeting.',
+    },
+  ]}
+/>
+
+### How do I prepare for a roadmap review?
+
+Decide what you need from the meeting: approval, input, alignment or awareness. Reframe each item as the outcome it serves for the people in the room, write down every item you cut with a one-sentence reason, and prepare answers to the question each stakeholder is most likely to ask.
+
+### How do I present a roadmap to executives?
+
+Lead with the business problem each item addresses, not the feature. Group the work into a few bets, name what you deprioritized before someone else does, and end with the specific decision you need. Keep delivery detail for questions.
+
+### Can Claude read my roadmap from Jira or Notion?
+
+Yes, if you connect them. Atlassian (Jira and Confluence) and Notion both have connectors in the Claude connectors directory. On Team and Enterprise plans an Owner may need to enable a connector first. For a single review, pasting the list into the chat is quicker.
+
+### Will Claude make up numbers for my roadmap?
+
+It can. If you ask for a business case without giving figures, Claude may estimate them, and an estimate reads just like a fact. Give it your real numbers, tell it to mark gaps instead of guessing, and check every figure before the meeting.
 
 <AuthorBio />

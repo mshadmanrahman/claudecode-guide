@@ -1,15 +1,32 @@
 ---
 title: "Run a Product Discovery Sprint with Claude"
-description: "Before a PRD, find the market gap, your riskiest assumptions and the experiment that tests them first. Three prompts turn two weeks into an afternoon."
+seoTitle: "Product Discovery With Claude: 3 Prompts to Copy"
+description: "Run product discovery with Claude before you write a PRD: map competitors with sources, rank your riskiest assumptions, and design one small test."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Enable and use web search"
+    url: "https://support.claude.com/en/articles/10684626-enabling-and-using-web-search"
+  - title: "Use research on Claude"
+    url: "https://support.claude.com/en/articles/11088861-using-research-on-claude"
+  - title: "Assumption testing (Product Talk, Teresa Torres)"
+    url: "https://www.producttalk.org/assumption-testing/"
 ---
 
+import { FaqSchema } from '@/components/faq-schema';
+
 <UseCaseMeta time="2 to 4 hours" tools={["Claude.ai"]} />
+
+To run product discovery with Claude, use three prompts in one chat, in this order: map the competitors and the gap, list and rank your assumptions by risk, then design the smallest test for the riskiest one. Paste your idea, who it's for and what you already know into the first prompt on this page. Claude organizes your thinking and finds public information. It can't tell you whether customers want the thing, so the sprint ends with a test to run, not a verdict.
+
+This works in the normal Claude app, with nothing to install. For the competitor step, Claude needs web search, which is on every plan including Free (on Team and Enterprise an owner can turn it off). Research, the mode that runs many searches and writes a cited report, needs a paid plan. Without either, Claude answers from what it learned in training, which can be out of date.
 
 <UseCaseWalkthrough
   steps={[
     {
       headline: "You have a product idea and a blank doc.",
-      caption: "No PRD yet. No wireframes. Just a belief that something is worth building — and the nagging feeling you should validate that before you commit six weeks to it.",
+      caption: "No PRD yet. No wireframes. Just a belief that something is worth building, and the nagging feeling you should validate that before you commit weeks to it.",
       illustration: <MultiSourcePullIllustration />,
     },
     {
@@ -24,12 +41,12 @@ description: "Before a PRD, find the market gap, your riskiest assumptions and t
     },
     {
       headline: "You map your assumptions by risk and confidence.",
-      caption: "Claude uses Teresa Torres's 8 risk categories to organize what you believe and flag where you're guessing.",
+      caption: "Claude sorts what you believe into Teresa Torres's five assumption categories and flags where you're guessing.",
       illustration: <FileWrittenIllustration />,
     },
     {
       headline: "You design the experiment that kills the riskiest assumption first.",
-      caption: "XYZ hypothesis format: specific belief, measurable outcome, clear kill criteria. The smallest test that produces a real decision.",
+      caption: "A specific belief, a measurable outcome and clear kill criteria. The smallest test that produces a real decision.",
       illustration: <FileEditingIllustration />,
     },
     {
@@ -54,44 +71,48 @@ You can stop after any step if you have what you need.
 
 Map the market before you design anything. The goal isn't a competitor list: it's understanding where the underserved segment lives and why current solutions don't own it.
 
+If your idea is confidential, read [what is safe to paste into Claude](/tutorials/what-is-safe-to-paste) before you paste it.
+
 <PromptCard
   id="discovery-competitive-primary"
   variant="primary"
   prompt={`I want to map the competitive landscape for [product idea or market space].
 
-My product solves: [one sentence — the job to be done, not the feature]
+My product solves: [one sentence: the job to be done, not the feature]
 Users I'm targeting: [describe who and what they're trying to accomplish]
 
 Map the market for me:
 1. Direct competitors: solving the same problem the same way
 2. Indirect competitors and substitutes: different solution, same job
 3. For each: what they do well, what users complain about in reviews or forums, and which user segment they seem to be ignoring
-4. The gap: where do user needs cluster that no current solution owns? Be specific — "underserved SMBs" is not a gap, "SMBs who need X but can't afford Y's minimum contract" is
+4. The gap: where do user needs cluster that no current solution owns? Be specific: "underserved SMBs" is not a gap, "SMBs who need X but can't afford Y's minimum contract" is
+
+Search the web and link the page behind each claim about a competitor. If you can't search, say so at the top and tell me everything is from memory.
 
 Label anything you're inferring rather than citing. I'd rather know the confidence level than get a clean-looking analysis that's partly fabricated.`}
 />
 
 ### What you get back
 
+An example of the shape, for a made-up team documentation tool. The competitors are placeholders. Your result should name real products and link a source for each claim.
+
 <FromClaude>
 
 **Direct competitors**
 
-**Notion** dominates the knowledge management space for teams. Strengths: flexible, integrates with everything, strong community. What users complain about: "starts simple, becomes a mess," poor search across large workspaces, no structure enforcement. Segment they're ignoring: teams that need process compliance, not just storage.
+**Competitor A** is the flexible, general-purpose option. Does well: templates, integrations. Complaints I found: workspaces get messy as they grow, and search gets worse with size [link to review page]. Segment it seems to ignore: teams that need a process followed, not just pages stored.
 
-**Confluence** owns the enterprise segment. Strengths: Jira integration, permissions, audit trail. What users complain about: slow, hard to navigate, feels like filing a TPS report. Segment they're ignoring: mid-market teams who want Confluence-level reliability without the overhead.
-
-**Slab** sits between them. Clean, fast, good editor. Segment they're ignoring: teams with a lot of recurring process documentation (not one-off pages).
+**Competitor B** is the enterprise option. Does well: permissions, audit trail. Complaints I found: slow, hard to navigate [link to forum thread]. Segment it seems to ignore: mid-size teams that want the reliability without the admin work.
 
 **Indirect substitutes**
 
-Google Docs (for teams that never migrated), internal wikis, and Slack pinned messages. These persist because switching cost is high and "good enough" threshold is low for static documentation.
+Shared documents, an internal wiki, pinned chat messages. These stay in use because switching is work and "good enough" is a low bar for pages that rarely change.
 
-**The gap I can identify with confidence**
+**The gap**
 
-Teams generating high volumes of recurring documentation (sprint notes, customer call summaries, decision logs) have no tool that treats structured recurrence as a first-class feature. Everything assumes documentation is created once. The segment: operations-heavy teams at 20 to 200 people who run repeatable processes and currently maintain those docs manually.
+Teams that produce the same kind of document again and again (sprint notes, customer call summaries, decision logs) have no tool built around the repeat. This is my inference from the complaints above. No source says it directly.
 
-**Confidence note:** The competitor strengths/weaknesses above are based on patterns in public reviews (G2, Reddit, ProductHunt). The gap is my inference from those patterns, not cited directly. Worth validating with 3 to 5 user conversations before treating it as confirmed.
+**Confidence note:** Competitor strengths and complaints come from the linked public pages. The gap is inferred. Talk to 3 to 5 people in that segment before you treat it as real.
 
 </FromClaude>
 
@@ -99,7 +120,7 @@ Teams generating high volumes of recurring documentation (sprint notes, customer
 
 ## Prompt 2: Assumption mapping
 
-After the competitive analysis, you have a sharper idea of what you're building. Now map what you believe to be true — and rank the beliefs by how risky they are if you're wrong.
+After the competitive analysis, you have a sharper idea of what you're building. Now map what you believe to be true, and rank the beliefs by how risky they are if you're wrong.
 
 <PromptCard
   id="discovery-assumptions-primary"
@@ -108,15 +129,14 @@ After the competitive analysis, you have a sharper idea of what you're building.
 
 Here's my current thinking: [describe the product concept and what you believe to be true about users, the market, and your solution]
 
-Use Teresa Torres's 8 risk categories to help me map my assumptions:
-- Desirability: do users actually want this?
-- Viability: can our business support this?
+Use Teresa Torres's five assumption categories to help me map my assumptions:
+- Desirability: do users actually want this, and will they do what we need them to do to get value from it?
+- Viability: is this good for our business?
 - Feasibility: can we build this with our current team?
 - Usability: can users use it without training?
-- Ethical: should we build this?
-- Safety: could this cause harm?
-- Legal: are there compliance or IP concerns?
-- Data privacy: what data do we need and how are we protecting it?
+- Ethical: is there any potential harm in building this?
+
+Under viability and ethical, also check legal, safety and data privacy: compliance or IP concerns, ways this could cause harm, what data we need and how we protect it.
 
 For each assumption I'm making (explicit or implied):
 1. Which risk category it falls in
@@ -127,6 +147,8 @@ Organize the output as a priority list: high-risk assumptions with low confidenc
 
 Also: flag any assumptions I seem to be making that I haven't stated explicitly.`}
 />
+
+The five categories come from Teresa Torres's writing on assumption testing at Product Talk. The legal, safety and privacy checks are an addition for this prompt, not part of her list.
 
 ---
 
@@ -150,7 +172,7 @@ Help me design a test using this structure:
 
 **How we'll run it:** Method (interview, smoke test, concierge, fake door, etc.), sample, and timeframe.
 
-**Success criteria:** What result would tell us to proceed? Be specific — percentages, counts, or quotes that would meet the bar.
+**Success criteria:** What result would tell us to proceed? Be specific: percentages, counts, or quotes that would meet the bar.
 
 **Kill criteria:** What result would tell us to stop or change direction? Equally specific.
 
@@ -158,6 +180,18 @@ Help me design a test using this structure:
 
 Keep the test as small as possible. The goal is a decision, not a launch.`}
 />
+
+---
+
+## What to check in the result
+
+- **Competitor claims without a link.** Open the links. If a claim has no source, or the page doesn't say what Claude says it does, drop the claim. Pricing and feature lists go out of date fast, so check them on the competitor's own site.
+- **"What users complain about."** A few forum posts are not a market. Note how many sources sit behind each complaint.
+- **The gap.** Claude will find a gap whenever you ask for one. Ask it to argue that the gap isn't real, then see which side has the evidence.
+- **Confidence ratings.** High, medium and low are Claude's reading of your own words. They measure how sure you sounded, not how true the assumption is.
+- **Missing assumptions.** Claude can only list what you told it or implied. Add the ones you never said out loud: who pays, who has to approve, what has to be true about your own team.
+- **Success and kill numbers.** If Claude proposes "40% of visitors sign up," that threshold is a placeholder. Set the bar yourself, before the test runs, from what the business needs.
+- **The size of the test.** If it takes more than a week or two or needs engineering, ask for a smaller one.
 
 ---
 
@@ -190,8 +224,8 @@ The decision: [what needs to be decided and when]
 What I know so far: [current state of thinking]
 
 Given the time constraint, help me run a triage version of the three-part discovery sprint:
-1. Competitive analysis: skip depth, focus on — is there anyone doing this that we've missed, and what's the one gap most worth naming?
-2. Assumption mapping: skip the full 8-category breakdown, just identify the 2 to 3 assumptions that, if wrong, would make this not worth building
+1. Competitive analysis: skip depth, focus on two things: is there anyone doing this that we've missed, and what's the one gap most worth naming?
+2. Assumption mapping: skip the full five-category breakdown, just identify the 2 to 3 assumptions that, if wrong, would make this not worth building
 3. Experiment design: design one lightweight test I could run in under a week that would resolve the most dangerous assumption
 
 At the end, tell me: based on what I've shared, what's the one question I most need to answer before this meeting?`}
@@ -201,7 +235,7 @@ At the end, tell me: based on what I've shared, what's the one question I most n
   id="discovery-pivot"
   variant="variation"
   kicker="For a pivot: you built something, users aren't responding"
-  prompt={`I built [product/feature description]. Here's what happened: [describe the response — usage data, user feedback, what's not working].
+  prompt={`I built [product/feature description]. Here's what happened: [describe the response: usage data, user feedback, what's not working].
 
 I need to do a retrospective discovery sprint to understand what I got wrong.
 
@@ -218,7 +252,7 @@ Be honest about what the data suggests, even if it contradicts what I want to he
 
 **The output is only as rigorous as your ability to judge it.** Claude will always find a market gap if you ask it to find one. It will confirm your assumptions if you don't push back. Treat every output as a first draft, not a verdict. Your job is to challenge it: "What would make this gap not real?" "What assumption are we making about user behavior that we haven't validated?"
 
-**Competitive analysis is the most dangerous prompt.** Claude infers from public signals: G2 reviews, Reddit threads, ProductHunt comments. It doesn't have access to private roadmaps, real churn data, or internal positioning documents. Always ask it to flag confidence levels, and follow up with: "Steelman the case that this gap doesn't actually exist."
+**Competitive analysis is the most dangerous prompt.** With web search on, Claude works from public pages: review sites, forums, the competitors' own sites. With it off, it works from memory. Either way it doesn't have access to private roadmaps, real churn data, or internal positioning documents. Always ask it to flag confidence levels, and follow up with: "Steelman the case that this gap doesn't actually exist."
 
 **Assumption mapping gets better when you add what Claude missed.** Claude can only surface assumptions from what you told it. After you get the output, read through it and ask: "What am I assuming that I didn't even think to mention?" Add those manually. The unstated assumptions are usually the most dangerous ones.
 
@@ -228,8 +262,51 @@ Be honest about what the data suggests, even if it contradicts what I want to he
 
 ## Ready to try?
 
-Start with Prompt 1. Paste your idea and run the competitive analysis. You'll know within 30 minutes whether the sprint is worth continuing.
+Start with Prompt 1. Paste your idea and run the competitive analysis. The first result tells you whether the sprint is worth continuing.
 
-[Write your PRD next](/docs/workflows/write-a-prd-from-rough-notes) once discovery is done.
+[Write your PRD next](/docs/workflows/write-a-prd-from-rough-notes) once discovery is done. If the test involves interviews, [synthesize the research into findings](/docs/workflows/synthesize-user-research-into-findings) afterwards. For how this fits with the rest of a PM's documents, see the [PM framework page](/docs/frameworks/for-pms).
+
+## Questions people ask
+
+<FaqSchema
+  items={[
+    {
+      question: 'Can Claude do product discovery for me?',
+      answer:
+        'It can do the desk work: map competitors from public pages, turn your idea into a ranked list of assumptions, and design a small test. It cannot tell you whether customers want the product. That answer comes from the interviews or experiment you run afterwards.',
+    },
+    {
+      question: 'Can Claude do competitor research with current information?',
+      answer:
+        'Yes, with web search, which is available on every Claude plan including Free and adds citations to the answer. On Team and Enterprise plans an owner can turn it off. Research, which runs many searches and writes a longer cited report, needs a paid plan. Without web search Claude answers from training data that may be out of date.',
+    },
+    {
+      question: 'What are the types of product assumptions to test?',
+      answer:
+        'Teresa Torres groups them into five: desirability (do customers want it), viability (is it good for the business), feasibility (can we build it), usability (can customers use it) and ethical (is there potential harm). Test the ones that are both important and weakly supported first.',
+    },
+    {
+      question: 'How long does a discovery sprint with Claude take?',
+      answer:
+        'The three prompts fit in one sitting of a few hours, most of it your own reading and correcting. The test you design at the end takes longer, because it involves real people. Aim for a test you can finish in a week or two.',
+    },
+  ]}
+/>
+
+### Can Claude do product discovery for me?
+
+It can do the desk work: map competitors from public pages, turn your idea into a ranked list of assumptions, and design a small test. It cannot tell you whether customers want the product. That answer comes from the interviews or experiment you run afterwards.
+
+### Can Claude do competitor research with current information?
+
+Yes, with web search, which is available on every Claude plan including Free and adds citations to the answer. On Team and Enterprise plans an owner can turn it off. Research, which runs many searches and writes a longer cited report, needs a paid plan. Without web search Claude answers from training data that may be out of date.
+
+### What are the types of product assumptions to test?
+
+Teresa Torres groups them into five: desirability (do customers want it), viability (is it good for the business), feasibility (can we build it), usability (can customers use it) and ethical (is there potential harm). Test the ones that are both important and weakly supported first.
+
+### How long does a discovery sprint with Claude take?
+
+The three prompts fit in one sitting of a few hours, most of it your own reading and correcting. The test you design at the end takes longer, because it involves real people. Aim for a test you can finish in a week or two.
 
 <AuthorBio />
