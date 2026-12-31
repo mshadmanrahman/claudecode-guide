@@ -9,7 +9,7 @@ import { MICROSOFT_GUIDES } from '@/lib/microsoft-guides';
 
 export default function ForMicrosoftPage() {
   return (
-    <main className="overflow-x-clip">
+    <div className="overflow-x-clip">
       <MicrosoftHero />
       <PersonaWorkflowStrip persona="microsoft" />
       <div id="guides">
@@ -26,6 +26,6 @@ export default function ForMicrosoftPage() {
       <div className="mx-auto max-w-3xl px-6 py-24">
         <EmailCapture placement="for-microsoft-footer" />
       </div>
-    </main>
+    </div>
   );
 }

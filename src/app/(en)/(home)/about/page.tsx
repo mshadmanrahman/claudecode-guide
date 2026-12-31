@@ -54,7 +54,7 @@ const TOOLS: Tool[] = [
 
 export default function AboutPage() {
   return (
-    <main>
+    <div>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(profileJsonLd) }}
@@ -227,6 +227,6 @@ export default function AboutPage() {
       <div className="mx-auto max-w-3xl px-6 pt-14 [&>aside]:mb-4">
         <AuthorBio />
       </div>
-    </main>
+    </div>
   );
 }

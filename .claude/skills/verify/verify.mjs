@@ -68,12 +68,12 @@ await verify(3491, async ({ base, check, visitor, fits }) => {
   must(hubs.length, "no Bangla job pages answered");
   for (const hub of hubs) await check(`Phone: Bangla home page to ${hub}, open a guide`, () => bn(phone.page, hub));
 
-  await check("Every page in the sitemap answers", async () => {
+  await check("Every page in the sitemap answers, with its main content marked once", async () => {
     const urls = [...(await (await fetch(`${base}/sitemap.xml`)).text()).matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
     must(urls.length > 100, `the sitemap lists only ${urls.length} pages`);
     const bad = [];
     for (let i = 0; i < urls.length; i += 10) {
-      await Promise.all(urls.slice(i, i + 10).map(async (u) => { const { status } = await fetch(base + u, { redirect: "manual" }); if (status !== 200) bad.push(`${u} answered ${status}`); }));
+      await Promise.all(urls.slice(i, i + 10).map(async (u) => { const res = await fetch(base + u, { redirect: "manual" }); if (res.status !== 200) bad.push(`${u} answered ${res.status}`); const mains = (await res.text()).replace(/<script[\s\S]*?<\/script>/g, "").match(/<main[\s>]/g)?.length ?? 0; if (mains !== 1) bad.push(`${u} marks its main content ${mains} times`); }));
     }
     must(!bad.length, bad.slice(0, 5).join(", "));
   });

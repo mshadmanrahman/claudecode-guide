@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 
 export default function BnTutorialsPage() {
   return (
-    <main lang="bn" className="min-h-screen">
+    <div lang="bn" className="min-h-screen">
       <CollectionSchema
         name={title}
         description={description}
@@ -104,6 +104,6 @@ export default function BnTutorialsPage() {
           ))}
         </div>
       </section>
-    </main>
+    </div>
   );
 }
