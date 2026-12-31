@@ -1,13 +1,72 @@
 ---
 title: How to Install Claude Code
-description: "Zero to your first real prompt in 10 minutes. Mac, Windows, Linux. No experience required."
+seoTitle: "How to Install Claude Code on Mac, Windows and Linux"
+description: "One install command per system for Mac, Windows and Linux. Plus what you need, how to sign in, update and uninstall, and the routes with no terminal."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Claude Code advanced setup"
+    url: "https://code.claude.com/docs/en/setup"
+  - title: "Claude Code quickstart"
+    url: "https://code.claude.com/docs/en/quickstart"
+  - title: "Troubleshoot installation and login"
+    url: "https://code.claude.com/docs/en/troubleshoot-install"
+  - title: "Get started with the desktop app"
+    url: "https://code.claude.com/docs/en/desktop-quickstart"
+  - title: "Claude Code in VS Code"
+    url: "https://code.claude.com/docs/en/vs-code"
+  - title: "Claude Code in JetBrains IDEs"
+    url: "https://code.claude.com/docs/en/jetbrains"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Using Claude Code with your Pro or Max plan"
+    url: "https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan"
 ---
 
-Claude Code lives on your computer and works directly with your files. One install, then you talk to it in plain English. This gets you there.
+import { FaqSchema } from '@/components/faq-schema';
 
-**What you need:** A computer (Mac, Windows, or Linux), internet, and a paid Anthropic account.
+To install Claude Code, open a terminal and run one command for your system, then type `claude` and sign in. You need a paid Claude plan (Pro, Max, Ultra, Team or Enterprise) or a Claude Console account. The Free plan does not include Claude Code. You don't need Node.js or administrator rights.
 
-> **Using VS Code or JetBrains?** Search "Claude Code" in your editor's extension marketplace. No terminal needed. The rest of this page covers the CLI install for people who want it.
+**macOS, Linux or WSL** (in Terminal):
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+**Windows** (in PowerShell):
+
+```powershell
+irm https://claude.ai/install.ps1 | iex
+```
+
+**Windows** (in CMD, the old Command Prompt):
+
+```batch
+curl -fsSL https://claude.ai/install.cmd -o install.cmd && install.cmd && del install.cmd
+```
+
+The command shows no progress while it downloads. When your prompt comes back, open a new terminal window and check that it worked:
+
+```bash
+claude --version
+```
+
+You should see a version number followed by `(Claude Code)`. Then start it in any folder with `claude`.
+
+> **Don't want a terminal?** The Claude desktop app includes Claude Code in its **Code** tab, with nothing else to install. There is also a VS Code extension and a browser version at claude.ai/code. See [Install without a terminal](#install-without-a-terminal) below.
+
+## What you need
+
+| | Requirement |
+|---|---|
+| **Mac** | macOS 13.0 or later |
+| **Windows** | Windows 10 version 1809 or later, or Windows Server 2019 or later. 64-bit only. |
+| **Linux** | Ubuntu 20.04 or later, Debian 10 or later, or Alpine Linux 3.19 or later |
+| **Hardware** | 4 GB of RAM or more, with an x64 or ARM64 processor |
+| **Shell** | Bash, Zsh, PowerShell or CMD |
+| **Account** | Pro, Max, Ultra, Team, Enterprise or Claude Console. Not the Free plan. |
+| **Other** | An internet connection, and a country [Anthropic supports](https://www.anthropic.com/supported-countries) |
+
+Git is optional. Node.js is not needed unless you choose the npm install.
 
 ## Never Used a Terminal Before?
 
@@ -25,18 +84,9 @@ Everything else, you can ask Claude to do for you once it's running.
 
 One more thing you'll see later: "environment variables." Think of those as settings stored on your computer that programs can read. Like a sticky note that says `API_KEY=abc123`. You won't need them during installation. Claude Code can set them up for you when the time comes.
 
-The short version (Mac, Linux, or WSL):
-
-```bash
-curl -fsSL https://claude.ai/install.sh | bash
-claude
-```
-
-The first time you run `claude`, it asks how you want to log in. Pick your Claude subscription.
-
 ## You Don't Need Node.js
 
-The recommended way to install is Anthropic's native installer. It doesn't need Node.js, and it updates itself in the background. Homebrew and WinGet also work. npm is still an option if you already use it (see [Install With npm](#install-with-npm) below).
+The recommended way to install is Anthropic's native installer, which is the command at the top of this page. It doesn't need Node.js, and it updates itself in the background. Homebrew and WinGet also work. npm is still an option if you already use it (see [Install With npm](#install-with-npm) below).
 
 ## macOS
 
@@ -60,11 +110,11 @@ If you use <VocabBridge term="Homebrew" explanation="A popular Mac tool that ins
 brew install --cask claude-code
 ```
 
-Homebrew installs don't update themselves. Run `brew upgrade claude-code` now and then.
+Homebrew has two versions. `claude-code` follows the stable channel, which is usually about a week behind. `claude-code@latest` gets each new release as soon as it ships. Homebrew installs don't update themselves, so run `brew upgrade claude-code` (or `brew upgrade claude-code@latest`) now and then.
 
 ### Troubleshooting on Mac
 
-**"command not found: claude"** right after installing usually means you need a new Terminal window. Still not found? The install folder isn't on your PATH yet. See the [troubleshooting page](/docs/foundations/troubleshooting).
+**"command not found: claude"** right after installing usually means you need a new Terminal window. Still not found? The install folder isn't on your PATH yet. The [troubleshooting page](/docs/foundations/troubleshooting#claude-command-not-found-after-installing) has the two-line fix.
 
 **Never use `sudo`** to install Claude Code. If you hit a permission error, check the [troubleshooting page](/docs/foundations/troubleshooting) instead.
 
@@ -76,13 +126,15 @@ You don't need to run anything as Administrator for either install command.
 
 ### Option A: Native Windows (Fastest)
 
-Open **PowerShell**. Press the Windows key, type PowerShell, and open it normally.
+Open **PowerShell**. Press the Windows key, type PowerShell, and open it normally. Pick **Windows PowerShell**, not the entry that ends in **(x86)**. That one is 32-bit, and the installer refuses to run in it.
 
 Paste this and press Enter:
 
 ```powershell
 irm https://claude.ai/install.ps1 | iex
 ```
+
+Not sure which window you're in? The prompt starts with `PS C:\` in PowerShell and `C:\` without the `PS` in CMD. In CMD, use the CMD command from the top of this page instead.
 
 Or use WinGet:
 
@@ -96,7 +148,7 @@ WinGet installs don't update themselves. Run `winget upgrade Anthropic.ClaudeCod
 
 ### Option B: WSL
 
-WSL (Windows Subsystem for Linux) gives you a Linux environment inside Windows. Pick it if your projects use Linux tools.
+WSL (Windows Subsystem for Linux) gives you a Linux environment inside Windows. Pick it if your projects use Linux tools, or if you want Claude Code's sandboxing, which works in WSL 2 but not on native Windows.
 
 **Step 1:** Turning on WSL itself is a Windows setting change, so this one step needs an Administrator PowerShell:
 
@@ -130,6 +182,8 @@ curl -fsSL https://claude.ai/install.sh | bash
 
 On Alpine Linux, install `bash` and `curl` first (`apk add bash curl`).
 
+Prefer your system's package manager? Anthropic also publishes signed apt, dnf and apk repositories for Debian, Ubuntu, Fedora, RHEL and Alpine. Those installs update through your normal system upgrades, not on their own. The setup commands are in [Anthropic's setup guide](https://code.claude.com/docs/en/setup#install-with-linux-package-managers).
+
 ## Install With npm
 
 If you prefer npm, you need [Node.js](https://nodejs.org) 18 or later. Then run:
@@ -141,17 +195,25 @@ npm install -g @anthropic-ai/claude-code@latest
 <VocabBridge term="npm" explanation="Node Package Manager: a tool that downloads and installs programs for you, like an app store for developer tools.">npm</VocabBridge> installs the same Claude Code program as the native installer.
 
 - **Never use `sudo`** with this command. Claude Code updates itself without `sudo`, so a `sudo` install can't update. If you get "EACCES: permission denied," switch to the native installer above.
-- **On npm 12**, npm skips install scripts by default, so `claude` may print "claude native binary not installed." See the [troubleshooting page](/docs/foundations/troubleshooting) for the fix.
+- **On npm 12**, npm skips install scripts by default, so `claude` may print "claude native binary not installed." See the [troubleshooting page](/docs/foundations/troubleshooting#claude-native-binary-not-installed) for the fix.
 
 ## Verify It Worked
 
-On any operating system:
+On any operating system, open a new terminal window and run:
 
 ```bash
 claude --version
 ```
 
-You should see a version number. Error instead? Check the [troubleshooting page](/docs/foundations/troubleshooting).
+You should see a version number followed by `(Claude Code)`. Error instead? Check the [troubleshooting page](/docs/foundations/troubleshooting).
+
+For a fuller check, run:
+
+```bash
+claude doctor
+```
+
+It prints a read-only report on your install and settings without starting a session, with a suggested fix next to any warning.
 
 ## Log In and Start
 
@@ -163,7 +225,13 @@ Navigate to any folder and type:
 claude
 ```
 
-First time, it walks you through logging in with your Anthropic account.
+First time, it walks you through logging in with your Anthropic account:
+
+1. Claude Code asks how you want to log in. Pick your Claude subscription, or Claude Console if you pay for API usage.
+2. Your browser opens. Sign in and approve.
+3. Go back to the terminal. Claude Code saves the login, so you only do this once per computer.
+
+If the browser doesn't open, press `c` to copy the login link and paste it into a browser yourself. To switch accounts later, type `/login` inside Claude Code. To sign out, type `/logout`.
 
 ### Step 2: You Need a Paid Plan
 
@@ -172,6 +240,8 @@ Claude Code requires a paid plan. The Free plan doesn't include it.
 - **Claude Pro** ($20/month, or $17/month billed annually): good for most people. Limits reset every 5 hours, with a weekly cap on top.
 - **Claude Max** ($100/month): 5x Pro's usage, for heavy daily use
 - **Claude Ultra** ($200/month): 10x Pro's weekly usage and no 5-hour limit for verified accounts
+- **Team and Enterprise**: work plans. Team seats include Claude Code. On Enterprise it depends on your seat and role, so ask your admin.
+- **Claude Console**: no subscription. You pay for what you use at API rates.
 
 Claude Code shares one usage pool with your Claude chats. See [Pro vs Max vs Ultra](/docs/comparisons/pro-vs-max) for details.
 
@@ -192,7 +262,7 @@ Once Claude Code starts, type:
 Create a simple HTML page that says Hello World with some nice styling
 ```
 
-Watch what happens. Claude Code creates a file, writes HTML into it, tells you what it did.
+Watch what happens. Claude Code creates a file, writes HTML into it, tells you what it did. If it asks before making the change, choose **Yes**.
 
 To see the result in your browser:
 - **Mac:** `open index.html` in terminal
@@ -204,20 +274,142 @@ You should see a styled "Hello World" page. That's Claude Code doing real work.
 
 > **Shortcut:** You can also just ask: `"open the file in my browser"`. It knows how.
 
+## Update Claude Code
+
+How you update depends on how you installed.
+
+| You installed with | How it updates | To update now |
+|---|---|---|
+| Native installer (the `curl` or `irm` command) | On its own, in the background. The new version starts the next time you launch Claude Code. | `claude update` |
+| Homebrew | Not on its own | `brew upgrade claude-code` (or `brew upgrade claude-code@latest`) |
+| WinGet | Not on its own | `winget upgrade Anthropic.ClaudeCode` |
+| npm | On its own, if npm's global folder is writable without `sudo` | `npm install -g @anthropic-ai/claude-code@latest` |
+| apt, dnf or apk | Not on its own | Your normal system upgrade |
+
+Want fewer surprises? Run `/config` inside Claude Code and set **Auto-update channel** to **stable**. Stable is usually about a week behind and skips releases with major problems. The catch: a newly launched model can need a newer version than stable has.
+
+## Uninstall Claude Code
+
+Use the line that matches how you installed.
+
+**Native installer on Mac, Linux or WSL:**
+
+```bash
+rm -f ~/.local/bin/claude
+rm -rf ~/.local/share/claude
+```
+
+**Native installer on Windows (PowerShell):**
+
+```powershell
+Remove-Item -Path "$env:USERPROFILE\.local\bin\claude.exe" -Force
+Remove-Item -Path "$env:USERPROFILE\.local\share\claude" -Recurse -Force
+```
+
+**Homebrew** (if you installed `claude-code@latest`, use that name instead):
+
+```bash
+brew uninstall --cask claude-code
+```
+
+**WinGet:**
+
+```powershell
+winget uninstall Anthropic.ClaudeCode
+```
+
+**npm:**
+
+```bash
+npm uninstall -g @anthropic-ai/claude-code
+```
+
+These commands remove the program but keep your settings and session history, which live in a `.claude` folder and a `.claude.json` file in your home folder. Deleting those erases your settings, allowed tools, MCP server setup and history for good, so only do it if you mean to. The desktop app, the VS Code extension and the JetBrains plugin use the same folder and recreate it the next time they run.
+
+If `claude` still runs after you uninstall, you have a second copy installed another way. [Anthropic's guide](https://code.claude.com/docs/en/troubleshoot-install#check-for-conflicting-installations) shows how to find it.
+
+## Install without a terminal
+
+The terminal is one of five ways to run Claude Code. None of them work on the Free plan.
+
+| Route | How to get it | Good to know |
+|---|---|---|
+| **Desktop app** | Download Claude from [claude.com/download](https://claude.com/download), sign in, and click the **Code** tab | Mac and Windows. Linux is in beta, for Ubuntu and Debian. Claude Code is built in, so there is no CLI or Node.js to install. Needs a paid Claude subscription. |
+| **VS Code** | Open the Extensions view (`Cmd+Shift+X` on Mac, `Ctrl+Shift+X` on Windows and Linux), search "Claude Code", and install | Needs VS Code 1.94.0 or later and a paid plan or Console account. Also installs in Cursor. It carries its own copy of Claude Code, but does not add a `claude` command to your terminal. |
+| **JetBrains** | Install the Claude Code plugin from the JetBrains Marketplace and restart your IDE | Works in IntelliJ IDEA, PyCharm, WebStorm and others. Unlike the VS Code extension, it needs the CLI from this page installed first. |
+| **Web** | Go to [claude.ai/code](https://claude.ai/code) | Nothing to install. It runs on Anthropic's servers and works with code in a GitHub repository, not files on your computer. Needs a Claude subscription, not a Console account. |
+
+Not sure which one fits? [Which Claude to use](/docs/foundations/which-interface) compares them.
+
 ## What's Next
 
 You're in. Here's where to go from here:
 
 - **[Full Guided Setup](/guide)** for configuring Claude Code for real projects
 - **[CLAUDE.md Guide](/docs/foundations/claude-md)** so Claude Code remembers your preferences between sessions
+- **[Permissions](/docs/foundations/permissions)** so you can stop clicking Allow on every command
 - **[Glossary](/docs/foundations/glossary)** for any terms you don't recognize
 
 ### Not Ready for the Terminal?
 
-Completely fine. [Lovable](https://lovable.link/4IOZkKK) lets you build apps with AI using a visual interface. No terminal, no code. Come back to Claude Code whenever you're ready. (20% off your first month with that link.)
+Completely fine. Start with the desktop app from the table above. It is the same Claude Code with buttons instead of commands.
+
+If you would rather not touch code at all, [Lovable](https://lovable.link/4IOZkKK) lets you build apps with AI using a visual interface. No terminal, no code. Come back to Claude Code whenever you're ready. (20% off your first month with that link.)
 
 ### Still Stuck?
 
-- [Troubleshooting page](/docs/foundations/troubleshooting) for common fixes
-- [Anthropic's official documentation](https://docs.anthropic.com/en/docs/claude-code) for the latest
+- [Troubleshooting page](/docs/foundations/troubleshooting) to find your exact error message
+- [Anthropic's official documentation](https://code.claude.com/docs/en/setup) for the latest
 - [Claude Code GitHub issues](https://github.com/anthropics/claude-code/issues) if others hit the same problem
+
+## Installing Claude Code: common questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'How do I install Claude Code?',
+      answer:
+        'Open a terminal and run one command. On macOS, Linux or WSL: curl -fsSL https://claude.ai/install.sh | bash. In Windows PowerShell: irm https://claude.ai/install.ps1 | iex. Then type claude and sign in with a paid Claude plan or a Claude Console account.',
+    },
+    {
+      question: 'Is Claude Code free to install?',
+      answer:
+        'The install is free, but you cannot use it on the Free plan. Claude Code needs Claude Pro ($20 a month), Max, Ultra, Team or Enterprise, or a Claude Console account that pays for API usage.',
+    },
+    {
+      question: 'Do I need Node.js to install Claude Code?',
+      answer:
+        'No. The native installer, Homebrew and WinGet do not need Node.js. Only the npm install does, and it needs Node.js 18 or later.',
+    },
+    {
+      question: 'How do I update Claude Code?',
+      answer:
+        'A native install updates itself in the background. To update right away, run claude update. Homebrew and WinGet installs do not update on their own: run brew upgrade claude-code or winget upgrade Anthropic.ClaudeCode.',
+    },
+    {
+      question: 'Can I use Claude Code without a terminal?',
+      answer:
+        'Yes. The Claude desktop app has Claude Code in its Code tab, the VS Code extension adds a chat panel to your editor, and claude.ai/code runs it in a browser. The JetBrains plugin is the exception: it needs the terminal version installed first.',
+    },
+  ]}
+/>
+
+### How do I install Claude Code?
+
+Open a terminal and run one command. On macOS, Linux or WSL: `curl -fsSL https://claude.ai/install.sh | bash`. In Windows PowerShell: `irm https://claude.ai/install.ps1 | iex`. Then type `claude` and sign in with a paid Claude plan or a Claude Console account.
+
+### Is Claude Code free to install?
+
+The install is free, but you cannot use it on the Free plan. Claude Code needs Claude Pro ($20 a month), Max, Ultra, Team or Enterprise, or a Claude Console account that pays for API usage.
+
+### Do I need Node.js to install Claude Code?
+
+No. The native installer, Homebrew and WinGet do not need Node.js. Only the npm install does, and it needs Node.js 18 or later.
+
+### How do I update Claude Code?
+
+A native install updates itself in the background. To update right away, run `claude update`. Homebrew and WinGet installs do not update on their own: run `brew upgrade claude-code` or `winget upgrade Anthropic.ClaudeCode`.
+
+### Can I use Claude Code without a terminal?
+
+Yes. The Claude desktop app has Claude Code in its Code tab, the VS Code extension adds a chat panel to your editor, and claude.ai/code runs it in a browser. The JetBrains plugin is the exception: it needs the terminal version installed first.

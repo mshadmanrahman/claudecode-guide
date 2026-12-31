@@ -1,79 +1,230 @@
 ---
 title: "Claude Code in CI/CD Pipelines"
-description: "Run Claude Code non-interactively in GitHub Actions. Automated PR reviews, changelog generation, and bug detection that actually understands your code."
+seoTitle: "Claude Code GitHub Actions: Setup, Workflow File, Costs"
+description: "Set up Claude Code in GitHub Actions or GitLab CI: the official action, the secret to add, a workflow file you can copy, who can trigger it and what it costs."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Claude Code GitHub Actions"
+    url: "https://code.claude.com/docs/en/github-actions"
+  - title: "Claude Code GitLab CI/CD"
+    url: "https://code.claude.com/docs/en/gitlab-ci-cd"
+  - title: "Code Review"
+    url: "https://code.claude.com/docs/en/code-review"
+  - title: "Run Claude Code programmatically"
+    url: "https://code.claude.com/docs/en/headless"
+  - title: "CLI reference"
+    url: "https://code.claude.com/docs/en/cli-reference"
+  - title: "Claude API pricing"
+    url: "https://platform.claude.com/docs/en/about-claude/pricing"
+  - title: "Authentication: generate a long-lived token"
+    url: "https://code.claude.com/docs/en/authentication"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+To run Claude Code in GitHub Actions, use Anthropic's official action, `anthropics/claude-code-action@v1`. The fastest setup is to open Claude Code in your repository and run `/install-github-app`: it installs the Claude GitHub App, saves your credential as a repository secret and opens a pull request with the workflow files. After you merge it, mention `@claude` in any issue or pull request comment and Claude answers there. You need admin access to the repository, and every run uses GitHub Actions minutes plus Claude tokens.
+
+On GitLab, you add one job to `.gitlab-ci.yml` and a masked `ANTHROPIC_API_KEY` variable. That integration is in beta and is maintained by GitLab.
 
 ## Your CI pipeline runs the same checks every time. It has no idea what changed.
 
 Lint, test, build, deploy. Same gates, every PR. They don't understand context. They don't write helpful PR descriptions. They don't catch the logical bug that passed your type checker.
 
-Claude Code in CI changes that. The `-p` flag runs it non-interactively in any pipeline. It reads your code, understands the diff, and does real work. Not just pass/fail.
+Claude Code in CI changes that. It reads your code, understands the diff, and does real work. Not just pass/fail.
 
-```bash
-# In a GitHub Actions step
-claude -p "review the changes in this PR and post a summary"
+## Pick your route
+
+| Route | What starts it | Where it runs | Who can use it |
+| --- | --- | --- | --- |
+| Claude Code GitHub Action | An `@claude` mention, or any GitHub event you give a prompt | Your GitHub Actions runners | Anyone with a Claude API key, a Claude subscription token or cloud provider credentials |
+| Code Review (managed) | Pull request activity, or an `@claude review` comment | Anthropic's infrastructure | Team and Enterprise plans, GitHub repositories, once an Owner turns it on |
+| GitLab CI/CD job (beta) | Your pipeline rules, such as merge request events | Your GitLab runners | Anyone with an API key or cloud provider credentials |
+| A plain `claude -p` step | Whatever your pipeline runs | Any CI system | Anyone who can install Claude Code on the runner |
+
+Code Review needs no workflow file, but it is a paid organization feature billed through usage credits. This page covers the routes you set up yourself. For reviewing your own branch before it reaches CI, see [review your branch before pushing](/docs/workflows/review-your-branch-before-pushing).
+
+## Set up the GitHub Action
+
+### Quick setup
+
+1. Install the [GitHub CLI](https://cli.github.com) and sign in with `gh auth login`.
+2. In your terminal, run `claude` inside the repository. At the prompt, run `/install-github-app`.
+3. When the Claude GitHub App page opens in your browser, install the app and give it access to the repository. Go back to Claude Code and press Enter.
+4. Choose **Set up GitHub Actions workflows**. You can pick the `@claude` mentions workflow, the pull request review workflow, or both.
+5. Choose a credential: a long-lived token from your Claude subscription, or an API key. Claude Code saves it as a repository secret.
+6. Confirm the changes. Claude Code pushes a branch with the workflow files and opens GitHub with a pull request ready to create.
+7. Create and merge that pull request. Then test it: write `@claude` in an issue comment.
+
+`/install-github-app` works only with repositories on github.com.
+
+### Manual setup
+
+Use this when you do not run Claude Code locally or want to write the workflow yourself.
+
+1. Install the [Claude GitHub App](https://github.com/apps/claude) on the repository.
+2. Add one secret to the repository (see the table below).
+3. Copy [examples/claude.yml](https://github.com/anthropics/claude-code-action/blob/main/examples/claude.yml) from the action's repository into `.github/workflows/`.
+
+### The secret to add
+
+| Secret name | What it is | Workflow input |
+| --- | --- | --- |
+| `ANTHROPIC_API_KEY` | A Claude API key from the Claude Console. Billed per token | `anthropic_api_key` |
+| `CLAUDE_CODE_OAUTH_TOKEN` | A token tied to your Claude subscription (Pro, Max, Ultra, Team or Enterprise). Create it with `claude setup-token` | `claude_code_oauth_token` |
+
+Add only one. A subscription token is tied to the person who created it, so for a secret shared across a whole organization Anthropic recommends an API key that keeps working after that person leaves. Never paste either value into a workflow file.
+
+## A workflow file that works
+
+This is Anthropic's workflow for `@claude` mentions. Save it as `.github/workflows/claude.yml`.
+
+```yaml title=".github/workflows/claude.yml"
+name: Claude Code
+on:
+  issue_comment:
+    types: [created]
+  pull_request_review_comment:
+    types: [created]
+jobs:
+  claude:
+    if: contains(github.event.comment.body, '@claude')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      id-token: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
 ```
 
-## The -p Flag: Non-Interactive Mode
+What the less obvious lines do:
 
-The `-p` (pipe) flag makes CI integration possible. It tells Claude Code to run without prompts, read from stdin or arguments, and output results to stdout.
+- `id-token: write` is required for the action's default GitHub App authentication.
+- `actions: read` lets Claude read CI results on pull requests.
+- The `if` line keeps runners from starting on comments that do not mention `@claude`.
+- If you use a subscription token, replace the last line with `claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}`.
 
-```bash
-# Basic usage in CI
-claude -p "describe what changed in this PR"
+Then ask for things in a comment:
 
-# Pipe input
-git diff main...HEAD | claude -p "review this diff for bugs"
-
-# With output format
-claude -p --output-format json "list all TODO comments in src/"
+```text
+@claude implement this feature based on the issue description
+@claude fix the TypeError in the user dashboard component
 ```
 
-No interactive UI and nobody to click Allow, so any tool that would normally ask is denied. Pre-approve what the job needs with `--allowedTools` (for example `--allowedTools "Read,Bash(git diff *)"`), and add `--bare` in CI so the run skips the repo's hooks, plugins and MCP servers.
+Claude replies in a comment on the same issue or pull request and updates it as it works.
 
-If your pipeline parses the JSON, don't read `result` alone. When background work starts another turn, `result` holds only the last turn's text. Since v2.1.353, earlier answers are in `earlier_results`, so use `jq -r '.earlier_results[]?, .result'`. See [headless mode](/docs/patterns/headless-mode) for the full command.
+### Review every pull request automatically
 
-## GitHub Actions: The Starter Workflow
+Give the action a `prompt` and it runs without waiting for a mention. This workflow, also from Anthropic's docs, installs the `code-review` plugin and posts a review when a pull request is opened or updated.
 
-Here's a practical workflow that adds Claude Code to your PR process:
-
-```yaml
-name: Claude Code Review
+```yaml title=".github/workflows/claude-code-review.yml"
+name: Code Review
 on:
   pull_request:
-    types: [opened, synchronize]
-
+    types: [opened, synchronize, ready_for_review, reopened]
 jobs:
   review:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      id-token: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
-          fetch-depth: 0
-
-      - name: Install Claude Code
-        run: npm install -g @anthropic-ai/claude-code
-
-      - name: Review PR
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: |
-          git diff origin/main...HEAD | claude -p \
-            "Review this diff. Focus on bugs, security issues,
-             and missing error handling. Be concise." \
-            > review.md
-
-          gh pr comment ${{ github.event.number }} --body-file review.md
+          fetch-depth: 1
+      - uses: anthropics/claude-code-action@v1
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          plugin_marketplaces: "https://github.com/anthropics/claude-plugins-official.git"
+          plugins: "code-review@claude-plugins-official"
+          prompt: "/code-review:code-review --comment ${{ github.repository }}/pull/${{ github.event.pull_request.number }}"
+          claude_args: '--allowedTools "mcp__github_inline_comment__create_inline_comment"'
 ```
 
-That's it. Every PR now gets an intelligent review comment.
+Keep `--comment` and the `claude_args` line. Without them the review is not posted on the pull request. Claude skips draft and closed pull requests, ones it judges too trivial to review, and ones that already have a comment from Claude.
+
+<Callout type="warn" title="Pull requests from forks get no review on public repositories">
+GitHub withholds secrets from runs triggered by fork pull requests. On a public repository, this workflow runs only for pull requests from branches in the same repository.
+</Callout>
+
+To run on a timer instead, add a `schedule` trigger with a cron line and a `prompt`. GitHub runs scheduled workflows only from the default branch.
+
+### Who can trigger a run
+
+The action checks the person behind each event before Claude starts:
+
+- **Write access.** On issue and pull request events, the user must have write access to the repository.
+- **A human.** Bots are rejected unless you list them in `allowed_bots`. This keeps bots from triggering Claude in a loop.
+
+### Pass options to Claude
+
+`claude_args` accepts any Claude Code command-line flag. The ones you will reach for first:
+
+```yaml
+claude_args: "--max-turns 5 --model sonnet"
+```
+
+`--max-turns` caps how many turns a run can take. `--model` picks the model. Without it, the run uses the default model for your account type and for the Claude Code version the action installs, which can be older than the latest release. To set project rules for every run, put them in a [CLAUDE.md](/docs/foundations/claude-md) at the repository root.
+
+## GitLab CI/CD
+
+The GitLab integration is in beta and is maintained by GitLab, not Anthropic.
+
+1. In your project, go to **Settings**, then **CI/CD**, then **Variables**. Add `ANTHROPIC_API_KEY` as a masked variable.
+2. Add a job to `.gitlab-ci.yml`. This one is trimmed from Anthropic's example:
+
+```yaml title=".gitlab-ci.yml"
+stages:
+  - ai
+
+claude:
+  stage: ai
+  image: node:24-alpine3.21
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "web"'
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+  variables:
+    GIT_STRATEGY: fetch
+  before_script:
+    - apk update
+    - apk add --no-cache git curl bash
+    - curl -fsSL https://claude.ai/install.sh | bash
+    - export PATH="$HOME/.local/bin:$PATH"
+  script:
+    - >
+      claude
+      -p "Review this MR and implement the requested changes"
+      --permission-mode acceptEdits
+      --allowedTools "Bash Read Edit Write"
+```
+
+3. Run the job by hand from **CI/CD**, then **Pipelines**, or open a merge request to trigger it.
+
+To have Claude answer `@claude` comments on GitLab, you need a project webhook and a small listener that calls the pipeline trigger API. Anthropic's [GitLab CI/CD page](https://code.claude.com/docs/en/gitlab-ci-cd) covers that, plus Amazon Bedrock and Google Cloud setups.
+
+## Any other CI system
+
+The GitLab job above is the general pattern: install Claude Code on the runner, set a credential, and call `claude -p` with the tools it may use. `-p` (short for `--print`) runs Claude Code once with no chat window and prints the result. Nobody can click Allow in a pipeline, so a call that needs approval is denied unless you pre-approve it with `--allowedTools` or a permission mode. Add `--bare` so the run skips the repository's own hooks and MCP servers.
+
+[Headless mode](/docs/patterns/headless-mode) owns the details: every flag, JSON output, bare mode and permissions.
 
 ## Practical CI Use Cases
+
+These prompts work as the `prompt` input of the GitHub Action or in a `claude -p` step.
 
 **Automated PR descriptions.** Developers write bad PR descriptions (if they write them at all). Claude Code reads the diff and writes a real summary.
 
 ```bash
-claude -p "write a PR description for these changes.
+git diff origin/main...HEAD | claude -p "write a PR description for these changes.
   Include: what changed, why, and what to test." \
   > pr-description.md
 ```
@@ -85,38 +236,97 @@ git log v1.2.0..HEAD --oneline | claude -p \
   "generate a changelog grouped by: Features, Fixes, Other"
 ```
 
-**Test generation.** When new code lands without tests, generate them automatically.
+**Test generation.** When new code lands without tests, generate them automatically. Writing files needs permission, so this one sets a mode.
 
 ```bash
 claude -p "write tests for any functions in src/utils/
-  that don't have corresponding test files"
-```
-
-```bash
-# Runs when a PR opens
-claude -p "summarize this PR"
-claude -p "review for bugs and security"
-claude -p "check for missing tests"
-claude -p "generate tests for uncovered functions"
+  that don't have corresponding test files" \
+  --permission-mode acceptEdits
 ```
 
 ## Cost Considerations
 
-Running Claude Code in CI uses API tokens. Be intentional about it.
+Each run uses two things:
+
+- **GitHub Actions minutes.** The action runs on GitHub-hosted runners, which count against your GitHub plan.
+- **Claude tokens.** With an API key you pay per token. With a subscription token, runs draw on your Claude subscription instead.
+
+Be intentional about it.
 
 - **Run on PR events only**, not every push to every branch
 - **Use Haiku for simple tasks** (PR descriptions, changelog): Haiku 5.5 ($0.10/$0.50 per million tokens for prompts up to 100K) costs a twentieth of Sonnet 5.6 ($2/$10), since $2 / $0.10 = 20
 - **Use Sonnet for code review**: worth the cost for actual bug detection
 - **Set the effort level**: `claude -p --effort low` for routine jobs; thinking bills as output tokens
-- **Cache aggressively**: don't re-review unchanged files
-- **Cap the spend**: `--max-budget-usd 1.00` stops a run at a dollar limit, and `--max-turns 10` stops it after ten agentic turns
+- **Cap the turns**: `--max-turns 5` in `claude_args` stops a run after five turns. In a plain `claude -p` step, `--max-budget-usd 1.00` also stops it at an estimated dollar of spend
+- **Set a job timeout and a concurrency group** in the workflow, so a stuck run ends and two runs do not pile up on one pull request
+- **Keep `CLAUDE.md` short.** Claude reads it on every run
 
-A small PR review measured $0.01 to $0.02 on Haiku 5.5 (2026-10-08) and about $0.24 on Sonnet 5 (2026-09-27), and bigger diffs cost more. That's cheaper than one missed production bug.
+A small PR review measured $0.01 to $0.02 on Haiku 5.5 (2026-10-08) and about $0.24 on Sonnet 5 (2026-09-27), and bigger diffs cost more. That's cheaper than one missed production bug. More ways to spend less are in [cost optimization](/docs/foundations/cost-optimization).
 
 ## Security Notes
 
-Your CI environment needs an `ANTHROPIC_API_KEY`. Store it as a GitHub Actions secret. Never put it in your workflow file. Scope the API key to the minimum permissions needed.
+Store your `ANTHROPIC_API_KEY` or `CLAUDE_CODE_OAUTH_TOKEN` as a GitHub Actions secret. Never put it in your workflow file. Give the workflow only the `permissions` it needs, as the two examples above do.
+
+The Claude GitHub App is shared by several Claude features, so installing it grants more permissions than the action uses. The action itself relies on three: Contents, Issues and Pull requests, each read and write. If your organization wants only those, Anthropic's docs describe creating a custom GitHub App instead.
 
 Claude Code in CI runs with whatever file access the runner has. It can read your entire repo. If that's a concern, use a restricted checkout that only includes the relevant directories.
 
 Here's the thing: Claude Code's output in CI is consistent but not guaranteed identical. Don't use it as a hard gate that fails the build. Use it as advisory. Post comments, flag concerns, suggest improvements. Keep humans in the approval loop.
+
+## If it does not work
+
+- **Claude does not answer `@claude`.** Check that the GitHub App is installed on the repository, workflows are enabled, the secret exists, and the person commenting has write access. The comment must contain `@claude` as a whole word.
+- **CI does not run on Claude's commits.** GitHub does not trigger workflows on commits made with the default `GITHUB_TOKEN`. If you pass `github_token: ${{ secrets.GITHUB_TOKEN }}` to the action, remove it so the action authenticates as the Claude GitHub App.
+- **Authentication errors.** Test the key or token locally with `claude` first.
+
+## Claude Code in CI questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'How do I set up Claude Code in GitHub Actions?',
+      answer:
+        'Open Claude Code in your repository and run /install-github-app. It installs the Claude GitHub App, saves your API key or subscription token as a repository secret, and opens a pull request with the workflow files. Merge it, then mention @claude in an issue or pull request comment. You need admin access to the repository.',
+    },
+    {
+      question: 'Is the Claude Code GitHub Action free?',
+      answer:
+        'Each run uses two things you may pay for: GitHub Actions minutes and Claude tokens. With an API key you pay per token. With a token from claude setup-token, runs draw on your Claude subscription.',
+    },
+    {
+      question: 'Can I use my Claude subscription instead of an API key in GitHub Actions?',
+      answer:
+        'Yes. Run claude setup-token locally, save the result as a CLAUDE_CODE_OAUTH_TOKEN secret, and pass it to the action as claude_code_oauth_token. It works on Pro, Max, Ultra, Team and Enterprise plans. The token is tied to the person who created it.',
+    },
+    {
+      question: 'Does Claude Code work with GitLab CI?',
+      answer:
+        'Yes. Add a job to .gitlab-ci.yml that installs Claude Code and runs claude -p, and store ANTHROPIC_API_KEY as a masked CI/CD variable. The GitLab integration is in beta and is maintained by GitLab.',
+    },
+    {
+      question: 'What is the difference between the GitHub Action and Code Review?',
+      answer:
+        'The GitHub Action runs in your own workflows on your runners, with a workflow file you control, and works with an API key or a subscription token. Code Review is a managed feature for Team and Enterprise plans that reviews pull requests on Anthropic infrastructure with no workflow file.',
+    },
+  ]}
+/>
+
+### How do I set up Claude Code in GitHub Actions?
+
+Open Claude Code in your repository and run `/install-github-app`. It installs the Claude GitHub App, saves your API key or subscription token as a repository secret, and opens a pull request with the workflow files. Merge it, then mention `@claude` in an issue or pull request comment. You need admin access to the repository.
+
+### Is the Claude Code GitHub Action free?
+
+Each run uses two things you may pay for: GitHub Actions minutes and Claude tokens. With an API key you pay per token. With a token from `claude setup-token`, runs draw on your Claude subscription.
+
+### Can I use my Claude subscription instead of an API key in GitHub Actions?
+
+Yes. Run `claude setup-token` locally, save the result as a `CLAUDE_CODE_OAUTH_TOKEN` secret, and pass it to the action as `claude_code_oauth_token`. It works on Pro, Max, Ultra, Team and Enterprise plans. The token is tied to the person who created it.
+
+### Does Claude Code work with GitLab CI?
+
+Yes. Add a job to `.gitlab-ci.yml` that installs Claude Code and runs `claude -p`, and store `ANTHROPIC_API_KEY` as a masked CI/CD variable. The GitLab integration is in beta and is maintained by GitLab.
+
+### What is the difference between the GitHub Action and Code Review?
+
+The GitHub Action runs in your own workflows on your runners, with a workflow file you control, and works with an API key or a subscription token. Code Review is a managed feature for Team and Enterprise plans that reviews pull requests on Anthropic infrastructure with no workflow file.

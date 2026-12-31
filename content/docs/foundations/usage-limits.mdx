@@ -1,23 +1,102 @@
 ---
 title: "When You Run Out of Usage in Claude Code"
 seoTitle: "Claude Code Usage Limit Reached: What to Do Next"
-description: "Hit your 5-hour or weekly limit? What each message means, why switching models usually won't help, how auto-continue works, and when usage credits are worth turning on."
+description: "Hit the 5-hour or weekly limit in Claude Code? When each one resets, what each message means, how auto-continue works, and when usage credits are worth it."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Manage costs effectively"
+    url: "https://code.claude.com/docs/en/costs"
+  - title: "Error reference: usage limits"
+    url: "https://code.claude.com/docs/en/errors"
+  - title: "Interactive mode: wait for a usage limit to reset"
+    url: "https://code.claude.com/docs/en/interactive-mode"
+  - title: "How do usage and length limits work?"
+    url: "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work"
+  - title: "Use Claude Code with your Pro, Max, or Ultra plan"
+    url: "https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan"
+  - title: "Manage usage credits for paid Claude plans"
+    url: "https://support.claude.com/en/articles/12429409-manage-usage-credits-for-paid-claude-plans"
+  - title: "Claude Code Wrap-Up Allowance"
+    url: "https://support.claude.com/en/articles/17040437-claude-code-wrap-up-allowance"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Claude Code changelog"
+    url: "https://code.claude.com/docs/en/changelog"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+When Claude Code says you've hit a usage limit, your plan's allowance for that window is used up, and the message shows the time it resets. You have three ways forward: wait for the reset (Claude Code picks the task back up by itself), run `/usage-credits` to keep working at API prices, or upgrade your plan. Switching models only helps when the message names a model, such as "Opus limit".
+
+The 5-hour limit resets in full five hours after the first message of that window. The weekly limit resets at a fixed day and time assigned to your account. Run `/usage` to see both.
 
 ## Your plan has two clocks
 
-On Pro, Max, Ultra, Team and Enterprise, Claude Code draws from an allowance that resets on two windows: a rolling five-hour window and a weekly one. Ultra drops the five-hour window for verified accounts, so only the weekly one applies there. Claude chat and tasks draw from the same allowance. When either window runs out, Claude stops mid-task and tells you which one.
+Paid plans have two usage limits: a 5-hour one and a weekly one. Claude Code, Claude chat and the desktop app all draw from the same allowance, so a long chat on your phone leaves less for your terminal. When either window runs out, Claude stops and tells you which one.
+
+| Plan | 5-hour limit | Weekly limit | Fable |
+|---|---|---|---|
+| Pro | Yes | Yes | Paid with usage credits |
+| Max | 5x Pro | 5x Pro | Included, up to half your weekly limit |
+| Ultra | None for verified accounts | 10x Pro | Included, up to half your weekly limit |
+| Team, seat-based Enterprise | Per seat | Per seat | Depends on plan and seat |
+| Usage-based Enterprise | No per-seat limits | No per-seat limits | Billed at API rates |
+
+Anthropic doesn't publish the limits as a number of messages or tokens. How fast you reach one depends on the model, the effort level, and how long the conversation is. Some Team plans also have shared limits on the whole team's usage.
+
+If you sign in with an API key, none of this applies. You pay per token, and there are no 5-hour or weekly windows.
+
+## When does the limit reset?
+
+**The 5-hour limit.** The window starts when you send your first message and resets in full five hours later. If you start at 9:00 and run out at 11:30, you are back at 2:00.
+
+**The weekly limit.** It resets at a fixed day and time each week that Anthropic assigns to your account. It doesn't move when you start using Claude or when your subscription renews.
+
+Four places show your reset times:
+
+1. **The limit message itself**, for example `You've hit your weekly limit · resets Mon 12:00am`.
+2. **`/usage` in Claude Code**, which shows your plan usage bars.
+3. **Settings > Usage on claude.ai**, which shows the current session and the next weekly reset.
+4. **The usage ring** in the Claude desktop app.
+
+Claude Code can also warn you before a window runs out, with a line such as `You've used 85% of your session limit · resets 3:45pm`.
 
 ## Read the message first
 
 | Message | What it means | What helps |
 |---|---|---|
-| "You've hit your 5-hour limit" or "weekly limit" | Your plan allowance for that window is used up. It covers every model. | Wait for the reset, or turn on usage credits. Switching models won't help. |
+| "You've hit your 5-hour limit" (older versions and Anthropic's docs say "session limit") or "weekly limit" | Your plan allowance for that window is used up. It covers every model. | Wait for the reset, or turn on usage credits. Switching models won't help. |
 | "You've hit your Opus limit" or "Sonnet limit" | You've used up one model family's share. | Switch to a model outside that family with `/model` and keep going. |
-| "You've hit your individual spend limit" or "org's monthly spend limit" | You're on usage credits and they hit a cap. | Raise the cap, or wait for the plan reset if the message names one. |
+| "You've hit your monthly spend limit", "individual spend limit" or "org's monthly spend limit" | You're on usage credits and they hit a cap. | Raise the cap, or wait for the plan reset if the message names one. |
 | A context or auto-compact warning | Not a usage limit. The conversation is nearly full. | See [context window](/docs/foundations/context-window). |
 
-Claude Code renamed the "session limit" to the "5-hour limit" in 2.1.312. Same window, clearer name. Source for the table: Anthropic's [manage costs](https://code.claude.com/docs/en/costs) page, read 16 November 2026.
+Claude Code renamed the "session limit" to the "5-hour limit" in 2.1.312. Same window, clearer name.
+
+One cost to know before you switch models: each model keeps its own prompt cache, so the first request on the new model re-reads the whole conversation at the uncached price. [Prompt caching](/docs/foundations/prompt-caching) explains why.
+
+Max and Ultra also have a separate weekly limit for Fable, which Anthropic's pricing page puts at up to half your weekly limit. When only that one has run out, the rest of your weekly limit is still there for Opus and Sonnet.
+
+## What to do when you hit a limit
+
+1. **Read which limit it is.** The table above tells you whether switching models can help.
+2. **Check the reset time.** If it is 20 minutes away, wait. Leave the session open and Claude Code continues the task for you.
+3. **If you can't wait, run `/usage-credits`.** Turn on usage credits and set a monthly spend limit. You pay API prices for what you use past your plan.
+4. **If this happens most weeks, look at your plan.** [Pro vs Max](/docs/comparisons/pro-vs-max) covers when the upgrade pays for itself. `/upgrade` opens the upgrade page.
+5. **Then fix the cause.** Run `/usage` and see what is eating the allowance. [Cost optimization](/docs/foundations/cost-optimization) is the full list.
+
+Run `/rate-limit-options` at any time to see the same choices in a menu: wait and continue, add usage credits, or upgrade.
+
+## Claude may finish the step it was on
+
+If you reach the 5-hour limit while Claude Code is partway through a response, it can keep working briefly to reach a stopping point. You'll see a line that starts:
+
+```text
+Usage limit reached · wrapping up · limit resets 3:45pm
+```
+
+Anthropic calls this the wrap-up allowance. It is small and capped, and it counts toward your weekly limit. It only covers a response already in progress, not a new message.
+
+The caveats: it needs Claude Code 2.1.277 or later, it is rolling out gradually, and it may not be on your account yet. On Pro it applies up to once per weekly period. On Max it can apply each time you hit a 5-hour limit. It doesn't apply with an API key or a cloud provider.
 
 ## Let it wait for you
 
@@ -25,16 +104,22 @@ Since 2.1.234, Claude Code waits in the open session and picks the task back up 
 
 ```text
 Usage limit reached · limit resets 3:45pm
-Continuing automatically at 3:45pm · Esc to cancel
+Continuing automatically at 3:45pm · esc to cancel
 ```
 
 Keep the session open. At the reset, Claude continues where it stopped; it doesn't resend your last message. If the laptop slept through the reset for more than about 30 minutes, press Enter to continue.
 
-Three things to know:
+Five things to know:
 
 - **Permission prompts still stop it.** The continued task asks for permissions as usual, so it can sit on a prompt while you're away. [Why unattended runs stop](/docs/patterns/unattended-runs) covers how to avoid that.
 - **It gives up after three tries.** After three automatic continuations, run `/rate-limit-options` to choose what happens next.
-- **Esc cancels it.** So does `/rate-limit-options` and picking **Don't continue automatically**.
+- **Esc cancels it.** Press `Esc` at an empty prompt, or `Ctrl+C`. Running `/rate-limit-options` and picking **Don't continue automatically** does the same.
+- **Closing Claude Code ends the wait.** It doesn't restart when you resume the session later.
+- **It won't start on its own for a far-off reset.** If the reset is more than 24 hours away, which a weekly limit often is, pick **Wait here, then continue automatically** from `/rate-limit-options` yourself.
+
+The wait isn't offered in background sessions, `claude -p` runs, or sessions on an API key or cloud provider.
+
+To turn it off, open `/config` and switch off **Continue automatically at usage limit**, or set `"autoContinueAtUsageLimit": false` in your user settings.
 
 ## The options menu
 
@@ -42,17 +127,28 @@ Since 2.1.323, when a model needs usage credits that are off or used up, Claude 
 
 ## Usage credits: pay to keep going
 
-Usage credits let you work past your plan's limit at API prices. Run `/usage-credits`:
+Usage credits let you work past your plan's limit at standard API prices. They are charged separately from your subscription. Run `/usage-credits`:
 
-- **On Pro, Max or Ultra** it opens **Settings > Usage** on claude.ai, where you turn credits on and set a monthly spend limit.
+- **On Pro, Max or Ultra** it opens **Settings > Usage** on claude.ai, where you turn credits on, buy credits and set a monthly spend limit.
 - **On Team or Enterprise with billing access** it opens your organization's usage settings.
 - **On Team or Enterprise without billing access** it asks you to confirm, then sends a request to your admins.
 
 Set a monthly spend limit when you turn them on. Without one, `/usage` shows "Unlimited".
 
+Before you buy, know the terms:
+
+- **Credits expire.** Credits bought on or after December 7, 2026 generally expire 12 months after purchase.
+- **Purchases are non-refundable**, including when you cancel your subscription.
+- **Your 5-hour and weekly limits still reset as usual.** Credits only pay for the gap.
+- **The monthly API credits that come with Max and Ultra are a different thing.** They are for the Claude Platform and can't be spent in Claude Code or as usage credits.
+
+<Callout type="warn" title="An API key in your environment skips your subscription">
+If `ANTHROPIC_API_KEY` is set on your system, Claude Code signs in with that key and bills API usage, not your plan's included usage. If you are being charged while your plan shows usage left, check for that variable first. `/status` shows how you are signed in.
+</Callout>
+
 ## Hit the limit less often
 
-Run `/usage`. On a subscription it shows what used your allowance (skills, subagents, plugins, MCP servers) and suggests changes for anything behind 10% or more of recent usage. Press `f` to have Claude Code apply the ones it can.
+Run `/usage`. On a subscription it shows what used your allowance (skills, subagents, plugins, MCP servers) and suggests changes for anything behind 10% or more of recent usage. When the footer shows a hint such as `f to fix 2 of 3`, press `f` to have Claude Code apply the ones it can.
 
 The usual culprits are long sessions that never get cleared, a scheduled task firing every few minutes, and effort left at `max`. [Cost optimization](/docs/foundations/cost-optimization) and [prompt caching](/docs/foundations/prompt-caching) go deeper.
 
@@ -61,3 +157,55 @@ The usual culprits are long sessions that never get cleared, a scheduled task fi
 - [Pro vs Max](/docs/comparisons/pro-vs-max)
 - [Fast mode and what it costs](/docs/foundations/fast-mode)
 - [Which model should I use?](/docs/foundations/model-selection)
+
+## Usage limit questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'When does the Claude Code usage limit reset?',
+      answer:
+        'The 5-hour limit resets in full five hours after the first message of that window. The weekly limit resets at a fixed day and time assigned to your account. The limit message shows the reset time, and so do /usage in Claude Code and Settings > Usage on claude.ai.',
+    },
+    {
+      question: 'What is the 5-hour limit in Claude Code?',
+      answer:
+        'It is the shorter of the two usage windows on paid Claude plans. It starts with your first message and resets five hours later. Claude Code and Claude chat share it. Verified Ultra accounts have no 5-hour limit, only a weekly one.',
+    },
+    {
+      question: 'Does switching models help when I hit a usage limit?',
+      answer:
+        'Only when the message names a model family, such as "Opus limit" or "Sonnet limit". Then switch to a model outside that family with /model. The 5-hour and weekly limits cover every model, so switching does nothing for those.',
+    },
+    {
+      question: 'Can I keep using Claude Code after I hit the limit?',
+      answer:
+        'Yes, with usage credits. Run /usage-credits, turn them on and set a monthly spend limit. Requests past your plan limit are then billed at standard API prices, separately from your subscription.',
+    },
+    {
+      question: 'Will Claude Code continue my task after the limit resets?',
+      answer:
+        'Yes, in version 2.1.234 or later, if you leave the session open and you are signed in with a claude.ai subscription. It waits and continues by itself, up to three times. It does not start the wait on its own when the reset is more than 24 hours away.',
+    },
+  ]}
+/>
+
+### When does the Claude Code usage limit reset?
+
+The 5-hour limit resets in full five hours after the first message of that window. The weekly limit resets at a fixed day and time assigned to your account. The limit message shows the reset time, and so do `/usage` in Claude Code and **Settings > Usage** on claude.ai.
+
+### What is the 5-hour limit in Claude Code?
+
+It is the shorter of the two usage windows on paid Claude plans. It starts with your first message and resets five hours later. Claude Code and Claude chat share it. Verified Ultra accounts have no 5-hour limit, only a weekly one.
+
+### Does switching models help when I hit a usage limit?
+
+Only when the message names a model family, such as "Opus limit" or "Sonnet limit". Then switch to a model outside that family with `/model`. The 5-hour and weekly limits cover every model, so switching does nothing for those.
+
+### Can I keep using Claude Code after I hit the limit?
+
+Yes, with usage credits. Run `/usage-credits`, turn them on and set a monthly spend limit. Requests past your plan limit are then billed at standard API prices, separately from your subscription.
+
+### Will Claude Code continue my task after the limit resets?
+
+Yes, in version 2.1.234 or later, if you leave the session open and you are signed in with a claude.ai subscription. It waits and continues by itself, up to three times. It does not start the wait on its own when the reset is more than 24 hours away.

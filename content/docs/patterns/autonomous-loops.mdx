@@ -1,13 +1,51 @@
 ---
 title: Claude Code Autonomous Loops
-description: "Point Claude Code at a problem, walk away, come back to a green build. Task templates, kill switches, and why boundaries matter more than anything else."
+seoTitle: "Claude Code Loops: /loop, /goal and Scheduled Tasks"
+description: "How to keep Claude Code working on its own: /goal until a condition is met, /loop on an interval, and scheduled tasks on your machine or in the cloud."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Run prompts on a schedule (/loop)"
+    url: "https://code.claude.com/docs/en/scheduled-tasks"
+  - title: "Keep Claude working toward a goal (/goal)"
+    url: "https://code.claude.com/docs/en/goal"
+  - title: "Automate work with scheduled tasks (cloud, formerly routines)"
+    url: "https://code.claude.com/docs/en/routines"
+  - title: "Schedule recurring tasks in Claude Code Desktop"
+    url: "https://code.claude.com/docs/en/desktop-scheduled-tasks"
+  - title: "Hooks reference: Stop"
+    url: "https://code.claude.com/docs/en/hooks"
+  - title: "Automate actions with hooks"
+    url: "https://code.claude.com/docs/en/hooks-guide"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+Claude Code has four built-in ways to keep working without you prompting each step. Type `/goal` and a condition, and Claude keeps taking turns until the condition is met. Type `/loop 5m` and a prompt, and that prompt runs every five minutes while the session is open. For work that should run when no session is open, create a scheduled task in the desktop app (runs on your computer) or a cloud scheduled task with `/schedule` (runs on Anthropic's servers, formerly called routines).
+
+```text
+/goal all tests in test/auth pass and the lint step is clean
+/loop 5m check if the deployment finished and tell me what happened
+/schedule daily PR review at 9am
+```
+
+## Which one to use
+
+| | `/goal` | `/loop` | Desktop scheduled task | Cloud scheduled task |
+| --- | --- | --- | --- | --- |
+| Next run starts when | The previous turn finishes | A time interval passes | The schedule you set | A schedule, an API call or a GitHub event |
+| Stops when | The condition is met or judged impossible | You stop it, or it expires after 30 days | You pause or delete it | You pause or delete it |
+| Runs on | Your machine | Your machine | Your machine | Anthropic's cloud |
+| Needs an open session | Yes | Yes | No, but the app must be open and the computer awake | No |
+| Sees your local files | Yes | Yes | Yes | No, it works on a fresh clone of your repository |
+| Shortest interval | None, it runs turn after turn | 1 minute | 1 hour in the form | 1 hour |
+
+Anthropic's own rule of thumb: cloud tasks for work that should run reliably without your machine, desktop tasks when you need local files and tools, and `/loop` for quick polling during a session.
 
 ## What if you just walked away?
 
 Here's something I've actually done. Friday evening, 7 tests failing, tired. I wrote a task template, set up a stop hook, and went to sleep. Saturday morning: green build, summary in the log.
 
-That's an autonomous loop. Claude Code runs a task, the session ends, and a stop hook restarts it with the same task file. It keeps going until the job is done or you tell it to stop.
+That's an autonomous loop. Claude Code works on a task, and each time it tries to stop, a Stop hook checks whether the task file is still there and sends it back to work. It keeps going until the job is done or you tell it to stop.
 
 Long story short: this is the most powerful pattern in the Claude Code toolkit. It's also the one that demands the most respect. Bounded properly, it's magic. Unbounded, it will wreck your codebase at 2am while you sleep peacefully.
 
@@ -22,21 +60,104 @@ Long story short: this is the most powerful pattern in the Claude Code toolkit. 
   { kind: 'say', text: 'Suite is green: 7 tests fixed across 4 files.\nSummary written, task file deleted.' },
 ]} />
 
-## How it works (three pieces)
+Today you can get the same result without writing a hook. `/goal` is the built-in version of that stop hook, and it is where to start.
+
+## `/goal`: keep going until a condition is true
+
+1. Type `/goal` followed by the end state you want. Claude starts working right away.
+
+   ```text
+   /goal all tests in test/auth pass and the lint step is clean
+   ```
+
+2. After each turn, a small fast model reads the conversation and decides whether the condition holds. If not, Claude takes another turn.
+3. The goal clears itself when the condition is met, when the checker judges it impossible, or when a turn fails on an error you have to fix.
+4. Run `/goal` alone to see status. Run `/goal clear` to stop early.
+
+Three things make a goal work:
+
+- **Write a condition Claude's own output can prove.** The checker does not run commands or read files. It only sees the conversation. "`npm test` exits 0" works, because Claude runs the tests and the result is in the transcript.
+- **Put the limit in the condition.** Add a clause such as `or stop after 20 turns`. The condition can be up to 4,000 characters.
+- **A goal does not change your permission mode.** In Manual mode Claude still asks before each tool call your settings don't allow. Run the goal in auto mode if you want it to work while you are away.
+
+One goal can be active per session. It also works in a script:
+
+```bash
+claude -p "/goal CHANGELOG.md has an entry for every PR merged this week" --permission-mode auto
+```
+
+The checks are billed on top of the main turns.
+
+## `/loop`: run a prompt on an interval
+
+`/loop` re-runs a prompt while your session stays open. What you type decides how it behaves:
+
+| What you type | What happens |
+| --- | --- |
+| `/loop 5m check the deploy` | The prompt runs every five minutes |
+| `/loop check the deploy` | Claude picks the wait each time, between one minute and one hour |
+| `/loop` | A built-in maintenance prompt runs: finish unfinished work, tend the branch's pull request, then cleanup passes |
+
+Intervals take `s`, `m`, `h` and `d`. Seconds are rounded up to a minute. You can pass a skill as the prompt, as in `/loop 20m /review-pr 1234`. To replace the built-in maintenance prompt with your own, write it in `.claude/loop.md` (or `~/.claude/loop.md` for every project).
+
+To stop a loop:
+
+- **Self-paced loop** (no interval): press `Esc` on an empty prompt while it waits.
+- **Fixed-interval loop**: ask Claude to cancel it, for example "cancel the deploy check loop". `Esc` does not stop this kind.
+
+The limits to know:
+
+- A loop fires only while Claude Code is running and idle. Close the terminal and it stops.
+- A recurring task expires 30 days after you create it.
+- Missed runs are not made up later.
+- A session can hold up to 50 scheduled tasks.
+- Runs can start a little late on purpose. An hourly task starts up to 30 minutes after the hour.
+
+For a one-time reminder, skip `/loop` and ask in plain words: "in 45 minutes, check whether the integration tests passed".
+
+## Scheduled tasks: run when no session is open
+
+### On your computer (desktop app)
+
+In the Claude desktop app, open the **Code** tab, click **Scheduled** in the sidebar, then **New task**. Each run starts a new session with your files and tools. It fires only while the app is open and the computer is awake. You pick the permission mode per task.
+
+### In the cloud (formerly routines)
+
+A cloud scheduled task is a saved prompt, one or more repositories and a set of connectors. It runs on Anthropic's infrastructure, so it keeps working with your laptop closed.
+
+- **Create it** at claude.ai/code/routines, in the desktop app, or by typing `/schedule` in the terminal, for example `/schedule daily PR review at 9am`.
+- **Start it three ways:** on a schedule, by an HTTP call to the task's own endpoint, or on a GitHub event such as a new pull request. One task can have several triggers.
+- **Plans:** Pro, Max, Ultra, Team and Enterprise. On Team and Enterprise an Owner can turn the feature off.
+- **Status:** research preview, so behavior and limits may change.
+- **Shortest schedule:** once an hour. More frequent cron expressions are rejected.
+- **Usage:** runs draw on your subscription the same way your own sessions do.
+- **It acts as you.** Commits, pull requests and connector actions carry your accounts. Remove any connector the task does not need.
+
+Each run clones the repository fresh and starts in auto mode. A run can still stop on a permission prompt. [Why unattended runs stop](/docs/patterns/unattended-runs) covers every cause and its fix.
+
+### In GitHub Actions
+
+A workflow with a `schedule` trigger runs Claude on a cron line inside your CI. See [Claude Code in CI/CD pipelines](/docs/workflows/ci-cd).
+
+## Build your own loop with a Stop hook
+
+`/goal` covers most cases. Write your own Stop hook when you want a script, not a model, to decide whether Claude is done.
+
+### How it works (three pieces)
 
 The loop itself is dead simple. Three things make it run:
 
 1. **A task template** that defines the objective and hard limits
-2. **A stop hook** that re-feeds the task when a session ends
+2. **A stop hook** that sends Claude back to the task while the task file exists
 3. **A kill switch** to stop everything immediately when needed
 
 ```
 You start a session with a task template
   → Claude Code works on the task
-  → Session ends (naturally or by token limit)
-  → Stop hook detects the task file still exists
-  → Stop hook starts a new session with the same task
-  → Loop continues until task is complete or you intervene
+  → Claude finishes a turn and tries to stop
+  → Stop hook sees the task file still exists
+  → Stop hook blocks the stop and tells Claude to keep going
+  → Loop continues until Claude deletes the task file or you intervene
 ```
 
 ## Writing a task template
@@ -70,11 +191,11 @@ Run the test suite and fix all failing tests until the suite is green.
 - Encountered a boundary violation: stop and document why
 ```
 
-Save this to `~/.claude/autonomous/tasks/fix-tests.md`, then copy it to `~/.claude/autonomous/current-task.md` to activate.
+Save this to `~/.claude/autonomous/tasks/fix-tests.md`, then copy it to `~/.claude/autonomous/current-task.md` to activate. The same template works as the prompt for a scheduled task, or as the text of a `/goal`.
 
 ## The stop hook (what creates the loop)
 
-When Claude Code finishes a session, this hook checks if `current-task.md` still exists. If it does, loop continues.
+A Stop hook runs each time Claude finishes responding. This one checks if `current-task.md` still exists. If it does, it blocks the stop and Claude keeps working.
 
 ```bash
 #!/bin/bash
@@ -83,19 +204,40 @@ When Claude Code finishes a session, this hook checks if `current-task.md` still
 TASK_FILE="$HOME/.claude/autonomous/current-task.md"
 STOP_FILE="$HOME/.claude/autonomous/STOP"
 
-# Check for emergency stop
+# Emergency stop: remove the task and let Claude stop
 if [ -f "$STOP_FILE" ]; then
-  echo "Emergency stop detected. Halting autonomous loop."
   rm -f "$TASK_FILE"
   exit 0
 fi
 
-# If task still exists, re-feed it
+# Task still exists: block the stop and send Claude back to it
 if [ -f "$TASK_FILE" ]; then
-  echo "Task still active. Restarting session..."
-  claude --task-file "$TASK_FILE"
+  echo '{"decision": "block", "reason": "current-task.md still exists. Keep working on it. Delete the file only when an exit condition is met."}'
 fi
+exit 0
 ```
+
+Make the script executable with `chmod +x ~/.claude/autonomous/stop-hook.sh`, then register it in your settings file:
+
+```json title="~/.claude/settings.json"
+{
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "~/.claude/autonomous/stop-hook.sh" }
+        ]
+      }
+    ]
+  }
+}
+```
+
+<Callout type="warn" title="A Stop hook in your user settings runs in every session">
+While `current-task.md` exists, any Claude Code session you open will be pushed back to that task. Delete the file, or touch the STOP file, before you start other work. For a hook scoped to one project, put it in that project's settings instead.
+</Callout>
+
+Two built-in limits apply. Claude Code overrides a Stop hook after it blocks eight times in a row with no tool call from Claude in between (`CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` changes the number). And Stop hooks do not run when you interrupt Claude yourself, so pressing `Esc` still stops the turn. More on hook events and exit codes: [hooks](/docs/patterns/hooks).
 
 ## The kill switch (non-negotiable)
 
@@ -106,7 +248,7 @@ Every autonomous loop needs a way to die. This is not optional.
 touch ~/.claude/autonomous/STOP
 ```
 
-One command. The stop hook checks for this file before restarting. No file, loop continues. File exists, loop dies.
+One command. The stop hook checks for this file before it sends Claude back to work. No file, loop continues. File exists, loop dies.
 
 **Always test your kill switch before running a long task.** Start a loop, trigger the stop, verify it halts. Do this first. Not after you've let it run for 6 hours and it's rewritten your public API.
 
@@ -119,7 +261,9 @@ git diff --stat
 git restore src/legacy/parser.ts
 ```
 
-The stop hook checks for that file when the current session ends, then prints "Emergency stop detected" and exits, so work from earlier iterations stays on disk for you to review.
+The stop hook checks for that file the next time Claude tries to stop, removes the task file and lets the turn end, so work from earlier iterations stays on disk for you to review. Remove the STOP file before you start the next loop.
+
+The built-in tools have their own kill switches: `/goal clear` for a goal, `Esc` or "cancel the loop" for `/loop`, and pause or delete for a scheduled task.
 
 ## Real-world example: autonomous PR reviewer
 
@@ -147,6 +291,8 @@ and leave structured feedback.
 5. Delete task file when no unreviewed PRs remain
 ```
 
+A task like this one, which waits for new work to arrive, fits `/loop` or a cloud scheduled task with a GitHub trigger better than a Stop hook.
+
 ## When NOT to use this
 
 Some things should never run autonomously. Here's the deal.
@@ -168,3 +314,57 @@ Some things should never run autonomously. Here's the deal.
 **Review your first 3-5 runs manually.** Trust builds gradually. Don't set-and-forget until you've verified the output a few times.
 
 **Keep task files short.** 20-30 lines is ideal. If you need more, the task is probably too big. Break it into smaller loops.
+
+**Sort out permissions before you leave.** A loop that meets a permission prompt waits for you. [Why unattended runs stop](/docs/patterns/unattended-runs) has the settings, and [permissions](/docs/foundations/permissions) explains allow rules and auto mode.
+
+## Autonomous loop questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'How do I make Claude Code keep working until a task is done?',
+      answer:
+        'Type /goal followed by a condition, such as /goal all tests in test/auth pass. After each turn a small model checks the condition, and Claude takes another turn until it is met. Run /goal clear to stop early. Use auto mode if you want it to run without permission prompts.',
+    },
+    {
+      question: 'What does /loop do in Claude Code?',
+      answer:
+        '/loop re-runs a prompt while your session is open. /loop 5m check the deploy runs every five minutes. Without an interval, Claude picks the wait itself, between one minute and one hour. A loop stops when you close the session, and a recurring one expires after 30 days.',
+    },
+    {
+      question: 'Can Claude Code run on a schedule when my computer is off?',
+      answer:
+        'Yes, with a cloud scheduled task (formerly called a routine). Create one at claude.ai/code/routines or with /schedule. It runs on Anthropic infrastructure on a fresh clone of your repository, at most once an hour. It is in research preview and needs a Pro, Max, Ultra, Team or Enterprise plan.',
+    },
+    {
+      question: 'What is the difference between /goal and /loop?',
+      answer:
+        '/goal starts the next turn as soon as the last one finishes and stops when a condition you wrote is met. /loop starts the next run after a time interval and keeps going until you stop it or it expires.',
+    },
+    {
+      question: 'How do I stop a Claude Code loop?',
+      answer:
+        'For /goal, run /goal clear. For a self-paced /loop, press Esc on an empty prompt while it waits. For a fixed-interval /loop, ask Claude to cancel it. For a scheduled task, pause or delete it. Pressing Esc during a turn interrupts Claude.',
+    },
+  ]}
+/>
+
+### How do I make Claude Code keep working until a task is done?
+
+Type `/goal` followed by a condition, such as `/goal all tests in test/auth pass`. After each turn a small model checks the condition, and Claude takes another turn until it is met. Run `/goal clear` to stop early. Use auto mode if you want it to run without permission prompts.
+
+### What does /loop do in Claude Code?
+
+`/loop` re-runs a prompt while your session is open. `/loop 5m check the deploy` runs every five minutes. Without an interval, Claude picks the wait itself, between one minute and one hour. A loop stops when you close the session, and a recurring one expires after 30 days.
+
+### Can Claude Code run on a schedule when my computer is off?
+
+Yes, with a cloud scheduled task (formerly called a routine). Create one at claude.ai/code/routines or with `/schedule`. It runs on Anthropic infrastructure on a fresh clone of your repository, at most once an hour. It is in research preview and needs a Pro, Max, Ultra, Team or Enterprise plan.
+
+### What is the difference between /goal and /loop?
+
+`/goal` starts the next turn as soon as the last one finishes and stops when a condition you wrote is met. `/loop` starts the next run after a time interval and keeps going until you stop it or it expires.
+
+### How do I stop a Claude Code loop?
+
+For `/goal`, run `/goal clear`. For a self-paced `/loop`, press `Esc` on an empty prompt while it waits. For a fixed-interval `/loop`, ask Claude to cancel it. For a scheduled task, pause or delete it. Pressing `Esc` during a turn interrupts Claude.

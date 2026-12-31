@@ -1,8 +1,44 @@
 ---
 title: "Why Unattended Claude Code Runs Stop (and How to Keep Them Going)"
-seoTitle: "Claude Code Unattended Runs: Stop Waiting on Permission Prompts"
-description: "You leave a loop, a scheduled task or an overnight run going, and come back to find it stuck on a prompt. The November 2026 settings that fix it: denyInsteadOfPrompting, Skill() rules and sandboxed Bash."
+seoTitle: "Why Claude Code Stops Mid-Run and How to Keep It Going"
+description: "The four reasons an unattended Claude Code run stops (a permission prompt, a usage limit, a full context window, an error) and the setting that fixes each."
+checkedOn: "2026-12-31"
+sources:
+  - title: "All settings (permissions.denyInsteadOfPrompting, sandbox.autoAllowBashIfSandboxed)"
+    url: "https://code.claude.com/docs/en/settings-reference"
+  - title: "Run Claude Code programmatically"
+    url: "https://code.claude.com/docs/en/headless"
+  - title: "Error reference"
+    url: "https://code.claude.com/docs/en/errors"
+  - title: "Interactive mode: wait for a usage limit to reset"
+    url: "https://code.claude.com/docs/en/interactive-mode"
+  - title: "Run prompts on a schedule"
+    url: "https://code.claude.com/docs/en/scheduled-tasks"
+  - title: "Keep Claude working toward a goal"
+    url: "https://code.claude.com/docs/en/goal"
+  - title: "Claude Code changelog"
+    url: "https://code.claude.com/docs/en/changelog"
+  - title: "Automate actions with hooks (Stop hook block cap)"
+    url: "https://code.claude.com/docs/en/hooks-guide"
+  - title: "Automate work with scheduled tasks (cloud)"
+    url: "https://code.claude.com/docs/en/routines"
+  - title: "Schedule recurring tasks in Claude Code Desktop"
+    url: "https://code.claude.com/docs/en/desktop-scheduled-tasks"
+  - title: "Model configuration (auto-compact window)"
+    url: "https://code.claude.com/docs/en/model-config"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+An unattended Claude Code run stops for one of four reasons: it is waiting on a permission prompt, it hit a usage limit, the conversation outgrew the context window, or an error ended the turn. The most common is the prompt. Fix it by setting `permissions.denyInsteadOfPrompting` to `true` in your user settings, or by passing `--permission-prompts none` to a `claude -p` run, so Claude is told no and keeps going instead of waiting for you.
+
+| Why it stopped | What you see | The fix |
+| --- | --- | --- |
+| Permission prompt | A prompt on screen, and no work after it | `permissions.denyInsteadOfPrompting`, allow rules, or auto mode |
+| Usage limit | `You've hit your session limit` with a reset time | Leave the session open to continue at the reset, or set `CLAUDE_CODE_RETRY_WATCHDOG=1` in a script |
+| Context window full | `Context limit reached` or `Prompt is too long` | Keep auto-compaction on and give the run a smaller job |
+| An error | An API error, or a non-zero exit code from `claude -p` | Retry settings, and check `is_error` in JSON output |
+| The loop itself ended | Nothing wrong, but no next run | Keep the session or app open, and check the task's expiry |
 
 ## The run didn't fail. It's waiting for you.
 
@@ -10,7 +46,9 @@ Picture this. You start a `/loop` before lunch, or a scheduled task that tidies 
 
 A prompt is the right call when you're at the keyboard. In a run nobody is watching, it stalls everything behind it. Claude Code 2.1.319 to 2.1.325 added settings for exactly this case, and changed two defaults that can cause it.
 
-## Deny instead of waiting
+## Cause 1: a permission prompt
+
+### Deny instead of waiting
 
 Set `permissions.denyInsteadOfPrompting` to `true`, and any call that would show a prompt is denied instead. Claude gets told no, and the turn carries on, usually by trying another route or reporting what it couldn't do.
 
@@ -25,14 +63,20 @@ Set `permissions.denyInsteadOfPrompting` to `true`, and any call that would show
 
 This is Anthropic's own example: start in auto mode, and deny whatever would still fall back to a prompt. A call still goes ahead when an allow rule, your permission mode, or auto mode approves it.
 
-Two details matter:
+What to know:
 
 - **A repository can't set it for you.** It works in your user settings, managed settings or `--settings`, not in a project's `.claude/settings.json`.
-- **For a single `-p` run**, pass `--permission-prompts none` instead of changing your settings.
+- **For a single `-p` run**, pass `--permission-prompts none` instead of changing your settings (v2.1.259 or later).
+- **It also removes the tools that ask you questions.** Claude can't call `AskUserQuestion` or enter and leave plan mode on its own while the setting is on.
+- **Two dialogs can still wait.** The workspace trust dialog and the approval for a project's MCP servers are not covered. Answer both before you walk away.
 
 It needs Claude Code 2.1.319 or later. See [permissions](/docs/foundations/permissions) for how allow rules and modes work.
 
-## Scheduled tasks now ask before some skills
+### A `claude -p` run denies instead of waiting
+
+A [headless](/docs/patterns/headless-mode) run has no screen to show a prompt on. In Manual mode, any call that needs approval is denied, so the run finishes with the work not done instead of hanging. Pre-approve what the job needs with `--allowedTools`, or set `--permission-mode`. The headless page has the full list.
+
+### Scheduled tasks now ask before some skills
 
 Since 2.1.325, scheduled tasks and `/loop` ask before running a skill that declares `allowed-tools` or hooks. That's a safety change: a skill like that can grant itself tools, so Claude Code checks with you first.
 
@@ -48,9 +92,9 @@ If a loop you rely on runs one of those skills, add it to your allow list by nam
 
 Replace `weekly-report` with your skill's name. See [skills](/docs/patterns/skills).
 
-## Sandboxed Bash prompts again by default
+### Sandboxed Bash prompts again by default
 
-Before this change, a command running inside the sandbox ran without a prompt. Now sandboxed Bash follows the normal permission flow, so your allow rules and permission mode decide. A setup that ran quietly last month can start prompting.
+Before this change, a command running inside the sandbox ran without a prompt. Now sandboxed Bash follows the normal permission flow, so your allow rules and permission mode decide. A setup that ran quietly last month can start prompting. Anthropic's settings reference dates the new default to v2.1.324.
 
 To get the old behavior back, keep the sandbox on and set:
 
@@ -67,14 +111,102 @@ To get the old behavior back, keep the sandbox on and set:
 
 This setting does nothing in auto mode. Since 2.1.345, auto mode checks sandboxed Bash commands like any other command, and an `ask` rule on all of `Bash` asks for them too.
 
-## "Always allow" offers fewer rules
+### "Always allow" offers fewer rules
 
 In the desktop app, VS Code and the Agent SDK, "Always allow" now offers to save a rule only when that rule would really allow the same command next time (2.1.325). Before, it could save a rule that didn't match, and a scheduled task would hit the same prompt again. If you see no rule offered, write the allow rule by hand.
 
-## Other things that stop a run
+## Cause 2: a usage limit
 
-- **A usage limit.** Claude Code can wait out the reset and continue on its own. See [when you run out of usage](/docs/foundations/usage-limits).
-- **Retries that never end.** `CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS` caps how long a run waits out 429 and 529 errors. See [headless mode](/docs/patterns/headless-mode).
-- **A self-paced `/loop` that forgot to reschedule.** Since 2.1.319 it ends when a turn finishes without scheduling the next one. See [autonomous loops](/docs/patterns/autonomous-loops).
+On a subscription, your plan's allowance can run out mid-task. You see a line such as `You've hit your session limit · resets 3:45pm`.
 
-Sources: Anthropic's [settings reference](https://code.claude.com/docs/en/settings-reference) and [changelog](https://code.claude.com/docs/en/changelog), versions 2.1.319 to 2.1.325, read 16 November 2026.
+**In a session you left open**, Claude Code waits and continues the task on its own after the reset. This is on by default in interactive sessions signed in with a claude.ai subscription (v2.1.234 or later). Three things can still stop it:
+
+- You closed the session. It has to stay open.
+- The continued task hit a permission prompt. Claude Code still asks as usual after the reset, so fix cause 1 first.
+- It has already continued three times. After three automatic continuations with no prompt from you in between, it stops and shows `Automatic continue stopped after repeated usage-limit hits`.
+
+**In a script or CI job**, set `CLAUDE_CODE_RETRY_WATCHDOG=1`. It keeps retrying 429 and 529 capacity errors past the normal retry count. Then cap the wait, so a job does not sit for hours:
+
+| Variable | What it caps | Needs |
+| --- | --- | --- |
+| `CLAUDE_CODE_RETRY_WATCHDOG_MAX_WAIT_MS` | How long each request waits out 429 and 529 errors. No limit when unset | v2.1.295 |
+| `CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS` | How long one request waits for a plan usage limit to reset. If the reset is further away, the request fails at once | v2.1.301 |
+
+A spend limit or an empty usage credit balance ends the retries, because waiting will not fix either one.
+
+If the message names one model family (`You've hit your Opus limit`), switching to a model outside that family keeps you working. The session and weekly limits are shared across all models. More on plans and resets: [when you run out of usage](/docs/foundations/usage-limits).
+
+## Cause 3: the context window filled up
+
+A long run reads a lot. When the conversation no longer fits, an interactive session shows `Context limit reached · /compact or /clear to continue`, and a `-p` run prints `Prompt is too long`.
+
+Normally you never see this, because Claude Code compacts the conversation on its own before it gets there. A run stops on it when auto-compaction is off, or when compaction can't make enough room. What helps:
+
+1. Leave auto-compaction on for unattended work.
+2. Give each run a smaller job. One task per run beats one run that reads the whole repository.
+3. Have Claude write progress to a file, so the next run can start from the file and not from a long conversation.
+
+A `/goal` that overflows the context this way is cleared, and you have to set it again. See [the context window](/docs/foundations/context-window) for what compaction keeps.
+
+## Cause 4: an error ended the turn
+
+- **API errors.** Claude Code retries failed requests 10 times by default (`CLAUDE_CODE_MAX_RETRIES`). For a long outage in an unattended job, `CLAUDE_CODE_RETRY_WATCHDOG=1` keeps it trying, with the caps in the table above.
+- **A `-p` run that "succeeded" with an error in it.** With `--output-format json`, check the `is_error` field before you use `result`. A failed sign-in or a rate limit sets it to `true`.
+- **A `/goal` that cleared itself.** An error you have to fix, such as a failed login, an empty credit balance or a model that isn't available, clears the goal with `Goal cleared after an unrecoverable error`. After other failures the goal stays set: in an interactive session, Claude Code retries the kind that tends to clear on its own (three times at most) and pauses on the rest, such as a rate limit.
+- **A Stop hook that gave up.** Claude Code overrides a Stop hook after it blocks eight times in a row with no tool call in between. `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` raises that number.
+- **Background work cut off.** A `-p` run stops background work 10 minutes after Claude's last turn. See [headless mode](/docs/patterns/headless-mode).
+
+## When nothing is wrong but the loop ended
+
+Sometimes the run did not stall. It ended, as designed.
+
+- **A self-paced `/loop` did not reschedule.** Since 2.1.319 it ends when a turn finishes without scheduling the next one. Set `CLAUDE_CODE_LOOP_KEEPALIVE=1` for one extra iteration.
+- **You closed the terminal.** `/loop` tasks fire only while Claude Code is running and idle. Missed runs are not made up later.
+- **The task expired.** A recurring `/loop` task expires 30 days after you create it (7 days before v2.1.330).
+- **The computer slept.** Scheduled tasks in the desktop app run only while the app is open and the computer is awake.
+- **A cloud scheduled task is waiting.** Cloud runs start in auto mode, but one can still stop on a permission prompt. Open the run from the task's page to answer it.
+
+[Autonomous loops](/docs/patterns/autonomous-loops) explains which kind of loop or schedule survives a closed laptop.
+
+## Unattended run questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'Why does Claude Code stop in the middle of a task?',
+      answer:
+        'Usually it is waiting on a permission prompt that nobody answered. The other causes are a usage limit, a context window that filled up, or an error that ended the turn. Check the last lines on screen: a prompt, a limit message with a reset time, or an error tells you which one.',
+    },
+    {
+      question: 'How do I stop Claude Code from asking for permission while I am away?',
+      answer:
+        'Set permissions.denyInsteadOfPrompting to true in your user settings (Claude Code 2.1.319 or later). Calls that would show a prompt are denied and the turn continues. Pair it with allow rules or auto mode so the work you want still runs. For one claude -p run, pass --permission-prompts none.',
+    },
+    {
+      question: 'Does Claude Code continue by itself after a usage limit resets?',
+      answer:
+        'Yes, in an interactive session signed in with a claude.ai subscription, on Claude Code 2.1.234 or later. Keep the session open and it continues the task after the reset. It stops after three automatic continuations. In scripts, set CLAUDE_CODE_RETRY_WATCHDOG=1.',
+    },
+    {
+      question: 'Why did my /loop stop running?',
+      answer:
+        'A /loop runs only while its Claude Code session is open and idle. It also ends when a self-paced loop finishes a turn without scheduling the next one, when you close the terminal, or when a recurring task reaches its 30-day expiry.',
+    },
+  ]}
+/>
+
+### Why does Claude Code stop in the middle of a task?
+
+Usually it is waiting on a permission prompt that nobody answered. The other causes are a usage limit, a context window that filled up, or an error that ended the turn. Check the last lines on screen: a prompt, a limit message with a reset time, or an error tells you which one.
+
+### How do I stop Claude Code from asking for permission while I am away?
+
+Set `permissions.denyInsteadOfPrompting` to `true` in your user settings (Claude Code 2.1.319 or later). Calls that would show a prompt are denied and the turn continues. Pair it with allow rules or auto mode so the work you want still runs. For one `claude -p` run, pass `--permission-prompts none`.
+
+### Does Claude Code continue by itself after a usage limit resets?
+
+Yes, in an interactive session signed in with a claude.ai subscription, on Claude Code 2.1.234 or later. Keep the session open and it continues the task after the reset. It stops after three automatic continuations. In scripts, set `CLAUDE_CODE_RETRY_WATCHDOG=1`.
+
+### Why did my /loop stop running?
+
+A `/loop` runs only while its Claude Code session is open and idle. It also ends when a self-paced loop finishes a turn without scheduling the next one, when you close the terminal, or when a recurring task reaches its 30-day expiry.
