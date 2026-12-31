@@ -105,6 +105,7 @@ export function RootDocument({ lang, children }: RootDocumentProps) {
       suppressHydrationWarning
     >
       <head>
+        <link rel="alternate" type="application/rss+xml" title="Claude Code Guide" href="/feed.xml" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraph) }}
