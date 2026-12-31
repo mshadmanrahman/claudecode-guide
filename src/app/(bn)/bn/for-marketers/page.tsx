@@ -19,7 +19,7 @@ export default function BnForMarketersPage() {
   const copy = BN_MARKETERS_HUB.content;
   const stale = BN_MARKETERS_HUB.sourceHash !== sourceHash(MARKETERS_HUB);
   return (
-    <main lang="bn" className="overflow-x-clip">
+    <div lang="bn" className="overflow-x-clip">
       <CollectionSchema
         name="মার্কেটারদের জন্য Claude: Post, blog, email আর ad copy-র guide"
         description="মার্কেটারদের জন্য Claude-এর practical guide: social media post, blog post, email campaign আর ad copy আরও তাড়াতাড়ি লিখুন। Brand voice setup-ও আছে।"
@@ -33,6 +33,6 @@ export default function BnForMarketersPage() {
         <MarketerGuideCards locale="bn" copy={copy.cards} guides={guides} />
       </div>
       <MarketerGettingStarted copy={copy.gettingStarted} />
-    </main>
+    </div>
   );
 }

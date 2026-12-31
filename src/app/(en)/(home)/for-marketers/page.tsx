@@ -9,7 +9,7 @@ import { MARKETER_GUIDES } from '@/lib/marketer-guides';
 
 export default function ForMarketersPage() {
   return (
-    <main className="overflow-x-clip">
+    <div className="overflow-x-clip">
       <MarketerHero />
       <PersonaWorkflowStrip persona="marketers" />
       <div id="guides">
@@ -26,6 +26,6 @@ export default function ForMarketersPage() {
       <div className="mx-auto max-w-3xl px-6 py-24">
         <EmailCapture placement="for-marketers-footer" />
       </div>
-    </main>
+    </div>
   );
 }

@@ -141,7 +141,7 @@ export default function GuidePage() {
       {header}
 
       {/* Guide Content */}
-      <main className="mx-auto max-w-3xl space-y-16 px-6 pb-24">
+      <div className="mx-auto max-w-3xl space-y-16 px-6 pb-24">
         {inlineCta ? <AffiliateCTA {...inlineCta} /> : null}
 
         {/* ═══════════ PHASE 1: Getting Started ═══════════ */}
@@ -822,7 +822,7 @@ List each finding with the file, line, severity, and a one-line fix.`} language=
         </section>
 
         {endCardCta ? <AffiliateCTA {...endCardCta} /> : null}
-      </main>
+      </div>
 
       {/* Spacer for HomeLayout footer */}
       <div className="pb-12" />

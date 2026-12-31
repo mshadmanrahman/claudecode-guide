@@ -72,7 +72,7 @@ function guideCount(guides: Record<string, unknown>): string {
 
 export default function BengaliGuidePage() {
   return (
-    <main lang="bn" className="min-h-screen">
+    <div lang="bn" className="min-h-screen">
       <CollectionSchema
         name="Claude Code গাইড : বাংলায়"
         description="শিক্ষক, marketer আর designer-দের জন্য বাংলায় Claude গাইড, সঙ্গে Claude Code দিয়ে প্রথম project।"
@@ -649,6 +649,6 @@ export default function BengaliGuidePage() {
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

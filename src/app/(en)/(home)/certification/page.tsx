@@ -166,7 +166,7 @@ const FAQ = [
 
 export default function CertificationPage() {
   return (
-    <main className="min-h-screen">
+    <div className="min-h-screen">
       <FaqSchema items={FAQ} />
 
       <section className="px-6 py-16 sm:py-24">
@@ -551,6 +551,6 @@ export default function CertificationPage() {
       <div className="mx-auto max-w-3xl px-6 py-20">
         <EmailCapture placement="certification-footer" />
       </div>
-    </main>
+    </div>
   );
 }

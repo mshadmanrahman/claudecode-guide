@@ -19,7 +19,8 @@ export default function Layout({ children }: { children: ReactNode }) {
           style: { '--fd-banner-height': 'var(--site-header-h)' } as CSSProperties,
         }}
       >
-        {children}
+        {/* `contents` keeps the page and its table of contents as items of the layout grid. */}
+        <main className="contents">{children}</main>
       </DocsLayout>
       <SiteFooter />
     </div>
