@@ -1,11 +1,15 @@
 ---
 title: Claude Code vs Devin
-description: "Devin runs in the cloud and comes back with a PR. Claude Code runs on your machine and works with you. Why that difference matters more than you think."
+seoTitle: "Claude Code vs Devin: Price, Models and Which to Pick"
+description: "Verdict first, then a checked table: price, where each runs, models and limits for Claude Code and Devin (Cloud, Desktop and CLI). Who should pick which."
 targetKeyword: "claude code vs devin"
 comparisonEntities:
   - "Claude Code"
   - "Devin"
 relatedLinks:
+  - title: "Claude Code vs Windsurf"
+    href: "/docs/comparisons/vs-windsurf"
+    description: "Windsurf is now Devin Desktop. The editor side of the Devin family."
   - title: "Claude Code vs Cursor"
     href: "/docs/comparisons/vs-cursor"
     description: "Compare Claude Code with Grok Build, formerly Cursor."
@@ -15,17 +19,61 @@ relatedLinks:
   - title: "Claude Code vs ChatGPT"
     href: "/docs/comparisons/vs-chatgpt"
     description: "For ChatGPT users wondering what's different."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Devin plans and pricing"
+    url: "https://devin.ai/pricing"
+  - title: "Devin Cloud"
+    url: "https://devin.ai/cloud"
+  - title: "Devin CLI"
+    url: "https://devin.ai/cli"
+  - title: "Cognition: Windsurf is now Devin Desktop"
+    url: "https://devin.ai/blog/windsurf-is-now-devin-desktop"
+  - title: "Introducing Devin (Devin docs)"
+    url: "https://docs.devin.ai/get-started/devin-intro"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Claude Code overview"
+    url: "https://code.claude.com/docs/en/overview"
+  - title: "Claude Code in the cloud"
+    url: "https://code.claude.com/docs/en/claude-code-on-the-web"
+  - title: "Claude Code model configuration"
+    url: "https://code.claude.com/docs/en/model-config"
 ---
 
 import { FaqSchema } from '@/components/faq-schema';
 
-For most coding work, use Claude Code: it runs on your machine, shows you the plan and lets you steer each step. Use Devin when you have well-defined tasks you want to hand off and get back later as a pull request from a cloud sandbox. A large team with a clear task queue can use Devin for the defined tasks and Claude Code for interactive work.
+For most coding work, use Claude Code: it runs on your machine, shows you the plan and lets you steer each step, from $20 a month on Claude Pro. Use Devin when you have well-defined tasks you want to hand off to a cloud machine and get back later as a pull request, or when you want one tool that runs models from several companies. Devin also has a free plan, and Claude Code does not.
+
+## Claude Code vs Devin at a glance
+
+Devin is no longer one product. It is a family: Devin Cloud (the hands-off cloud agent most people mean by "Devin"), Devin Desktop (the editor that used to be Windsurf) and Devin CLI (a terminal agent). Every cell was checked on December 31, 2026 against the vendor pages listed under Sources.
+
+| | Claude Code | Devin |
+|---|---|---|
+| **Price** | No free plan. Pro $20/month ($17/month if you pay $200 for the year), Max $100, Ultra $200. Team seats $20 or $100 a month billed annually, or pay per token with an API key | Free $0, Pro $20/month, Max $200/month. Teams is a flat $80/month for up to 100 members. Enterprise by quote |
+| **Where it runs** | Your machine (terminal, VS Code and JetBrains extensions, desktop app), or an Anthropic-managed cloud VM through claude.ai/code and the Claude mobile app | Devin Cloud runs on Devin's own Windows, Mac and Linux VMs. Devin CLI and Devin Desktop run on your machine |
+| **Best at** | Interactive work where you approve, redirect and review as it goes | Handing off well-defined tasks and getting pull requests back, several at once |
+| **Limits** | A 5-hour limit and a weekly limit. Max is 5x Pro usage. Ultra is 10x Pro weekly with no 5-hour limit for verified accounts | Devin Cloud is listed from Pro up, not on the standard Free plan. Pro's allowance refreshes daily and weekly, Max's weekly. After that you pay for extra usage at API pricing |
+| **Models** | Opus 5.6, Sonnet 5.6, Haiku 5.5 and Fable 5.2 | Models from Anthropic, OpenAI, Google and Cognition, plus open-weight models |
+| **Setup you can build on** | `CLAUDE.md`, hooks, skills, subagents, MCP servers | MCP servers, skills and hooks. Cognition says Claude Code plugins work in Devin CLI as they are |
+
+Devin's entry paid plan and Claude Pro cost the same $20 a month, so price alone won't decide this.
+
+## What changed
+
+The old version of this comparison was simple: Devin runs in the cloud, Claude Code runs on your machine. Both halves have moved.
+
+- **Devin came to your machine.** Devin CLI is a terminal agent that runs locally ("Your repo, your shell, your credentials," in Cognition's words) and can hand a session off to Devin Cloud. On June 2, 2026, Cognition also renamed its Windsurf editor to Devin Desktop. That side is covered in [Claude Code vs Windsurf](/docs/comparisons/vs-windsurf).
+- **Claude Code went to the cloud.** On Pro, Max, Ultra and Team plans, you can start a Claude Code session at claude.ai/code. Claude clones your GitHub repository into an isolated virtual machine, does the work, and pushes a branch you can turn into a pull request. The session keeps running after you close your laptop.
+
+So both tools can now work either way. What is left is a difference in emphasis, and it still matters.
 
 ## Devin is async. Claude Code is collaborative.
 
-Devin works like a contractor you've hired remotely. You hand off a task, it disappears into a cloud sandbox, and 30 minutes later there's a PR waiting for review. It's genuinely autonomous. You're not watching it work.
+Devin Cloud works like a contractor you've hired remotely. You hand off a task, it goes to work on its own machine, and later there's a PR waiting for review. It's genuinely autonomous. You're not watching it work.
 
-Claude Code is different. It runs on your machine, reads your actual files, uses your real terminal. You see the plan before it executes. You can interrupt, redirect, or approve each step. The AI does the typing but you're driving.
+Claude Code is built the other way around. By default it runs on your machine, reads your actual files, uses your real terminal. You see the plan before it executes. You can interrupt, redirect, or approve each step. The AI does the typing but you're driving.
 
 Both are agentic. The philosophy behind each is not.
 
@@ -39,42 +87,29 @@ Both are agentic. The philosophy behind each is not.
   { kind: 'say', text: 'Auth is in: NextAuth config, login page, middleware and tests.\n8 files changed, all tests passing.' },
 ]} />
 
-In plan mode, Claude Code shows you the plan first and waits for your yes before it touches a file, then you watch it work; Devin hands you a finished PR after the fact.
-
-## The Comparison
-
-| | Claude Code | Devin |
-|---|---|---|
-| **Runs on** | Your machine, or the cloud via Claude Code on the web | Cloud sandbox |
-| **Your codebase** | Direct access | Cloned copy |
-| **Human in the loop** | Yes (approve, redirect, intervene) | Mostly autonomous |
-| **Speed of feedback** | Real-time | Async (check back later) |
-| **Local tools** | Full access (terminal, editors, servers) | Sandboxed environment |
-| **MCP integrations** | 20+ (GitHub, Slack, Jira, etc.) | Limited |
-| **Custom automation** | Skills, hooks, sub-agents | Task assignment |
-| **Memory** | Remembers you across sessions | Per-task context |
-| **Pricing** | Pro $20/mo, Max $100/mo, Ultra $200/mo, or API | Free $0, Pro $20/mo, Max $200/mo, Teams $80/mo |
-| **Open source** | CLI is open source | Proprietary |
-
-Devin's entry paid plan and Claude Pro now cost the same $20 a month (prices checked December 2026), so price alone won't decide this.
+In [plan mode](/docs/foundations/plan-mode), Claude Code shows you the plan first and waits for your yes before it touches a file, then you watch it work; Devin Cloud hands you a finished PR after the fact.
 
 ## Where Devin's approach actually makes sense
 
 Devin is worth considering when you have tasks that are genuinely well-defined. Bug fixes with clear acceptance criteria. Small features where the spec leaves no room for interpretation. Test writing. Things where sending a junior dev off to work independently is totally fine.
 
-It also fits team workflows better than Claude Code does out of the box. Devin connects to Slack, integrates with project management tools, and you assign tasks the same way you'd assign them to a team member. If that matches how your team operates, the model clicks.
+It also fits team workflows well. Devin's pricing page lists integrations with Slack, Microsoft Teams, Linear, Jira, GitHub, GitLab and Bitbucket (which ones you get depends on the plan), and you assign tasks the same way you'd assign them to a team member. If that matches how your team operates, the model clicks.
+
+Devin Cloud also runs many sessions at once. The pricing page lists up to 150 concurrent sessions on Pro and Max. And if you want to choose between Claude, GPT and Gemini models in one tool, Devin does that and Claude Code does not.
 
 Here's the thing though: most real-world coding tasks are not that clean. The requirements are ambiguous. The codebase has patterns that aren't documented. The right approach depends on context you'd struggle to specify in a ticket.
 
 ## Where Claude Code wins
 
-**Your local environment is the actual environment.** Docker containers running locally, env vars that only exist on your machine, VPN access, custom tooling. Devin gets a cloned copy of your code in a sandbox. Claude Code uses your actual setup.
+**Your local environment is the actual environment.** Docker containers running locally, env vars that only exist on your machine, VPN access, custom tooling. Devin Cloud works on its own machine. Claude Code, run locally, uses your actual setup. (Devin CLI does too, which is why it exists.)
 
 **Complex, ambiguous tasks need a human in the loop.** "Improve the performance of this page" or "refactor the auth module to be cleaner": these are tasks where the approach isn't obvious upfront. You need to steer. Claude Code's approval gates and real-time visibility exist exactly for this.
 
-**The feedback loop is tighter.** With Claude Code, you see something going wrong and redirect immediately. With Devin, you wait for the PR, discover it went in the wrong direction, and iterate from there. That's not terrible, but it adds friction.
+**The feedback loop is tighter.** With Claude Code, you see something going wrong and redirect immediately. With a hands-off cloud agent, you wait for the PR, discover it went in the wrong direction, and iterate from there. That's not terrible, but it adds friction.
 
-**Extensibility.** Skills, hooks, MCP servers, sub-agents. Claude Code becomes something you build on top of. Devin is a task runner. These are different categories of tool.
+**Usage is included in the plan.** A Claude plan covers Claude Code in the terminal, the desktop app, IDE extensions and cloud sessions, with no separate charge for the cloud VM. It all counts toward the same usage limits.
+
+**A setup you build on.** [`CLAUDE.md`](/docs/foundations/claude-md), [hooks](/docs/patterns/hooks), [skills](/docs/patterns/skills), subagents and [MCP servers](/docs/patterns/mcp-servers). Devin now has its own versions of several of these, so this is less of a gap than it used to be.
 
 ## The honest take
 
@@ -86,11 +121,12 @@ Claude Code's collaborative model fits that reality better. You're not doing the
 
 | You are... | Use |
 |---|---|
-| Individual developer or small team | **Claude Code** (control, extensibility) |
+| Individual developer or small team | **Claude Code** (control, usage included) |
 | Large team with well-defined task queue | Consider **Devin** for defined tasks + **Claude Code** for interactive work |
 | Non-coder who wants to build things | **Claude Code** (Devin requires engineering context) |
 | Someone who wants to watch the AI work | **Claude Code** (real-time visibility) |
-| Someone who wants to assign and forget | **Devin** (async autonomous model) |
+| Someone who wants to assign and forget | **Devin Cloud**, or a Claude Code cloud session if you already pay for Claude |
+| Someone who wants to try before paying | **Devin** (it has a free plan) |
 
 ## Claude Code vs Devin questions
 
@@ -104,7 +140,12 @@ Claude Code's collaborative model fits that reality better. You're not doing the
     {
       question: 'What is the difference between Devin and Claude Code?',
       answer:
-        'Devin works autonomously on a cloned copy of your code in a cloud sandbox and returns a pull request. Claude Code runs on your machine with your real files and terminal, and you can approve, interrupt or redirect each step.',
+        'Devin Cloud works on its own virtual machine and returns a pull request. Claude Code by default runs on your machine with your real files and terminal, and you can approve, interrupt or redirect each step. Both now cross over: Devin has a local CLI, and Claude Code can run sessions in the cloud.',
+    },
+    {
+      question: 'How much does Devin cost compared with Claude Code?',
+      answer:
+        'Devin has a Free plan at $0, Pro at $20 a month, Max at $200 a month and Teams at a flat $80 a month for up to 100 members. Claude Code has no free plan: Claude Pro is $20 a month, or $17 a month billed annually, Max is $100 and Ultra is $200.',
     },
     {
       question: 'Can I use Devin and Claude Code together?',
@@ -112,14 +153,9 @@ Claude Code's collaborative model fits that reality better. You're not doing the
         'Yes. A large team with a queue of well-defined tasks can give those to Devin and use Claude Code for interactive work.',
     },
     {
-      question: 'What tasks is Devin good for?',
+      question: 'Is Windsurf part of Devin now?',
       answer:
-        'Well-defined ones: bug fixes with clear acceptance criteria, small features with a tight spec and test writing. It also fits teams that assign work through Slack and project management tools.',
-    },
-    {
-      question: 'Can non-coders use Devin or Claude Code?',
-      answer:
-        'Claude Code is the better fit for a non-coder who wants to build things. Devin assumes engineering context.',
+        'Yes. Cognition renamed Windsurf to Devin Desktop on June 2, 2026. One set of Devin plans covers Devin Desktop, Devin CLI and, from Pro up, Devin Cloud.',
     },
   ]}
 />
@@ -130,16 +166,16 @@ For individual developers, small teams and ambiguous tasks, I think so, because 
 
 ### What is the difference between Devin and Claude Code?
 
-Devin works autonomously on a cloned copy of your code in a cloud sandbox and returns a pull request. Claude Code runs on your machine with your real files and terminal, and you can approve, interrupt or redirect each step.
+Devin Cloud works on its own virtual machine and returns a pull request. Claude Code by default runs on your machine with your real files and terminal, and you can approve, interrupt or redirect each step. Both now cross over: Devin has a local CLI, and Claude Code can run sessions in the cloud.
+
+### How much does Devin cost compared with Claude Code?
+
+Devin has a Free plan at $0, Pro at $20 a month, Max at $200 a month and Teams at a flat $80 a month for up to 100 members. Claude Code has no free plan: Claude Pro is $20 a month, or $17 a month billed annually, Max is $100 and Ultra is $200.
 
 ### Can I use Devin and Claude Code together?
 
 Yes. A large team with a queue of well-defined tasks can give those to Devin and use Claude Code for interactive work.
 
-### What tasks is Devin good for?
+### Is Windsurf part of Devin now?
 
-Well-defined ones: bug fixes with clear acceptance criteria, small features with a tight spec and test writing. It also fits teams that assign work through Slack and project management tools.
-
-### Can non-coders use Devin or Claude Code?
-
-Claude Code is the better fit for a non-coder who wants to build things. Devin assumes engineering context.
+Yes. Cognition renamed Windsurf to Devin Desktop on June 2, 2026. One set of Devin plans covers Devin Desktop, Devin CLI and, from Pro up, Devin Cloud.

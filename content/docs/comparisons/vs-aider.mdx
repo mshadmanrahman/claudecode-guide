@@ -1,6 +1,7 @@
 ---
 title: Claude Code vs Aider
-description: "Both run in your terminal. Aider edits files. Claude Code runs the whole task. Here's when that difference actually matters (2026 comparison)."
+seoTitle: "Claude Code vs Aider: Price, Models and Which to Pick"
+description: "Verdict first, then a checked table: price, models, limits and where each runs. Aider is free and works with any model. Claude Code is the full agent."
 targetKeyword: "claude code vs aider"
 comparisonEntities:
   - "Claude Code"
@@ -8,26 +9,66 @@ comparisonEntities:
 relatedLinks:
   - title: "Claude Code vs Cursor"
     href: "/docs/comparisons/vs-cursor"
-    description: "Terminal agent vs IDE-integrated autocomplete."
+    description: "Compare Claude Code with Grok Build, formerly Cursor."
   - title: "Claude Code vs GitHub Copilot"
     href: "/docs/comparisons/vs-copilot"
-    description: "Agentic workflows vs autocomplete-first tooling."
+    description: "Compare Claude Code with Copilot's CLI and cloud agents."
   - title: "Complete Command Cheatsheet"
     href: "/docs/foundations/shortcuts"
     description: "Every Claude Code command, shortcut, and flag."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Aider home page"
+    url: "https://aider.chat/"
+  - title: "Aider release history"
+    url: "https://aider.chat/HISTORY.html"
+  - title: "Aider: Git integration"
+    url: "https://aider.chat/docs/git.html"
+  - title: "Aider: Linting and testing"
+    url: "https://aider.chat/docs/usage/lint-test.html"
+  - title: "Aider: Repository map"
+    url: "https://aider.chat/docs/repomap.html"
+  - title: "Aider: Specifying coding conventions"
+    url: "https://aider.chat/docs/usage/conventions.html"
+  - title: "aider-chat on PyPI (latest release)"
+    url: "https://pypi.org/project/aider-chat/"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Claude Code overview"
+    url: "https://code.claude.com/docs/en/overview"
+  - title: "Claude Code memory (CLAUDE.md and auto memory)"
+    url: "https://code.claude.com/docs/en/memory"
+  - title: "Claude Code model configuration"
+    url: "https://code.claude.com/docs/en/model-config"
 ---
 
 import { FaqSchema } from '@/components/faq-schema';
 
-Use Claude Code if you want a full agent that finds the files itself, runs your tests and remembers your project across sessions. Use Aider if you want a lean, open-source editor that works with any model and changes the files you point it at. Both run in your terminal, and they don't conflict, so some people keep both.
+Use Claude Code if you want a full agent that finds the files itself, runs your tests and remembers your project across sessions. It needs a paid Claude plan, from $20 a month. Use Aider if you want a free, open-source tool that works with almost any model, including local ones, and commits each edit to git. Both run in your terminal, and they don't conflict, so some people keep both.
+
+## Claude Code vs Aider at a glance
+
+Every cell was checked on December 31, 2026 against the pages listed under Sources.
+
+| | Claude Code | Aider |
+|---|---|---|
+| **Price** | No free plan. Pro $20/month ($17/month if you pay $200 for the year), Max $100, Ultra $200, or pay per token with an API key | Free. You pay your model provider for tokens, or nothing if you run a local model |
+| **Where it runs** | Terminal, VS Code and JetBrains extensions, desktop app, the web at claude.ai/code, the Claude app on iOS and Android | Terminal. A watch mode picks up comments you write in any editor |
+| **Best at** | Whole tasks: find the files, plan, edit, run tests, fix, commit | Focused edits with the model you choose, each one committed to git |
+| **Limits** | A 5-hour limit and a weekly limit on Claude plans. Claude models only | No usage limits of its own. No MCP, hooks or skills in its docs. Latest release is 0.86.2, from February 12, 2026 |
+| **Models** | Opus 5.6, Sonnet 5.6, Haiku 5.5 and Fable 5.2 | Almost any LLM: Claude, GPT, Gemini, DeepSeek and local models |
+| **Project instructions** | `CLAUDE.md`, or `AGENTS.md`, plus auto memory | A conventions file you load with `--read` or in `.aider.conf.yml` |
+| **Open source** | No. Use is covered by Anthropic's terms | Yes, Apache 2.0 |
+
+One caveat on the Aider column: check its release history before you count on a brand-new model. Its last packaged release is from February 2026, and its home page still lists older models as the ones it works best with.
 
 ## Two terminal tools. Very different jobs.
 
 Aider and Claude Code both run in your terminal. Both help you write code with AI. But they're doing fundamentally different things.
 
-Aider is an open-source, model-agnostic coding assistant. It works with any LLM: GPT, Claude, Gemini, local models. You tell it what to change, it edits the files. It's lean, flexible, and genuinely hackable. The learning curve is gentle.
+Aider is an open-source, model-agnostic coding assistant. It connects to almost any LLM: GPT, Claude, Gemini, local models. You tell it what to change, it edits the files and commits the change. It's lean, flexible, and genuinely hackable. The learning curve is gentle.
 
-Claude Code is Anthropic's first-party agent. It only runs Claude models, but it goes well beyond code editing. It plans, executes, tests, deploys, connects to external tools, and remembers you across sessions. It's closer to an operating system than an editor.
+Claude Code is Anthropic's first-party agent. It only runs Claude models, but it goes well beyond code editing. It plans, executes, tests, deploys, connects to external tools, and carries your project instructions across sessions.
 
 ```text
 $ aider
@@ -46,31 +87,49 @@ Applied edit to src/auth.ts
   { kind: 'say', text: 'Login is now limited to 5 attempts per minute per IP.\nAdded 3 tests, all passing, and a CHANGELOG entry.' },
 ]} />
 
-Aider edits the file you added and leaves the tests to you; Claude Code finds the files itself, writes the tests and runs them.
+In this example Aider edits the file you added. It runs your tests only if you give it a test command. Claude Code finds the files itself, writes the tests and runs them.
+
+## Try each one
+
+Aider (needs Python and an API key from a model provider):
+
+```bash
+python -m pip install aider-install
+aider-install
+cd your-project
+aider --model sonnet --api-key anthropic=YOUR_KEY
+```
+
+Claude Code on macOS, Linux or WSL (needs a paid Claude plan or an API account):
+
+```bash
+curl -fsSL https://claude.ai/install.sh | bash
+cd your-project
+claude
+```
+
+Windows and other install routes are on the [installation page](/docs/foundations/installation).
 
 ## The comparison
 
 | | Claude Code | Aider |
 |---|---|---|
-| **Model support** | Claude only (Opus, Sonnet, Haiku) | Any LLM (GPT, Claude, Gemini, local) |
-| **Open source** | CLI is open source | Fully open source (Apache 2.0) |
-| **What it does** | Full agent (plan, edit, run, test, deploy) | Code editing (edit files based on instructions) |
-| **File discovery** | Automatic (reads project structure) | Manual (`/add` files to context) |
-| **Runs commands** | Yes (terminal, tests, builds) | Limited (can run linting/tests via config) |
-| **Memory** | Persistent across sessions | Per-session only |
-| **MCP integrations** | 20+ (GitHub, Slack, Jira, etc.) | None |
-| **Skills/automation** | Skills, hooks, sub-agents | None |
-| **Git integration** | Full (commits, branches, PRs) | Auto-commits on edits |
-| **IDE integration** | VS Code, JetBrains extensions | Terminal only |
-| **Pricing** | $20/mo (Pro) or API costs | Free (you bring your own API key) |
+| **What it does** | Full agent (plan, edit, run, test, deploy) | Code editing in a chat, with ask, code and architect modes |
+| **File discovery** | Automatic. It searches and reads the project itself | You `/add` the files to edit. A repo map gives the model an outline of the rest, and Aider can ask to add files it needs |
+| **Runs commands** | Yes (terminal, tests, builds) | `/run` and `/test`. With `--test-cmd` and `--auto-test` it runs tests after each edit. It lints edited files by default |
+| **Memory** | `CLAUDE.md` you write, plus auto memory Claude writes, loaded each session | No memory between sessions. A conventions file can load every time |
+| **MCP integrations** | Yes | None in Aider's docs |
+| **Skills/automation** | Skills, hooks, subagents | None |
+| **Git integration** | Commits, branches and PRs when you ask | Commits every edit automatically. `/undo` reverts the last one |
+| **IDE integration** | VS Code and JetBrains extensions | Watch mode: write a comment ending in `AI!` in any editor |
 
 ## Where Aider wins
 
-**Model flexibility.** Aider works with any model. Want to use GPT-6 for some tasks and a local Llama model for others? Aider handles that. Claude Code is locked to Claude. If model flexibility matters to your workflow, this is a real advantage.
+**Model flexibility.** Aider works with almost any model. Want one provider's model for some tasks and a local model for others? Aider handles that. Claude Code is locked to Claude. If model flexibility matters to your workflow, this is a real advantage.
 
-**Cost.** Aider is free. You only pay for API tokens. If you already have an Anthropic or OpenAI API key, you start immediately with zero subscription. Depending on your usage patterns, this can be significantly cheaper than $20/month.
+**Cost.** Aider is free. You only pay for API tokens. If you already have an Anthropic or OpenAI API key, you start immediately with zero subscription. With light use, that can cost less than $20 a month. With heavy use it can cost more, so watch your provider's bill.
 
-**Simplicity.** Aider does one thing well: AI-assisted code editing. There's no skills system, no hooks, no MCP, no agent framework to learn. If you want something you can be productive with in 10 minutes, Aider wins on this.
+**Simplicity.** Aider does one thing well: AI-assisted code editing. There's no skills system, no hooks, no MCP, no agent framework to learn. If you want something small you can learn quickly, Aider wins on this.
 
 **Hackability.** Fully open source, Python-based, easy to fork and modify. If you want to build your own workflows on top of an AI coding tool, Aider gives you more surface area to work with.
 
@@ -80,15 +139,15 @@ Aider edits the file you added and leaves the tests to you; Claude Code finds th
 
 **It's an agent, not an editor.** This is the core difference. Claude Code doesn't just edit files. It reads your project structure, forms a plan, creates and modifies multiple files, runs tests, reads the output, fixes failures, and commits. Aider edits what you point it at. Claude Code figures out what needs to happen and does it.
 
-**Context awareness.** Claude Code automatically reads your project structure, package.json, configs, and CLAUDE.md. With Aider, you manually `/add` every file to its context. On a large project, this is a real time sink.
+**Context awareness.** Claude Code searches and reads your project on its own, and loads your [`CLAUDE.md`](/docs/foundations/claude-md) at the start of every session. With Aider, you `/add` the files you want changed. Its repo map helps, but on a large project the adding is still your job.
 
-**Tool ecosystem.** MCP servers connect Claude Code to GitHub, Slack, Jira, databases, and more. I use this daily for things like creating GitHub issues directly from Claude without leaving the terminal. Aider works with files on disk. That's its scope.
+**Tool ecosystem.** [MCP servers](/docs/patterns/mcp-servers) connect Claude Code to GitHub, Slack, Jira, databases, and more. I use this daily for things like creating GitHub issues directly from Claude without leaving the terminal. Aider works with files on disk. That's its scope.
 
-**Memory.** Claude Code remembers your preferences, past decisions, and project context across sessions. Aider starts fresh every time. On a project I've been working on for months, this is not a small thing.
+**Memory.** Claude Code carries your instructions and its own notes across sessions through `CLAUDE.md` and [auto memory](/docs/foundations/memory-system). Aider starts fresh every time. On a project I've been working on for months, this is not a small thing.
 
-**Non-coder accessibility.** Claude Code has a desktop app, web app, and IDE extensions. Aider is terminal-only. If you're a PM or designer who wants to use AI to build things, Claude Code has on-ramps that Aider doesn't.
+**Non-coder accessibility.** Claude Code has a desktop app, web app, and IDE extensions. Aider is a terminal tool. If you're a PM or designer who wants to use AI to build things, Claude Code has on-ramps that Aider doesn't.
 
-**First-party support.** Claude Code is built by Anthropic. It gets first access to new Claude capabilities: computer use, extended thinking, agent teams. Aider implements them later if at all.
+**First-party support.** Claude Code is built by Anthropic, and it runs the current Claude models. Aider adds new models in its own releases, and the last packaged one is from February 2026.
 
 ## Who should use what
 
@@ -102,6 +161,7 @@ Aider edits the file you added and leaves the tests to you; Claude Code finds th
 | Wants to hack/customize the tool | **Aider** (more modifiable) |
 | Wants tool integrations (Slack, Jira) | **Claude Code** |
 | Wants memory across sessions | **Claude Code** |
+| Needs to run models locally | **Aider** |
 
 ## Can you use both?
 
@@ -114,47 +174,47 @@ Yes, and some people do. Aider for quick edits where you want model choice. Clau
     {
       question: 'Is Claude Code better than Aider?',
       answer:
-        'It depends on the job. Claude Code is a full agent that plans, edits several files, runs tests and commits. Aider is a simpler code editor that is quick to learn and lets you pick the model.',
+        'It depends on the job. Claude Code is a full agent that finds the files, plans, edits several files, runs tests and commits. Aider is a simpler code editor that is quick to learn, free, and lets you pick the model.',
+    },
+    {
+      question: 'Is Aider free?',
+      answer:
+        'Yes. Aider is open source under the Apache 2.0 license and costs nothing. You pay your model provider for the tokens you use, or nothing if you run a local model. Claude Code has no free plan and starts at $20 a month on Claude Pro.',
     },
     {
       question: 'What is the difference between Aider and Claude Code?',
       answer:
-        'Aider is an open-source, model-agnostic assistant: you add files to its context and it edits them. Claude Code runs only Claude models, reads your project structure on its own, runs commands and connects to outside tools through MCP.',
-    },
-    {
-      question: 'Can I use Aider and Claude Code together?',
-      answer:
-        'Yes. Use Aider for quick edits where you want model choice, and Claude Code for complex multi-step tasks. They are different tools you open depending on the job.',
+        'Aider is an open-source, model-agnostic assistant: you add files to its chat, it edits them and commits each change. Claude Code runs only Claude models, searches your project on its own, runs commands and connects to outside tools through MCP.',
     },
     {
       question: 'Does Aider work with Claude models?',
       answer:
-        'Yes. Aider works with any LLM, including Claude, GPT, Gemini and local models. Claude Code works with Claude models only.',
+        'Yes. Aider connects to almost any LLM, including Claude, GPT, Gemini and local models, and you pay for Claude through an Anthropic API key. Claude Code works with Claude models only.',
     },
     {
-      question: 'Is Aider or Claude Code better for non-coders?',
+      question: 'Is Aider still maintained?',
       answer:
-        'Claude Code. It has a desktop app, a web app and IDE extensions, while Aider is terminal-only and aimed at developers.',
+        'Its latest packaged release is 0.86.2, published on February 12, 2026. Check the release history before you rely on it for a brand-new model.',
     },
   ]}
 />
 
 ### Is Claude Code better than Aider?
 
-It depends on the job. Claude Code is a full agent that plans, edits several files, runs tests and commits. Aider is a simpler code editor that is quick to learn and lets you pick the model.
+It depends on the job. Claude Code is a full agent that finds the files, plans, edits several files, runs tests and commits. Aider is a simpler code editor that is quick to learn, free, and lets you pick the model.
+
+### Is Aider free?
+
+Yes. Aider is open source under the Apache 2.0 license and costs nothing. You pay your model provider for the tokens you use, or nothing if you run a local model. Claude Code has no free plan and starts at $20 a month on Claude Pro.
 
 ### What is the difference between Aider and Claude Code?
 
-Aider is an open-source, model-agnostic assistant: you add files to its context and it edits them. Claude Code runs only Claude models, reads your project structure on its own, runs commands and connects to outside tools through MCP.
-
-### Can I use Aider and Claude Code together?
-
-Yes. Use Aider for quick edits where you want model choice, and Claude Code for complex multi-step tasks. They are different tools you open depending on the job.
+Aider is an open-source, model-agnostic assistant: you add files to its chat, it edits them and commits each change. Claude Code runs only Claude models, searches your project on its own, runs commands and connects to outside tools through MCP.
 
 ### Does Aider work with Claude models?
 
-Yes. Aider works with any LLM, including Claude, GPT, Gemini and local models. Claude Code works with Claude models only.
+Yes. Aider connects to almost any LLM, including Claude, GPT, Gemini and local models, and you pay for Claude through an Anthropic API key. Claude Code works with Claude models only.
 
-### Is Aider or Claude Code better for non-coders?
+### Is Aider still maintained?
 
-Claude Code. It has a desktop app, a web app and IDE extensions, while Aider is terminal-only and aimed at developers.
+Its latest packaged release is 0.86.2, published on February 12, 2026. Check the release history before you rely on it for a brand-new model.
