@@ -1,9 +1,20 @@
 ---
 title: "Synthesize User Research Into Findings Your Team Will Act On"
-description: "Eight hours of interview notes sitting in a folder? Paste them into Claude and get evidence-backed insights, design implications and an exec summary."
+seoTitle: "How to Synthesize User Research With Claude"
+description: "Paste your interview notes into Claude with the research question. Get 3 to 5 themes with quotes and counts, then check the quotes against your notes."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Claude plans and pricing"
+    url: "https://claude.com/pricing"
+  - title: "Granola"
+    url: "https://www.granola.ai"
 ---
 
+import { FaqSchema } from '@/components/faq-schema';
+
 <UseCaseMeta time="20 minutes" tools={["Claude.ai"]} />
+
+To synthesize user research with Claude, paste your raw notes into a chat along with the one question the research was meant to answer, and ask for 3 to 5 themes, each with exact quotes, a count of participants and a design implication. Then check every quote and every count against your notes before you share it. It works in the normal Claude app on the web, desktop or phone, with nothing to install. The Free plan has limited usage, so a long set of transcripts may need a paid plan or more than one sitting.
 
 <UseCaseWalkthrough
   steps={[
@@ -44,12 +55,15 @@ description: "Eight hours of interview notes sitting in a folder? Paste them int
 
 Paste this into Claude.ai with your notes in the placeholder. The more raw your notes, the better; Claude handles messy input well.
 
+Interview notes are full of personal details. Replace names with labels like P1 and P2, and read [what is safe to paste into Claude](/tutorials/what-is-safe-to-paste) before you paste.
+
 <PromptCard
   id="research-synthesis-primary"
   variant="primary"
   prompt={`I need to synthesize user research into a findings report.
 
 The research question we were trying to answer: [one sentence]
+Number of participants: [number], labeled P1, P2 and so on in my notes
 
 Here are my notes: [paste interview transcripts, session notes, survey responses, or a plain-English summary of what you observed and heard]
 
@@ -59,10 +73,17 @@ Please:
 3. Add an executive summary at the top (3 to 4 sentences: what we learned and what it means for our decisions)
 4. Flag anything where different users said contradictory things. Don't resolve those tensions; just surface them clearly.
 
+Rules:
+- Quote only words that appear in my notes exactly, and label each quote with the participant. If there is no exact quote, summarize without quotation marks.
+- For each theme, say how many participants it came from and which ones.
+- Mark every interpretation as yours, so nobody reads it as something a user said.
+
 Keep it to one page per theme maximum. This needs to be shareable with a team that won't read long documents.`}
 />
 
 ## What you get back
+
+This is an example from a made-up study with five participants. Your themes will come from your own notes.
 
 <FromClaude>
 
@@ -101,6 +122,19 @@ Users can complete the core task, but not without anxiety. The friction isn't in
 **Tension to surface:** P1 and P3 said error messages were clear and they recovered easily. P4 said the error message on the same step "didn't tell me what to fix." This may be a prior-experience effect: P1 and P3 had used similar tools before; P4 had not. Worth a follow-up round with less experienced users before assuming error messages are working.
 
 </FromClaude>
+
+## What to check in the result
+
+Claude writes a tidy report from messy notes. Tidy is not the same as right, so check these before anyone else reads it:
+
+- **Quotes.** Search your notes for each quoted sentence. Claude can tidy up or merge what people said and still put it in quotation marks. If the words are not in your notes, it is a paraphrase and should lose the quotation marks.
+- **Counts.** "Three of five participants" is easy to get wrong. Recount each one yourself.
+- **One loud voice.** A theme that rests on a single talkative participant is an anecdote. Ask "which participants support theme 2?" and look at the list.
+- **Findings mixed with advice.** "Users were unsure the form submitted" is a finding. "Add a success screen" is a recommendation. Make sure the report keeps them apart.
+- **Contradictions smoothed over.** If two participants disagreed, both views should still be there.
+- **Things nobody said.** Anything in the summary that you cannot trace to a line in your notes should be cut or marked as a guess.
+
+A fast way to do the first two: ask "List every quote in the report with the participant and the exact line in my notes it came from. Mark any you could not find."
 
 ## Variations
 
@@ -148,7 +182,9 @@ Help me write a findings report that presents this honestly without triggering d
 
 **Three interviews is not enough for "users feel."** If your sample is small, tell Claude and ask it to caveat accordingly. "Two of three participants said" is honest. "Users feel" from three people is not. The report will be more credible if it's accurate about its own limits.
 
-**Granola captures the raw material.** If you're running meetings or interviews and want automatic transcripts to paste into this workflow, [Granola](https://www.granola.ai?via=shadman-rahman) records and summarizes sessions in the background. The transcript is what you paste here.
+**Granola captures the raw material.** If you're running meetings or interviews and want automatic transcripts to paste into this workflow, [Granola](https://www.granola.ai?via=shadman-rahman) transcribes the conversation from your computer's audio and turns it into notes. The transcript is what you paste here. Get each participant's consent before you record.
+
+**Next step.** Findings feed a brief. See [write a design brief](/docs/workflows/write-a-design-brief), [prepare for a design review](/docs/workflows/prepare-for-a-design-review) and [run a product discovery sprint](/docs/workflows/run-a-product-discovery-sprint).
 
 ## Ready to try?
 
@@ -159,6 +195,7 @@ Help me write a findings report that presents this honestly without triggering d
   prompt={`I need to synthesize user research into a findings report.
 
 The research question we were trying to answer: [one sentence]
+Number of participants: [number], labeled P1, P2 and so on in my notes
 
 Here are my notes: [paste interview transcripts, session notes, survey responses, or a plain-English summary of what you observed and heard]
 
@@ -168,7 +205,55 @@ Please:
 3. Add an executive summary at the top (3 to 4 sentences: what we learned and what it means for our decisions)
 4. Flag anything where different users said contradictory things. Don't resolve those tensions; just surface them clearly.
 
+Rules:
+- Quote only words that appear in my notes exactly, and label each quote with the participant. If there is no exact quote, summarize without quotation marks.
+- For each theme, say how many participants it came from and which ones.
+- Mark every interpretation as yours, so nobody reads it as something a user said.
+
 Keep it to one page per theme maximum. This needs to be shareable with a team that won't read long documents.`}
 />
+
+## Questions people ask
+
+<FaqSchema
+  items={[
+    {
+      question: 'Can Claude synthesize user interviews?',
+      answer:
+        'Yes. Paste the transcripts or notes with the research question and ask for 3 to 5 themes, each with exact quotes, the number of participants behind it and a design implication. Then check the quotes and counts against your notes, because Claude can paraphrase inside quotation marks or miscount.',
+    },
+    {
+      question: 'How many interviews can I paste at once?',
+      answer:
+        'It depends on how long the transcripts are and on your plan\'s usage limits. If a chat cannot take everything, synthesize two or three interviews at a time, then paste the partial summaries into one chat and ask for the themes across them.',
+    },
+    {
+      question: 'Does Claude make up quotes from research notes?',
+      answer:
+        'It can. Claude may shorten, tidy or merge what participants said and still present it as a quote. Tell it to quote only exact words from your notes and to label each quote with the participant, then search your notes for every quote before you share the report.',
+    },
+    {
+      question: 'Do I need Claude Code or a paid plan for this?',
+      answer:
+        'No. This is a paste-and-ask job in the normal Claude app on the web, desktop or phone. The Free plan works with limited usage. A paid plan gives you more usage, which helps with long transcripts.',
+    },
+  ]}
+/>
+
+### Can Claude synthesize user interviews?
+
+Yes. Paste the transcripts or notes with the research question and ask for 3 to 5 themes, each with exact quotes, the number of participants behind it and a design implication. Then check the quotes and counts against your notes, because Claude can paraphrase inside quotation marks or miscount.
+
+### How many interviews can I paste at once?
+
+It depends on how long the transcripts are and on your plan's usage limits. If a chat cannot take everything, synthesize two or three interviews at a time, then paste the partial summaries into one chat and ask for the themes across them.
+
+### Does Claude make up quotes from research notes?
+
+It can. Claude may shorten, tidy or merge what participants said and still present it as a quote. Tell it to quote only exact words from your notes and to label each quote with the participant, then search your notes for every quote before you share the report.
+
+### Do I need Claude Code or a paid plan for this?
+
+No. This is a paste-and-ask job in the normal Claude app on the web, desktop or phone. The Free plan works with limited usage. A paid plan gives you more usage, which helps with long transcripts.
 
 <AuthorBio />

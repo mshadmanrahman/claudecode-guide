@@ -34,7 +34,7 @@ export function GitHubCta({ skill }: GitHubCtaProps) {
     <div className="not-prose mt-10 rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-6">
       <p className="text-xs font-semibold uppercase tracking-wide text-fd-muted-foreground mb-2 font-mono">Ready to install?</p>
       <p className="text-sm text-fd-muted-foreground mb-4">
-        PM Pilot lives on GitHub. Every skill is a plain markdown file you can read, edit, and install in under 5 minutes.
+        PM Pilot lives on GitHub. Every skill is a plain markdown file you can read, edit, and install in a few minutes.
       </p>
       <div className="flex flex-col gap-3 sm:flex-row">
         <a

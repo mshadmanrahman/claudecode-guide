@@ -1,9 +1,28 @@
 ---
 title: Turn a Jira Ticket Into a Working PR
-description: "Paste the ticket. Claude reads the codebase, asks two clarifying questions, proposes a plan and writes the code, so the ticket-to-PR gap shrinks."
+seoTitle: "Turn a Jira Ticket Into a PR With Claude Code"
+description: "Paste the ticket into Claude Code, point at the folder, and ask for a plan before any code. Then approve, run the tests and ask for the pull request."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Common workflows (create pull requests)"
+    url: "https://code.claude.com/docs/en/common-workflows"
+  - title: "Choose a permission mode (plan mode)"
+    url: "https://code.claude.com/docs/en/permission-modes"
+  - title: "Connect Claude Code to tools via MCP"
+    url: "https://code.claude.com/docs/en/mcp"
+  - title: "Claude Code overview"
+    url: "https://code.claude.com/docs/en/overview"
+  - title: "Claude connectors directory"
+    url: "https://claude.com/connectors"
+  - title: "Claude plans and pricing"
+    url: "https://claude.com/pricing"
 ---
 
+import { FaqSchema } from '@/components/faq-schema';
+
 <UseCaseMeta time="15 minutes" tools={["Claude Code"]} model="Claude (any)" />
+
+To turn a Jira ticket into a pull request, open Claude Code in your project, paste the full ticket, name the folder the code lives in, and ask for a plan and at most two questions before any code is written. When the plan is right, tell Claude to implement it, run the tests, and then say "create a pr". This job needs Claude Code, because Claude has to read and change your code. Claude Code is not part of the Free plan, and the normal Claude chat can only help with the ticket text, not the code.
 
 <UseCaseWalkthrough
   steps={[
@@ -44,6 +63,8 @@ description: "Paste the ticket. Claude reads the codebase, asks two clarifying q
 
 Paste the full ticket text. Don't summarize it.
 
+Run this inside Claude Code, started from your project folder. Claude Code runs in a terminal, in the VS Code and JetBrains extensions, in the Code tab of the Claude desktop app, and on the web. You do not need a Jira connection for this: copying the ticket text is enough.
+
 <PromptCard
   id="ticket-to-pr-primary"
   variant="primary"
@@ -61,6 +82,8 @@ Then stop. Wait for me to approve the plan before touching any code.`}
 />
 
 ## What you get back
+
+This is an example. The ticket, files and line numbers are made up.
 
 <FromClaude>
 
@@ -88,6 +111,31 @@ The ticket asks for a "digest mode" toggle on email preferences so users get one
 I won't touch code until you answer those.
 
 </FromClaude>
+
+## From plan to pull request
+
+The prompt stops at the plan on purpose. The rest is three short messages:
+
+1. **Answer the questions and approve.** "Skip empty digests. Use the existing job runner. Go ahead."
+2. **Make it prove the work.** "Run the tests for the files you changed and show me the output. Then list each acceptance criterion from the ticket and the test or line that covers it."
+3. **Open the PR.** "Create a pr. Put the ticket ID in the title and list what you did not do." Anthropic's docs give "create a pr" as the direct way to ask. Claude creates it with `gh pr create` (or `glab mr create` on GitLab), so check that the tool is installed and signed in on your machine.
+
+If you want a firmer stop than "wait for me," use [plan mode](/docs/foundations/plan-mode). Press `Shift+Tab` until the status bar shows plan mode, or start the message with `/plan`. In plan mode Claude reads and proposes, and edits through its file tools are normally blocked until you approve.
+
+## What to check in the result
+
+- **The plan names real files.** Open two of the files it lists. If a path does not exist, Claude guessed and the plan needs another pass.
+- **Every acceptance criterion is covered.** Compare the ticket line by line with the diff. Missing criteria are easier to spot than wrong code.
+- **The assumptions are yours.** Defaults Claude chose, like a send time or a skipped backfill, are product decisions. Confirm them or take them to the ticket's owner.
+- **The tests ran.** Look for the actual test output, not a sentence saying they pass.
+- **The diff stays in scope.** Unrelated renames, reformatting or dependency changes do not belong in this PR. Ask Claude to revert them.
+- **The PR description is true.** It should describe what the diff does, including what was left out.
+
+[Review your branch before pushing](/docs/workflows/review-your-branch-before-pushing) is a fuller checklist for the last step.
+
+## Let Claude read the ticket itself
+
+Pasting works everywhere. If you would rather type "implement PROJ-123", Claude needs a Jira connection. Anthropic's connectors directory lists an Atlassian connector that can search, read and update Jira. Add it at claude.ai under **Customize**, then **Connectors**, and sign in to Atlassian. Connectors you add there show up in Claude Code when you are signed in with your Claude account (not an API key). Run `/mcp` in Claude Code to see whether it loaded. On a Team or Enterprise plan, an Owner adds the connector for the organization first. For other ways to connect tools, see [MCP servers](/docs/patterns/mcp-servers).
 
 ## Variations
 
@@ -122,7 +170,7 @@ If the ticket is genuinely unbuildable as written, say that and tell me what's m
 <PromptCard
   id="ticket-to-pr-v3"
   variant="variation"
-  kicker="PM drafting a ticket from a Slack thread"
+  kicker="PM drafting a ticket from a Slack thread (works in the Claude app)"
   prompt={`Here's a Slack thread where someone described a problem. I need to turn it into a Jira ticket the engineering team can pick up.
 
 [paste the Slack thread]
@@ -136,7 +184,7 @@ If anything in the thread is contradictory or missing, flag it instead of guessi
 
 **Point it at the right folder.** Claude is good at finding related files once it's started, less good at guessing which corner of a monorepo to start in.
 
-**Tell it to plan before coding.** Default behavior is to start writing immediately. The "stop and wait" instruction is what saves you from a 400-line diff that solved the wrong problem.
+**Tell it to plan before coding.** Without that instruction, Claude may start writing right away. The "stop and wait" instruction is what saves you from a long diff that solved the wrong problem.
 
 **If the ticket is vague, ask Claude to list assumptions.** A list of assumptions is much easier to correct than a half-built feature based on the wrong ones.
 
@@ -158,5 +206,48 @@ Before you write any code, do this:
 
 Then stop. Wait for me to approve the plan before touching any code.`}
 />
+
+## Questions people ask
+
+<FaqSchema
+  items={[
+    {
+      question: 'Can Claude Code read a Jira ticket directly?',
+      answer:
+        'Yes, if Jira is connected. Anthropic\'s connectors directory lists an Atlassian connector that can search, read and update Jira, and connectors added in claude.ai are available in Claude Code when you sign in with your Claude account. Without it, paste the full ticket text, which works just as well for one ticket.',
+    },
+    {
+      question: 'Can Claude Code open the pull request for me?',
+      answer:
+        'Yes. Ask it to create a pr once the change is ready. Claude Code creates it with gh pr create on GitHub or glab mr create on GitLab, so check that the tool is installed and signed in. Read the diff and the description before you ask for review.',
+    },
+    {
+      question: 'How do I stop Claude Code from writing code before I approve the plan?',
+      answer:
+        'Say so in the prompt (propose a plan, then stop and wait), or use plan mode. Press Shift+Tab until the status bar shows plan mode, or start your message with /plan. In plan mode, edits through Claude\'s file tools are normally blocked until you approve.',
+    },
+    {
+      question: 'Can I do this in the normal Claude app instead of Claude Code?',
+      answer:
+        'Only the writing parts. The Claude app can draft a ticket from a Slack thread, write acceptance criteria or outline an approach from pasted text. Reading your codebase, changing files, running tests and opening the PR need Claude Code, which is not included in the Free plan.',
+    },
+  ]}
+/>
+
+### Can Claude Code read a Jira ticket directly?
+
+Yes, if Jira is connected. Anthropic's connectors directory lists an Atlassian connector that can search, read and update Jira, and connectors added in claude.ai are available in Claude Code when you sign in with your Claude account. Without it, paste the full ticket text, which works just as well for one ticket.
+
+### Can Claude Code open the pull request for me?
+
+Yes. Ask it to create a pr once the change is ready. Claude Code creates it with gh pr create on GitHub or glab mr create on GitLab, so check that the tool is installed and signed in. Read the diff and the description before you ask for review.
+
+### How do I stop Claude Code from writing code before I approve the plan?
+
+Say so in the prompt (propose a plan, then stop and wait), or use plan mode. Press Shift+Tab until the status bar shows plan mode, or start your message with /plan. In plan mode, edits through Claude's file tools are normally blocked until you approve.
+
+### Can I do this in the normal Claude app instead of Claude Code?
+
+Only the writing parts. The Claude app can draft a ticket from a Slack thread, write acceptance criteria or outline an approach from pasted text. Reading your codebase, changing files, running tests and opening the PR need Claude Code, which is not included in the Free plan.
 
 <AuthorBio />

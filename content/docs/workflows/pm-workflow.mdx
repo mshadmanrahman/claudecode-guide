@@ -1,7 +1,55 @@
 ---
 title: "Claude Code for Product Managers"
-description: "No codebase access needed. How PMs use Claude to draft specs, synthesize research, write stakeholder updates and prepare for meetings in less time."
+seoTitle: "Claude Code for Product Managers: A Week of PM Work"
+description: "What a product manager does with Claude in a week: PRDs, research synthesis, meeting prep, status updates, and asking the codebase questions. Prompts to copy."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Claude Code overview"
+    url: "https://code.claude.com/docs/en/overview"
+  - title: "Use Claude Code in the cloud"
+    url: "https://code.claude.com/docs/en/claude-code-on-the-web"
+  - title: "Connectors directory"
+    url: "https://claude.com/connectors"
+  - title: "Use connectors to extend Claude's capabilities"
+    url: "https://support.claude.com/en/articles/11176164-pre-built-web-connectors-using-remote-mcp"
+  - title: "Connect Claude Code to tools via MCP"
+    url: "https://code.claude.com/docs/en/mcp"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+A product manager can do most of the week's writing in the normal Claude app with nothing installed: paste your notes, and get a PRD, a research summary, a meeting brief, a status update or a decision record. Claude Code adds one thing chat can't do. It reads your team's real repository, so you can ask "how does checkout work today?" or "what shipped this week?" and get an answer from the code. Claude Code needs a paid Claude plan, and you can use it without a terminal in the Claude desktop app's **Code** tab or in a browser at claude.ai/code.
+
+Start with this prompt in the normal app. It works on the free plan.
+
+```text
+I'm a product manager. Here are my rough notes on [feature or problem]:
+
+[paste everything: chat threads, design comments, call notes, your own bullets]
+
+Before you write anything, ask me the 3 questions whose answers would most
+change the scope. After I answer, write a one-page PRD with these sections:
+Problem, Who it's for, Success metric, In scope, Out of scope, Open questions.
+Mark anything you assumed with [ASSUMED] so I can check it.
+```
+
+Before you paste work notes, read [what is safe to paste into Claude](/tutorials/what-is-safe-to-paste). Then check the draft: every `[ASSUMED]` tag, any number you didn't supply, and the out-of-scope list, which only you can decide.
+
+This page is the practical week. For the method behind it (capture, context, create, check, compound) and the eight PM documents it fits best, read [the 5C Loop for product managers](/docs/frameworks/for-pms).
+
+## The week at a glance
+
+| Day | Job | Where it runs | Full walkthrough |
+|---|---|---|---|
+| Monday | Find out what shipped and what's stuck | Claude Code (reads the repo), or paste your tracker export into the app | [Catch up on a codebase](/docs/workflows/catch-up-on-a-codebase-after-a-week-away) |
+| Tuesday | Turn rough notes into a PRD | Normal Claude app | [Write a PRD from rough notes](/docs/workflows/write-a-prd-from-rough-notes) |
+| Wednesday | Synthesize user interviews | Normal Claude app | [Synthesize user research](/docs/workflows/synthesize-user-research-into-findings) |
+| Thursday | Prepare for a review or a 1:1 | Normal Claude app | [Roadmap review](/docs/workflows/prepare-for-a-roadmap-review), [1:1 prep](/docs/workflows/walk-into-your-1on1-prepared) |
+| Friday | Status update and decision records | Normal Claude app | On this page |
+
+The days are a way to organize the page, not a schedule to follow. Take the job you have today.
 
 ## You don't need a terminal. You need a workflow.
 
@@ -9,29 +57,47 @@ Most PM guides for AI tools assume you have access to the codebase, a local dev 
 
 Claude.ai is enough to do most of what follows. You paste context, Claude asks clarifying questions, you get something useful back. The value isn't in the technical interface; it's in what you do with the output.
 
-Here are the five PM tasks where Claude saves the most time.
+---
+
+## Monday: find out what shipped and what's stuck
+
+This is the one job where Claude Code beats the chat app, because the answer is in the repository and not in anyone's notes.
+
+**With Claude Code.** Open the desktop app's **Code** tab and choose the project folder, or go to claude.ai/code and pick the GitHub repository. Ask someone on the team for read access to the repo first if you don't have it. Then:
+
+```text
+I'm the product manager for this codebase, not an engineer. Don't change any files.
+
+Read the git log for the last 7 days and the files that changed most.
+Tell me, in plain language with no code:
+1. What shipped, grouped by feature area
+2. What looks started but unfinished
+3. Anything a customer would notice
+
+For each item, name the file or commit you got it from so I can ask the right engineer.
+```
+
+**Without it.** Export this week's tickets from your tracker, paste them into the normal app, and ask for the same three lists. You get what the tickets say, which is not always what the code does.
+
+**What to check:** Claude reads code and commit messages. It doesn't know what is live in production, and the "why" behind a change is often its guess. Confirm anything you plan to repeat to a customer or an executive with the engineer who wrote it.
+
+The same setup answers product questions all week: "What happens today when a user's card is declined?", "Which settings can an admin change?", "Is there already an export for this data?" Ask for the file behind each answer.
 
 ---
 
-## 1. Writing specs and PRDs
+## Tuesday: writing specs and PRDs
 
 The hardest part of writing a PRD isn't the writing. It's making the decisions the document forces you to make: what's in scope, what success looks like, what you're explicitly leaving out.
 
-Paste your rough notes and half-formed thinking into Claude and ask it to clarify scope before it writes anything. The questions it asks are often more valuable than the draft it produces.
+Paste your rough notes and half-formed thinking into Claude and ask it to clarify scope before it writes anything. The questions it asks are often more valuable than the draft it produces. The prompt at the top of this page is the one to use.
 
-```text
-Here are my rough notes on the notification redesign...
-[paste everything: Slack threads, Figma comments, your notes]
-Ask me 3 questions to sharpen scope, then write a PRD.
-```
-
-Claude comes back with questions about the primary user, the success metric and hard constraints like Zendesk, then writes the problem statement, user stories, success metrics, out of scope and open questions. Expect about 15 minutes instead of 3 hours.
+**What to check:** success metrics Claude proposed that you can't measure, requirements that appear in the draft but in none of your notes, and constraints it didn't know about (a vendor contract, a legal review, a team that's fully booked).
 
 Full walkthrough with prompts: [Write a PRD from rough notes](/docs/workflows/write-a-prd-from-rough-notes).
 
 ---
 
-## 2. Synthesizing user research
+## Wednesday: synthesizing user research
 
 After interviews, you have transcripts. Before insights, you have hours of synthesis work. Claude compresses that.
 
@@ -39,74 +105,164 @@ Paste your raw notes and tell Claude the research question you were trying to an
 
 ```text
 Research question: why do users abandon during checkout?
-Notes: [paste your interview transcripts or summaries]
-Group into 3-5 themes. Quote users. Flag contradictions.
+
+Notes from 6 interviews, one block per participant, labeled P1 to P6:
+[paste your transcripts or notes]
+
+Group what you find into 3 to 5 themes. For each theme give:
+- A one-sentence finding
+- Which participants support it (P1, P4...)
+- One or two quotes, copied word for word from the notes above
+- Any participant who contradicts it
+
+Don't count a theme as strong if only one participant raised it.
 ```
+
+**What to check:** search your notes for every quote. Each one should be word for word and belong to the participant named. Check the participant counts too, and remove names and other personal details before you paste.
 
 Full walkthrough with prompts: [Synthesize user research into findings](/docs/workflows/synthesize-user-research-into-findings).
 
 ---
 
-## 3. Preparing for meetings
+## Thursday: preparing for meetings
 
 The meeting prep problem is simple: you need context from four different places, ten minutes before the call, and you don't have it.
 
-Claude doesn't have calendar access by default, but you can give it the context. Paste the person's name, your last meeting notes, any open items, and the current project state. Ask for a one-page brief.
+Claude doesn't see your calendar or your notes unless you connect them or paste them in. Pasting is the fastest way to start: the person's role, your last meeting notes, any open items, and the current project state. Ask for a one-page brief.
+
+An example with made-up names. Swap in your own:
 
 ```text
 Prep me for my 1:1 with Sarah in 30 minutes.
 Last meeting (3 weeks ago): she took over the dashboard project from Marcus.
 Open items: I owe her the roadmap one-pager. She owes me scope clarity.
-Generate: recent context, open items, 3 questions to ask, 2 things to be ready to answer.
+Write a one-page brief with: recent context, open items by owner,
+3 questions I should ask, and 2 things I should be ready to answer.
+Use only what I've given you. If something is missing, list it under "Gaps".
 ```
 
-Full walkthrough with prompts: [Walk into your 1:1 already prepared](/docs/workflows/walk-into-your-1on1-prepared).
+**What to check:** the brief should contain nothing you didn't give it. If a "recent context" line surprises you, Claude filled a gap. Delete it.
+
+Full walkthroughs: [Walk into your 1:1 already prepared](/docs/workflows/walk-into-your-1on1-prepared), [prepare for a roadmap review](/docs/workflows/prepare-for-a-roadmap-review), and for designers, [prepare for a design review](/docs/workflows/prepare-for-a-design-review).
 
 ---
 
-## 4. Writing stakeholder updates
+## Friday: writing stakeholder updates
 
 Status updates take too long and get ignored anyway. The problem is usually that they're written for the writer, not the reader. Claude helps you flip that.
 
 Tell it what happened this week, who the audience is, and what they care about. Ask for a one-paragraph update that leads with the decision or blocker, not the activity.
 
+An example with made-up details:
+
 ```text
-Write a weekly status update for my exec audience.
+Write a weekly status update for my VP of Product.
+They care about delivery dates and blockers, not process.
+
 This week: shipped the notification redesign (2 weeks late).
-Next week: A/B test goes live. Blocker: legal review on copy.
-Audience: VP of Product. They care about delivery dates and blockers, not process.
+Next week: A/B test goes live.
+Blocker: legal review on the copy, no date yet.
+
+One paragraph, under 120 words. Lead with the blocker and what I need from them.
+Don't soften the delay and don't add anything I didn't tell you.
 ```
 
----
+**What to check:** dates, the size of the delay, and tone. Make sure the bad news is stated as plainly as you'd say it out loud.
 
-## 5. Turning decisions into records
+## Friday: turning decisions into records
 
 The most expensive PM failure mode isn't making bad decisions. It's not recording why decisions were made, so teams relitigate them six months later.
 
 After any meaningful decision, ask Claude to write a decision record: the context, the options considered, the choice made, and the reasoning. Paste it into Confluence or Notion. Future you will thank you.
 
+An example with made-up details:
+
 ```text
 Write a decision record for: we cut the search filter feature from V1.
-Context: team was 2 weeks behind. Filters affect <5% of users. We can add in V1.1.
+Context: the team was 2 weeks behind. Filters are used by a small share of users. We can add them in V1.1.
 Options we considered: cut entirely, ship behind a flag, delay V1.
+Who decided: [names and roles]. Date: [date].
+
+Sections: Decision, Context, Options considered, Why this one, What would make us revisit it.
+If I didn't give you a reason for rejecting an option, ask me. Don't invent one.
 ```
+
+**What to check:** the reasons for the rejected options. Those are the lines people will quote later, and you need them to be the real ones.
 
 ---
 
+## What Claude Code adds for a PM
+
+You can skip this section and still get everything above.
+
+| You want | What to use | Caveat |
+|---|---|---|
+| Answers from the real code | Claude Code in the desktop app's **Code** tab, or claude.ai/code for a GitHub repository | Paid Claude plan. You need access to the repo |
+| Claude to read Jira, Confluence, Slack, Google Drive or Notion directly | Connectors, added from the connectors directory in the Claude app | Available on the free plan too. On Team and Enterprise plans an Owner may have to enable a connector first. Claude sees only what your own account can see |
+| The same connectors inside Claude Code | Sign in to Claude Code with your claude.ai account | Connectors you added in the app show up there automatically |
+| To stop re-pasting your product background | A project in the Claude app, with your product docs in it | Free plans get up to 5 projects |
+| To stop re-explaining the repo to Claude Code | A `CLAUDE.md` file in the project | See [stop re-explaining your project](/docs/workflows/stop-reexplaining-your-project) |
+
+When you use Claude Code on a repo you don't own, say "don't change any files" in the prompt, or switch to [plan mode](/docs/foundations/plan-mode), so a question never turns into an edit.
+
 ## Starting point
 
-If you haven't used Claude for PM work before, start with the PRD workflow. It's the clearest demonstration of how much time the clarifying-questions step saves. After one session, you'll understand why PMs who do this don't go back.
+If you haven't used Claude for PM work before, start with the PRD workflow. It's the clearest demonstration of what the clarifying-questions step does for a document.
 
 - [Write a PRD from rough notes](/docs/workflows/write-a-prd-from-rough-notes)
 - [Synthesize user research into findings](/docs/workflows/synthesize-user-research-into-findings)
 - [Walk into your 1:1 already prepared](/docs/workflows/walk-into-your-1on1-prepared)
+- [Run a product discovery sprint](/docs/workflows/run-a-product-discovery-sprint)
 
 If you want the daily system that ties all of this together, with habits that compound over weeks: [The Daily Practice](/docs/workflows/daily-practice).
 
 ## Capture your meetings automatically
 
-If you're running discovery interviews, stakeholder calls, or 1:1s and want the raw material for synthesis without manual transcription, [Granola](https://www.granola.ai?via=shadman-rahman) runs in the background and produces clean notes you can paste straight into any of these workflows.
+If you're running discovery interviews, stakeholder calls, or 1:1s and want the raw material for synthesis without manual transcription, [Granola](https://www.granola.ai?via=shadman-rahman) is an AI notepad for meetings. Its notes paste straight into any of these workflows.
 
 ## Want to prototype your ideas too?
 
-If you're a PM who also wants to ship quick prototypes without writing code, [Lovable](https://lovable.link/4IOZkKK) lets you go from idea to working app in minutes. Use Claude for PM workflows and Lovable for rapid prototyping. (20% off your first month with that link.)
+If you're a PM who also wants to try quick prototypes without writing code, [Lovable](https://lovable.link/4IOZkKK) is an app builder that works from a description. Use Claude for PM workflows and Lovable for prototyping. (20% off your first month with that link.)
+
+## Questions people ask
+
+<FaqSchema
+  items={[
+    {
+      question: 'Do product managers need Claude Code, or is the Claude app enough?',
+      answer:
+        'The Claude app is enough for PRDs, research synthesis, meeting prep, status updates and decision records. Claude Code is worth adding when you want answers from the real codebase, such as what shipped this week or how a feature works today, without waiting for an engineer.',
+    },
+    {
+      question: 'Can a product manager use Claude Code without a terminal?',
+      answer:
+        'Yes. Claude Code runs in the Code tab of the Claude desktop app and in a browser at claude.ai/code, where it works on a GitHub repository in the cloud. Both need a paid Claude plan. You also need read access to your team repository.',
+    },
+    {
+      question: 'How do I write a PRD with Claude?',
+      answer:
+        'Paste all your rough notes, ask Claude to ask you the three questions that would most change the scope, answer them, and then ask for a one-page PRD with problem, audience, success metric, in scope, out of scope and open questions. Have it mark every assumption so you can check each one.',
+    },
+    {
+      question: 'Can Claude read my Jira tickets and Slack threads?',
+      answer:
+        'Yes, through connectors. Atlassian (Jira and Confluence), Slack, Google Drive and Notion are in the Claude connectors directory. On Team and Enterprise plans an Owner may need to enable a connector before you can use it. Claude can only reach what your own account can reach.',
+    },
+  ]}
+/>
+
+### Do product managers need Claude Code, or is the Claude app enough?
+
+The Claude app is enough for PRDs, research synthesis, meeting prep, status updates and decision records. Claude Code is worth adding when you want answers from the real codebase, such as what shipped this week or how a feature works today, without waiting for an engineer.
+
+### Can a product manager use Claude Code without a terminal?
+
+Yes. Claude Code runs in the **Code** tab of the Claude desktop app and in a browser at claude.ai/code, where it works on a GitHub repository in the cloud. Both need a paid Claude plan. You also need read access to your team repository.
+
+### How do I write a PRD with Claude?
+
+Paste all your rough notes, ask Claude to ask you the three questions that would most change the scope, answer them, and then ask for a one-page PRD with problem, audience, success metric, in scope, out of scope and open questions. Have it mark every assumption so you can check each one.
+
+### Can Claude read my Jira tickets and Slack threads?
+
+Yes, through connectors. Atlassian (Jira and Confluence), Slack, Google Drive and Notion are in the Claude connectors directory. On Team and Enterprise plans an Owner may need to enable a connector before you can use it. Claude can only reach what your own account can reach.

@@ -1,29 +1,95 @@
 ---
 title: Running Claude Code Without a Full Laptop
-description: "Claude Code runs almost anywhere: GitHub Codespaces, Raspberry Pi, Docker containers, your phone via DeX. Here's the setup for each."
+seoTitle: "Run Claude Code on a Phone, Codespaces or Raspberry Pi"
+description: "Run Claude Code with no laptop: in the browser at claude.ai/code, in the Claude phone app, in GitHub Codespaces, on a Raspberry Pi or in a container."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Use Claude Code in the cloud"
+    url: "https://code.claude.com/docs/en/claude-code-on-the-web"
+  - title: "Claude Code on mobile"
+    url: "https://code.claude.com/docs/en/mobile"
+  - title: "Remote Control"
+    url: "https://code.claude.com/docs/en/remote-control"
+  - title: "Platforms and integrations"
+    url: "https://code.claude.com/docs/en/platforms"
+  - title: "Advanced setup"
+    url: "https://code.claude.com/docs/en/setup"
+  - title: "Authentication"
+    url: "https://code.claude.com/docs/en/authentication"
+  - title: "Development containers"
+    url: "https://code.claude.com/docs/en/devcontainer"
+  - title: "SSH sessions in Claude Desktop"
+    url: "https://code.claude.com/docs/en/desktop-ssh"
+  - title: "GitHub Codespaces billing"
+    url: "https://docs.github.com/en/billing/concepts/product-billing/github-codespaces"
+  - title: "Understanding the codespace lifecycle"
+    url: "https://docs.github.com/en/codespaces/about-codespaces/understanding-the-codespace-lifecycle"
+  - title: "Setting your timeout period for GitHub Codespaces"
+    url: "https://docs.github.com/en/codespaces/setting-your-user-preferences/setting-your-timeout-period-for-github-codespaces"
+  - title: "Samsung DeX"
+    url: "https://www.samsung.com/us/apps/dex/"
+  - title: "1Password CLI: op run"
+    url: "https://developer.1password.com/docs/cli/reference/commands/run/"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+You don't need a laptop, or any install, to run Claude Code. Open [claude.ai/code](https://claude.ai/code) in a browser, or the **Code** tab in the Claude app for iOS or Android, connect a GitHub repository and describe the task. Claude works on a cloud machine that Anthropic runs, and the session keeps going after you close the tab. This needs a paid Claude plan (Pro, Max, Ultra, Team, or an Enterprise seat that includes Claude Code). If you want Claude Code on a machine you control, the rest of this page covers GitHub Codespaces, a Raspberry Pi and a container.
+
+## Which setup for which situation
+
+| Setup | Where Claude runs | What you need | Keeps working when you close your device |
+|---|---|---|---|
+| Cloud session (claude.ai/code or the phone app) | A cloud machine Anthropic manages | Paid Claude plan, a GitHub repository | Yes |
+| Remote Control | Your own computer, driven from a phone or browser | Paid Claude plan, your computer left on with Claude Code running | Only while that computer stays on |
+| GitHub Codespaces | A GitHub cloud machine | GitHub account, Claude plan or API key | Until the idle timeout stops it (30 minutes by default) |
+| Raspberry Pi or home server | Your own always-on machine | 64-bit OS, 4 GB of RAM or more | Yes, with a terminal multiplexer such as tmux |
+| Container | Wherever the container runs | Docker, a token or API key passed in at run time | Depends on the host |
+
+Start with the first row. Move down only when you need something it doesn't give you: a repository that isn't on GitHub, your own tools and files, or a machine inside your network.
+
+## The no-setup route: a cloud session
+
+1. Go to [claude.ai/code](https://claude.ai/code), or open the Claude app on your phone and tap **Code**.
+2. Connect GitHub when asked. A session can clone any public repository. For a private one, install the Claude GitHub App on the account that owns it.
+3. Pick a repository and branch, describe the task and send it.
+4. Come back later from any device. Claude pushes its work to a branch for you to review.
+
+There's no separate charge for the cloud machine. A cloud session counts toward your plan's usage limits like the rest of your Claude use. Two limits to know before you rely on it: cloning in Anthropic's cloud and opening pull requests need GitHub, and on Team and Enterprise plans an Owner has to turn on the GitHub connector first.
+
+If the work needs files or tools that only exist on your own computer, use Remote Control instead. Run `claude remote-control` in the project folder on that computer (or `/remote-control` in a session that's already open), then pick the session in the Claude app's **Code** tab. The work stays on your machine and your phone is the window into it. Remote Control needs a claude.ai login, not an API key, and on Team and Enterprise an Owner has to enable it.
+
+For how the surfaces compare, see [which Claude Code interface to use](/docs/foundations/which-interface).
 
 ## The constraint most guides assume away
 
 Every Claude Code tutorial assumes you have a MacBook in front of you. A lot of people don't. You might be on a budget machine that can't run a local Node server smoothly. You might want to code from your phone on the go. You might want a persistent session that stays alive even when your laptop is closed.
 
-All of these are solved. Claude Code runs on macOS, Linux, WSL and Windows, including cloud machines and containers, and the agent behavior is identical whether you're local or remote. The setup is different; the output is the same.
+All of these are solved. Claude Code runs on macOS, Linux, WSL and Windows, including cloud machines and containers, and it's the same engine on every surface. The setup is different; the output is the same.
 
-## GitHub Codespaces (most practical for most people)
+## GitHub Codespaces (a full cloud machine you control)
 
-Codespaces gives you a full cloud dev environment tied to any GitHub repo. Specs go up to 32 CPU / 64GB RAM. Your environment persists between sessions. You access it from any browser or the VS Code extension.
+Codespaces gives you a cloud dev environment tied to any GitHub repo, with machine types from 2 cores to 32 cores. You open it from a browser or from VS Code.
 
-Setting up Claude Code in Codespaces:
+The cleanest way to add Claude Code is Anthropic's Dev Container Feature. Save this as `.devcontainer/devcontainer.json` in the repository, then create (or rebuild) the Codespace:
+
+```json
+{
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+  }
+}
+```
+
+In Codespaces and VS Code, the feature also adds the Claude Code extension, so you get the panel as well as the terminal. If you'd rather not touch the repository, install by hand in the Codespace terminal:
 
 ```bash
-# In your Codespaces terminal
 curl -fsSL https://claude.ai/install.sh | bash
-export ANTHROPIC_API_KEY=your-key
-
-# Persist across sessions by adding to .bashrc
-echo 'export ANTHROPIC_API_KEY=your-key' >> ~/.bashrc
-echo 'alias cc=claude' >> ~/.bashrc
+claude
 ```
+
+The first time you run `claude`, it asks you to log in. With a Claude plan, sign in with your claude.ai account: if no browser opens, copy the login URL from the terminal, sign in there, and paste the code back. You only need `ANTHROPIC_API_KEY` if you pay through the Claude Console instead of a plan.
 
 <ClaudeCodeMock steps={[
   { kind: 'prompt', text: 'review the auth flow and flag anything risky' },
@@ -35,26 +101,27 @@ echo 'alias cc=claude' >> ~/.bashrc
 
 This is the same session from a phone: open your repo on github.com, start a Codespace in the mobile browser, and run `claude` in its terminal.
 
-The major advantage over running locally: the Codespace keeps running after you close your browser. You can start a long agent task on your lunch break and check the results hours later from a different device.
+**It does not run forever.** Closing the browser tab doesn't stop a Codespace, but the idle timeout does. By default a Codespace stops after 30 minutes without activity. You can raise that to as much as 240 minutes in your GitHub settings, and terminal output counts as activity, so a session that is still printing keeps it awake. Whatever you set, a Codespace stops after 12 hours and has to be restarted. For work that should outlive all of that, use a cloud session.
 
-**Cost:** Codespaces charges by compute-hours. The free tier (60 hours/month for GitHub Free accounts) covers moderate use. If you are running Claude Code agents for hours at a time, a 4-core instance costs roughly $0.18/hour, substantially cheaper than a new MacBook.
+**Cost:** GitHub Free personal accounts include 120 core-hours of Codespaces compute a month, which is 60 hours on the smallest 2-core machine. Past that, a 2-core machine is $0.18 an hour and a 4-core machine is $0.36 an hour. A Codespace you forgot to stop is billed until it times out. Organization accounts get no free quota.
 
-**Pro tip:** Use the VS Code `claude-code` extension in the browser-based Codespace. It integrates the file tree and terminal so you're not tab-switching between browser windows.
+**Keep the login.** In Codespaces, `~/.claude` survives a stop and start but is cleared when you rebuild the container. To stay signed in across Codespaces, run `claude setup-token` on a machine with a browser, then save the token as a Codespaces secret named `CLAUDE_CODE_OAUTH_TOKEN`.
 
 ## Raspberry Pi (for persistent, always-on sessions)
 
-The Pi is unusual as a dev machine, but it makes sense as a persistent Claude Code server: it runs 24/7 on your home network, draws ~5W of power, and costs nothing after the initial hardware purchase. You SSH in from anywhere.
+The Pi is unusual as a dev machine, but it makes sense as a persistent Claude Code server: it runs all day on your home network and you SSH in when you need it.
 
-This has actually been tested and documented by the community. The community setup used a Raspberry Pi 4 (4GB RAM) with Debian 13 (aarch64) and Node v20. Today Claude Code's native installer supports ARM64 Linux and doesn't need Node.
+Anthropic's docs don't name the Raspberry Pi. They list requirements: an x64 or ARM64 processor, 4 GB of RAM or more, and Debian 10 or later (or Ubuntu 20.04 or later). So you need a Pi with at least 4 GB of RAM running a 64-bit OS. A 32-bit OS won't work. The native installer supports ARM64 Linux and doesn't need Node.
 
 ```bash
 # On your Pi
 curl -fsSL https://claude.ai/install.sh | bash
 
-# Set your key and start a session
-export ANTHROPIC_API_KEY=your-key
+# Start a session and log in
 claude
 ```
+
+On a Pi with no screen, the browser won't open. Copy the login URL the terminal shows, sign in on another device and paste the code back into the terminal.
 
 <ClaudeCodeMock cwd="~/projects/my-app" steps={[
   { kind: 'prompt', text: 'catch me up on what changed since last Tuesday' },
@@ -62,61 +129,115 @@ claude
   { kind: 'say', text: '5 commits since Tuesday: the auth refactor, 2 bug fixes and 1 new endpoint.' },
 ]} />
 
-What works well: code review, reading large codebases, writing documentation, analyzing git history. What to avoid: tasks that require many parallel file writes (Pi's SD card I/O is slow) and sub-agent heavy workloads (RAM gets tight).
+A Pi at the 4 GB minimum has little room to spare, so run one session at a time and go easy on subagents.
 
-If you install with npm instead, you may hit a permissions issue. Don't fix it with `sudo`; switch to the native installer. The community guide (linked in the repo referenced at the end of this page) walks through the full Pi setup.
+If you install with npm instead, you may hit a permissions issue. Don't fix it with `sudo`; switch to the native installer.
+
+To reach the Pi from your phone without opening SSH to the internet, start `claude remote-control` on it and pick the session in the Claude app. The Claude desktop app can also start a session on any machine you can `ssh` into, from the **Code** tab.
 
 ## Docker container (cleanest isolation)
 
-If you want a repeatable, portable environment with no dependency bleed, Docker is the right answer. The `claude-in-box` project (MIT licensed) packages Claude Code into a Docker container with multi-session support, hook management, and a web UI for managing sessions, and it runs on a Raspberry Pi.
+If you want a repeatable, portable environment with no dependency bleed, a container is the right answer. For a dev container that your editor attaches to, use the Dev Container Feature shown in the Codespaces section. It works the same on your own machine.
 
-npm still works well in containers and CI, as long as the image has Node.js 18 or later. The native installer works too if you'd rather skip Node.
+For a plain image, npm still works well in containers and CI, as long as the image has Node.js 18 or later. Use a Debian-based image. Claude Code needs `bash` or `zsh`, and Alpine images don't include `bash` by default.
 
 ```dockerfile
 # Minimal Dockerfile for Claude Code
-FROM node:20-alpine
-RUN npm install -g @anthropic-ai/claude-code
+FROM node:20-slim
+RUN npm install -g @anthropic-ai/claude-code@latest
 WORKDIR /workspace
-ENV ANTHROPIC_API_KEY=""
 CMD ["claude"]
 ```
 
 ```bash
-# Run with your local directory mounted
+# Build it, then run with your local directory mounted
+docker build -t my-claude-code .
 docker run -it \
-  -e ANTHROPIC_API_KEY=your-key \
-  -v $(pwd):/workspace \
-  claude-in-box
+  -e CLAUDE_CODE_OAUTH_TOKEN \
+  -v "$(pwd)":/workspace \
+  my-claude-code
 ```
 
-The Docker approach is also the right choice for CI/CD integration. You can run Claude Code as a step in your GitHub Actions workflow: reviewing a PR, generating test cases for new code, or checking for security issues before merge.
+`-e CLAUDE_CODE_OAUTH_TOKEN` passes the variable from your shell into the container without writing it into the image. Swap in `-e ANTHROPIC_API_KEY` if you use a Console key.
+
+A container limits what Claude can touch, but it is not a guarantee. Anthropic's own warning: only use dev containers with repositories you trust, and don't mount host secrets such as `~/.ssh` into them.
+
+The container approach is also the right choice for CI. You can run Claude Code as a step in a GitHub Actions workflow: reviewing a PR, generating test cases for new code, or checking for security issues before merge. See [Claude Code in CI/CD](/docs/workflows/ci-cd).
 
 ## Phone + DeX + Codespaces (no laptop at all)
 
-Samsung DeX turns a Galaxy phone into a desktop. Connect it to a monitor and keyboard, open the browser, and you have a full Codespace running Claude Code from your pocket.
+Samsung DeX turns a compatible Galaxy phone or tablet into a desktop workstation. Connect it to a monitor and keyboard, open the browser, and you have a Codespace running Claude Code from your pocket.
 
-This is not a hack. People are doing it for full-time development. The constraint is that you're working in a browser-based VS Code, so anything that needs native OS access (like running a local dev server) needs to happen inside the Codespace itself. For Claude Code specifically, everything works: file reads, edits, terminal commands, sub-agents.
+The constraint is that you're working in a browser-based VS Code, so anything that needs native OS access (like running a local dev server) has to happen inside the Codespace itself. Claude Code runs inside the Codespace, so file reads, edits, terminal commands and subagents all work there.
 
-The session stays alive on the Codespace server. You can step away, switch to your phone's native apps, come back hours later, and the Claude Code session is exactly where you left it.
+The Codespace keeps your files when it stops. A running `claude` process does not survive the idle timeout, so when you come back after a long break, restart the Codespace and run `claude --continue` to reopen the last conversation.
+
+On any phone, DeX or not, the Claude app's **Code** tab is less work: nothing to keep alive and no terminal to type in on a small screen.
 
 ## Keeping your API key safe across environments
 
-One consistent issue across all of these setups: the API key. A few rules:
+One consistent issue across all of these setups: the credential. With a Claude plan you can skip a key entirely and log in. Where a browser login isn't practical, `claude setup-token` prints a one-year token for the `CLAUDE_CODE_OAUTH_TOKEN` variable. It needs a paid plan, and it can't start Remote Control sessions. If you use a Console API key instead, the same rules apply to it.
 
-Never hardcode it in a Dockerfile, `.env` committed to git, or a shell script you push anywhere. Use environment variables injected at runtime.
+Never hardcode a token or key in a Dockerfile, `.env` committed to git, or a shell script you push anywhere. Use environment variables injected at runtime.
 
-For Codespaces: set it as a [Codespaces secret](https://github.com/settings/codespaces) in GitHub settings. It auto-injects into every Codespace as `$ANTHROPIC_API_KEY`.
+For Codespaces: set it as a [Codespaces secret](https://github.com/settings/codespaces) in GitHub settings. Codespaces exposes secrets as environment variables inside the container.
 
-For Pi and Docker: use a `.env` file that is in your `.gitignore`, or inject from your password manager. The 1Password CLI (`op run -- claude`) is a clean option that resolves the key from your vault without ever exposing it in plaintext.
+For Pi and Docker: use a `.env` file that is in your `.gitignore`, or inject from your password manager. With the 1Password CLI, set the variable to a secret reference (`export ANTHROPIC_API_KEY="op://vault/item/field"`) and start with `op run -- claude`. The real value exists only for that process.
 
-## Which setup for which situation
+If both a plan login and `ANTHROPIC_API_KEY` are present, Claude Code uses the API key once you approve it, and bills the Console account. Run `/status` to see which one is active.
 
-**GitHub Codespaces:** best all-around. Works from any device, persistent sessions, scales compute to match the task, integrates with your GitHub repos directly.
+## The underlying point
 
-**Raspberry Pi:** best for always-on home server usage. Cheap to run permanently, good for long-running read-heavy tasks, accessible via SSH from anywhere on your network or via Tailscale globally.
+Claude Code is a CLI tool that runs on almost any Mac, Linux or Windows machine, and Anthropic will also run it for you in the cloud. The environment does not change what it can do. It just changes how you get there. If you do end up installing it, [the installation guide](/docs/foundations/installation) has the commands for each system, and [unattended runs](/docs/patterns/unattended-runs) covers leaving it working while you're away.
 
-**Docker:** best for reproducibility and CI/CD. Clean environment, easy to version and share, runs everywhere Docker runs.
+## Questions people ask
 
-**Phone + DeX:** best for travel or when you only have your phone. Not a compromise if your main dev work is through Codespaces anyway.
+<FaqSchema
+  items={[
+    {
+      question: 'Can I use Claude Code on my phone?',
+      answer:
+        'Yes. Open the Claude app for iOS or Android and tap Code. From there you can start a cloud session on a GitHub repository, or drive a session running on your own computer through Remote Control. Both need a paid Claude plan and a claude.ai login, not an API key.',
+    },
+    {
+      question: 'Can I run Claude Code without installing anything?',
+      answer:
+        'Yes. Go to claude.ai/code in a browser, connect GitHub and describe the task. Claude runs in a cloud machine that Anthropic manages and keeps working after you close the tab. It is available on Pro, Max, Ultra and Team plans, and on Enterprise seats that include Claude Code.',
+    },
+    {
+      question: 'Does Claude Code work in GitHub Codespaces?',
+      answer:
+        'Yes. Add the Claude Code Dev Container Feature to .devcontainer/devcontainer.json, or run the install script in the Codespace terminal. A Codespace stops after 30 minutes of inactivity by default and after 12 hours at most, so it is not a place to leave a task running for days.',
+    },
+    {
+      question: 'Can Claude Code run on a Raspberry Pi?',
+      answer:
+        'Anthropic does not list the Raspberry Pi by name, but Claude Code supports ARM64 Linux on Debian 10 or later with 4 GB of RAM or more. A Pi with at least 4 GB of RAM and a 64-bit OS meets those requirements. A 32-bit OS does not.',
+    },
+    {
+      question: 'Do I need an API key to run Claude Code on a remote machine?',
+      answer:
+        'No. With a paid Claude plan you can log in from the terminal by copying the login URL into a browser on another device. For scripts and containers, claude setup-token creates a one-year token you set as CLAUDE_CODE_OAUTH_TOKEN. An API key from the Claude Console also works and is billed separately.',
+    },
+  ]}
+/>
 
-The underlying point: Claude Code is a CLI tool that runs on almost any Mac, Linux or Windows machine. The environment does not change what it can do. It just changes how you get there.
+### Can I use Claude Code on my phone?
+
+Yes. Open the Claude app for iOS or Android and tap **Code**. From there you can start a cloud session on a GitHub repository, or drive a session running on your own computer through Remote Control. Both need a paid Claude plan and a claude.ai login, not an API key.
+
+### Can I run Claude Code without installing anything?
+
+Yes. Go to claude.ai/code in a browser, connect GitHub and describe the task. Claude runs in a cloud machine that Anthropic manages and keeps working after you close the tab. It is available on Pro, Max, Ultra and Team plans, and on Enterprise seats that include Claude Code.
+
+### Does Claude Code work in GitHub Codespaces?
+
+Yes. Add the Claude Code Dev Container Feature to `.devcontainer/devcontainer.json`, or run the install script in the Codespace terminal. A Codespace stops after 30 minutes of inactivity by default and after 12 hours at most, so it is not a place to leave a task running for days.
+
+### Can Claude Code run on a Raspberry Pi?
+
+Anthropic does not list the Raspberry Pi by name, but Claude Code supports ARM64 Linux on Debian 10 or later with 4 GB of RAM or more. A Pi with at least 4 GB of RAM and a 64-bit OS meets those requirements. A 32-bit OS does not.
+
+### Do I need an API key to run Claude Code on a remote machine?
+
+No. With a paid Claude plan you can log in from the terminal by copying the login URL into a browser on another device. For scripts and containers, `claude setup-token` creates a one-year token you set as `CLAUDE_CODE_OAUTH_TOKEN`. An API key from the Claude Console also works and is billed separately.
