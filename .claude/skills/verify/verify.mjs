@@ -58,6 +58,36 @@ await verify(3491, async ({ base, check, visitor, fits }) => {
     }
     must(!bad.length, bad.slice(0, 5).join(", "));
   });
+  for (const [who, v] of [["Computer", desk], ["Phone", phone]]) {
+    await check(`${who}: free tools, look up an error, size a setup, build a CLAUDE.md`, async () => {
+      const p = v.page;
+      await p.goto(`${base}/tools`);
+      await p.locator('main a[href="/tools/claude-code-error-lookup"]').first().click();
+      await p.waitForURL("**/tools/claude-code-error-lookup");
+      await p.fill("#error-input", "API Error: 529 Overloaded. try again");
+      must(/529/.test(await p.locator('[data-testid="error-result"] h2').innerText()), "the 529 error was not found");
+      must((await p.locator('[data-testid="error-result"] a[href^="https://code.claude.com/"]').count()) === 1, "the result has no official link");
+      await fits(p);
+      await p.fill("#error-input", "zzzz qqqq");
+      await p.getByText("No match for that text").waitFor();
+
+      await p.goto(`${base}/tools/claude-code-context-calculator`);
+      const total = async () => Number((await p.locator('[data-testid="calc-total"]').innerText()).replace(/\D/g, ""));
+      await p.getByRole("button", { name: "Fresh install" }).click();
+      const small = await total();
+      await p.getByRole("button", { name: "Everything installed" }).click();
+      must(small > 15000 && (await total()) > small + 5000, "a full setup should cost more than a fresh install");
+      await fits(p);
+
+      await p.goto(`${base}/tools/claude-md-generator`);
+      await p.getByRole("button", { name: "Marketer" }).click();
+      await p.fill("#gen-work", "email for a verify bakery");
+      await p.getByRole("button", { name: "Copy", exact: true }).click();
+      const text = await p.evaluate(() => navigator.clipboard.readText());
+      must(text.includes("I am a marketer. I work on email for a verify bakery."), "the copied CLAUDE.md lost what the reader typed");
+      await fits(p);
+    });
+  }
   await check("A made-up guide is refused", async () => {
     for (const u of ["/for-marketers/not-a-guide", "/bn/for-teachers/not-a-guide"]) must((await fetch(base + u)).status === 404, `${u} should be a 404`);
   });
