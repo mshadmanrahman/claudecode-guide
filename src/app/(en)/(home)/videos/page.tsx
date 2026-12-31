@@ -94,15 +94,22 @@ function LongForm() {
   if (videos.length === 0) return null;
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@graph': videos.map((v) => ({
-      '@type': 'VideoObject',
-      name: v.title,
-      description: v.summary,
-      thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
-      embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
-      contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
-      ...(v.publishAt ? { uploadDate: v.publishAt } : {}),
-    })),
+    // Google needs an upload date on every VideoObject, so a video without one gets no markup.
+    '@graph': videos.flatMap((v) => {
+      const uploadDate = v.uploadedAt ?? v.publishAt;
+      if (!uploadDate) return [];
+      return [
+        {
+          '@type': 'VideoObject',
+          name: v.title,
+          description: v.summary,
+          thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`,
+          embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`,
+          contentUrl: `https://www.youtube.com/watch?v=${v.id}`,
+          uploadDate,
+        },
+      ];
+    }),
   };
   return (
     <section aria-labelledby="youtube" className="mt-12">

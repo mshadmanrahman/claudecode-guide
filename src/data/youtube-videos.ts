@@ -5,6 +5,8 @@ export interface YouTubeVideo {
   summary: string;
   /** ISO time a scheduled video goes public. It stays hidden until then. Omit once public. */
   publishAt?: string;
+  /** ISO time the video went public, from the YouTube feed. Needed for VideoObject markup when there is no publishAt. */
+  uploadedAt?: string;
   /** Guide page that goes deeper on the same topic. */
   guide: { href: string; label: string };
   /** utm_campaign for links out to YouTube. */
@@ -38,6 +40,7 @@ export const youtubeVideos: ReadonlyArray<YouTubeVideo> = [
     id: '-yRDIfQDoKM',
     title: 'The AI Sounded Sure. It Made the Answer Up.',
     summary: 'How to spot a confident made-up answer and ask for proof.',
+    uploadedAt: '2026-11-15T00:04:15Z',
     guide: { href: '/docs/workflows/stop-claude-from-agreeing-with-everything', label: 'Stop Claude agreeing with everything' },
     campaign: 'when-ai-gets-it-wrong',
   },
@@ -71,6 +74,30 @@ export const youtubeVideos: ReadonlyArray<YouTubeVideo> = [
     summary: 'Why one fix breaks other things, and how to keep changes small.',
     publishAt: '2026-12-03T16:00:00Z',
     guide: { href: '/docs/foundations/shortcuts', label: 'Rewind a bad change' },
+    campaign: 'when-ai-gets-it-wrong',
+  },
+  {
+    id: 'yxURHlwq8cM',
+    title: 'I Asked Clearly. The AI Still Gave Me a Useless Plan.',
+    summary: 'How to make the AI interview you, one question at a time, before it plans anything.',
+    publishAt: '2026-12-10T17:00:00Z',
+    guide: { href: '/docs/foundations/prompting', label: 'Prompting basics' },
+    campaign: 'when-ai-gets-it-wrong',
+  },
+  {
+    id: 'ciaEfdOSc5o',
+    title: 'You Uploaded a PDF. The AI Skimmed It and Guessed the Answer.',
+    summary: 'How to ask for the exact sentence, page number and exclusions in a long PDF.',
+    publishAt: '2026-12-17T16:00:00Z',
+    guide: { href: '/docs/workflows/stop-claude-from-agreeing-with-everything', label: 'Stop Claude agreeing with everything' },
+    campaign: 'when-ai-gets-it-wrong',
+  },
+  {
+    id: 'TICGVdOGDi8',
+    title: 'Halfway Through a Long Chat, the AI Forgot Everything You Said',
+    summary: 'Why long chats lose your rules, and how to carry them into a fresh one.',
+    publishAt: '2026-12-24T16:00:00Z',
+    guide: { href: '/docs/foundations/context-window', label: 'Context window' },
     campaign: 'when-ai-gets-it-wrong',
   },
 ];

@@ -10,7 +10,7 @@ import { ui } from "@/lib/i18n/locale";
 import { mdxComponents } from "@/components/docs/mdx-components";
 import { ArticleHeader } from "@/components/docs/article-header";
 import { ComparisonRelatedLinks } from "@/components/comparison-related-links";
-import { BreadcrumbSchema } from "@/components/breadcrumb-schema";
+import { ArticleSchema } from "@/components/article-schema";
 import { EmailCapture } from "@/components/email-capture";
 import { getComparisonArticleMetadata } from "@/lib/comparison-article";
 import { ogImage } from "@/lib/og/image";
@@ -69,23 +69,13 @@ export default async function BnDocPage(props: PageProps) {
   const checkedOn: string | undefined = data.checkedOn;
   const sources: { title: string; url: string }[] = data.sources ?? [];
 
-  const url = `https://claudecodeguide.dev/bn/docs/${path}`;
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline: data.title,
-    description: data.description ?? "",
-    url,
-    inLanguage: "bn",
-    author: { "@type": "Person", name: "Shadman Rahman" },
-    ...(checkedOn ? { dateModified: checkedOn } : {}),
-    publisher: { "@type": "Organization", name: "Claude Code Guide", url: "https://claudecodeguide.dev" },
-  };
-
   return (
     <div lang="bn" className="text-[var(--ink)]">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <BreadcrumbSchema
+      <ArticleSchema
+        headline={data.title}
+        description={data.description ?? ""}
+        url={`https://claudecodeguide.dev/bn/docs/${path}`}
+        checkedOn={checkedOn}
         crumbs={[
           { name: "বাংলা", path: "/bn" },
           { name: data.title, path: `/bn/docs/${path}` },
