@@ -29,8 +29,10 @@ export interface SitePage {
   locale: "en" | "bn";
   /** Heading the page is listed under. */
   section: string;
-  /** Body as Markdown, without the title. */
+  /** Body as Markdown, without the title. MDX pages read their source file, so build time only. */
   body: () => Promise<string>;
+  /** Headings (with their #id where the page has one) and plain text, for the site search. */
+  outline: () => { headings: Array<{ id?: string; content: string }>; text: string };
 }
 
 const DOC_SECTIONS: Record<string, string> = {
@@ -45,8 +47,18 @@ const DOC_SECTIONS: Record<string, string> = {
 interface MdxPage {
   url: string;
   slugs: string[];
-  data: { title?: string; description?: string; getText: (type: "raw" | "processed") => Promise<string> };
+  data: {
+    title?: string;
+    description?: string;
+    getText: (type: "raw" | "processed") => Promise<string>;
+    structuredData: { headings: Array<{ id: string; content: string }>; contents: Array<{ content: string }> };
+  };
 }
+
+const markdownOutline = (body: string) => ({
+  headings: [...body.matchAll(/^## (?:\d+\. )?(.+)$/gm)].map((m) => ({ content: m[1] })),
+  text: body,
+});
 
 const mdxPage = (page: MdxPage, locale: SitePage["locale"], section: string): SitePage => ({
   path: page.url,
@@ -55,6 +67,10 @@ const mdxPage = (page: MdxPage, locale: SitePage["locale"], section: string): Si
   locale,
   section,
   body: async () => mdxToMarkdown(await page.data.getText("raw")),
+  outline: () => ({
+    headings: page.data.structuredData.headings,
+    text: page.data.structuredData.contents.map((c) => c.content).join("\n"),
+  }),
 });
 
 const guides = (records: Record<string, GuideRecord>, base: string, section: string): SitePage[] =>
@@ -65,6 +81,7 @@ const guides = (records: Record<string, GuideRecord>, base: string, section: str
     locale: base.startsWith("/bn") ? "bn" : "en",
     section,
     body: async () => guideToMarkdown(guide),
+    outline: () => markdownOutline(guideToMarkdown(guide)),
   }));
 
 /** Bangla records keep the English key as their address. */
@@ -99,6 +116,7 @@ export function sitePages(): SitePage[] {
           locale: "en",
           section: "Blog",
           body: async () => htmlToMarkdown(post.content),
+          outline: () => markdownOutline(htmlToMarkdown(post.content)),
         }),
       ),
     ...(pmPilotSource.getPages() as MdxPage[]).map((p) => mdxPage(p, "en", "PM Pilot")),

@@ -117,6 +117,7 @@ export function RootDocument({ lang, children }: RootDocumentProps) {
             attribute: "class",
             enableSystem: true,
           }}
+          search={{ options: { api: lang === "bn" ? "/api/search?locale=bn" : "/api/search" } }}
         >
           {children}
         </RootProvider>
