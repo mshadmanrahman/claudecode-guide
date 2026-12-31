@@ -61,6 +61,18 @@ await verify(3491, async ({ base, check, visitor, fits }) => {
   await check("A made-up guide is refused", async () => {
     for (const u of ["/for-marketers/not-a-guide", "/bn/for-teachers/not-a-guide"]) must((await fetch(base + u)).status === 404, `${u} should be a 404`);
   });
+  await check("An assistant gets guides as Markdown, a browser gets the page", async () => {
+    const pages = [...(await (await fetch(`${base}/llms.txt`)).text()).matchAll(/\]\(https:\/\/[^/]+([^)]+)\.md\)/g)].map((m) => m[1]);
+    must(pages.length > 100, `llms.txt lists only ${pages.length} guides`);
+    const first = (start) => pages.find((p) => p.startsWith(start));
+    for (const u of ["/docs/", "/tutorials/", "/blog/", "/bn/", ...JOBS.map((j) => `/${j}/`)].map(first)) {
+      const [copy, asked, page] = await Promise.all([fetch(`${base}${u}.md`), fetch(base + u, { headers: { accept: "text/markdown, */*" } }), fetch(base + u, { headers: { accept: "text/html" } })]);
+      const text = await copy.text();
+      must(copy.status === 200 && /^# \S/.test(text) && text.length > 500, `${u}.md is not a full Markdown copy`);
+      must((await asked.text()) === text, `${u} does not answer a request for Markdown`);
+      must(page.headers.get("content-type").startsWith("text/html"), `${u} is not a web page for a browser`);
+    }
+  });
   await check("Phone pages fit the screen", async () => {
     for (const u of ["/", "/start", "/docs/comparisons/vs-chatgpt", ...JOBS.map((j) => `/${j}`), "/bn", ...hubs.map((h) => `/bn/${h}`)]) { await phone.page.goto(base + u); await fits(phone.page); }
   });
