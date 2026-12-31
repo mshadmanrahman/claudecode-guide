@@ -1,44 +1,24 @@
 /**
- * Article JSON-LD for non-docs pages.
- *
- * Docs pages build this inline in src/app/docs/[[...slug]]/page.tsx. Blog
- * posts, tutorials and the /for-* verticals shipped without any structured
- * data until 2026-08-17, so search engines had no author, publisher or
- * publication date for roughly two thirds of the site's indexable routes.
+ * Article JSON-LD for a page, with its dates, social card, author and publisher
+ * (src/lib/schema.ts), plus an optional breadcrumb trail.
  */
 import { BreadcrumbSchema, type Crumb } from "@/components/breadcrumb-schema";
+import { articleJsonLd, SITE_URL } from "@/lib/schema";
 
 interface ArticleSchemaProps {
   headline: string;
   description: string;
   url: string;
-  /** ISO date string. Omit when the page has no meaningful publication date. */
+  /** ISO date string, for posts that carry their own. Other pages use their git date. */
   datePublished?: string;
+  /** Day the page's facts were last checked against official sources. */
+  checkedOn?: string;
   /** Trail from home to this page, emitted as BreadcrumbList JSON-LD. */
   crumbs?: Crumb[];
 }
 
-export function ArticleSchema({
-  headline,
-  description,
-  url,
-  datePublished,
-  crumbs,
-}: ArticleSchemaProps) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    headline,
-    description,
-    url,
-    ...(datePublished ? { datePublished } : {}),
-    author: { "@type": "Person", name: "Shadman Rahman" },
-    publisher: {
-      "@type": "Organization",
-      name: "Claude Code Guide",
-      url: "https://claudecodeguide.dev",
-    },
-  };
+export function ArticleSchema({ url, crumbs, ...article }: ArticleSchemaProps) {
+  const jsonLd = articleJsonLd({ ...article, path: url.replace(SITE_URL, "") });
 
   return (
     <>

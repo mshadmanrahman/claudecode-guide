@@ -10,7 +10,8 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 import { ogImage } from "@/lib/og/image";
-import { SAME_AS, SOCIAL, X_HANDLE } from "@/lib/site";
+import { siteGraph } from "@/lib/schema";
+import { X_HANDLE } from "@/lib/site";
 import type { Locale } from "@/lib/i18n/locale";
 
 const siteUrl = "https://claudecodeguide.dev";
@@ -24,9 +25,13 @@ export const rootMetadata: Metadata = {
   },
   description:
     "Claude for the job you already do. Pick your job, copy a prompt, leave with finished work. Plain guides for teachers, marketers, HR, designers and office work, plus Claude Code for developers.",
+  // The PNG has a dark background: search results show it on white, where the gray SVG mark vanishes.
   icons: {
-    icon: "/favicon.svg",
-    shortcut: "/favicon.svg",
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml", sizes: "any" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: "/apple-touch-icon.png",
   },
   openGraph: {
     title: "Claude Code Guide: Claude for the job you already do",
@@ -83,25 +88,6 @@ export const rootMetadata: Metadata = {
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  name: "Claude Code Guide",
-  description:
-    "Claude for the job you already do: plain guides to Claude for teachers, marketers, HR, designers, office work and job seekers, plus Claude Code for developers. Independent, checked against official sources.",
-  url: siteUrl,
-  author: {
-    "@type": "Person",
-    name: "Shadman Rahman",
-    url: SOCIAL.github,
-    sameAs: SAME_AS,
-  },
-  publisher: {
-    "@type": "Person",
-    name: "Shadman Rahman",
-  },
-};
-
 interface RootDocumentProps {
   lang: Locale;
   children: ReactNode;
@@ -121,7 +107,7 @@ export function RootDocument({ lang, children }: RootDocumentProps) {
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteGraph) }}
         />
       </head>
       <body className="flex min-h-screen flex-col antialiased bg-fd-background text-fd-foreground">
