@@ -1,14 +1,27 @@
 ---
 title: "Claude Code Memory Router"
-description: "Your CLAUDE.md loads on every turn and quietly eats your context window. Here is the router pattern that keeps memory lean no matter how much you write."
+seoTitle: "Keep CLAUDE.md Short: The Memory Router Pattern"
+description: "CLAUDE.md loads into every session and stays in context. The router pattern keeps it to a short index that points at topic files Claude reads on demand."
 image: /memory-router/hero.png
+checkedOn: "2026-12-31"
+sources:
+  - title: "How Claude remembers your project"
+    url: "https://code.claude.com/docs/en/memory"
+  - title: "Explore the context window"
+    url: "https://code.claude.com/docs/en/context-window"
+  - title: "Extend Claude with skills"
+    url: "https://code.claude.com/docs/en/skills"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+To keep CLAUDE.md short, turn it into a router: an index with one line per topic that says what the topic is and when to read it, plus the few rules that apply in every session. Move everything else into topic files and name their paths in plain text. Do not use `@path` imports for them, because imports load at session start with the rest of the file. Anthropic's own target is under 200 lines per CLAUDE.md.
 
 ![A thin router index fanning out to topic shards with only one loaded, beside a bloated CLAUDE.md file crossed out](/memory-router/hero.png)
 
 <MemoryRouterDiagram />
 
-Every session you start, Claude Code loads your CLAUDE.md into context. Every memory file you point it at loads too. They load once and stay there for the whole session.
+Every session you start, Claude Code loads your CLAUDE.md into context. Every file you import into it with `@` loads too. They load once and stay there for the whole session.
 
 At fifty lines you do not notice. The file is small, the answers are sharp, everything is fine. So you add more. A coding convention here. A "remember to run the linter" there. A list of your services. Six months later the file is eight hundred lines and your agent feels slower, vaguer, quicker to forget the thing you actually asked.
 
@@ -22,7 +35,7 @@ Anything in your always-loaded memory is paid for on every turn. Not once. Every
 
 <EveryTurnTaxDiagram />
 
-A big CLAUDE.md costs more tokens per turn. It buries the real task further down the window, where attention is weaker. And the instructions that matter end up drowned in instructions that almost never apply.
+A big CLAUDE.md costs more tokens per turn. Anthropic's docs put it plainly: longer files consume more context and reduce adherence. And the instructions that matter end up drowned in instructions that almost never apply.
 
 The instinct is to fix this by tidying. Trim a few lines, delete a stale note. That buys you a week. The file grows back, because the problem is structural, not cosmetic.
 
@@ -35,6 +48,8 @@ The obvious next move is to split the memory into separate files. Right instinct
 <MoreFilesTrapDiagram />
 
 If you split CLAUDE.md into ten files and say nothing, the agent never reads nine of them. It loads what it is told to load. Out of sight is out of context. You have not solved bloat, you have hidden your knowledge where the model cannot find it.
+
+There is a second way to get this wrong. If you wire the ten files back in with `@path` imports, Claude Code expands every one of them at session start. The file looks tidy and costs exactly what it did before. Imports organize. They do not reduce context.
 
 The real requirement is sharper than "more files." You need everything available and almost nothing loaded. Available means the agent can find it the moment it is relevant. Loaded means it is in the context window costing you tokens right now. Those are different problems, and most memory setups confuse them.
 
@@ -50,7 +65,7 @@ It is a map you keep in your pocket versus carrying every book in the library. T
 
 ## The pattern, in five parts
 
-**1. A thin router.** Your always-loaded file is an index. One line per topic. It points, it does not explain. Put a hard cap on its length. When it grows past the cap, something graduates out.
+**1. A thin router.** Your always-loaded file is an index. One line per topic. It points, it does not explain. Put a hard cap on its length. When it grows past the cap, something graduates out. Write shard paths as plain text or in backticks, never as `@path` imports.
 
 **2. Sharded topic files.** The real knowledge lives here, one topic per file, named so it is obvious what is inside. `auth-flow.md`, `deploy-process.md`. The agent reads these on demand.
 
@@ -63,6 +78,21 @@ It is a map you keep in your pocket versus carrying every book in the library. T
 <Callout type="info" title="Part 3 is the one people skip">
 Splitting files is easy. The instruction that says "load only the shard that matches the task" is what makes the split pay off. Leave it out and the agent defaults to loading nothing, so your shards may as well not exist.
 </Callout>
+
+## What Claude Code already does for you
+
+Claude Code ships four things that load on demand by themselves. Use them before you build your own, and use the router for the knowledge that does not fit any of them.
+
+| Built-in | What sits in context all session | What loads later, and when |
+|---|---|---|
+| Auto memory | The first 200 lines or 25KB of `MEMORY.md`, an index Claude keeps | Topic files, when Claude decides it needs one |
+| Path-scoped rules (`.claude/rules/*.md` with `paths` frontmatter) | Nothing | The rule, when Claude reads or edits a matching file |
+| [Skills](/docs/patterns/skills) | A short description of each skill | The full skill, when you invoke it or Claude judges it relevant |
+| Subdirectory `CLAUDE.md` | Nothing | The file, when Claude reads or edits a file in that folder |
+
+Auto memory is a router already. Claude Code built it the same way: a capped index that loads, and topic files that wait. [How memory works](/docs/foundations/memory-system) covers where those files live and what the limits are.
+
+Rules of thumb: if an instruction only matters for certain files, make it a path-scoped rule. If it is a multi-step procedure, make it a skill. If it is knowledge (how auth works, why the schema looks the way it does, who owns what), it is a shard behind the router.
 
 ## What this looks like in practice
 
@@ -85,6 +115,8 @@ I prune the active list most weeks. When the router creeps past its line cap, so
 The number that matters: the knowledge base grows without limit, because growth happens in the shards, not in the thing that loads every turn.
 
 ## Steal this skeleton
+
+The router goes in a file that loads every session. The simplest place is a section of your project `CLAUDE.md`. The shards go anywhere in the repo, for example a `memory/` folder. The skeleton below calls the router `MEMORY.md` because that is the name auto memory uses for its own index. If you keep yours inside the auto memory folder, the 200-line and 25KB cap is a real limit: Claude Code drops everything past it on the next load.
 
 Router (`MEMORY.md`):
 
@@ -119,6 +151,19 @@ description: how login and sessions work
 One fact per file. Link related shards with [[deploy]].
 ```
 
+The `[[deploy]]` link is a convention, not a Claude Code feature. It works because Claude reads the name and opens the file.
+
+To set it up:
+
+1. Run `/context all` and look under **Memory files** to see what your always-loaded files cost today.
+2. Move one topic out of CLAUDE.md into its own file. Write the shard first.
+3. Add one router line for it: the path, and when to read it.
+4. Add the load-on-demand rule: "Read only the shard that matches the task."
+5. Start a new session, ask a question on that topic, and check that Claude reads the shard and nothing else.
+6. Repeat for the next topic. Run `/context all` again to see the difference.
+
+One caveat. A shard that Claude read is part of the conversation, so `/compact` can summarize it away with everything else. The router survives, because Claude Code reloads the project-root CLAUDE.md from disk after compaction. Claude can read the shard again when it needs it.
+
 Four rules to keep it honest:
 
 - Keep the router under a fixed line count. Treat the cap as real.
@@ -133,6 +178,49 @@ Stop treating memory as a place to dump things. Treat it as an index you route t
 Once you make that switch, the question stops being "what do I need to remember" and becomes "what does the agent need loaded right now." The answer is almost always the router, and one shard. Everything else waits until it is relevant.
 
 Your context stays lean. Your model stays sharp. Your memory grows as large as you want, and you never pay for the parts you are not using.
+
+## Memory router questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'How long should CLAUDE.md be?',
+      answer:
+        'Anthropic recommends a target of under 200 lines per CLAUDE.md file. Longer files use more context and are followed less reliably. If yours is longer, move topic-specific material into path-scoped rules, skills or topic files that Claude reads on demand.',
+    },
+    {
+      question: 'Does splitting CLAUDE.md with @ imports save context?',
+      answer:
+        'No. Files imported with @path syntax are expanded and loaded at session start together with the CLAUDE.md that imports them. Imports help organize a long file but do not reduce its context cost. To load something only when needed, name its path in plain text or use a path-scoped rule or a skill.',
+    },
+    {
+      question: 'How do I make Claude Code read a file only when it is relevant?',
+      answer:
+        'Keep a short index in CLAUDE.md with one line per topic file: its path and when to read it. Add an instruction to read only the file that matches the task. Claude then opens that file with its normal Read tool when the task calls for it.',
+    },
+    {
+      question: 'Is the memory router the same as Claude Code auto memory?',
+      answer:
+        'It is the same idea applied to files you write. Auto memory keeps a MEMORY.md index, loads its first 200 lines or 25KB at session start, and reads topic files on demand. The router pattern does this for your own project knowledge, with an index in CLAUDE.md.',
+    },
+  ]}
+/>
+
+### How long should CLAUDE.md be?
+
+Anthropic recommends a target of under 200 lines per CLAUDE.md file. Longer files use more context and are followed less reliably. If yours is longer, move topic-specific material into path-scoped rules, skills or topic files that Claude reads on demand.
+
+### Does splitting CLAUDE.md with @ imports save context?
+
+No. Files imported with `@path` syntax are expanded and loaded at session start together with the CLAUDE.md that imports them. Imports help organize a long file but do not reduce its context cost. To load something only when needed, name its path in plain text or use a path-scoped rule or a skill.
+
+### How do I make Claude Code read a file only when it is relevant?
+
+Keep a short index in CLAUDE.md with one line per topic file: its path and when to read it. Add an instruction to read only the file that matches the task. Claude then opens that file with its normal Read tool when the task calls for it.
+
+### Is the memory router the same as Claude Code auto memory?
+
+It is the same idea applied to files you write. Auto memory keeps a `MEMORY.md` index, loads its first 200 lines or 25KB at session start, and reads topic files on demand. The router pattern does this for your own project knowledge, with an index in CLAUDE.md.
 
 ---
 

@@ -1,21 +1,32 @@
 ---
 title: "Claude Code Memory System"
-description: "By default, Claude forgets everything when you close a session. The memory system fixes that. Here's how it works and how to set it up without overthinking it."
-checkedOn: "2026-11-16"
+seoTitle: "Claude Code Memory: What It Remembers Between Sessions"
+description: "Claude Code starts every session fresh, then loads your CLAUDE.md files, rules and auto memory. What loads, where each file lives, the limits, and /memory."
+checkedOn: "2026-12-31"
 sources:
-  - title: "Claude Code memory docs"
+  - title: "How Claude remembers your project"
     url: "https://code.claude.com/docs/en/memory"
+  - title: "Explore the context window"
+    url: "https://code.claude.com/docs/en/context-window"
+  - title: "Explore the .claude directory"
+    url: "https://code.claude.com/docs/en/claude-directory"
+  - title: "Debug your configuration"
+    url: "https://code.claude.com/docs/en/debug-your-config"
+  - title: "Claude Code commands"
+    url: "https://code.claude.com/docs/en/commands"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+Claude Code does not remember your last conversation. Every session starts with a fresh context window. What carries over is on disk: the `CLAUDE.md` files you write, your rules in `.claude/rules/`, and auto memory, the notes Claude writes for itself in `~/.claude/projects/<project>/memory/`. All of it loads by itself when a session starts. Run `/memory` to see and edit the files, and `/context all` to see which ones loaded.
+
+If you want the conversation itself back, that is a different feature: `claude --continue` reopens it. See [the session lifecycle](/docs/foundations/session-lifecycle).
 
 ## Why Memory Matters
 
 Every time you start a new Claude Code session, it begins with a blank slate. Without memory, you spend the first few minutes of every conversation re-explaining who you are, what you're working on, and how you like things done.
 
-The memory system fixes this. It gives Claude Code a structured way to remember you, your projects, and your preferences across sessions. Think of it as building a relationship with your tool instead of meeting a stranger every time.
-
-<Callout type="info" title="Memory loads automatically">
-Both `CLAUDE.md` files and your `MEMORY.md` index are **loaded automatically** at session start. `CLAUDE.md` loads in full. `MEMORY.md` loads the first 200 lines (or 25KB). You don't need hooks or manual config: it just works.
-</Callout>
+The memory system fixes this. It gives Claude Code a structured way to remember you, your projects, and your preferences across sessions.
 
 <ClaudeCodeMock steps={[
   { kind: 'prompt', text: 'prep for my 1:1 with Sarah' },
@@ -24,113 +35,130 @@ Both `CLAUDE.md` files and your `MEMORY.md` index are **loaded automatically** a
   { kind: 'say', text: 'Two open items with Sarah: the API review and the Q4 roadmap.\nThe agenda has no em dashes, per your writing rules.' },
 ]} />
 
+An example: Claude finds the saved notes about Sarah and applies a writing rule nobody repeated in this session.
+
 ## The Two Memory Systems
 
-Claude Code has **two complementary memory systems**. Understanding both is the key to a great experience.
+Claude Code has two memory systems that work together.
+
+| | CLAUDE.md files | Auto memory |
+|---|---|---|
+| **Who writes it** | You | Claude |
+| **What it holds** | Instructions and rules | Things Claude learned: your preferences, corrections, project context |
+| **Scope** | Project, user, or whole organization | One repository, shared across its git worktrees |
+| **Loaded** | In full, every session | First 200 lines or 25KB of `MEMORY.md`, when auto memory is on |
+| **Shared with your team** | Yes, if you commit it | No. It lives in your home folder, outside the repo |
+
+Both are context, not enforcement. Claude reads them and tries to follow them, and it can still drift. A rule that must never be broken belongs in a [PreToolUse hook](/docs/patterns/hooks) or a permission rule, not in a memory file.
 
 ### 1. CLAUDE.md (You Write It)
 
-CLAUDE.md files are instructions you write for Claude. They tell it about your project, your preferences, and your rules.
-
-| File | Where it lives | What it does |
-|------|---------------|-------------|
-| `./CLAUDE.md` or `./.claude/CLAUDE.md` | Project root | Project-specific: tech stack, build commands, coding rules |
-| `~/.claude/CLAUDE.md` | Home directory | Global: your role, preferences, applies to all projects |
-| `CLAUDE.local.md` | Project root (add it to `.gitignore`) | Personal project preferences you don't want to share with your team |
-
-All CLAUDE.md files load automatically at session start. Subdirectory CLAUDE.md files load lazily when Claude reads files in that directory.
+CLAUDE.md files are instructions you write for Claude. They tell it about your project, your preferences, and your rules. What to put in one is its own guide: [CLAUDE.md: include this, skip that](/docs/foundations/claude-md).
 
 ### 2. Auto Memory (Claude Writes It)
 
-Auto memory is Claude writing notes to itself. When it discovers something important: your preferred build command, a debugging insight, an architecture decision: it saves it for next time. **This is on by default in local sessions.**
+Auto memory is Claude writing notes to itself. When you correct it, or it learns something it could not work out from the code, it can save that for next time. **This is on by default in local sessions.** Claude does not save something every session. It decides what would be useful in a future conversation.
 
-| Detail | Value |
-|--------|-------|
-| **Storage** | `~/.claude/projects/<project>/memory/` (per git repo) |
-| **Index** | `MEMORY.md`: loaded at session start (first 200 lines / 25KB) |
-| **Topic files** | `debugging.md`, `api-conventions.md`, etc.: loaded on demand |
-| **Toggle** | Run `/memory` to turn on/off or browse files |
+You can also ask directly. Say "remember that the API tests need a local Redis" and Claude saves it to auto memory. Say "add this to CLAUDE.md" and it goes in the file your team shares instead.
 
-Auto memory is what makes Claude get better over time without you doing anything. It notices patterns, saves corrections, and builds context automatically.
+When you see "Saved 2 memories" or "Recalled 2 memories" in a session, that is auto memory being written or read.
 
 ### What About Config?
 
-Config files (`.claude/settings.json`) are separate from memory. They control technical settings: which tools are allowed, model preferences, permissions. Memory is knowledge. Config is plumbing.
+Config files (`.claude/settings.json`) are separate from memory. They control technical settings: which tools are allowed, model preferences, [permissions](/docs/foundations/permissions). Memory is knowledge. Config is plumbing.
 
-## Organizing Your Memory (Recommended Pattern)
+## What loads when a session starts
 
-Auto memory sorts what it saves into four kinds, and records the kind as a `type` field in each memory file's frontmatter. The same four work well as a structure for memory files you write yourself:
+This is the full list, from broadest scope to most specific. Broader scopes load first, so a project instruction appears in context after a user instruction. Files are added together. None of them overrides another.
 
-### 1. User Memory
+| What | Where it lives | Who sees it | When it loads |
+|---|---|---|---|
+| Managed policy CLAUDE.md | macOS: `/Library/Application Support/ClaudeCode/CLAUDE.md`. Linux and WSL: `/etc/claude-code/CLAUDE.md`. Windows: `C:\Program Files\ClaudeCode\CLAUDE.md` | Everyone in the organization | Session start |
+| User CLAUDE.md | `~/.claude/CLAUDE.md` | Only you, all projects | Session start |
+| User rules | `~/.claude/rules/*.md` | Only you, all projects | Session start (before project rules) |
+| Project CLAUDE.md | `./CLAUDE.md` or `./.claude/CLAUDE.md`, plus any in the folders above where you started | Your team, through git | Session start |
+| Local CLAUDE.md | `./CLAUDE.local.md` (add it to `.gitignore`) | Only you, this project | Session start, right after the `CLAUDE.md` beside it |
+| Project rules with no `paths` | `.claude/rules/*.md` | Your team, through git | Session start |
+| Auto memory index | `~/.claude/projects/<project>/memory/MEMORY.md` | Only you, this repository | Session start, first 200 lines or 25KB |
+| Rules with `paths` frontmatter | `.claude/rules/*.md` or `~/.claude/rules/*.md` | Same as above | Later, when Claude reads or edits a matching file |
+| Subdirectory CLAUDE.md | For example `api/tests/CLAUDE.md` | Your team, through git | Later, when Claude reads or edits a file in that folder |
+| Auto memory topic files | `~/.claude/projects/<project>/memory/*.md` | Only you, this repository | Later, when Claude decides it needs one |
 
-Who you are and what you care about.
+Four details that catch people out:
 
-- Your role (frontend developer, PM, full-stack engineer)
-- Your goals ("I'm building a SaaS product", "I'm learning React")
-- Your preferences: coding style, communication style, tools you use
-- Your team context: who you work with, what they own
+- **Start folder matters.** Claude Code loads `CLAUDE.md` and `CLAUDE.local.md` from the folder you start in and the folders above it. Files in folders below it wait until Claude touches a file there.
+- **`@path` imports load at launch too.** A line like `@docs/git-instructions.md` in CLAUDE.md pulls that file in at session start, up to four imports deep. Imports tidy a long file. They do not make it cheaper.
+- **`AGENTS.md` can stand in.** If a repository has an `AGENTS.md` and no `CLAUDE.md` or `CLAUDE.local.md` in your working folder or above it, Claude Code reads the `AGENTS.md` as the project instructions. This needs v2.1.277 or later.
+- **`--add-dir` folders are skipped.** CLAUDE.md files in directories you add with `--add-dir` do not load unless you set `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD=1`.
 
-A `user_role.md` file might say: "Senior PM at an EdTech company. Manages 3 squads. Prefers bullet points over paragraphs. Hates em dashes."
+## How to see what loaded
 
-### 2. Feedback Memory
+1. Start a new session in your project.
+2. Run `/context all`. Look under **Memory files**. The CLAUDE.md and rules files that loaded at launch are listed there.
+3. If a file is missing from that list, Claude cannot see it. Check it against the table above. A subdirectory `CLAUDE.md` never appears there, because it loads later. When it does load, a `Loaded` line with its path shows in the terminal.
+4. Run `/memory` to open any of the files and fix them.
 
-Corrections you've given Claude Code over time.
-
-- "Don't suppress lint rules as a fix, rethink the solution"
-- "Always use relative paths, never absolute paths with usernames"
-- "Her name is Viveca, not Viveka"
-
-This is the most powerful category. A saved correction stops Claude Code from repeating that mistake. Auto memory captures many of these, though it decides for itself what is worth keeping, and explicit feedback files give you more control.
-
-### 3. Project Memory
-
-What you're actively working on.
-
-- Project names, tech stacks, and current status
-- Key decisions and their rationale
-- Architecture notes and patterns specific to each project
-- Links to relevant repos, boards, or documents
-
-A `project_heimdall.md` file, for example, tracks an ad server replacement project: its version, test count, team members, and related design documents.
-
-### 4. Reference Memory
-
-Where to find things in external systems.
-
-- API endpoints and credential locations (never the actual secrets)
-- Folder structures and file conventions
-- Tool configurations: CI/CD, deployment, monitoring
-- Team ownership maps
-
-This prevents Claude Code from guessing where things live. Instead of searching your codebase every time, it knows exactly where to look.
-
-<Callout type="info" title="This is a pattern, not a requirement">
-Claude Code's auto memory uses these same four types for the notes it writes itself. Hand-written memory files are optional: you can rely on auto memory alone, write your own in this structure, or combine both. Whatever fits your workflow.
-</Callout>
-
-## How Memory is Structured
-
-Memory lives in `~/.claude/projects/<project>/memory/` for each git repo:
-
-| File | Purpose | Loaded when? |
-|------|---------|-------------|
-| `MEMORY.md` | The index. Lists all topic files with one-line summaries. | **Automatically** at session start (first 200 lines or 25KB, whichever comes first) |
-| Topic files (`debugging.md`, `api-conventions.md`, etc.) | Detailed context on specific topics | **On demand** when relevant |
-
-Each topic file is a small Markdown file with frontmatter (name, description, type) and focused content. Keep them short. One topic per file.
-
-`MEMORY.md` acts as a table of contents. Claude reads it at the start of every session, then loads individual topic files when they're relevant. If you use the four-category pattern, you might have files like `user_role.md`, `feedback_no_em_dashes.md`, `project_heimdall.md`, or `reference_api_endpoints.md`.
+For a running log of which instruction files load and why, use the `InstructionsLoaded` [hook](/docs/patterns/hooks).
 
 ## The /memory Command
 
 The `/memory` command is your dashboard for everything memory-related. Run it to:
 
 - **See every memory file location**: CLAUDE.md, CLAUDE.local.md and other memory files across user and project scopes, including ones that don't exist yet (`/context all` shows what actually loaded)
-- **Toggle auto memory** on or off for the current project
-- **Browse memory files**: get a link to open the memory folder
-- **Open files in your editor**: quickly edit any memory file
+- **Toggle auto memory** on or off. The toggle saves `autoMemoryEnabled` to your user settings in `~/.claude/settings.json`
+- **Browse what Claude saved**: pick **Open auto-memory folder** to read, edit or delete the files
+- **Open files in your editor**: select any file to edit it. Selecting one that doesn't exist yet creates it first
 
 You don't need to run `/memory` to use memory. It loads automatically. This command is for when you want to inspect, toggle, or edit what's there.
+
+## How auto memory is stored
+
+Auto memory lives in `~/.claude/projects/<project>/memory/`. The `<project>` part comes from the git repository, so every worktree and subfolder of one repo shares one memory folder. Outside a git repo, the project root is used.
+
+| File | Purpose | Loaded when? |
+|------|---------|-------------|
+| `MEMORY.md` | The index. One line per memory. | **Automatically** at session start (first 200 lines or 25KB, whichever comes first) |
+| Topic files (`user_role.md`, `feedback_testing.md`, etc.) | One memory each | **On demand**, when Claude reads one with its normal file tools |
+
+Each topic file is plain Markdown. Its frontmatter records a `type` and, when Claude writes the file, a `modified` timestamp that shows how current the fact is. You can edit or delete any of these files whenever you like.
+
+Claude saves four kinds of memory, and the `type` field says which one a file is:
+
+| Type | What it holds | Example |
+|---|---|---|
+| `user` | Your role, expertise and working preferences | "Senior PM at an EdTech company. Prefers bullet points over paragraphs." |
+| `feedback` | Corrections you gave and approaches you confirmed | "Don't suppress lint rules as a fix, rethink the solution" |
+| `project` | Ongoing work, deadlines and decisions Claude can't get from the code or git history | "Auth rewrite is compliance-driven, not tech debt" |
+| `reference` | Where to find things outside the project | "Pipeline bugs are tracked in the INGEST project in the issue tracker" |
+
+Claude skips anything it can work out from the codebase, such as architecture, file paths or debugging fixes. It also skips anything your CLAUDE.md files already say.
+
+Memory files are not swept up with old transcripts. Claude Code deletes session transcripts after the retention period (30 days by default), and leaves the memory folder alone until you or Claude edit it.
+
+### Turn auto memory off, or move it
+
+- **Everywhere:** run `/memory` and use the toggle, or set `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`.
+- **One project:** add `"autoMemoryEnabled": false` to that project's settings file.
+- **Different folder:** set `autoMemoryDirectory` in `settings.json` to an absolute path or one that starts with `~/`.
+
+One caveat: in a background session, or a session that another Claude Code session started, the toggle can turn auto memory off but not back on. Turn it on from a session you started yourself in a terminal.
+
+## Limits worth knowing
+
+| Limit | Number | What happens past it |
+|---|---|---|
+| CLAUDE.md length | Target under 200 lines per file | Nothing breaks. Longer files use more context and Claude follows them less reliably |
+| CLAUDE.md file size | 4 MiB | Claude Code skips the file |
+| `MEMORY.md` index | 200 lines or 25KB, whichever comes first | Everything past the limit is dropped on the next load |
+| `@path` imports | Four hops deep | Deeper imports are not followed |
+| Large startup file warning | 40,000 characters per file on a 200K context window | `/status` shows a warning |
+| On-demand files (subdirectory CLAUDE.md, path-scoped rules) | 40,000 characters on a 200K window, 150,000 on a 1M window with current models | Claude gets only the start of the file, with a note to read the rest |
+
+If your always-loaded files keep growing, the fix is structural, not a trim. Move instructions that only matter for part of the codebase into path-scoped rules, move procedures into [skills](/docs/patterns/skills), and see [the memory router pattern](/docs/foundations/memory-router) for keeping the top-level file short.
+
+## What survives /compact and /clear
+
+Memory files are on disk, so neither command touches them. After `/compact`, Claude Code reloads the project-root CLAUDE.md, rules with no `paths`, and auto memory from disk. Path-scoped rules and subdirectory CLAUDE.md files load again the next time Claude touches a matching file. An instruction you only typed into the chat can be summarized away, so put it in CLAUDE.md if it should last. More on this in [the session lifecycle](/docs/foundations/session-lifecycle).
 
 ## What NOT to Save
 
@@ -140,18 +168,9 @@ Not everything belongs in memory:
 - **Git history**: It can read your git log directly. No need to duplicate it.
 - **Debugging solutions**: One-off fixes that rarely repeat. Save the lesson, not the fix.
 - **Temporary context**: If it won't matter next week, don't save it.
+- **Secrets**: API keys, tokens and passwords. These files are plain text and get read into context.
 
 The rule of thumb: save things that change how Claude Code behaves, not things it can look up on its own.
-
-## The Compound Effect
-
-Memory builds over time, and the returns accelerate.
-
-**Week 1:** Sessions start faster. Claude Code knows your name, your projects, and your preferred coding style. You stop repeating "I'm working on Project X using Next.js."
-
-**Month 1:** Claude Code stops making mistakes you've corrected before. It remembers that your teammate's name is spelled a specific way, that you never want `any` types in TypeScript, that you prefer colons over em dashes.
-
-**Month 3:** Claude Code starts anticipating what you need. It knows which files to check first, which patterns your codebase uses, which team members own which systems. It feels less like a tool and more like a colleague who's been on your team for a while.
 
 ## Getting Started Checklist
 
@@ -160,12 +179,65 @@ The simplest start: just use Claude Code. Auto memory is on by default. After a 
 Want to go further? Build on top of auto memory:
 
 - [ ] Run `/memory` to see what's already been saved automatically
-- [ ] Write a `CLAUDE.md` in your project with your tech stack and coding rules
+- [ ] Run `/init` to generate a `CLAUDE.md` for your project, then add what Claude could not discover on its own
 - [ ] Create a `CLAUDE.local.md` for personal preferences you don't want in Git
 - [ ] Add a `~/.claude/CLAUDE.md` with your role and global preferences
-- [ ] After a correction, ask Claude to save it as a feedback memory
+- [ ] After a correction, tell Claude to remember it
+- [ ] Run `/context all` in a new session to confirm everything loaded
 - [ ] Review your `MEMORY.md` index periodically and prune stale entries
 
-You don't need to build the whole system at once. Auto memory handles the basics. The structured approach adds precision on top. The best memory systems are grown, not designed upfront.
+You don't need to build the whole system at once. Auto memory handles the basics. The structured approach adds precision on top.
 
 When memory grows large and you add specialized agents and scheduled jobs alongside it, the discipline shifts from what to save to what to keep out of context. The [subagent context-isolation pattern](/docs/foundations/subagent-context-isolation) covers the walls that make a growing system stay sharp.
+
+## Claude Code memory questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'Does Claude Code remember between sessions?',
+      answer:
+        'Not the conversation. Each session starts with a fresh context window. What carries over is on disk: your CLAUDE.md files, your rules, and auto memory, the notes Claude saves for itself. They load automatically at session start. To get an earlier conversation back, run claude --continue or claude --resume.',
+    },
+    {
+      question: 'Where does Claude Code store its memory?',
+      answer:
+        'Instructions you write live in CLAUDE.md files: ./CLAUDE.md or ./.claude/CLAUDE.md for a project, ~/.claude/CLAUDE.md for all your projects, and ./CLAUDE.local.md for personal notes on one project. Auto memory, which Claude writes, lives in ~/.claude/projects/<project>/memory/ with a MEMORY.md index and one file per memory.',
+    },
+    {
+      question: 'How do I see what Claude Code remembers?',
+      answer:
+        'Run /memory in a session to list every memory file, open it in your editor, and browse the auto memory folder. Run /context all and look under Memory files to see which files loaded into the current session.',
+    },
+    {
+      question: 'How do I turn off auto memory in Claude Code?',
+      answer:
+        'Run /memory and use the auto memory toggle, which saves autoMemoryEnabled to your user settings. You can also set autoMemoryEnabled to false in one project\'s settings file, or set the environment variable CLAUDE_CODE_DISABLE_AUTO_MEMORY=1.',
+    },
+    {
+      question: 'Is there a size limit on CLAUDE.md or MEMORY.md?',
+      answer:
+        'Only the first 200 lines or 25KB of the auto memory MEMORY.md index load at session start. CLAUDE.md loads in full, and Anthropic recommends keeping each file under 200 lines because longer files use more context and are followed less reliably. Claude Code skips a CLAUDE.md over 4 MiB.',
+    },
+  ]}
+/>
+
+### Does Claude Code remember between sessions?
+
+Not the conversation. Each session starts with a fresh context window. What carries over is on disk: your CLAUDE.md files, your rules, and auto memory, the notes Claude saves for itself. They load automatically at session start. To get an earlier conversation back, run `claude --continue` or `claude --resume`.
+
+### Where does Claude Code store its memory?
+
+Instructions you write live in CLAUDE.md files: `./CLAUDE.md` or `./.claude/CLAUDE.md` for a project, `~/.claude/CLAUDE.md` for all your projects, and `./CLAUDE.local.md` for personal notes on one project. Auto memory, which Claude writes, lives in `~/.claude/projects/<project>/memory/` with a `MEMORY.md` index and one file per memory.
+
+### How do I see what Claude Code remembers?
+
+Run `/memory` in a session to list every memory file, open it in your editor, and browse the auto memory folder. Run `/context all` and look under **Memory files** to see which files loaded into the current session.
+
+### How do I turn off auto memory in Claude Code?
+
+Run `/memory` and use the auto memory toggle, which saves `autoMemoryEnabled` to your user settings. You can also set `autoMemoryEnabled` to `false` in one project's settings file, or set the environment variable `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`.
+
+### Is there a size limit on CLAUDE.md or MEMORY.md?
+
+Only the first 200 lines or 25KB of the auto memory `MEMORY.md` index load at session start. CLAUDE.md loads in full, and Anthropic recommends keeping each file under 200 lines because longer files use more context and are followed less reliably. Claude Code skips a CLAUDE.md over 4 MiB.

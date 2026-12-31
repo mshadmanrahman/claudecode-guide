@@ -1,7 +1,119 @@
 ---
 title: "Claude Code Git Worktrees"
-description: "Work on multiple branches at the same time without stashing anything. Git worktrees let Claude Code handle several tasks in parallel without stepping on itself."
+seoTitle: "Claude Code Worktrees: Run Parallel Sessions Safely"
+description: "Run several Claude Code sessions at once with claude --worktree. Where worktrees go, how cleanup works, why .env goes missing, and when to use plain git."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Run parallel sessions with worktrees"
+    url: "https://code.claude.com/docs/en/worktrees"
+  - title: "Common workflows"
+    url: "https://code.claude.com/docs/en/common-workflows"
+  - title: "Create custom subagents"
+    url: "https://code.claude.com/docs/en/sub-agents"
+  - title: "Use Claude Code Desktop"
+    url: "https://code.claude.com/docs/en/desktop"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+To run several Claude Code sessions in parallel on one repo, start each one in its own git worktree:
+
+```bash
+# terminal 1
+claude --worktree feature-auth
+
+# terminal 2
+claude --worktree fix-checkout
+```
+
+`--worktree` (or `-w`) creates a separate checkout at `.claude/worktrees/<name>/` on a new branch called `worktree-<name>`, and starts Claude inside it. Each session edits its own copy of the files, so one can build a feature while another fixes a bug and their edits never collide. Leave the name off and Claude makes one up.
+
+Three things to know before you rely on it:
+
+- **It needs a git repo with at least one commit**, and a folder you have already trusted. If you have never run `claude` in that folder, run it once and accept the trust dialog first.
+- **New worktrees branch from the default branch on your remote, usually `main`, not from your local work.** Your unpushed commits are not in them unless you change a setting (see [below](#start-from-your-local-work-or-from-a-pull-request)).
+- **Files git ignores, such as `.env`, are not copied in, and can be deleted with the worktree when you exit.** The fix is a [`.worktreeinclude` file](#copy-env-into-every-new-worktree).
+
+## Run parallel sessions, step by step
+
+1. Add `.claude/worktrees/` to your `.gitignore`, so the worktrees don't show up as untracked files in your main checkout.
+2. In your first terminal, from the repo, run `claude --worktree feature-auth`.
+3. In a second terminal, run `claude --worktree fix-checkout`. Use a different name for each session.
+4. A worktree is a fresh checkout, so set it up: ask Claude to install dependencies, or run your project's setup yourself in the worktree folder.
+5. Work as usual. Commit and push from each session.
+6. Exit. Claude Code checks the worktree for work and cleans up (details next).
+
+You can also start in a normal session and say "work in a worktree". Claude then creates one and moves into it.
+
+### What happens when you exit
+
+When you leave an interactive session, Claude Code looks for changed files, untracked files and new commits in the worktree:
+
+| State of the worktree | What Claude Code does |
+|---|---|
+| Clean, and the session has no name | Removes the worktree and its branch automatically |
+| Clean, and you named the session | Asks first, so you can keep it for later |
+| Has changes or new commits | Asks whether to keep or remove it. Removing deletes the folder, the branch and all the work in them |
+| Another session is still using it | Keeps the worktree and branch even if you choose to remove |
+
+Gitignored files don't count as work, so a `.env` you created in the worktree can vanish at exit. Copy out anything you need first.
+
+Runs with `-p` have no exit prompt, so their worktrees are not cleaned up. Remove those with `git worktree remove`. If git says the worktree is locked, run `git worktree unlock` on it first.
+
+To come back to a worktree you kept, run `claude --worktree <name> --resume <session-id>` from the main checkout. The session ID is printed when you exit.
+
+### Copy .env into every new worktree
+
+Add a file named `.worktreeinclude` to your project root. It uses `.gitignore` syntax, and only files that match a pattern and are also gitignored get copied:
+
+```text
+.env
+.env.local
+config/secrets.json
+```
+
+This works for every worktree Claude Code creates with git: `--worktree` sessions, subagent worktrees and parallel sessions in the desktop app. It does not apply to worktrees you make yourself with `git worktree add`.
+
+### Start from your local work, or from a pull request
+
+To branch new worktrees from your current local `HEAD`, unpushed commits included, add this to your settings:
+
+```json
+{
+  "worktree": {
+    "baseRef": "head"
+  }
+}
+```
+
+The only other value is `"fresh"`, the default. You can't put a branch name there. To start from a specific existing branch, create the worktree with git yourself (see [Basic commands](#basic-commands)).
+
+To start from a pull request, pass its number with a `#`, in quotes so your shell doesn't read it as a comment:
+
+```bash
+claude --worktree "#1234"
+```
+
+Claude Code fetches the pull request's head commit from `origin` and creates the worktree at `.claude/worktrees/pr-1234`. A GitHub pull request URL or a GitLab merge request URL works too.
+
+<Callout type="warn" title="Reusing a name can overwrite a branch">
+If you remove a worktree with `git worktree remove` and later pass the same name to `--worktree`, Claude Code overwrites the `worktree-<name>` branch without checking for unmerged commits. Push or merge them first.
+</Callout>
+
+## claude --worktree or git worktree add?
+
+| | `claude --worktree <name>` | `git worktree add` |
+|---|---|---|
+| Where it goes | `.claude/worktrees/<name>/` inside the repo | Any path you choose, including outside the repo |
+| Branch | New branch `worktree-<name>` | Any new or existing branch |
+| Starts from | The remote's default branch, or local `HEAD` with `worktree.baseRef` | Whatever you tell git |
+| `.worktreeinclude` files copied | Yes | No |
+| Cleanup | Claude Code offers it at exit | You run `git worktree remove` |
+| Best for | Parallel Claude sessions, fast | A specific existing branch, or a folder outside the repo |
+
+Both kinds share the repo's `.git` directory with your main checkout. They also share permission approvals: if you choose "Yes, and don't ask again" for a Bash command inside a worktree, the rule is saved to the main checkout's `.claude/settings.local.json` and applies in every worktree of that repo, even after this one is gone. (On Windows the rule stays with that worktree.) More on those rules in [permissions](/docs/foundations/permissions).
+
+The rest of this page covers the manual route with plain git, which is also how the idea works under the hood.
 
 ## The stash shuffle is costing you more than you think
 
@@ -67,25 +179,27 @@ Each Claude session sees only its own branch. No confusion, no accidental edits 
 
 ### With sub-agents
 
-Claude Code's sub-agents can work in separate worktrees. The main agent coordinates while each sub-agent works on its own branch in its own directory:
+Claude Code's sub-agents can work in separate worktrees. The main agent coordinates while each sub-agent works on its own branch in its own directory. Ask for it in your prompt ("use worktrees for your agents"), or add `isolation: worktree` to the frontmatter of a [custom subagent](/docs/patterns/agents) so it always runs that way:
 
 ```
-Main agent: "Fix issues #42, #43, and #44 in parallel"
-  ├── Sub-agent 1: worktree ../fix-42, branch fix/issue-42
-  ├── Sub-agent 2: worktree ../fix-43, branch fix/issue-43
-  └── Sub-agent 3: worktree ../fix-44, branch fix/issue-44
+Main agent: "Fix issues #42, #43, and #44 in parallel, use worktrees for your agents"
+  ├── Sub-agent 1: its own worktree and branch, fixes #42
+  ├── Sub-agent 2: its own worktree and branch, fixes #43
+  └── Sub-agent 3: its own worktree and branch, fixes #44
 ```
 
 Each sub-agent has a clean working directory, a focused context, and commits independently. I've run this pattern on batches of 8 issues at a time.
 
 <ClaudeCodeMock cwd="~/my-app" steps={[
-  { kind: 'prompt', text: 'fix issues #42, #43 and #44 in parallel' },
+  { kind: 'prompt', text: 'fix issues #42, #43 and #44 in parallel, use worktrees for your agents' },
   { kind: 'thinking', verb: 'Planning', ms: 900 },
-  { kind: 'tool', name: 'Task', arg: 'Fix #42 in ../fix-42', result: 'Done (14 tool uses · 36.2k tokens · 48s)' },
-  { kind: 'tool', name: 'Task', arg: 'Fix #43 in ../fix-43', result: 'Done (11 tool uses · 29.7k tokens · 41s)' },
-  { kind: 'tool', name: 'Task', arg: 'Fix #44 in ../fix-44', result: 'Done (18 tool uses · 44.9k tokens · 63s)' },
-  { kind: 'say', text: 'All three are fixed, each committed in its own worktree:\nfix/issue-42, fix/issue-43 and fix/issue-44 are ready for PRs.' },
+  { kind: 'tool', name: 'Agent', arg: 'Fix #42 in its own worktree', result: 'Done (14 tool uses · 36.2k tokens · 48s)' },
+  { kind: 'tool', name: 'Agent', arg: 'Fix #43 in its own worktree', result: 'Done (11 tool uses · 29.7k tokens · 41s)' },
+  { kind: 'tool', name: 'Agent', arg: 'Fix #44 in its own worktree', result: 'Done (18 tool uses · 44.9k tokens · 63s)' },
+  { kind: 'say', text: 'All three are fixed, each committed on its own branch in its own worktree.\nThey are ready for PRs.' },
 ]} />
+
+Subagent worktrees branch from the same base as `--worktree`, so by default they start from your default branch, not from uncommitted or unpushed work in your session. When a subagent finishes with no changes and no new commits, Claude Code can remove its worktree right away. A worktree that still holds work stays on disk until a periodic sweep judges it old enough (your `cleanupPeriodDays` setting), and that sweep skips worktrees with changed files, untracked files or unpushed commits.
 
 ## When to use worktrees vs branches
 
@@ -127,3 +241,57 @@ claude --resume
 - **Copy out `.env` before you archive a Desktop session.** Archiving a session in the Claude desktop app can delete its worktree. Files Git ignores, such as `.env`, don't count as changes, so they can go with it. Copy them to a folder outside the worktree first. This also applies if you turned on auto-archive after a PR merges. Source: Anthropic's [desktop page](https://code.claude.com/docs/en/desktop#keep-uncommitted-changes-when-a-session-is-archived), read December 31, 2026.
 - **One branch per worktree.** You can't check out the same branch in two worktrees. Git enforces this.
 - **Worktrees share `.git`.** Commits, tags, and remote refs are shared. Untracked files and working directory state are not.
+
+If you use a version control system other than git, `--worktree` can still work: you supply `WorktreeCreate` and `WorktreeRemove` [hooks](/docs/patterns/hooks) that do the checkout and the cleanup.
+
+## Claude Code worktree questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'How do I run multiple Claude Code sessions at the same time?',
+      answer:
+        'Start each session in its own git worktree. Run claude --worktree feature-auth in one terminal and claude --worktree fix-checkout in another. Each session gets its own copy of the files on its own branch, so their edits do not collide.',
+    },
+    {
+      question: 'What does claude --worktree do?',
+      answer:
+        'It creates a git worktree at .claude/worktrees/<name>/ in your repo, on a new branch named worktree-<name>, and starts Claude Code inside it. By default the new branch starts from the default branch on your remote, not from your local HEAD. The short form is -w.',
+    },
+    {
+      question: 'Why is my .env file missing in a Claude Code worktree?',
+      answer:
+        'A worktree is a fresh checkout, so files that git ignores are not in it. Add a .worktreeinclude file to your project root that lists them, using .gitignore syntax, and Claude Code copies them into each new worktree it creates.',
+    },
+    {
+      question: 'How do I delete a Claude Code worktree?',
+      answer:
+        'Exit the session. If the worktree is clean, Claude Code removes it, or asks first if the session is named. If it has changes or commits, Claude Code asks whether to keep or remove it. To remove one by hand, run git worktree remove with its path, after git worktree unlock if git says it is locked.',
+    },
+    {
+      question: 'Can Claude Code subagents use worktrees?',
+      answer:
+        'Yes. Ask Claude to use worktrees for its agents, or add isolation: worktree to the frontmatter of a custom subagent. Each subagent then edits its own copy of the repo, so parallel agents do not overwrite each other.',
+    },
+  ]}
+/>
+
+### How do I run multiple Claude Code sessions at the same time?
+
+Start each session in its own git worktree. Run `claude --worktree feature-auth` in one terminal and `claude --worktree fix-checkout` in another. Each session gets its own copy of the files on its own branch, so their edits do not collide.
+
+### What does claude --worktree do?
+
+It creates a git worktree at `.claude/worktrees/<name>/` in your repo, on a new branch named `worktree-<name>`, and starts Claude Code inside it. By default the new branch starts from the default branch on your remote, not from your local `HEAD`. The short form is `-w`.
+
+### Why is my .env file missing in a Claude Code worktree?
+
+A worktree is a fresh checkout, so files that git ignores are not in it. Add a `.worktreeinclude` file to your project root that lists them, using `.gitignore` syntax, and Claude Code copies them into each new worktree it creates.
+
+### How do I delete a Claude Code worktree?
+
+Exit the session. If the worktree is clean, Claude Code removes it, or asks first if the session is named. If it has changes or commits, Claude Code asks whether to keep or remove it. To remove one by hand, run `git worktree remove` with its path, after `git worktree unlock` if git says it is locked.
+
+### Can Claude Code subagents use worktrees?
+
+Yes. Ask Claude to use worktrees for its agents, or add `isolation: worktree` to the frontmatter of a custom subagent. Each subagent then edits its own copy of the repo, so parallel agents do not overwrite each other.

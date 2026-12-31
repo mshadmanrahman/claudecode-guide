@@ -1,9 +1,22 @@
 ---
 title: Stop Re-Explaining Your Project Every Session
+seoTitle: "Stop Re-Explaining Your Project to Claude Code"
 description: "Stop introducing yourself to Claude every session. Five minutes on a CLAUDE.md and Claude Code knows your project, stack and preferences up front."
+checkedOn: "2026-12-31"
+sources:
+  - title: "How Claude remembers your project"
+    url: "https://code.claude.com/docs/en/memory"
+  - title: "Manage sessions"
+    url: "https://code.claude.com/docs/en/sessions"
+  - title: "Claude Code commands"
+    url: "https://code.claude.com/docs/en/commands"
 ---
 
+import { FaqSchema } from '@/components/faq-schema';
+
 <UseCaseMeta time="5 minutes" tools={["CLAUDE.md"]} />
+
+Put what you keep re-explaining in a file named `CLAUDE.md` at the root of your project. Claude Code reads it at the start of every session in that folder, so the stack, the conventions and your rules are already there before you type. The fastest way to get one is to run `/init`, or paste the prompt below if you want Claude to ask about your preferences first. If you only want yesterday's conversation back, run `claude --continue` instead.
 
 <UseCaseWalkthrough
   steps={[
@@ -56,6 +69,8 @@ Then ask me 2 or 3 quick questions about my preferences (like coding style, test
 When you have answers, write a CLAUDE.md with these sections: Project, Stack, Conventions, How I work, and Things to never do.`}
 />
 
+If you want the built-in version instead, type `/init`. Claude analyzes the codebase and writes a CLAUDE.md with the build commands, test instructions and conventions it finds. If a CLAUDE.md already exists, `/init` suggests improvements and does not overwrite it. The prompt above adds the part `/init` cannot discover: how you like to work.
+
 ## What you get back
 
 <FromClaude>
@@ -98,6 +113,28 @@ A couple of things I wasn't sure about, so I made guesses you can correct:
 
 </FromClaude>
 
+## Check that it worked
+
+1. Save the file as `CLAUDE.md` in the project root (`.claude/CLAUDE.md` also works).
+2. Close the session and start a new one in the same folder.
+3. Run `/context all` and look for your file under **Memory files**. If it is listed, Claude has it.
+4. Ask something only the file answers, like "what do we use for tests here?"
+
+If the file is listed and Claude still ignores a rule, the rule is probably too vague. "Run `npm test` before committing" works better than "test your changes".
+
+## Four other things that stop the repeating
+
+A project CLAUDE.md covers the project. These cover the rest:
+
+| You keep repeating | Put it in | Why |
+|---|---|---|
+| Who you are and how you like answers, in every project | `~/.claude/CLAUDE.md` | Loads in every project on your machine |
+| Personal notes for this project that the team should not get | `CLAUDE.local.md` in the project root, added to `.gitignore` | Loads beside CLAUDE.md, stays out of git |
+| A correction you just gave | Say "remember that" | Claude saves it to auto memory, which loads in later sessions in this repo |
+| What you were doing yesterday | `claude --continue` | Reopens the last conversation in this folder |
+
+For depth: [how memory loads and where it lives](/docs/foundations/memory-system), [what to put in CLAUDE.md and what to leave out](/docs/foundations/claude-md), and [resuming, compacting and clearing sessions](/docs/foundations/session-lifecycle).
+
 ## Variations
 
 Same shape, small twists.
@@ -137,11 +174,13 @@ Keep the file under 80 lines so it stays loadable forever without burning contex
 
 ## Tips and gotchas
 
-**Keep it short.** A CLAUDE.md over 200 lines burns context every single session. Aim for 80 to 150 lines. If yours grows past that, split it into shards and load only the relevant one for the task at hand.
+**Keep it short.** Anthropic's target is under 200 lines per CLAUDE.md. Longer files use more context in every session and Claude follows them less reliably. If yours grows past that, split it into shards and load only the relevant one for the task at hand. [The memory router pattern](/docs/foundations/memory-router) shows how.
 
 **Update it when Claude makes the same mistake twice.** If you correct the same thing in two different sessions, that correction belongs in CLAUDE.md as a permanent rule. The file is a memory, not a manifesto.
 
 **Don't paste in your secrets.** API keys, tokens, environment variables, customer data. None of it goes in CLAUDE.md. The file ships with your repo and gets read into Claude's context every time. Treat it like a public README.
+
+**It is guidance, not a lock.** Claude reads CLAUDE.md as context and can still drift from it. If a rule must hold every time, enforce it with a [hook](/docs/patterns/hooks).
 
 ## Ready to try?
 
@@ -157,5 +196,48 @@ Then ask me 2 or 3 quick questions about my preferences (like coding style, test
 
 When you have answers, write a CLAUDE.md with these sections: Project, Stack, Conventions, How I work, and Things to never do.`}
 />
+
+## Questions people ask
+
+<FaqSchema
+  items={[
+    {
+      question: 'Why does Claude Code forget my project every session?',
+      answer:
+        'Every Claude Code session starts with a fresh context window, so nothing from the last conversation is in it. What carries over is what is written down: CLAUDE.md files and auto memory load at the start of each session. Put your project context in CLAUDE.md and you stop repeating it.',
+    },
+    {
+      question: 'How do I make Claude Code remember my project?',
+      answer:
+        'Create a CLAUDE.md file in the project root with your stack, commands, conventions and rules. Run /init to have Claude generate one from your codebase. Claude Code loads the file automatically at the start of every session in that folder.',
+    },
+    {
+      question: 'Where do I put CLAUDE.md?',
+      answer:
+        'In the project root as ./CLAUDE.md, or in ./.claude/CLAUDE.md. For preferences that apply to all your projects, use ~/.claude/CLAUDE.md. For personal notes on one project that should stay out of git, use ./CLAUDE.local.md and add it to .gitignore.',
+    },
+    {
+      question: 'How do I continue yesterday\'s Claude Code conversation?',
+      answer:
+        'Run claude --continue in the same folder to reopen the most recent session, or claude --resume to pick from a list. Conversations are saved locally and kept for 30 days by default.',
+    },
+  ]}
+/>
+
+### Why does Claude Code forget my project every session?
+
+Every Claude Code session starts with a fresh context window, so nothing from the last conversation is in it. What carries over is what is written down: CLAUDE.md files and auto memory load at the start of each session. Put your project context in CLAUDE.md and you stop repeating it.
+
+### How do I make Claude Code remember my project?
+
+Create a `CLAUDE.md` file in the project root with your stack, commands, conventions and rules. Run `/init` to have Claude generate one from your codebase. Claude Code loads the file automatically at the start of every session in that folder.
+
+### Where do I put CLAUDE.md?
+
+In the project root as `./CLAUDE.md`, or in `./.claude/CLAUDE.md`. For preferences that apply to all your projects, use `~/.claude/CLAUDE.md`. For personal notes on one project that should stay out of git, use `./CLAUDE.local.md` and add it to `.gitignore`.
+
+### How do I continue yesterday's Claude Code conversation?
+
+Run `claude --continue` in the same folder to reopen the most recent session, or `claude --resume` to pick from a list. Conversations are saved locally and kept for 30 days by default.
 
 <AuthorBio />
