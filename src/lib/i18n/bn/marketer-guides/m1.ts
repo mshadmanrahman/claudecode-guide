@@ -78,8 +78,8 @@ export const BN_MARKETER_GUIDES_M1: Partial<Record<string, Translation<MarketerG
   },
 
   "write-social-media-posts-with-claude": {
-    sourceHash: "1e74738292035394",
-    translatedAt: "2026-12-25",
+    sourceHash: "4f1ee0b54ebb66b6",
+    translatedAt: "2026-12-31",
     content: {
       title: "Claude দিয়ে social media post লিখুন",
       slug: "write-social-media-posts-with-claude",
@@ -88,14 +88,14 @@ export const BN_MARKETER_GUIDES_M1: Partial<Record<string, Translation<MarketerG
       description:
         "Social media-র কাজে Claude কীভাবে ব্যবহার করবেন: LinkedIn, X আর Instagram-এর জন্য এমন post draft করুন যেটা মানুষের লেখা মনে হয়। তারপর brief-টা skill হিসেবে save করুন, যাতে প্রতিটা post শুরু থেকেই brand-এর সাথে মেলে।",
       intro:
-        "একটা social post draft করতে ৫ মিনিট লাগার কথা, ৪৫ মিনিট না। Claude সেটা পারে, যদি আপনি শুধু topic না দিয়ে নিজের angle-টাও বলে দেন।",
+        "Social post draft করতে গিয়ে আপনার পুরো বিকেল চলে যাওয়ার কথা না। Claude সেটা পারে, যদি আপনি শুধু topic না দিয়ে নিজের angle-টাও বলে দেন।",
       situation: {
         scene: "Content calendar-এ এই সপ্তাহে ১৫টা post বাকি। মাথায় idea আছে, কিন্তু লেখা আসছে না।",
         outcome:
           "এই guide শেষ করলে আপনার হাতে থাকবে social post draft করার একটা নিয়ম, যেটা শূন্য থেকে লেখার চেয়ে তাড়াতাড়ি হয় আর first draft-ও ভালো আসে।",
       },
       outcomes: [
-        "যেকোনো social platform-এর জন্য ২ মিনিটের কম সময়ে draft করার একটা নিয়ম",
+        "যেকোনো social platform-এর জন্য draft করার একটা নিয়ম",
         "এমন post, যেটা edit করলেই চলে, নতুন করে লিখতে হয় না",
         "নিয়মিত post, যাতে calendar ভরা থাকে",
       ],
@@ -155,8 +155,8 @@ export const BN_MARKETER_GUIDES_M1: Partial<Record<string, Translation<MarketerG
   },
 
   "write-blog-posts-with-claude": {
-    sourceHash: "d5ffec37abe53605",
-    translatedAt: "2026-12-25",
+    sourceHash: "046fc22b44f86fad",
+    translatedAt: "2026-12-31",
     content: {
       title: "Claude দিয়ে blog post লিখুন",
       slug: "write-blog-posts-with-claude",
@@ -173,7 +173,7 @@ export const BN_MARKETER_GUIDES_M1: Partial<Record<string, Translation<MarketerG
           "এই guide শেষ করলে আপনার হাতে থাকবে এমন একটা নিয়ম, যেটা brief থেকে এমন draft বানায় যা দেখে লজ্জা পাবেন না, খুশি মনে edit করবেন।",
       },
       outcomes: [
-        "Brief থেকে ২০ মিনিটের কম সময়ে পুরো একটা first draft",
+        "Brief থেকে পুরো একটা first draft",
         "Blog post-এর একটা structure, যেটা যেকোনো topic-এ কাজ করে",
         "Claude-এর সাথে মিলে লেখার একটা workflow, যেটা প্রতিটা article-এ ব্যবহার করবেন",
       ],
@@ -186,7 +186,7 @@ export const BN_MARKETER_GUIDES_M1: Partial<Record<string, Translation<MarketerG
         {
           title: "Claude খোলার আগে brief-টা লিখুন",
           description:
-            "Brief লেখা বাড়তি কোনো প্রস্তুতি না, এটাই আসল কাজ। Claude-এ কিছু লেখার আগে এগুলো লিখে ফেলুন: topic, সেটা নিয়ে আপনার নিজের angle, পাঠক কে (role, company কত বড়, কী নিয়ে ভুগছেন), মূল keyword, কেমন structure চান, tone, আর কত word। এর কোনোটা অস্পষ্ট হলে draft-ও অস্পষ্ট হবে। Brief-এ ১০ মিনিট দিলে নতুন করে লেখার ৪০ মিনিট বাঁচে।",
+            "Brief লেখা বাড়তি কোনো প্রস্তুতি না, এটাই আসল কাজ। Claude-এ কিছু লেখার আগে এগুলো লিখে ফেলুন: topic, সেটা নিয়ে আপনার নিজের angle, পাঠক কে (role, company কত বড়, কী নিয়ে ভুগছেন), মূল keyword, কেমন structure চান, tone, আর কত word। এর কোনোটা অস্পষ্ট হলে draft-ও অস্পষ্ট হবে। Brief-এ সময় দিলে পরে নতুন করে লেখার খাটুনি বাঁচে।",
         },
         {
           title: "আগে Claude-এর কাছে ৫টা angle চান",
@@ -201,7 +201,7 @@ export const BN_MARKETER_GUIDES_M1: Partial<Record<string, Translation<MarketerG
         {
           title: "ভালো লেখা চাইলে এক section এক section করে লিখুন",
           description:
-            "Claude-কে একবারে পুরো 1,200 word লিখতে বলবেন না। আগে intro আর প্রথম section চান, দেখে নিন, তারপর এগোন। তাতে tone সরে গেলে শুরুতেই ধরতে পারবেন, যুক্তি অন্যদিকে গেলে ফেরাতে পারবেন। আর Claude নিজে থেকে উদাহরণ বা data বানিয়ে ফেলার আগেই আপনি নিজেরটা দিয়ে দিতে পারবেন, পরে মুছতে হবে না। এই বাড়তি ১০ মিনিটে draft চোখে পড়ার মতো ভালো হয়।",
+            "Claude-কে একবারে পুরো 1,200 word লিখতে বলবেন না। আগে intro আর প্রথম section চান, দেখে নিন, তারপর এগোন। তাতে tone সরে গেলে শুরুতেই ধরতে পারবেন, যুক্তি অন্যদিকে গেলে ফেরাতে পারবেন। আর Claude নিজে থেকে উদাহরণ বা data বানিয়ে ফেলার আগেই আপনি নিজেরটা দিয়ে দিতে পারবেন, পরে মুছতে হবে না। এই বাড়তি নজরটুকুতে draft আরও ভালো হয়।",
           appDemo: {
             steps: [
               {

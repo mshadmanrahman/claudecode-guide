@@ -121,7 +121,22 @@ jobs:
           git add src/lib/i18n/bn/ content/docs-bn/
           git diff --cached --quiet && exit 0
           git commit -m "chore(i18n): sync Bangla with English" -m "Drift: ${{ steps.drift.outputs.report }}"
-          # claude-code-action rewrites the git credentials, so push with the job token
-          git -c http.https://github.com/.extraheader= push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${GITHUB_REF_NAME}"
+          # claude-code-action rewrites the git credentials, so fetch and push with the job token.
+          # The translation takes minutes, and other merges land on main meanwhile. A plain push
+          # was rejected six times on 2026-12-31, so rebase onto the branch tip and try again.
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for attempt in 1 2 3 4; do
+            git -c http.https://github.com/.extraheader= fetch "$remote" "${GITHUB_REF_NAME}"
+            if ! git rebase FETCH_HEAD; then
+              # Someone changed the same Bangla lines. Give up; the next run starts from the new tip.
+              git rebase --abort
+              echo "Bangla sync conflicts with a newer commit on ${GITHUB_REF_NAME}" && exit 1
+            fi
+            if git -c http.https://github.com/.extraheader= push "$remote" "HEAD:${GITHUB_REF_NAME}"; then
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "Could not push the Bangla sync after 4 tries" && exit 1
         env:
           GH_TOKEN: ${{ github.token }}

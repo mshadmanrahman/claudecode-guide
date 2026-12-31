@@ -3,8 +3,8 @@ import type { Translation } from "@/lib/i18n/bn/tutorials";
 
 export const BN_TEACHER_GUIDES_T2: Partial<Record<string, Translation<TeacherGuide>>> = {
   "write-parent-emails-with-claude": {
-    sourceHash: "009df00e2b3b46c2",
-    translatedAt: "2026-10-31",
+    sourceHash: "8da189ee6a402374",
+    translatedAt: "2026-12-31",
     content: {
       title: "Claude দিয়ে অভিভাবকদের email লিখুন",
       slug: "write-parent-emails-with-claude",
@@ -67,7 +67,7 @@ export const BN_TEACHER_GUIDES_T2: Partial<Record<string, Translation<TeacherGui
         {
           title: "Draft copy করুন, পাঠানোর আগে নিজের মতো করে নিন",
           description:
-            "Claude লেখে একজন সাধারণ অভিভাবকের কথা ভেবে। এই পরিবারকে আপনি চেনেন। দুই মিনিট নিজের মতো করে নিলে email-টা আপনার লেখা মনে হবে, template নয়।",
+            "Claude লেখে একজন সাধারণ অভিভাবকের কথা ভেবে। এই পরিবারকে আপনি চেনেন। একটু নিজের মতো করে নিলে email-টা আপনার লেখা মনে হবে, template নয়।",
           list: [
             "ছাত্রছাত্রী সম্পর্কে এমন একটা নির্দিষ্ট কথা যোগ করুন যা শুধু আপনিই জানেন",
             "এই পরিবারের সঙ্গে আপনি যতটা formal ভাষায় কথা বলেন, সেটাই রাখুন",

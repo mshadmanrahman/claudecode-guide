@@ -3,8 +3,8 @@ import type { Translation } from "@/lib/i18n/bn/tutorials";
 
 export const BN_TEACHER_GUIDES_T1: Partial<Record<string, Translation<TeacherGuide>>> = {
   "write-lesson-plans-with-claude": {
-    sourceHash: "933b1b6434382ab8",
-    translatedAt: "2026-10-31",
+    sourceHash: "ea093ca9c58e9296",
+    translatedAt: "2026-12-31",
     content: {
       title: "Claude দিয়ে lesson plan লিখুন",
       slug: "write-lesson-plans-with-claude",
@@ -22,7 +22,7 @@ export const BN_TEACHER_GUIDES_T1: Partial<Record<string, Translation<TeacherGui
           "এই guide শেষ করলে আপনার হাতে থাকবে পুরো একটা lesson plan template, যেটা আপনি যে topic-ই দেন, Claude ভরে দিতে পারবে।",
       },
       outcomes: [
-        "৫ মিনিটের কম সময়ে পুরো একটা lesson plan",
+        "এক prompt থেকে পুরো একটা lesson plan",
         "একটা reusable prompt template, যেটা প্রতিটা নতুন lesson-এ ব্যবহার করতে পারবেন",
         "পড়ানোর যে অংশগুলো Claude করতে পারে না, সেগুলোর জন্য বেশি সময়",
       ],
@@ -105,8 +105,8 @@ Learning objective: [মাপা যায় এমন একটা outcome]
   },
 
   "create-quiz-questions-with-claude": {
-    sourceHash: "51d75277d40ff480",
-    translatedAt: "2026-10-31",
+    sourceHash: "0a032dbf17ead836",
+    translatedAt: "2026-12-31",
     content: {
       title: "Claude দিয়ে quiz আর পরীক্ষার প্রশ্ন বানান",
       slug: "create-quiz-questions-with-claude",
@@ -124,7 +124,7 @@ Learning objective: [মাপা যায় এমন একটা outcome]
           "এই guide শেষ করলে আপনার কাছে এমন একটা পদ্ধতি থাকবে, যেটা দিয়ে হাতে টাইপ করার চেয়েও দ্রুত নানা ধরনের, মানসম্মত প্রশ্ন বানাতে পারবেন।",
       },
       outcomes: [
-        "যেকোনো topic-এর পুরো question bank ৫ মিনিটের কম সময়ে",
+        "যেকোনো topic-এর পুরো question bank",
         "ঠিক কঠিনতায় নানা ধরনের প্রশ্নের mix",
         "এমন প্রশ্ন, যা খুব বেশি edit না করেই ব্যবহার করতে পারবেন",
       ],
