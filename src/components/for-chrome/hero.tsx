@@ -40,7 +40,7 @@ export function ChromeHero() {
       </h1>
 
       <p className="hm-rise mt-8 max-w-lg text-lg text-fd-muted-foreground leading-relaxed">
-        No code. No installs required to start. Claude.ai works in Chrome like any other website, but most people use 5% of what it can do. These guides cover the other 95%, from browser basics to the Chrome extension to running Claude alongside Gmail and Google Docs.
+        No code. No installs required to start. Claude.ai works in Chrome like any other website, but most people use a small part of what it can do. These guides cover the rest, from browser basics to the Chrome extension to running Claude alongside Gmail and Google Docs.
       </p>
 
       <AudienceDemoPanel

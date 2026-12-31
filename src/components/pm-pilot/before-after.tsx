@@ -5,17 +5,17 @@ import { useInView } from '@/hooks/use-in-view';
 const comparisons = [
   {
     task: 'Meeting prep',
-    before: "45 min digging through Jira, Slack, and last week's notes. Then the meeting starts.",
-    after: '30 seconds. A brief drops in your terminal. You walk in actually ready.',
+    before: "Digging through Jira, Slack, and last week's notes until the meeting starts.",
+    after: 'A brief drops in your terminal. You walk in actually ready.',
   },
   {
     task: 'Weekly status',
-    before: '2 hours chasing people for updates and guessing at sprint progress',
-    after: 'Pulled from real Jira data, formatted, ready to send. Takes a minute.',
+    before: 'Chasing people for updates and guessing at sprint progress',
+    after: 'Pulled from real Jira data, formatted, ready to send.',
   },
   {
     task: 'PRD writing',
-    before: 'Staring at a blank Confluence template for 40 minutes, writing nothing',
+    before: 'Staring at a blank Confluence template, writing nothing',
     after: 'Braindump first, structure second. You think out loud; it organizes the output.',
   },
   {
