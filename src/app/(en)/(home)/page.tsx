@@ -10,6 +10,8 @@ import { KineticText } from "@/components/kinetic-text";
 import { ogImage } from "@/lib/og/image";
 import { ICONS } from "@/lib/engraving-manifest";
 import { JobDesk } from "@/components/home/job-desk";
+import { InkBars, type InkBarRow } from "@/components/figures/ink-bars";
+import { TOOLS, toolHref } from "@/lib/tools";
 import { JobCards } from "@/components/job-cards";
 import { topicObjectSrc } from "@/data/card-objects";
 import { SOCIAL } from "@/lib/site";
@@ -111,6 +113,18 @@ const PRACTICE: ReadonlyArray<LinkCard> = [
     title: "Certification",
     blurb: "The Claude certification exams: what each covers, the cost and how to book.",
   },
+];
+
+/**
+ * From the measured test at /docs/tests/context-overhead (Claude Code 2.1.358,
+ * Sonnet 5.6, 31 December 2026). Change these only together with that page.
+ */
+const OVERHEAD: ReadonlyArray<InkBarRow> = [
+  { label: "An empty folder, nothing added", value: 19202 },
+  { label: "Add a 1,000-word CLAUDE.md", value: 2676, display: "+2,676" },
+  { label: "Add one skill", value: 88, display: "+88" },
+  { label: "Add six MCP servers, tool search on", value: 3983, display: "+3,983" },
+  { label: "Add six MCP servers, tool search off", value: 30929, display: "+30,929", accent: true },
 ];
 
 /** Two pages every new reader should see before their first real task. */
@@ -324,6 +338,48 @@ export default async function HomePage() {
                   <span className="flex min-w-0 flex-col gap-0.5">
                     <span className="text-lead font-semibold leading-snug tracking-[-0.015em]">{doc.title}</span>
                     <span className="text-ui leading-normal text-[var(--muted)]">{doc.blurb}</span>
+                  </span>
+                  <ArrowRight className="ruled-arrow h-4 w-4" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 3b. Measured tests and free tools */}
+      <section className="mx-auto mt-16 grid max-w-[1440px] gap-12 px-4 md:mt-[88px] md:px-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+        <div className="flex min-w-0 flex-col gap-[22px]" aria-labelledby="home-tests">
+          <SectionHead
+            id="home-tests"
+            title="What Claude Code spends before you type"
+            sub="42 setups, with the token count read off the API. The script and the raw data are public."
+          />
+          <InkBars
+            label="Input tokens per request, by what is added to an empty folder"
+            rows={OVERHEAD}
+            caption="Input tokens per request. Claude Code 2.1.358 on Sonnet 5.6, measured 31 December 2026."
+          />
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/docs/tests/context-overhead" className={`jd-link ${focusRing}`}>
+              Read the full test
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+            <Link href="/docs/tests" className={`jd-link jd-link--quiet ${focusRing}`}>
+              All tests
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+        <div className="flex min-w-0 flex-col gap-[22px]" aria-labelledby="home-tools">
+          <SectionHead id="home-tools" title="Free tools" sub="Each one runs in your browser. No sign-up." />
+          <ul className="ruled m-0 list-none p-0">
+            {TOOLS.map((tool) => (
+              <li key={tool.slug}>
+                <Link href={toolHref(tool.slug)} className={`ruled-row !grid-cols-[minmax(0,1fr)_auto] ${focusRing}`}>
+                  <span className="flex min-w-0 flex-col gap-0.5">
+                    <span className="text-lead font-semibold leading-snug tracking-[-0.015em]">{tool.name}</span>
+                    <span className="text-ui leading-normal text-[var(--muted)]">{tool.blurb}</span>
                   </span>
                   <ArrowRight className="ruled-arrow h-4 w-4" aria-hidden="true" />
                 </Link>

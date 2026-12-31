@@ -3111,3 +3111,98 @@ figure.ccg-code button:focus-visible {
     transform: none;
   }
 }
+
+/* ── Ink bars: a bar chart drawn like the engravings, outline plus hatching ── */
+.ink-bars {
+  margin: 0;
+  container-type: inline-size;
+}
+.ink-bars-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.ink-bars-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "label value" "track track";
+  align-items: baseline;
+  gap: 0.375rem 1rem;
+  padding: 0.75rem 0 0.875rem;
+  border-bottom: 1px solid var(--line);
+}
+@container (min-width: 620px) {
+  .ink-bars-row {
+    grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) 5.5rem;
+    grid-template-areas: "label track value";
+    align-items: center;
+  }
+}
+.ink-bars-label {
+  grid-area: label;
+  font-size: var(--text-ui);
+  line-height: 1.35;
+  color: var(--ink);
+}
+.ink-bars-value {
+  grid-area: value;
+  font-family: var(--font-mono);
+  font-size: var(--text-compact);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ink);
+}
+.ink-bars-track {
+  grid-area: track;
+  display: block;
+  height: 18px;
+}
+.ink-bars-bar {
+  display: block;
+  width: var(--w);
+  min-width: 3px;
+  height: 100%;
+  border: 1px solid var(--ink);
+  border-radius: 1px;
+  background: repeating-linear-gradient(-52deg, color-mix(in srgb, var(--ink) 62%, transparent) 0 1px, transparent 1px 4px);
+  transform-origin: left center;
+}
+.ink-bars-row[data-accent="true"] .ink-bars-bar {
+  border-color: var(--acc);
+  background:
+    repeating-linear-gradient(-52deg, var(--acc) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(52deg, color-mix(in srgb, var(--acc) 55%, transparent) 0 1px, transparent 1px 3px);
+}
+.ink-bars-row[data-accent="true"] .ink-bars-label,
+.ink-bars-row[data-accent="true"] .ink-bars-value {
+  font-weight: 600;
+  color: var(--acc);
+}
+.ink-bars-caption {
+  margin-top: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  line-height: 1.5;
+  color: var(--muted);
+}
+/* The bars are drawn in as the figure scrolls into view. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ink-bars-bar {
+      animation: ink-draw linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes ink-draw {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: none;
+      }
+    }
+  }
+}
