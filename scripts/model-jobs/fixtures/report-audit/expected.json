@@ -1,0 +1,26 @@
+{
+  "wrong": [
+    3,
+    8,
+    12,
+    14,
+    17,
+    23,
+    27,
+    33,
+    36,
+    39
+  ],
+  "truth": {
+    "3": "November revenue across all regions was EUR 1,908 thousand.",
+    "8": "Nordics made up 23.7% of the quarter's revenue.",
+    "12": "Iberia brought in EUR 437 thousand, down 3.1% on the third quarter.",
+    "14": "3 of the five regions grew compared with the third quarter.",
+    "17": "The gap between the strongest and the weakest month was EUR 281 thousand.",
+    "23": "Headcount rose by 10 over the quarter.",
+    "27": "Marketing was the only department that ended the quarter smaller than it started.",
+    "33": "Resolved tickets were 95.9% of opened tickets.",
+    "36": "Login and access had the highest share of opened tickets resolved, at 98.8%.",
+    "39": "Customers opened 1329.9 tickets for every EUR 1 million of revenue."
+  }
+}

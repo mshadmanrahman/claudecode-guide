@@ -1,0 +1,19 @@
+{
+  "note": "Answer for the state of the order as agreed at the end of the thread. Numbers as plain numbers (no currency sign), dates as YYYY-MM-DD.",
+  "q1": "How many 250 g pouches are on the order?",
+  "q2": "How many 1 kg bags are on the order?",
+  "q3": "What is the unit price of the 250 g pouch, in euros?",
+  "q4": "What is the correct deposit amount, in euros?",
+  "q5": "How much setup fee will Fernhill pay in total, in euros?",
+  "q6": "How much freight will Fernhill pay in total, in euros?",
+  "q7": "What is the total cost of the order before VAT (goods, setup and freight), in euros?",
+  "q8": "On what date do the 250 g pouches arrive?",
+  "q9": "On what date do the 1 kg bags arrive?",
+  "q10": "To which street address are the 250 g pouches delivered?",
+  "q11": "To which street address are the 1 kg bags delivered?",
+  "q12": "Who receives the 250 g delivery at Fernhill? Give the full name.",
+  "q13": "Which purchase order number is valid?",
+  "q14": "Which film are the pouches made from?",
+  "q15": "Which artwork file is the 1 kg bag printed from?",
+  "q16": "If the 250 g pouches arrive on the confirmed date, on what date is the balance for that shipment due?"
+}

@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 /**
- * Runs the same seven office jobs on several Claude models through Claude Code
+ * Runs a set of office jobs on several Claude models through Claude Code
  * and records time, tokens, list-price cost and an automatic score for each run.
  *
  * Usage:
  *   node scripts/model-jobs/run.mjs --out public/data/claude-models-office-jobs.json
  *   node scripts/model-jobs/run.mjs --models haiku,sonnet --runs 1 --jobs sales-csv
+ *   node scripts/model-jobs/run.mjs --set hard --runs 5 --out public/data/claude-models-hard-jobs.json
+ *   node scripts/model-jobs/run.mjs --set hard --tools read --jobs warehouse-log,expense-claims
  *
  * Every run starts in an empty HOME and a fresh folder that holds only the
  * job's files, so nothing from your own setup is involved. That empty HOME has
@@ -17,6 +19,7 @@ import { mkdirSync, rmSync, writeFileSync, readFileSync, copyFileSync, readdirSy
 import { homedir } from 'node:os';
 import { join, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { hardJobs } from './hard-jobs.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const FIX = join(HERE, 'fixtures');
@@ -30,6 +33,10 @@ const OUT = arg('out', null);
 const MODELS = arg('models', 'haiku,sonnet,opus,fable').split(',');
 const RUNS = Number(arg('runs', '3'));
 const ONLY_JOBS = arg('jobs', null)?.split(',');
+// office: the first seven jobs. hard: the harder ten in hard-jobs.mjs.
+const SET = arg('set', 'office');
+// code: Claude may read files and run shell commands. read: Claude may only read files, so it cannot run code.
+const TOOLS = arg('tools', 'code');
 const CONCURRENCY = Number(arg('concurrency', '4'));
 // Not the OS temp folder, and no folder above it may hold a CLAUDE.md.
 const WORK = resolve(arg('work', join(homedir(), 'ccg-jobs-work')));
@@ -282,7 +289,7 @@ function runClaude(args, cwd, home) {
     const child = spawn('claude', args, { cwd, env, stdio: ['ignore', 'pipe', 'pipe'] });
     let out = '';
     let err = '';
-    const timer = setTimeout(() => child.kill('SIGKILL'), 600_000);
+    const timer = setTimeout(() => child.kill('SIGKILL'), 1_200_000);
     child.stdout.on('data', (d) => (out += d));
     child.stderr.on('data', (d) => (err += d));
     child.on('close', (code) => {
@@ -299,30 +306,49 @@ async function runOne(job, model, run, slot) {
   rmSync(proj, { recursive: true, force: true });
   mkdirSync(home, { recursive: true });
   mkdirSync(proj, { recursive: true });
-  for (const f of job.files) copyFileSync(join(FIX, job.id, f), join(proj, f));
+  for (const f of job.files) copyFileSync(join(FIX, job.dir ?? job.id, f), join(proj, f));
 
   const started = Date.now();
   const res = await runClaude(
     [
       '-p', job.prompt,
-      '--output-format', 'json',
+      '--output-format', 'stream-json', '--verbose',
       '--model', model,
       '--no-session-persistence',
       '--permission-mode', 'dontAsk',
-      '--allowedTools', 'Read', 'Bash', 'Glob', 'Grep',
-      '--disallowedTools', 'WebFetch', 'WebSearch',
+      ...(TOOLS === 'read'
+        ? ['--tools', 'Read', '--allowedTools', 'Read']
+        : ['--allowedTools', 'Read', 'Bash', 'Glob', 'Grep', '--disallowedTools', 'WebFetch', 'WebSearch']),
     ],
     proj,
     home,
   );
   const wallMs = Date.now() - started;
   const base = { job: job.id, modelAlias: model, run };
-  let json;
-  try {
-    json = JSON.parse(res.out);
-  } catch {
-    return { ...base, error: `exit ${res.code}: ${(res.err || res.out).slice(0, 300)}`, wallMs };
+  // The stream is one JSON message per line. The last "result" message carries the totals;
+  // the assistant messages before it show which tools the model used, and on what.
+  let json = null;
+  const toolCalls = [];
+  for (const line of res.out.split('\n')) {
+    if (!line.trim()) continue;
+    let msg;
+    try {
+      msg = JSON.parse(line);
+    } catch {
+      continue;
+    }
+    if (msg.type === 'result') json = msg;
+    if (msg.type === 'assistant')
+      for (const block of msg.message?.content ?? [])
+        if (block.type === 'tool_use') {
+          const input = block.input ?? {};
+          toolCalls.push({ tool: block.name, input: String(input.command ?? input.file_path ?? input.pattern ?? JSON.stringify(input)).slice(0, 400) });
+        }
   }
+  if (!json) return { ...base, error: `exit ${res.code}: ${(res.err || res.out).slice(0, 300)}`, wallMs };
+  // A run that never reached the model (a usage limit, a login problem) is an error, not a wrong answer.
+  if (json.is_error || !json.usage || (json.usage.input_tokens || 0) + (json.usage.cache_creation_input_tokens || 0) + (json.usage.cache_read_input_tokens || 0) === 0)
+    return { ...base, error: String(json.result ?? json.subtype ?? 'no response').slice(0, 300), wallMs };
   const u = json.usage || {};
   const { value, clean } = extractJson(json.result);
   const { checks, extra } = job.score(value);
@@ -349,6 +375,7 @@ async function runOne(job, model, run, slot) {
     costUsd: json.total_cost_usd,
     modelUsage: json.modelUsage,
     permissionDenials: (json.permission_denials || []).length,
+    toolCalls,
     reply: String(json.result ?? ''),
   };
 }
@@ -358,7 +385,7 @@ async function runOne(job, model, run, slot) {
 /* ------------------------------------------------------------------ */
 
 const version = spawnSync('claude', ['--version'], { encoding: 'utf8' }).stdout.trim();
-const jobs = JOBS.filter((j) => !ONLY_JOBS || ONLY_JOBS.includes(j.id));
+const jobs = (SET === 'hard' ? hardJobs({ readJson }) : JOBS).filter((j) => !ONLY_JOBS || ONLY_JOBS.includes(j.id));
 const queue = [];
 // Runs are interleaved by model so that no model gets all the warm-cache or busy-hour slots.
 for (let run = 1; run <= RUNS; run++) for (const job of jobs) for (const model of MODELS) queue.push({ job, model, run });
@@ -387,12 +414,14 @@ const report = {
   measuredOn: new Date().toISOString().slice(0, 10),
   claudeCodeVersion: version,
   platform: `${process.platform} ${process.arch}`,
+  set: SET,
+  tools: TOOLS,
   runsPerCell: RUNS,
   concurrency: CONCURRENCY,
   settings:
-    'claude -p <prompt> --output-format json --model <alias> --permission-mode dontAsk --allowedTools Read Bash Glob Grep --disallowedTools WebFetch WebSearch; default effort; empty HOME; folder holds only the job files',
+    `claude -p <prompt> --output-format stream-json --verbose --model <alias> --permission-mode dontAsk ${TOOLS === 'read' ? '--tools Read --allowedTools Read' : '--allowedTools Read Bash Glob Grep --disallowedTools WebFetch WebSearch'}; default effort; empty HOME; folder holds only the job files`,
   jobs: jobs.map((j) => ({ id: j.id, title: j.title, files: j.files, prompt: j.prompt })),
-  fixtures: Object.fromEntries(jobs.map((j) => [j.id, readdirSync(join(FIX, j.id))])),
+  fixtures: Object.fromEntries(jobs.map((j) => [j.id, readdirSync(join(FIX, j.dir ?? j.id))])),
   results,
 };
 if (OUT) {

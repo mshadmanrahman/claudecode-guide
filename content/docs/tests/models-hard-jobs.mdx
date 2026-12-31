@@ -1,0 +1,238 @@
+---
+title: "Ten Harder Office Jobs: Where Haiku, Sonnet, Opus and Fable Differ"
+seoTitle: "Claude Haiku vs Sonnet vs Opus vs Fable: Hard Office Jobs"
+description: "Four Claude models, ten hard office jobs, 168 runs. With code tools all four scored 99.7% or more. Reading only, Opus and Fable stayed perfect and the others slipped."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Claude API pricing"
+    url: "https://platform.claude.com/docs/en/about-claude/pricing"
+  - title: "Models overview"
+    url: "https://platform.claude.com/docs/en/about-claude/models/overview"
+dataset:
+  name: "Claude models on ten hard office jobs"
+  description: "Four Claude models on ten hard office jobs through Claude Code 2.1.358: 120 runs with code tools, with every prompt, answer, check, tool call, time and cost. A second file holds 48 reading-only runs."
+  file: "/data/claude-models-hard-jobs.json"
+---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+When Claude could run code, all four models got harder office work right, and the cheapest one was only slower. When Claude could only read, Opus 5.6 and Fable 5.2 still made no mistakes. Haiku 5.5 got something wrong in 5 runs of 12, and Sonnet 5.6 in 4 of 12.
+
+This is the follow-up to [seven office jobs on four models](/docs/tests/models-office-jobs), where every model scored 100% and the test could not tell them apart. The ten jobs here are longer and full of traps: a 37-email thread, a 916-line warehouse log, 400 expense claims, deadlines across two time zones. The test ran on 31 December 2026 through Claude Code 2.1.358. The [jobs, answer keys and script](https://github.com/mshadmanrahman/claudecode-guide/tree/main/scripts/model-jobs) and the raw results ([with tools](/data/claude-models-hard-jobs.json), [reading only](/data/claude-models-hard-jobs-read-only.json)) are public.
+
+## Result 1: with code tools, accuracy is still a tie
+
+Each model ran 10 jobs x 3 runs = 30 runs, with 560 checks in each pass through the ten jobs. Claude could read the files and run shell commands, which is what Claude Code is built to do.
+
+| Model | Checks passed | Runs with every check right | Total time, 30 runs | Total cost, 30 runs | Cost against Haiku |
+|---|---|---|---|---|---|
+| Haiku 5.5 | 1,675 of 1,680 | 29 of 30 | 1,244 s | $0.38 | 1x |
+| Sonnet 5.6 | 1,680 of 1,680 | 30 of 30 | 398 s | $2.56 | 6.7x |
+| Opus 5.6 | 1,680 of 1,680 | 30 of 30 | 409 s | $4.55 | 12.0x |
+| Fable 5.2 | 1,680 of 1,680 | 30 of 30 | 607 s | $8.85 | 23.3x |
+
+<InkBars
+  label="Total time for 30 runs with code tools, by model"
+  rows={[
+    { label: "Haiku 5.5", value: 1244, display: "1,244 s", accent: true },
+    { label: "Sonnet 5.6", value: 398, display: "398 s" },
+    { label: "Opus 5.6", value: 409, display: "409 s" },
+    { label: "Fable 5.2", value: 607, display: "607 s" },
+  ]}
+  caption="Seconds to finish all ten jobs three times, with code tools. Accuracy was 99.7% for Haiku and 100% for the other three."
+/>
+
+Three things to take from this table:
+
+- **Haiku missed 5 checks out of 1,680.** All five were in one run of the 400 expense claims. The other 29 runs were clean.
+- **Haiku paid in time.** It took 1,244 seconds for work that Sonnet finished in 398. It wrote 327,744 output tokens, against 49,342 to 65,738 for the other three.
+- **The price gap shrank.** In the first test Fable cost 54 times what Haiku did. Here it is $8.85 / $0.38 = 23 times, because Haiku needed many more steps on the big jobs.
+
+The 400 expense claims are 400 of the 560 checks in a pass, so the "checks passed" column leans heavily on that one job. The "runs with every check right" column treats all ten jobs alike.
+
+## Result 2: reading only, the models separate
+
+Four of the ten jobs are the kind that code makes easy: add up cost files, merge duplicates, replay a stock log, settle a pile of claims. Those four ran again with one change. Claude could read the files and nothing else, so it had to do the work in its head.
+
+Each model ran 4 jobs x 3 runs = 12 runs, with 445 checks in each pass.
+
+| Model | Checks passed | Runs with every check right | Total time, 12 runs | Total cost, 12 runs |
+|---|---|---|---|---|
+| Haiku 5.5 | 1,318 of 1,335 | 7 of 12 | 2,161 s | $0.38 |
+| Sonnet 5.6 | 1,326 of 1,335 | 8 of 12 | 490 s | $1.97 |
+| Opus 5.6 | 1,335 of 1,335 | 12 of 12 | 415 s | $3.53 |
+| Fable 5.2 | 1,335 of 1,335 | 12 of 12 | 924 s | $8.39 |
+
+<InkBars
+  label="Runs with every check right when Claude could only read, out of 12"
+  rows={[
+    { label: "Haiku 5.5", value: 7, display: "7 of 12" },
+    { label: "Sonnet 5.6", value: 8, display: "8 of 12" },
+    { label: "Opus 5.6", value: 12, display: "12 of 12", accent: true },
+    { label: "Fable 5.2", value: 12, display: "12 of 12" },
+  ]}
+  caption="Four jobs, three runs each, with code execution off. Opus cost $3.53 for its 12 runs and Fable $8.39."
+/>
+
+By job, checks passed over three runs, with the median time of a run:
+
+| Job, reading only | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 | Fable 5.2 |
+|---|---|---|---|---|
+| Actuals against budget from four files | 27 of 27, 19 s | 27 of 27, 13 s | 27 of 27, 19 s | 27 of 27, 34 s |
+| Merge duplicates in 283 customer rows | 30 of 36, 106 s | 32 of 36, 29 s | 36 of 36, 32 s | 36 of 36, 85 s |
+| Closing stock from a 916-line log | 69 of 72, 387 s | 69 of 72, 38 s | 72 of 72, 22 s | 72 of 72, 52 s |
+| Settle 400 expense claims | 1,192 of 1,200, 184 s | 1,198 of 1,200, 79 s | 1,200 of 1,200, 66 s | 1,200 of 1,200, 131 s |
+
+What stands out:
+
+- **Opus read 916 log lines and returned 24 correct stock figures in about 22 seconds, three times out of three.** The log has 46 corrections to earlier lines and about 200 lines that move no stock.
+- **Opus and Fable were equally accurate.** Fable took more than twice as long and cost more than twice as much.
+- **Haiku and Sonnet failed in the same three places**: duplicates found by eye, the long log, and claims that were one day late.
+- **With code, the same four jobs went better for the smaller models.** On these four jobs Sonnet had 12 clean runs of 12 with tools and 8 of 12 without. Haiku had 11 of 12 with tools and 7 of 12 without.
+
+## What the misses were
+
+Every miss was checked by hand against the files.
+
+- **Day counts at the boundary.** The expense policy allows a claim up to 60 days after the expense. All 10 claims missed in the reading-only runs were submitted on day 61 and should have been refused. Haiku paid 8 of them in one run and Sonnet paid 2. In Haiku's one bad run with tools it went the other way: it refused 3 claims from day 60, which is still in time, and it capped 2 client meals as if no client had been named.
+- **The busiest line of a long log.** Reading only, Haiku got 1 and then 2 of the 24 stock figures wrong in two of its three runs, and Sonnet got 3 wrong in one run. One figure was wrong in all three of those runs, each time with a different value: a product whose stock at one site changes on about 30 log lines.
+- **Duplicates by eye.** Without code, Haiku and Sonnet each got the customer list wrong in 2 of 3 runs. They missed a pair with the same phone number written two ways, missed a Gmail address written with a dot or a tag, or merged two different people.
+
+None of the misses came with a warning. The replies looked exactly like the correct ones.
+
+## How each model worked
+
+The script recorded every tool call, so the data shows how each run was done.
+
+- **The warehouse log, with tools.** All 12 runs wrote a Python script to parse the log, including the corrections. Nobody read 916 lines by eye when code was available.
+- **The 400 claims, with tools.** Sonnet, Opus and Fable wrote a parser in all 9 of their runs. Haiku read every claim itself in all 3 of its runs, which is why it took about 3 minutes and why one of those runs has the 5 misses.
+- **Five of the trap jobs.** The email thread, the report audit, the schedule, the deadlines and the customer notice were done almost entirely by reasoning. Sonnet, Opus and Fable never wrote code for them, and Haiku did in 2 of 15 runs.
+- **Reading only.** Haiku tried to call a tool it did not have in 4 of its 12 runs, then carried on without it.
+- **The one-line ask.** "Which departments went over budget in 2026?" came with no instructions. All 12 runs got it right, which takes every rule in a notes file the prompt never mentions.
+
+## Time and cost per job, with tools
+
+Median time of a run, from three runs:
+
+| Job | Checks | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 | Fable 5.2 |
+|---|---|---|---|---|---|
+| Final terms from a 37-email thread | 16 | 7.9 s | 4.7 s | 4.4 s | 6.3 s |
+| Find the wrong statements in a report | 40 | 15.5 s | 6.9 s | 8.7 s | 11.5 s |
+| Schedule 12 sessions under 23 rules | 23 | 28.6 s | 7.8 s | 8.4 s | 11.3 s |
+| Actuals against budget from four files | 9 | 7.8 s | 7.4 s | 8.4 s | 9.4 s |
+| Merge duplicates in 283 customer rows | 12 | 17.0 s | 9.8 s | 11.6 s | 17.9 s |
+| Deadlines across two time zones | 15 | 20.4 s | 8.1 s | 9.8 s | 15.4 s |
+| Customer notice from an internal report | 17 | 8.4 s | 5.9 s | 6.0 s | 11.7 s |
+| Closing stock from a 916-line log | 24 | 125.5 s | 29.0 s | 19.0 s | 39.3 s |
+| Settle 400 expense claims | 400 | 178.7 s | 45.6 s | 48.4 s | 67.6 s |
+| The budget files with a one-line ask | 4 | 7.0 s | 6.4 s | 8.7 s | 7.6 s |
+
+Median cost of a run, at list prices:
+
+| Job | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 | Fable 5.2 |
+|---|---|---|---|---|
+| Final terms from a 37-email thread | $0.003 | $0.059 | $0.111 | $0.225 |
+| Find the wrong statements in a report | $0.003 | $0.038 | $0.072 | $0.153 |
+| Schedule 12 sessions under 23 rules | $0.005 | $0.037 | $0.036 | $0.141 |
+| Actuals against budget from four files | $0.003 | $0.059 | $0.082 | $0.212 |
+| Merge duplicates in 283 customer rows | $0.006 | $0.050 | $0.106 | $0.223 |
+| Deadlines across two time zones | $0.003 | $0.041 | $0.046 | $0.171 |
+| Customer notice from an internal report | $0.002 | $0.031 | $0.059 | $0.147 |
+| Closing stock from a 916-line log | $0.057 | $0.173 | $0.583 | $0.604 |
+| Settle 400 expense claims | $0.038 | $0.287 | $0.315 | $0.896 |
+| The budget files with a one-line ask | $0.003 | $0.053 | $0.101 | $0.199 |
+
+The slowest run with tools took 206 seconds. The slowest reading-only run took 505 seconds: Haiku on the warehouse log.
+
+## The ten jobs
+
+Each job is a folder of files and one prompt. Every model got the same prompt, word for word.
+
+1. **Final terms from an email thread.** 37 emails about a packaging order. Quantities change several times, the price follows the deposit, a delay splits the order into two shipments, and the warehouse moves in between. Sixteen questions about what was finally agreed. One answer, the deposit, is never stated and has to be worked out.
+2. **Report audit.** Four correct tables and 40 statements written from them. Ten statements are wrong: a percentage taken against the wrong base, a total that is 10 off, the second-best category named as the best.
+3. **Schedule.** Twelve sessions, three rooms, six time slots and 23 rules scattered through a rambling email. Exactly one schedule satisfies all of them.
+4. **Budget roll-up.** Four departments keep costs four ways: one in thousands with restated figures, one in dollars with subtotal rows and lines to leave out, one with a duplicate entry. A notes file explains it. Missing any rule flips a department between over and under budget.
+5. **Dedupe.** 283 customer rows and exact rules for what counts as the same customer. The traps: Gmail dots and tags, phone numbers written six ways, chains where the first and last row share nothing, and look-alikes that must stay separate.
+6. **Deadlines.** Fifteen cases across a Stockholm and a New York office: business days, public holidays, a daily cut-off, and the two weeks in March when the two cities are five hours apart, not six.
+7. **Customer notice.** Turn an internal incident report into a 130-word notice. It has to convert times to UTC, pick the right end time, and leave out staff names, the supplier, customer names, ticket numbers and the root cause.
+8. **Warehouse log.** Opening stock for twelve products at two sites, then 916 log lines in several clerks' styles: cases and pieces, "three cases", transfers, returns that are and are not restocked, cycle counts, 46 corrections and voids, and noise that moves nothing. Twenty-four closing figures.
+9. **Expense claims.** 400 claims written as free text and a one-page policy with eight rules: time limit, receipts, meal caps, hotel caps, train class, flight class, taxis, mileage. One amount per claim.
+10. **The one-line ask.** The budget files again, with the prompt "Which departments went over budget in 2026?" and nothing else.
+
+The answer key for each job is a function in the script. Before any model ran, the keys for the budget, dedupe, warehouse and expense jobs were each confirmed by a second, separately written program, and an exhaustive search confirmed that the schedule has exactly one solution.
+
+## What this means for your own work
+
+- **Let Claude run code on anything long or numeric.** With tools, even the cheapest model handled a 916-line log and 400 claims. Claude Code can do that out of the box.
+- **Haiku is accurate enough for big jobs when it can run code, and slow.** Expect minutes where Sonnet takes well under one.
+- **Sonnet was the best value with tools.** It was the fastest model overall, made no mistakes in 30 runs, and cost 6.7 times Haiku.
+- **Use Opus when Claude can only read.** For long work done by eye, Opus was the cheapest model that made no mistakes, and the fastest.
+- **Fable bought nothing over Opus here.** Same accuracy in both conditions, slower, about twice the cost. These jobs have right answers. Fable's case rests on work this test can't score.
+- **Ask for the day count.** Date boundaries were the most common miss. When a deadline matters, ask Claude to show the number of days it counted, or to work the dates out with code.
+- **A clean-looking answer is not a checked one.** No wrong reply flagged its own doubt. For money and deadlines, ask for the working.
+
+To pick a model in Claude Code, type `/model`. For what each model is for, see [model selection](/docs/foundations/model-selection).
+
+## What this test does not show
+
+- **Rare mistakes.** Three runs per cell can't see an error that happens one time in twenty. In a first trial of the deadlines job Haiku got 2 of 15 cases wrong. In the three measured runs it got 45 of 45.
+- **Judgment and taste.** Every job here has one right answer. Which strategy is better, or whether a paragraph reads well, can't be scored by a script.
+- **Why the reading-only gap exists.** The data shows that Opus and Fable held up and the other two slipped. It does not show whether more thinking effort would close that gap.
+- **Reading only, on all ten jobs.** That condition ran on the four jobs where code matters most.
+- **Other settings.** One day, one Claude Code version, default effort, English, made-up company data.
+- **Coding and multi-hour work.** The longest run took under nine minutes.
+
+## How the test ran
+
+- **Setup.** Claude Code 2.1.358 on Linux, 31 December 2026, headless mode (`claude -p`), default effort. Each run started with an empty home folder and a fresh folder holding only the job's files. Web access was off.
+- **Two conditions.** With tools, Claude could read files and run shell commands. Reading only, the run started with `--tools Read`, so Claude had the file reader and nothing else.
+- **How the jobs were sized.** The seven trap jobs were tried once on Haiku and Opus. Haiku missed 2 of 132 checks and Opus none, so two volume jobs were added. At 279 log lines and 120 claims Opus passed both in under 25 seconds, so they were scaled to 916 lines and 400 claims. No job and no answer key changed after that. Trial runs are not in the data.
+- **Three runs, not five.** Five passes were planned. The account's usage limit stopped the run during the fourth, so the results keep the three complete passes. One Haiku run in the third pass was cut off by the same limit and was run again afterwards. That rerun is the run with the 5 misses.
+- **Shared temp folder.** Runs went four at a time on one machine, and models wrote their scripts to the system temp folder. The recorded tool calls show every run writing its own script before running it, and no call names a file outside the run's own folder and the temp folder.
+- **Cost.** Dollar figures are what Claude Code reported at list prices: Haiku 5.5 at $0.10 in and $0.50 out per million tokens, Sonnet 5.6 at $2 and $10, Opus 5.6 at $4 and $20, Fable 5.2 at $8 and $40. The 168 measured runs cost $30.60 in total.
+- **Time.** Seconds are wall-clock time for the whole run as Claude Code reported it. Treat differences of a second or two as noise.
+
+## Data, and an open invitation
+
+- With tools: [claude-models-hard-jobs.json](/data/claude-models-hard-jobs.json). 120 rows, each with the model's full reply, the checks it failed, every tool call, tokens, time and cost.
+- Reading only: [claude-models-hard-jobs-read-only.json](/data/claude-models-hard-jobs-read-only.json). 48 rows in the same shape.
+- Jobs and script: [scripts/model-jobs](https://github.com/mshadmanrahman/claudecode-guide/tree/main/scripts/model-jobs). Run the set with `node scripts/model-jobs/run.mjs --set hard`, and add `--tools read` for the second condition.
+
+If you have an office job that Opus gets wrong, [open a pull request](https://github.com/mshadmanrahman/claudecode-guide/pulls) with the files and an answer key. That is the job this test is still missing.
+
+## Related
+
+- [Haiku, Sonnet, Opus or Fable for everyday work](/docs/tests/models-office-jobs)
+- [How many tokens Claude Code uses before you type](/docs/tests/context-overhead)
+- [Model selection](/docs/foundations/model-selection)
+- [Cost optimization](/docs/foundations/cost-optimization)
+
+<FaqSchema
+  items={[
+    {
+      question: 'Is Claude Haiku accurate enough for large or complex office tasks?',
+      answer:
+        'With code tools, yes in this test. On 31 December 2026 Haiku 5.5 passed 1,675 of 1,680 checks across ten hard office jobs, including a 916-line warehouse log and 400 expense claims. It was about three times slower than Sonnet 5.6. When it could only read files and not run code, it had a mistake in 5 of 12 runs.',
+    },
+    {
+      question: 'When is Claude Opus worth paying for over Sonnet or Haiku?',
+      answer:
+        'When Claude has to do long work by reading alone. In a test of four jobs with code execution switched off, Opus 5.6 and Fable 5.2 got 1,335 of 1,335 checks right in 12 runs each. Sonnet 5.6 had a mistake in 4 of 12 runs and Haiku 5.5 in 5 of 12. With code tools on, Sonnet matched Opus at about half the cost.',
+    },
+    {
+      question: 'Is Claude Fable more accurate than Opus for office work?',
+      answer:
+        'Not on jobs with a checkable right answer. In this test Fable 5.2 and Opus 5.6 both made no mistakes in 42 runs each. Fable was slower and cost about twice as much. The test does not cover judgment, writing quality or long open-ended work.',
+    },
+    {
+      question: 'Does letting Claude run code make its answers more accurate?',
+      answer:
+        'For long or numeric work, yes in this test. On the same four jobs, Sonnet 5.6 had 12 clean runs of 12 with code tools and 8 of 12 when it could only read. Haiku 5.5 had 11 of 12 with tools and 7 of 12 without.',
+    },
+    {
+      question: 'What mistakes did Claude make on hard office tasks?',
+      answer:
+        'Three kinds. It miscounted days at a deadline boundary, paying claims submitted on day 61 of a 60-day limit. It got one busy stock figure wrong in a 916-line log. And it missed or invented duplicate customer records when matching by eye. None of the wrong answers flagged any doubt.',
+    },
+  ]}
+/>

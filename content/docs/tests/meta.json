@@ -1,5 +1,10 @@
 {
   "title": "Tests",
   "defaultOpen": true,
-  "pages": ["index", "context-overhead", "models-office-jobs"]
+  "pages": [
+    "index",
+    "context-overhead",
+    "models-office-jobs",
+    "models-hard-jobs"
+  ]
 }

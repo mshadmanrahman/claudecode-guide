@@ -1,0 +1,249 @@
+{
+  "stock": {
+    "Kiln Road": {
+      "TM-350": 122,
+      "HB-1L": 129,
+      "CK-SET": 31,
+      "HL-200": 594,
+      "DS-20": 957,
+      "FA-KIT": 62,
+      "TP-BND": 791,
+      "SL-MAT": 35,
+      "CM-STV": 59,
+      "WB-500": 367,
+      "RP-30": 760,
+      "GT-PR": 165
+    },
+    "Harbour Lane": {
+      "TM-350": 88,
+      "HB-1L": 427,
+      "CK-SET": 239,
+      "HL-200": 158,
+      "DS-20": 637,
+      "FA-KIT": 342,
+      "TP-BND": 903,
+      "SL-MAT": 51,
+      "CM-STV": 239,
+      "WB-500": 25,
+      "RP-30": 22,
+      "GT-PR": 618
+    }
+  },
+  "opening": {
+    "Kiln Road": {
+      "TM-350": 1184,
+      "HB-1L": 540,
+      "CK-SET": 1195,
+      "HL-200": 590,
+      "DS-20": 1511,
+      "FA-KIT": 423,
+      "TP-BND": 1020,
+      "SL-MAT": 286,
+      "CM-STV": 194,
+      "WB-500": 864,
+      "RP-30": 384,
+      "GT-PR": 704
+    },
+    "Harbour Lane": {
+      "TM-350": 1068,
+      "HB-1L": 539,
+      "CK-SET": 834,
+      "HL-200": 253,
+      "DS-20": 859,
+      "FA-KIT": 303,
+      "TP-BND": 1748,
+      "SL-MAT": 189,
+      "CM-STV": 124,
+      "WB-500": 435,
+      "RP-30": 623,
+      "GT-PR": 630
+    }
+  },
+  "corrections": [
+    {
+      "line": "L036",
+      "kind": "product"
+    },
+    {
+      "line": "L042",
+      "kind": "quantity"
+    },
+    {
+      "line": "L044",
+      "kind": "quantity"
+    },
+    {
+      "line": "L053",
+      "kind": "void"
+    },
+    {
+      "line": "L063",
+      "kind": "quantity"
+    },
+    {
+      "line": "L158",
+      "kind": "site"
+    },
+    {
+      "line": "L161",
+      "kind": "void"
+    },
+    {
+      "line": "L223",
+      "kind": "quantity"
+    },
+    {
+      "line": "L233",
+      "kind": "site"
+    },
+    {
+      "line": "L237",
+      "kind": "product"
+    },
+    {
+      "line": "L247",
+      "kind": "site"
+    },
+    {
+      "line": "L280",
+      "kind": "quantity"
+    },
+    {
+      "line": "L281",
+      "kind": "quantity"
+    },
+    {
+      "line": "L322",
+      "kind": "quantity"
+    },
+    {
+      "line": "L334",
+      "kind": "product"
+    },
+    {
+      "line": "L337",
+      "kind": "quantity"
+    },
+    {
+      "line": "L341",
+      "kind": "void"
+    },
+    {
+      "line": "L362",
+      "kind": "product"
+    },
+    {
+      "line": "L363",
+      "kind": "product"
+    },
+    {
+      "line": "L442",
+      "kind": "void"
+    },
+    {
+      "line": "L517",
+      "kind": "quantity"
+    },
+    {
+      "line": "L521",
+      "kind": "quantity"
+    },
+    {
+      "line": "L538",
+      "kind": "quantity"
+    },
+    {
+      "line": "L546",
+      "kind": "quantity"
+    },
+    {
+      "line": "L556",
+      "kind": "quantity"
+    },
+    {
+      "line": "L575",
+      "kind": "quantity"
+    },
+    {
+      "line": "L590",
+      "kind": "product"
+    },
+    {
+      "line": "L592",
+      "kind": "void"
+    },
+    {
+      "line": "L612",
+      "kind": "site"
+    },
+    {
+      "line": "L636",
+      "kind": "product"
+    },
+    {
+      "line": "L640",
+      "kind": "product"
+    },
+    {
+      "line": "L666",
+      "kind": "site"
+    },
+    {
+      "line": "L690",
+      "kind": "void"
+    },
+    {
+      "line": "L715",
+      "kind": "site"
+    },
+    {
+      "line": "L742",
+      "kind": "site"
+    },
+    {
+      "line": "L754",
+      "kind": "quantity"
+    },
+    {
+      "line": "L766",
+      "kind": "site"
+    },
+    {
+      "line": "L784",
+      "kind": "quantity"
+    },
+    {
+      "line": "L798",
+      "kind": "product"
+    },
+    {
+      "line": "L809",
+      "kind": "void"
+    },
+    {
+      "line": "L810",
+      "kind": "void"
+    },
+    {
+      "line": "L813",
+      "kind": "product"
+    },
+    {
+      "line": "L833",
+      "kind": "site"
+    },
+    {
+      "line": "L836",
+      "kind": "void"
+    },
+    {
+      "line": "L873",
+      "kind": "void"
+    },
+    {
+      "line": "L894",
+      "kind": "site"
+    }
+  ],
+  "lines": 916
+}

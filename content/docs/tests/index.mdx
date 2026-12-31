@@ -12,6 +12,7 @@ Most pages on this site explain how something works. The pages in this section m
 |---|---|---|
 | [How many tokens Claude Code uses before you type](/docs/tests/context-overhead) | An empty folder costs 19,202 input tokens per request on Sonnet 5.6. A 1,000-word CLAUDE.md adds 2,676, a skill adds 88, and six MCP servers add 3,983 with tool search on and 30,929 with it off. | Claude Code 2.1.358, 31 December 2026 |
 | [Haiku, Sonnet, Opus or Fable for everyday work](/docs/tests/models-office-jobs) | Four models ran seven office jobs three times each. All four got 369 of 369 checks right. The set cost $0.05 on Haiku 5.5 and $2.65 on Fable 5.2. | Claude Code 2.1.358, 31 December 2026 |
+| [Ten harder office jobs, where the models differ](/docs/tests/models-hard-jobs) | With code tools, all four models passed 99.7% or more of 1,680 checks, and Haiku 5.5 took three times as long as Sonnet 5.6. Reading only, Opus 5.6 and Fable 5.2 made no mistakes in 12 runs each. Sonnet had a mistake in 4 of 12 runs and Haiku in 5 of 12. | Claude Code 2.1.358, 31 December 2026 |
 
 ## How these tests are run
 
@@ -27,5 +28,7 @@ Most pages on this site explain how something works. The pages in this section m
 |---|---|---|
 | [claude-code-context-overhead.json](/data/claude-code-context-overhead.json) | 42 scenarios | [scripts/measure-context](https://github.com/mshadmanrahman/claudecode-guide/tree/main/scripts/measure-context) |
 | [claude-models-office-jobs.json](/data/claude-models-office-jobs.json) | 84 runs | [scripts/model-jobs](https://github.com/mshadmanrahman/claudecode-guide/tree/main/scripts/model-jobs) |
+| [claude-models-hard-jobs.json](/data/claude-models-hard-jobs.json) | 120 runs | [scripts/model-jobs](https://github.com/mshadmanrahman/claudecode-guide/tree/main/scripts/model-jobs) |
+| [claude-models-hard-jobs-read-only.json](/data/claude-models-hard-jobs-read-only.json) | 48 runs | [scripts/model-jobs](https://github.com/mshadmanrahman/claudecode-guide/tree/main/scripts/model-jobs) |
 
-You can quote the numbers or reuse the files with a link to the page they come from. If you rerun a test and get a different result, or have a job that separates the models, [open an issue or a pull request](https://github.com/mshadmanrahman/claudecode-guide/issues).
+You can quote the numbers or reuse the files with a link to the page they come from. If you rerun a test and get a different result, or have a job that Opus gets wrong, [open an issue or a pull request](https://github.com/mshadmanrahman/claudecode-guide/issues).

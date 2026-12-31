@@ -28,7 +28,7 @@ const DESCRIPTIONS: Record<string, string> = {
   Workflows:   "Step-by-step playbooks for developers, PMs, and designers. Real tasks, real outputs.",
   Templates:   "Drop-in CLAUDE.md starters for any project type, ready to customize and commit.",
   Comparisons: "How Claude Code stacks up against every major AI coding tool, side by side.",
-  Tests:       "Measured results with the script and the raw data: token overhead, and four models on office jobs.",
+  Tests:       "Measured results with the script and the raw data: token overhead, and four models on easy and hard office jobs.",
 };
 
 const FEATURED_COUNT: Record<string, number> = {
