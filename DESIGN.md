@@ -319,3 +319,12 @@ Plain, high-contrast type on frosted panels. The terminal cards stay literal, be
 - **Don't** put an uppercase tracked label above a section heading. Uppercase mono is reserved for navigation group labels in the sidebar, TOC, and mobile menu.
 - **Don't** claim the site is "for non-technical people" and then require a terminal without naming that tension.
 - **Don't** copy styling from `/pm-pilot` or the `/for-*` pages until they are migrated.
+
+## Reading pages: ruler, ink headings, paper panels (added 2026-12-31)
+
+- **Section ruler** (`SectionRuler`): the hairline under an article's byline is a ruler with one tick per page of the section (docs), per post (blog, oldest first) or per translated page (Bangla). The page being read is the 2px violet tick, pages already read are ink, the rest are faint. Pointing at a tick names its page in the mono caption; the caption otherwise reads "Foundations 5 of 26". Ticks are pointer-only shortcuts and stay out of the tab order, because the sidebar already lists the same pages.
+- **Crumbs are links** when they have somewhere to go (`docs`, the section, `blog`, `বাংলা`).
+- **Prose headings are ink at every level.** A heading links to itself, so it must not take the violet link color. On hover a mono violet `#` appears in the left margin.
+- **Paper, not glass, inside prose.** Code blocks, callouts and blockquotes sit on the flat page ground, so they carry no backdrop blur. Callouts keep a 2px rule on the left: violet for notes and tips, ink for warnings.
+- **Previous and next** are two ruled rows with a violet underline that draws in on hover, not cards. Blog posts use the same rows for older and newer.
+- **Blog post rail** (`PostRail`): from 1280px a post with three or more sections lists them in the right margin, with the same fill-from-the-top line as the docs TOC. Related posts are a ruled list.

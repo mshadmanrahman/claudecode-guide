@@ -54,6 +54,27 @@ await verify(3491, async ({ base, check, visitor, fits }) => {
     });
   }
 
+  // Reading pages: the section ruler marks the page being read, and its section link goes to the docs index.
+  await check("Phone: a docs article shows where it sits in its section, and links back to it", async () => {
+    const p = phone.page;
+    await p.goto(`${base}/docs/foundations/claude-md`);
+    const ruler = p.locator("nav.sec-ruler");
+    must((await ruler.locator('.sec-tick[data-state="current"]').count()) === 1, "the section ruler does not mark this page");
+    must((await p.locator(".ccg-prose h2 > a").first().evaluate((a) => getComputedStyle(a).color === getComputedStyle(a.parentElement).color)), "article headings are not ink");
+    await ruler.getByRole("link", { name: "Foundations" }).click();
+    await p.waitForURL("**/docs#section-foundations");
+  });
+  await check("Computer: a blog post lists its sections in the margin and jumps to one", async () => {
+    const p = desk.page;
+    await p.goto(`${base}/blog/claude-md-is-not-optional`);
+    const rail = p.getByRole("complementary", { name: "On this page" });
+    const link = rail.getByRole("link").nth(1);
+    const id = (await link.getAttribute("href")).slice(1);
+    await link.click();
+    await p.waitForFunction((i) => Math.abs(document.getElementById(i).getBoundingClientRect().top) < 200, id);
+    must(await p.getByRole("navigation", { name: "Older and newer posts" }).getByRole("link").count(), "the post has no older or newer link");
+  });
+
   const bn = async (p, hub) => {
     await p.goto(`${base}/bn`);
     await p.locator(`main a[href="/bn/${hub}"]:visible`).first().click();
