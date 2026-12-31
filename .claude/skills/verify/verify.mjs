@@ -64,6 +64,16 @@ await verify(3491, async ({ base, check, visitor, fits }) => {
     await ruler.getByRole("link", { name: "Foundations" }).click();
     await p.waitForURL("**/docs#section-foundations");
   });
+  await check("Phone: job guides, tutorials, tools and PM Pilot carry the article header and ruler", async () => {
+    const p = phone.page;
+    for (const path of ["/for-designers/heuristic-evaluation", "/for-hr", "/tutorials/your-first-claude-md", "/tools/claude-code-error-lookup", "/pm-pilot/guide/getting-started"]) {
+      await p.goto(base + path);
+      if (path === "/for-hr") await p.locator('main a[href^="/for-hr/"]').first().click();
+      await p.locator(".ccg-article-header h1").waitFor();
+      must((await p.locator('nav.sec-ruler .sec-tick[data-state="current"]').count()) === 1, `${path} has no ruler marking the page`);
+      must(await p.locator(".ccg-crumbs a").first().isVisible(), `${path} has no crumb link`);
+    }
+  });
   await check("Computer: a blog post lists its sections in the margin and jumps to one", async () => {
     const p = desk.page;
     await p.goto(`${base}/blog/claude-md-is-not-optional`);

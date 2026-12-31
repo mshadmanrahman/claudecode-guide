@@ -1,5 +1,6 @@
+import { GuideHeader } from '@/components/guide/guide-header';
 import Link from 'next/link';
-import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import type { TeacherGuide } from '@/lib/teacher-guides';
 import { EmailCapture } from '@/components/email-capture';
 import { CopyBlock } from '@/components/guide/copy-block';
@@ -47,16 +48,8 @@ export function TeacherGuideArticle({ guide, locale, alternateHref, stale }: Tea
       />
       <PersonaGuideTracker slug={guide.slug} title={guide.title} section="for-teachers" />
       <article className="mx-auto w-full max-w-3xl px-6 pt-12 pb-24">
-        {/* Back link */}
-        <Link
-          href={`${prefix}/for-teachers`}
-          className="mb-8 inline-flex items-center gap-1.5 text-sm text-fd-muted-foreground hover:text-fd-foreground transition-colors"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" />
-          {t.allTeacherGuides}
-        </Link>
 
-        {alternateHref && <LanguageSwitch locale={locale} href={alternateHref} className="mb-8 ml-4" />}
+        {alternateHref && <LanguageSwitch locale={locale} href={alternateHref} className="mb-6 ml-auto !flex w-fit" />}
 
         {stale && alternateHref && (
           <p role="note" className="mb-8 rounded-xl border border-fd-border bg-[var(--code)] p-4 text-sm text-fd-muted-foreground">
@@ -68,24 +61,21 @@ export function TeacherGuideArticle({ guide, locale, alternateHref, stale }: Tea
         )}
 
         {/* Header */}
-        <header className="mb-12">
-          <div className="flex items-center gap-2 mb-4">
-            <span className="flex items-center gap-1.5 rounded-full bg-fd-accent px-2.5 py-1 text-[11px] font-medium text-fd-muted-foreground">
-              <Clock className="h-3 w-3" />
-              {guide.duration}
-            </span>
-            <DifficultyBadge label={t[guide.difficulty]} />
-          </div>
-
-          <h1 className="font-display text-3xl font-semibold tracking-[-0.035em] text-fd-foreground sm:text-4xl">
-            {guide.title}
-          </h1>
+        <GuideHeader
+          locale={locale}
+          hub={{ label: t.allTeacherGuides, href: `${prefix}/for-teachers` }}
+          meta={`${guide.duration} / ${guide.difficulty === 'beginner' ? t.beginner : t.intermediate}`}
+          title={guide.title}
+          lead={guide.description}
+          pages={Object.values(TEACHER_GUIDES).flatMap((g) => {
+            if (locale === 'en') return [{ slug: `for-teachers/${g.slug}`, url: `/for-teachers/${g.slug}`, title: g.title }];
+            const bn = BN_TEACHER_GUIDES[g.slug];
+            return bn ? [{ slug: `bn/for-teachers/${g.slug}`, url: `/bn/for-teachers/${g.slug}`, title: bn.content.title }] : [];
+          })}
+          current={`${prefix ? "bn/" : ""}for-teachers/${slug}`}
+        >
           <WhereToPaste locale={locale} />
-
-          <p className="mt-4 text-lg text-fd-muted-foreground">
-            {guide.description}
-          </p>
-        </header>
+        </GuideHeader>
 
         {/* Situation card */}
         {guide.situation && (
@@ -110,7 +100,7 @@ export function TeacherGuideArticle({ guide, locale, alternateHref, stale }: Tea
             </p>
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               {guide.outcomes.map((outcome, i) => (
-                <div key={i} className="rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-5">
+                <div key={i} className="rounded-xl border border-fd-border bg-[var(--glass)] p-5">
                   <span className="font-mono text-3xl font-light text-fd-muted-foreground/25">
                     {String(i + 1).padStart(2, '0')}
                   </span>
@@ -122,7 +112,7 @@ export function TeacherGuideArticle({ guide, locale, alternateHref, stale }: Tea
             </div>
           </div>
         ) : (
-          <div data-persona-guide-intro className="mb-12 rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-6">
+          <div data-persona-guide-intro className="mb-12 rounded-xl border border-fd-border bg-[var(--glass)] p-6">
             <p className="text-sm leading-relaxed text-fd-muted-foreground">
               {guide.intro}
             </p>
@@ -152,7 +142,7 @@ export function TeacherGuideArticle({ guide, locale, alternateHref, stale }: Tea
               </p>
             </div>
             {guide.promptContrast.why && (
-              <div className="rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-4">
+              <div className="rounded-xl border border-fd-border bg-[var(--glass)] p-4">
                 <p className="text-xs text-fd-muted-foreground leading-relaxed">
                   {guide.promptContrast.why}
                 </p>
@@ -225,8 +215,8 @@ export function TeacherGuideArticle({ guide, locale, alternateHref, stale }: Tea
         {/* Footer */}
         <div data-persona-guide-sentinel className="mt-20 space-y-8">
           {/* What's next */}
-          <div className="rounded-xl border border-fd-border bg-[var(--glass)] backdrop-blur-[16px] backdrop-saturate-[1.2] p-6">
-            <p className="text-sm font-medium text-fd-muted-foreground mb-2">
+          <div className="guide-next">
+            <p className="guide-next-label">
               {t.whatsNext}
             </p>
             <Link

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { BreadcrumbSchema } from '@/components/breadcrumb-schema';
 import { FaqSchema } from '@/components/faq-schema';
-import { KineticText } from '@/components/kinetic-text';
+import { GuideHeader } from '@/components/guide/guide-header';
 import { TOOLS, toolHref } from '@/lib/tools';
 
 const SITE = 'https://claudecodeguide.dev';
@@ -54,20 +54,16 @@ export function ToolPage({ slug, title, lead, children, notes, faq, wide = false
       />
       <FaqSchema items={faq} />
 
-      <section className="px-4 pt-12 pb-6 sm:px-6 sm:pt-20">
+      <section className="px-4 pt-10 pb-2 sm:px-6 sm:pt-14">
         <div className={`mx-auto ${width}`}>
-          <nav aria-label="Breadcrumb" className="text-sm text-[var(--muted)]">
-            <Link href="/tools" className="underline underline-offset-4 hover:text-[var(--acc)]">
-              Free tools
-            </Link>
-            <span aria-hidden="true"> / </span>
-            <span>{tool?.name ?? title}</span>
-          </nav>
-          <h1 className="mt-4 max-w-3xl font-display text-display-article leading-[1.08] font-semibold tracking-[-0.035em] text-fd-foreground">
-            <KineticText>{title}</KineticText>
-          </h1>
-          <p className="hm-rise mt-4 max-w-2xl text-lead leading-relaxed text-fd-muted-foreground">{lead}</p>
-          <p className="mt-3 text-sm text-[var(--muted)]">Free. No sign-up. Runs in your browser.</p>
+          <GuideHeader
+            hub={{ label: 'Free tools', href: '/tools' }}
+            meta="free / no sign-up / runs in your browser"
+            title={title}
+            lead={lead}
+            pages={TOOLS.map((t) => ({ slug: `tools/${t.slug}`, url: toolHref(t.slug), title: t.name }))}
+            current={`tools/${slug}`}
+          />
         </div>
       </section>
 
@@ -93,18 +89,15 @@ export function ToolPage({ slug, title, lead, children, notes, faq, wide = false
       <section className="px-4 pt-4 pb-20 sm:px-6">
         <div className="mx-auto max-w-3xl">
           <h2 className="text-title font-semibold tracking-[-0.02em] text-[var(--ink)]">More free tools</h2>
-          <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+          <ul className="ruled mt-4 list-none p-0">
             {TOOLS.filter((t) => t.slug !== slug).map((t) => (
               <li key={t.slug}>
-                <Link
-                  href={toolHref(t.slug)}
-                  className="glass group flex h-full flex-col rounded-xl p-5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--acc)]"
-                >
-                  <span className="flex items-center gap-2 font-semibold text-[var(--ink)] group-hover:text-[var(--acc)]">
-                    {t.name}
-                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                <Link href={toolHref(t.slug)} className="ruled-row guide-row">
+                  <span className="min-w-0">
+                    <span className="block font-semibold text-[var(--ink)]">{t.name}</span>
+                    <span className="mt-1 block text-[15px] text-[var(--muted)]">{t.blurb}</span>
                   </span>
-                  <span className="mt-1.5 text-[15px] text-[var(--muted)]">{t.blurb}</span>
+                  <ArrowRight aria-hidden="true" className="ruled-arrow h-4 w-4" />
                 </Link>
               </li>
             ))}

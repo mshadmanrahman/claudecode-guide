@@ -3510,3 +3510,46 @@ figure.ccg-code,
     transition: none;
   }
 }
+
+/* Guide pages (job guides, tutorials, tools, PM Pilot): next step and related rows */
+.guide-next {
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.guide-next-label {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: var(--text-caption);
+  color: var(--muted);
+}
+.guide-next a {
+  font-size: var(--text-title);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.guide-next a:hover {
+  color: var(--acc);
+  text-decoration: none;
+}
+.guide-next a svg {
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.guide-next a:hover svg {
+  transform: translateX(3px);
+}
+.guide-row {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.guide-row:focus-visible {
+  outline: 2px solid var(--acc);
+  outline-offset: -2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-next a,
+  .guide-next a svg {
+    transition: none;
+  }
+}

@@ -13,6 +13,8 @@ import { ArticleSchema } from "@/components/article-schema";
 import { TUTORIALS, type Tutorial } from "@/lib/tutorials";
 import { BN_TUTORIALS } from "@/lib/i18n/bn/tutorials";
 import { BN_TRACK_TITLES, localePrefix, ui, type Locale } from "@/lib/i18n/locale";
+import { ArticleHeader } from "@/components/docs/article-header";
+import { SectionRuler } from "@/components/docs/section-ruler";
 import { RelatedGuides } from "@/components/related-guides";
 import { findTrackPosition, pad2, RELATED_TUTORIALS, type CatalogEntry } from "@/app/(en)/(home)/tutorials/catalog";
 
@@ -53,9 +55,7 @@ function PagerLink({ entry, dir, locale }: { entry: CatalogEntry; dir: "prev" | 
     <Link
       href={r.href}
       rel={dir}
-      className={`glass group flex min-w-0 flex-1 flex-col gap-1.5 rounded-xl p-5 transition-colors hover:border-[var(--acc)] ${
-        dir === "next" ? "sm:items-end sm:text-right" : ""
-      } ${focusRing}`}
+      className={`ccg-pager-card group min-w-0 ${dir === "next" ? "ccg-pager-card--next sm:items-end" : ""} ${focusRing}`}
     >
       <span className="flex items-center gap-1.5 font-mono text-xs text-[var(--muted)]">
         {dir === "prev" && <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -108,28 +108,8 @@ export function TutorialArticle({ tutorial, locale, alternateHref, stale }: Tuto
       <article className="mx-auto w-full max-w-3xl px-4 pt-10 pb-24 sm:px-6 md:pt-12">
         <TutorialTracker slug={tutorial.slug} title={tutorial.title} />
 
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-          <nav aria-label="Breadcrumb" className="font-mono text-xs text-[var(--muted)]">
-            <Link href={`${prefix}/tutorials`} className={`rounded-sm hover:text-[var(--ink)] ${focusRing}`}>
-              {t.tutorials}
-            </Link>
-            {position && (
-              <>
-                <span aria-hidden="true"> / </span>
-                <Link
-                  href={`${prefix}/tutorials#${position.track.id}`}
-                  className={`rounded-sm hover:text-[var(--ink)] ${focusRing}`}
-                >
-                  {trackTitle(position.track.id, position.track.title, locale)}
-                </Link>
-                <span aria-hidden="true"> / </span>
-                <span>
-                  {position.index + 1} {t.of} {position.track.entries.length}
-                </span>
-              </>
-            )}
-          </nav>
-          {alternateHref && (
+        {alternateHref && (
+          <div className="mb-6 flex justify-end">
             <Link
               href={alternateHref}
               hrefLang={locale === "en" ? "bn" : "en"}
@@ -139,8 +119,8 @@ export function TutorialArticle({ tutorial, locale, alternateHref, stale }: Tuto
               <Languages className="h-3.5 w-3.5" aria-hidden="true" />
               {t.switchLanguage}
             </Link>
-          )}
-        </div>
+          </div>
+        )}
 
         {stale && alternateHref && (
           <p role="note" className="glass mb-8 rounded-xl px-4 py-3 text-sm text-[var(--muted)]">
@@ -151,22 +131,36 @@ export function TutorialArticle({ tutorial, locale, alternateHref, stale }: Tuto
           </p>
         )}
 
-        <header className="mb-8">
-          <p className="m-0 font-mono text-xs text-[var(--acc)]">
-            {tutorial.duration} / {difficulty} / {total} {t.steps}
-          </p>
-          <h1 className="mt-3 text-display-article font-semibold leading-[1.08] tracking-[-0.035em]">
-            {tutorial.title}
-          </h1>
-          <p className="mt-4 text-body leading-[1.55] text-[var(--muted)] md:text-lead">
-            {tutorial.description}
-          </p>
-        </header>
+        <ArticleHeader
+          crumbs={[
+            { label: t.tutorials, href: `${prefix}/tutorials` },
+            ...(position
+              ? [{ label: trackTitle(position.track.id, position.track.title, locale), href: `${prefix}/tutorials#${position.track.id}` }]
+              : []),
+          ]}
+          meta={`${tutorial.duration} / ${difficulty} / ${total} ${t.steps}`}
+          title={tutorial.title}
+          lead={tutorial.description}
+          ruler={
+            position ? (
+              <SectionRuler
+                section={trackTitle(position.track.id, position.track.title, locale)}
+                sectionHref={`${prefix}/tutorials#${position.track.id}`}
+                pages={position.track.entries.map((e) => {
+                  const r = resolveTutorial(e.slug, locale);
+                  return { slug: `tutorials/${e.slug}`, url: r.href, title: r.fallback || locale === "en" ? e.title : r.tutorial.title };
+                })}
+                current={`tutorials/${slug}`}
+                locale={locale}
+              />
+            ) : undefined
+          }
+        />
 
         <section
           data-tutorial-intro
           aria-label={t.beforeYouStart}
-          className="glass mb-8 flex flex-col gap-5 rounded-xl p-5 sm:p-6"
+          className="paper mb-8 flex flex-col gap-5 rounded-xl p-5 sm:p-6"
         >
           {tutorial.intro.split("\n\n").map((para, i) => (
             <p key={i} className="m-0 text-ui leading-relaxed">{para}</p>
@@ -252,8 +246,8 @@ export function TutorialArticle({ tutorial, locale, alternateHref, stale }: Tuto
                 {trackTitle(position.track.id, position.track.title, locale)} / {position.index + 1} {t.of}{" "}
                 {position.track.entries.length}
               </p>
-              <div className="flex flex-col gap-3 sm:flex-row">
-                {position.prev && <PagerLink entry={position.prev} dir="prev" locale={locale} />}
+              <div className="ccg-pager !mt-0">
+                {position.prev ? <PagerLink entry={position.prev} dir="prev" locale={locale} /> : <span aria-hidden="true" className="max-sm:hidden" />}
                 {position.next && <PagerLink entry={position.next} dir="next" locale={locale} />}
               </div>
             </nav>
@@ -262,7 +256,7 @@ export function TutorialArticle({ tutorial, locale, alternateHref, stale }: Tuto
           {position && !position.next && (
             <Link
               href={`${prefix}/tutorials`}
-              className={`glass flex flex-col gap-1.5 rounded-xl p-5 transition-colors hover:border-[var(--acc)] ${focusRing}`}
+              className={`paper flex flex-col gap-1.5 rounded-xl p-5 transition-colors hover:border-[var(--acc)] ${focusRing}`}
             >
               <span className="font-mono text-xs text-[var(--muted)]">{t.endOfTrack}</span>
               <span className="font-semibold">{t.pickAnotherTrack}</span>
