@@ -28,6 +28,20 @@ Anthropic's docs describe these costs in words: "every request", "low", "zero". 
 
 Every figure is what the API reported for one request, minus the empty-folder request.
 
+<InkBars
+  label="Tokens added to every request, by what you add to an empty folder"
+  rows={[
+    { label: "CLAUDE.md, 1,000 words", value: 2676, display: "+2,676" },
+    { label: "One skill", value: 88, display: "+88" },
+    { label: "One subagent", value: 85, display: "+85" },
+    { label: "Playwright MCP server, tool search on", value: 385, display: "+385" },
+    { label: "Playwright MCP server, tool search off", value: 7226, display: "+7,226" },
+    { label: "Six MCP servers, tool search on", value: 3983, display: "+3,983" },
+    { label: "Six MCP servers, tool search off", value: 30929, display: "+30,929", accent: true },
+  ]}
+  caption="Input tokens added to one request on Sonnet 5.6. Seven of the rows in the table below."
+/>
+
 | What you add | Tokens added to every request |
 |---|---|
 | Nothing (empty folder, Sonnet 5.6) | 19,202 in total |

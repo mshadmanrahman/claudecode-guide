@@ -41,6 +41,7 @@ export const ENGRAVED: ReadonlyMap<SceneName, string> = new Map<SceneName, strin
 
 /** Card icons, mapped to their hashed file in public/engraving/icons/. */
 export const ICONS: ReadonlyMap<string, string> = new Map<string, string>([
+  ["certification", "certification.289caa25.jpg"],
   ["claude-md", "claude-md.508e2450.jpg"],
   ["context-window", "context-window.f04baf02.jpg"],
   ["installation", "installation.b014562b.jpg"],

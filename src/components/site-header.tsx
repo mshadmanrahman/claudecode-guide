@@ -3,7 +3,8 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { Menu, X, ChevronDown, Languages } from "lucide-react";
+import { Menu, X, ChevronDown, Languages, Search } from "lucide-react";
+import { useSearchContext } from "fumadocs-ui/contexts/search";
 import { ThemeToggle } from "./theme-toggle";
 import { englishPathFor } from "@/lib/i18n/english-path";
 
@@ -107,6 +108,8 @@ const BN_TEXT: Readonly<Record<string, string>> = {
   Primitives: "Primitive",
   Certification: "সার্টিফিকেশন",
   "Start here": "শুরু করুন",
+  Search: "খুঁজুন",
+  "Search the guide": "গাইডে খুঁজুন",
   "Read in English": "English-এ পড়ুন",
   "Open menu": "মেনু খুলুন",
   "Close menu": "মেনু বন্ধ করুন",
@@ -150,6 +153,7 @@ export function SiteHeader() {
   const pathname = usePathname() ?? "/";
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openMenu, setOpenMenu] = useState<Dropdown["id"] | null>(null);
+  const { setOpenSearch, enabled: searchEnabled } = useSearchContext();
   const barRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLElement>(null);
 
@@ -184,6 +188,20 @@ export function SiteHeader() {
     closeAll();
   }, [pathname, closeAll]);
 
+  // "/" opens search from anywhere, unless the reader is typing.
+  useEffect(() => {
+    if (!searchEnabled) return;
+    function onSlash(e: KeyboardEvent) {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const el = e.target as HTMLElement | null;
+      if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName))) return;
+      e.preventDefault();
+      setOpenSearch(true);
+    }
+    document.addEventListener("keydown", onSlash);
+    return () => document.removeEventListener("keydown", onSlash);
+  }, [searchEnabled, setOpenSearch]);
+
   function isActive(href: string): boolean {
     return pathname === href || pathname.startsWith(href + "/");
   }
@@ -207,10 +225,10 @@ export function SiteHeader() {
   return (
     <div className="sticky top-0 z-50 px-4 pt-2 md:px-16 md:pt-5">
       <div ref={barRef} className="relative mx-auto max-w-[1312px]">
-        <header className="glass flex h-14 items-center justify-between rounded-xl pl-4 pr-2 text-[var(--ink)] md:h-[60px] md:pl-5 md:pr-3">
+        <header className="site-bar glass flex h-14 items-center justify-between rounded-xl pl-4 pr-2 text-[var(--ink)] md:h-[60px] md:pl-5 md:pr-3">
           <Link
             href={isBn ? "/bn" : "/"}
-            className={`flex items-center gap-2.5 whitespace-nowrap rounded-md text-body font-semibold tracking-[-0.01em] ${focusRing}`}
+            className={`flex items-center gap-2.5 whitespace-nowrap rounded-md text-body font-semibold tracking-[-0.01em] max-[379px]:gap-2 max-[379px]:text-ui ${focusRing}`}
           >
             <Logo />
             Claude Code Guide
@@ -297,11 +315,28 @@ export function SiteHeader() {
                 </span>
               </Link>
             )}
+            {searchEnabled && (
+              <button
+                type="button"
+                onClick={() => {
+                  closeAll();
+                  setOpenSearch(true);
+                }}
+                aria-label={tr("Search the guide")}
+                className={`btn-secondary h-10 w-10 gap-2 text-sm font-medium xl:w-auto xl:px-3 ${focusRing}`}
+              >
+                <Search className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span className="hidden text-[var(--muted)] xl:inline">{tr("Search")}</span>
+                <kbd className="hidden rounded border border-[var(--line)] px-1.5 font-mono text-label font-normal text-[var(--muted)] xl:inline">
+                  /
+                </kbd>
+              </button>
+            )}
             {/* Icon only between 768px and 1024px, where the bar is tightest */}
-            <ThemeToggle className="md:[&>span]:hidden lg:[&>span]:inline" />
+            <ThemeToggle className="max-lg:w-10 max-lg:px-0 max-lg:[&>span]:hidden" />
             <Link
               href="/start"
-              className={`btn-secondary hidden h-10 items-center whitespace-nowrap px-4 text-sm font-medium sm:flex ${focusRing}`}
+              className={`btn-secondary hidden h-10 items-center whitespace-nowrap px-4 text-sm font-medium sm:flex md:hidden lg:flex ${focusRing}`}
             >
               {tr("Start here")}
             </Link>

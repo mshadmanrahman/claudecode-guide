@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { ArrowRight } from "lucide-react";
 import { FieldNotes } from "@/components/home/field-notes";
 import { getLatestPosts, SUBSTACK_NAME } from "@/lib/substack";
 import { AuthorPhoto } from "@/components/author-photo";
@@ -8,7 +9,9 @@ import { SayHiPill } from "@/components/say-hi-pill";
 import { KineticText } from "@/components/kinetic-text";
 import { ogImage } from "@/lib/og/image";
 import { ICONS } from "@/lib/engraving-manifest";
-import { AudienceDemoPanel } from "@/components/audience-demo-panel";
+import { JobDesk } from "@/components/home/job-desk";
+import { InkBars, type InkBarRow } from "@/components/figures/ink-bars";
+import { TOOLS, toolHref } from "@/lib/tools";
 import { JobCards } from "@/components/job-cards";
 import { topicObjectSrc } from "@/data/card-objects";
 import { SOCIAL } from "@/lib/site";
@@ -112,6 +115,18 @@ const PRACTICE: ReadonlyArray<LinkCard> = [
   },
 ];
 
+/**
+ * From the measured test at /docs/tests/context-overhead (Claude Code 2.1.358,
+ * Sonnet 5.6, 31 December 2026). Change these only together with that page.
+ */
+const OVERHEAD: ReadonlyArray<InkBarRow> = [
+  { label: "An empty folder, nothing added", value: 19202 },
+  { label: "Add a 1,000-word CLAUDE.md", value: 2676, display: "+2,676" },
+  { label: "Add one skill", value: 88, display: "+88" },
+  { label: "Add six MCP servers, tool search on", value: 3983, display: "+3,983" },
+  { label: "Add six MCP servers, tool search off", value: 30929, display: "+30,929", accent: true },
+];
+
 /** Two pages every new reader should see before their first real task. */
 const FIRST_READS: ReadonlyArray<LinkCard & { object: string }> = [
   {
@@ -128,12 +143,6 @@ const FIRST_READS: ReadonlyArray<LinkCard & { object: string }> = [
   },
 ];
 
-const JOURNEY_STEPS = [
-  { title: "Pick your job", text: "Open the page for the work you do. Most start in the normal Claude app at claude.ai." },
-  { title: "Copy a prompt", text: "Start with a prompt that already works, then change it to fit your own task." },
-  { title: "Leave with finished work", text: "A lesson plan, a job post, a status report. Check it, fix what is off, and use it." },
-] as const;
-
 /** The card's engraved icon, named after the last segment of its link, once rendered. */
 function CardIcon({ href, size }: { href: string; size: number }) {
   const name = href.split("/").pop() ?? "";
@@ -145,7 +154,7 @@ function CardIcon({ href, size }: { href: string; size: number }) {
       alt=""
       width={size}
       height={size}
-      className="engr-ink -ml-1 object-contain"
+      className="engr-ink engr-icon -ml-1 object-contain"
     />
   );
 }
@@ -181,53 +190,56 @@ export default async function HomePage() {
   const latest = posts[0];
   return (
     <div className="overflow-x-clip text-[var(--ink)]">
-      {/* 1. Hero: the line, then the jobs, all on the first screen */}
+      {/* 1. Hero: the line, then the desk. Picking a job, copying a prompt and
+          leaving with work all happen on the first screen. */}
       <section
         aria-labelledby="home-title"
-        className="mx-auto flex max-w-[1440px] flex-col gap-5 px-4 pt-7 md:gap-7 md:px-16 md:pt-12"
+        className="mx-auto flex max-w-[1440px] flex-col gap-6 px-4 pt-7 md:gap-8 md:px-16 md:pt-11"
       >
-        <div className="flex flex-col items-start gap-3 md:gap-4">
+        <div className="flex flex-col items-start gap-3 md:gap-3.5">
           <h1
             id="home-title"
-            className="m-0 max-w-[20ch] text-balance text-[clamp(34px,6.4vw,72px)] font-semibold leading-[1.04] tracking-[-0.045em]"
+            className="m-0 text-balance text-[clamp(34px,5.2vw,70px)] font-semibold leading-[1.04] tracking-[-0.045em]"
           >
             <KineticText>{heroTagline}</KineticText>
           </h1>
-          <p className="hm-rise m-0 max-w-[640px] text-body leading-[1.5] text-[var(--ink)] md:text-lead">{heroSupport}</p>
-          <p className="hm-rise [--d:0.2s] m-0 font-mono text-caption leading-normal text-[var(--muted)]">{trustLine}</p>
+          <div className="flex w-full flex-col gap-2 lg:flex-row lg:items-baseline lg:justify-between lg:gap-8">
+            <p className="hm-rise m-0 max-w-[640px] text-body leading-[1.5] text-[var(--ink)] md:text-lead">{heroSupport}</p>
+            <p className="hm-rise [--d:0.2s] m-0 font-mono text-caption leading-normal text-[var(--muted)]">{trustLine}</p>
+          </div>
         </div>
-        <JobCards className="hm-rise [--d:0.3s]" />
-        <p className="m-0 text-body text-[var(--muted)]">
-          Not sure which AI app to use?{" "}
-          <Link href="/docs/comparisons/claude-vs-chatgpt-vs-gemini" className="font-medium text-[var(--ink)] underline underline-offset-4">
-            Claude vs ChatGPT vs Gemini, in plain words
-          </Link>
-        </p>
-      </section>
-
-      {/* 2. How it works, next to the live demo */}
-      <section
-        aria-labelledby="home-how"
-        className="mx-auto mt-14 grid max-w-[1440px] items-center gap-10 px-4 md:mt-20 md:grid-cols-2 md:gap-12 md:px-16"
-      >
-        <div className="flex flex-col items-start gap-6">
-          <h2 id="home-how" className={h2Class}>
-            Three steps, no install
-          </h2>
-          <ol className="m-0 flex list-none flex-col gap-3 p-0">
-            {JOURNEY_STEPS.map((step, i) => (
-              <li key={step.title} className="flex gap-4">
-                <span className="mt-1 font-mono text-xs text-[var(--acc)]" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span className="flex flex-col gap-1">
-                  <span className="text-lead font-semibold leading-snug tracking-[-0.015em]">{step.title}</span>
-                  <span className="text-ui leading-normal text-[var(--muted)]">{step.text}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-          <div className="flex w-full max-w-[520px] flex-col items-stretch gap-3 sm:flex-row">
+        <JobCards className="hm-rise [--d:0.3s] md:hidden" />
+        <div className="hm-rise [--d:0.3s]">
+          <JobDesk />
+        </div>
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <SayHiPill
+              href={SOCIAL.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              hoverText="Let's connect"
+              label="Shadman Rahman, principal PM, writes every page. Connect on LinkedIn."
+              className={`!w-[272px] ${focusRing}`}
+              idleClassName="justify-start gap-3 pl-1.5 pr-4 text-left"
+              idle={
+                <>
+                  <AuthorPhoto variant="avatar" size={36} />
+                  <span className="flex flex-col leading-tight">
+                    <span className="text-ui font-medium">Shadman Rahman</span>
+                    <span className="text-caption font-normal text-[var(--muted)]">Principal PM, writes every page</span>
+                  </span>
+                </>
+              }
+            />
+            <p className="m-0 text-ui text-[var(--muted)]">
+              Not sure which AI app to use?{" "}
+              <Link href="/docs/comparisons/claude-vs-chatgpt-vs-gemini" className="font-medium text-[var(--ink)] underline underline-offset-4">
+                Claude vs ChatGPT vs Gemini, in plain words
+              </Link>
+            </p>
+          </div>
+          <div className="flex w-full flex-col items-stretch gap-3 sm:flex-row lg:w-auto">
             <Link
               href={JOURNEY_HREF}
               className={`btn-primary flex h-12 items-center justify-center px-6 text-ui font-medium ${focusRing}`}
@@ -241,42 +253,18 @@ export default async function HomePage() {
               Browse tutorials
             </Link>
           </div>
-          <SayHiPill
-            href={SOCIAL.linkedin}
+        </div>
+        {latest ? (
+          <a
+            href={latest.link}
             target="_blank"
             rel="noopener noreferrer"
-            hoverText="Let's connect"
-            label="Shadman Rahman, principal PM, writes every page. Connect on LinkedIn."
-            className={`!w-[272px] ${focusRing}`}
-            idleClassName="justify-start gap-3 pl-1.5 pr-4 text-left"
-            idle={
-              <>
-                <AuthorPhoto variant="avatar" size={36} />
-                <span className="flex flex-col leading-tight">
-                  <span className="text-ui font-medium">Shadman Rahman</span>
-                  <span className="text-caption font-normal text-[var(--muted)]">Principal PM, writes every page</span>
-                </span>
-              </>
-            }
-          />
-          {latest ? (
-            <a
-              href={latest.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`glass max-w-[560px] rounded-lg px-4 py-2 text-ui leading-snug transition-colors hover:bg-[var(--glass2)] ${focusRing}`}
-            >
-              <span className="text-[var(--muted)]">New on {SUBSTACK_NAME}: </span>
-              <span className="font-medium underline underline-offset-4">{latest.title}</span>
-            </a>
-          ) : null}
-        </div>
-
-        <AudienceDemoPanel
-          audience="home"
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="h-[660px] rounded-3xl border border-[var(--line)] md:h-[540px]"
-        />
+            className={`glass self-start rounded-lg px-4 py-2 text-ui leading-snug transition-colors hover:bg-[var(--glass2)] ${focusRing}`}
+          >
+            <span className="text-[var(--muted)]">New on {SUBSTACK_NAME}: </span>
+            <span className="font-medium underline underline-offset-4">{latest.title}</span>
+          </a>
+        ) : null}
       </section>
 
       {/* 2b. Read these first */}
@@ -292,7 +280,7 @@ export default async function HomePage() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`glass hm-card flex flex-col gap-2.5 rounded-xl p-6 ${focusRing}`}
+                className={`paper hm-card flex flex-col gap-2.5 rounded-xl p-6 ${focusRing}`}
               >
                 {src ? (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -326,18 +314,78 @@ export default async function HomePage() {
           sub="For developers and anyone who works in Claude Code. CLAUDE.md is the page most read."
           more={{ href: "/docs", label: "All docs" }}
         />
-        <div className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-          {DOCS.map((doc) => (
-            <Link
-              key={doc.href}
-              href={doc.href}
-              className={`glass hm-card flex min-h-[150px] flex-col gap-2.5 rounded-xl p-6 ${focusRing}`}
-            >
-              <CardIcon href={doc.href} size={56} />
-              <span className="text-title font-semibold leading-[1.15] tracking-[-0.02em]">{doc.title}</span>
-              <span className="text-ui leading-normal text-[var(--muted)]">{doc.blurb}</span>
+        <div className="grid gap-3.5 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-8">
+          <Link
+            href={DOCS[0].href}
+            className={`paper hm-card flex flex-col items-start gap-3 rounded-xl p-6 md:p-8 ${focusRing}`}
+          >
+            <CardIcon href={DOCS[0].href} size={112} />
+            <span className="ccg-pill">Most read</span>
+            <span className="text-headline font-semibold leading-[1.1] tracking-[-0.035em]">{DOCS[0].title}</span>
+            <span className="max-w-[44ch] text-body leading-normal text-[var(--muted)]">{DOCS[0].blurb}</span>
+            <span className="mt-auto flex items-center gap-1.5 pt-3 text-ui font-medium text-[var(--acc)]">
+              Read the guide
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </span>
+          </Link>
+          <ul className="ruled m-0 list-none p-0">
+            {DOCS.slice(1).map((doc) => (
+              <li key={doc.href}>
+                <Link href={doc.href} className={`ruled-row ${focusRing}`}>
+                  <span className="ruled-icon">
+                    <CardIcon href={doc.href} size={48} />
+                  </span>
+                  <span className="flex min-w-0 flex-col gap-0.5">
+                    <span className="text-lead font-semibold leading-snug tracking-[-0.015em]">{doc.title}</span>
+                    <span className="text-ui leading-normal text-[var(--muted)]">{doc.blurb}</span>
+                  </span>
+                  <ArrowRight className="ruled-arrow h-4 w-4" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* 3b. Measured tests and free tools */}
+      <section className="mx-auto mt-16 grid max-w-[1440px] gap-12 px-4 md:mt-[88px] md:px-16 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-16">
+        <div className="flex min-w-0 flex-col gap-[22px]" aria-labelledby="home-tests">
+          <SectionHead
+            id="home-tests"
+            title="What Claude Code spends before you type"
+            sub="42 setups, with the token count read off the API. The script and the raw data are public."
+          />
+          <InkBars
+            label="Input tokens per request, by what is added to an empty folder"
+            rows={OVERHEAD}
+            caption="Input tokens per request. Claude Code 2.1.358 on Sonnet 5.6, measured 31 December 2026."
+          />
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/docs/tests/context-overhead" className={`jd-link ${focusRing}`}>
+              Read the full test
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
-          ))}
+            <Link href="/docs/tests" className={`jd-link jd-link--quiet ${focusRing}`}>
+              All tests
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
+        <div className="flex min-w-0 flex-col gap-[22px]" aria-labelledby="home-tools">
+          <SectionHead id="home-tools" title="Free tools" sub="Each one runs in your browser. No sign-up." />
+          <ul className="ruled m-0 list-none p-0">
+            {TOOLS.map((tool) => (
+              <li key={tool.slug}>
+                <Link href={toolHref(tool.slug)} className={`ruled-row !grid-cols-[minmax(0,1fr)_auto] ${focusRing}`}>
+                  <span className="flex min-w-0 flex-col gap-0.5">
+                    <span className="text-lead font-semibold leading-snug tracking-[-0.015em]">{tool.name}</span>
+                    <span className="text-ui leading-normal text-[var(--muted)]">{tool.blurb}</span>
+                  </span>
+                  <ArrowRight className="ruled-arrow h-4 w-4" aria-hidden="true" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -352,7 +400,7 @@ export default async function HomePage() {
             <Link
               key={item.href}
               href={item.href}
-              className={`glass hm-card flex flex-col gap-2.5 rounded-xl p-6 md:p-8 ${focusRing}`}
+              className={`paper hm-card flex flex-col gap-2.5 rounded-xl p-6 md:p-8 ${focusRing}`}
             >
               <CardIcon href={item.href} size={72} />
               <span className="text-2xl font-semibold leading-[1.15] tracking-[-0.02em]">{item.title}</span>
@@ -366,7 +414,7 @@ export default async function HomePage() {
       <section className="mx-auto mt-16 max-w-[1440px] px-4 md:px-16">
         <Link
           href={ESSAY_HREF}
-          className={`glass hm-card flex flex-col overflow-hidden rounded-xl md:flex-row ${focusRing}`}
+          className={`paper hm-card flex flex-col overflow-hidden rounded-xl md:flex-row ${focusRing}`}
         >
           <span className="relative block aspect-[16/9] w-full md:aspect-auto md:min-h-[320px] md:w-1/2">
             <Image

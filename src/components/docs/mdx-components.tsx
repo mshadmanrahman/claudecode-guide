@@ -7,6 +7,7 @@ import { VocabBridge } from "@/components/vocab-bridge";
 import { DocCallout } from "@/components/docs/doc-callout";
 import { DocPre } from "@/components/docs/doc-pre";
 import { PromptCard } from "@/components/prompt-card";
+import { InkBars } from "@/components/figures/ink-bars";
 import { FromClaude } from "@/components/from-claude";
 import { UseCaseMeta } from "@/components/use-case-meta";
 import { YouTubeEmbed } from "@/components/youtube-embed";
@@ -61,6 +62,7 @@ export const mdxComponents = {
   ModelPickerMock,
   VocabBridge,
   PromptCard,
+  InkBars: (props: ComponentProps<typeof InkBars>) => <InkBars {...props} className="my-7" />,
   FromClaude,
   UseCaseMeta,
   YouTubeEmbed,
