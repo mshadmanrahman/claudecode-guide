@@ -2914,3 +2914,54 @@ figure.ccg-code button:focus-visible {
     animation: none;
   }
 }
+
+/* ── Theme switch: night spreads from the button (see theme-toggle.tsx) ── */
+.theme-sweep::view-transition-old(root),
+.theme-sweep::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.theme-sweep::view-transition-old(root) {
+  z-index: 0;
+}
+.theme-sweep::view-transition-new(root) {
+  z-index: 1;
+  animation: theme-sweep 0.75s cubic-bezier(0.3, 0.6, 0.2, 1) both;
+}
+@keyframes theme-sweep {
+  from {
+    clip-path: circle(0 at var(--sweep-x, 100%) var(--sweep-y, 0));
+  }
+  to {
+    clip-path: circle(var(--sweep-r, 150vmax) at var(--sweep-x, 100%) var(--sweep-y, 0));
+  }
+}
+
+/* ── Header: a hairline of ink that fills as the page is read. No JS. ── */
+.site-bar {
+  position: relative;
+}
+@supports (animation-timeline: scroll()) {
+  .site-bar::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: -1px;
+    height: 1px;
+    background: var(--acc);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: site-read linear both;
+    animation-timeline: scroll(root block);
+  }
+  @keyframes site-read {
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+::selection {
+  background: color-mix(in srgb, var(--acc) 22%, transparent);
+}
