@@ -1,8 +1,26 @@
 ---
 title: "Fast Mode in Claude Code: What It Costs and When to Use It"
 seoTitle: "Claude Code Fast Mode: Price, Fable 5.2 and Usage Credits"
-description: "Fast mode makes Claude up to 2.5x faster at double the token price, and on Pro and Max it bills usage credits, not your plan. When it pays off and how to switch it on safely."
+description: "Fast mode makes Claude Code up to 2.5x faster at 2x the token price, billed to usage credits on a subscription. Which models, how to turn it on, when to skip."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Speed up responses with fast mode"
+    url: "https://code.claude.com/docs/en/fast-mode"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "How Claude Code uses prompt caching"
+    url: "https://code.claude.com/docs/en/prompt-caching"
+  - title: "Settings reference"
+    url: "https://code.claude.com/docs/en/settings-reference"
+  - title: "Claude Code changelog"
+    url: "https://code.claude.com/docs/en/changelog"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+Fast mode runs the same model on faster serving: up to 2.5x faster, at twice the token price. Type `/fast` to turn it on. On a Pro, Max, Ultra, Team or Enterprise plan it bills to usage credits, never to your plan's included usage, so it costs extra from the first request.
+
+It works on Fable 5.2, Opus 5.5 and Opus 5. It does not work on Opus 5.6 (outside Google Cloud), Sonnet or Haiku. {/* factory:allow-5.5 */}
 
 ## Faster answers, billed separately
 
@@ -10,34 +28,77 @@ Fast mode runs the same model on faster serving. Anthropic says it is up to 2.5x
 
 That second part catches people out. You can have most of your weekly allowance unused and still see a bill for fast mode.
 
-| Model | Standard price (input / output) | Fast mode price |
-|---|---|---|
-| Fable 5.2 | $8 / $40 | $16 / $80 |
-| Opus 5.6 | $4 / $20 | $8 / $40 |
-| Opus 5.5 | $4 / $20 | $8 / $40 | {/* factory:allow-5.5 */}
-| Opus 5 (research preview) | see the models page | $10 / $50 |
+| Model | Standard price (input / output) | Fast mode price | Where |
+|---|---|---|---|
+| Fable 5.2 | $8 / $40 | $16 / $80 | Anthropic API and subscriptions, Google Cloud |
+| Opus 5.5 | $4 / $20 | $8 / $40 | Anthropic API and subscriptions, Google Cloud | {/* factory:allow-5.5 */}
+| Opus 5 (research preview) | $5 / $25 | $10 / $50 | Anthropic API and subscriptions |
+| Opus 5.6 | $4 / $20 | $8 / $40 | Google Cloud only |
 
-Prices are per million tokens, from Anthropic's [fast mode page](https://code.claude.com/docs/en/fast-mode) and [models overview](https://platform.claude.com/docs/en/about-claude/models/overview), checked December 22, 2026. Fast mode works on Fable 5.2, Opus 5.6, Opus 5.5 and Opus 5 (Opus 5 is a research preview). On Fable 5.2, Opus 5.6 and Opus 5.5 fast mode doubles the price ($8 x 2 = $16 on Fable input, $4 x 2 = $8 on Opus). In Claude Code 2.1.354, a session in fast mode stays on Opus 5.5 where Opus 5.6 can't run fast. Sonnet and Haiku have no fast mode. {/* factory:allow-5.5 */}
+Prices are per million tokens, from Anthropic's [fast mode page](https://code.claude.com/docs/en/fast-mode) and [pricing page](https://claude.com/pricing). The fast price is flat across the full 1M-token context window. Fast mode on Opus 5 is a research preview, so its price and availability can change.
+
+Fast mode is not available on Amazon Bedrock, Microsoft Foundry or Claude Platform on AWS.
+
+## Opus 5.6 does not run fast on a subscription
+
+This is the part most likely to surprise you. On the Anthropic API, which includes every subscription plan, fast mode isn't generally available for Opus 5.6. So with fast mode on, Claude Code does this:
+
+- **New sessions start on Opus 5.5**, at fast mode prices, even when your default model is Opus 5.6. This is the behavior since Claude Code 2.1.354. {/* factory:allow-5.5 */}
+- **If you pick Opus 5.6 yourself**, it runs at standard speed, even though `/fast` still shows **ON**.
+- **Turning fast mode on can change your model.** From most models without fast mode, `/fast` switches you to Opus 5.5. Turning it off again leaves you on that model, so run `/model` if you want your old one back. {/* factory:allow-5.5 */}
+
+To get back to fast mode after picking Opus 5.6, run `/model claude-opus-5-5`. {/* factory:allow-5.5 */}
 
 ## When it pays off
 
 Use it when you are sitting there waiting and the wait is the cost: a live demo, a pairing session, a quick fix while someone watches your screen. Skip it for background work, long agent runs and anything you'll check later. Those jobs don't get better because they finished sooner, and they burn the most tokens.
 
+Fast mode is not the only way to get quicker answers. Lowering the effort level with `/effort` also speeds things up and costs less, not more. The trade is different: fast mode keeps the same quality at a higher price, and lower effort means less thinking, which can hurt on hard tasks. [Thinking modes](/docs/patterns/thinking-modes) covers effort.
+
+## How to turn fast mode on
+
+1. **Turn on usage credits** if you are on a subscription. Run `/usage-credits`, or go to **Settings > Usage** on claude.ai. Set a monthly spend limit while you are there.
+2. **Start a new conversation.** The next section explains why.
+3. **Type `/fast`**, press Space to toggle it, then Enter to confirm. `/fast on` and `/fast off` also work.
+4. **Check for the confirmation.** You'll see "Fast mode ON" and a ↯ icon next to the prompt.
+5. **Check your model.** Run `/model` to see whether `/fast` moved you to a different one.
+
+In the VS Code extension, use the **Toggle fast mode** command. At claude.ai/code, the switch is in the model menu on the message box when your plan and model support it. In a cloud session, fast mode stays on for that session only and isn't saved as your default.
+
 ## Turn it on at the start of a conversation
 
-Type `/fast` to toggle it. A ↯ icon shows while it's on.
+Turn it on before your first message, not halfway through. Fast and standard speed keep separate prompt caches. The first time you turn fast mode on in a conversation, the whole conversation so far is billed again as a cache write at the fast price. At the start, that is almost nothing. Two hours into a long session, it is a large charge for one message.
 
-Turn it on before your first message, not halfway through. Fast and standard modes keep separate prompt caches, so switching on mid-conversation charges the whole conversation so far at the uncached fast price. Turning it off and back on later keeps the cache. More on that in [prompt caching](/docs/foundations/prompt-caching).
+Toggling back and forth doesn't fix it. Each later switch rereads whatever the speed you switch to doesn't have cached yet. More on that in [prompt caching](/docs/foundations/prompt-caching).
 
 ### On Fable 5.2
 
-Fable 5.2 fast mode needs Claude Code 2.1.321 or later. A saved `"fastMode": true` in your settings does nothing on Fable 5.2 until you run `/fast` once while you're on Fable 5.2. Anthropic set it up that way so nobody lands on the most expensive option by accident.
+Fable 5.2 needs Claude Code 2.1.321 or later. A saved `"fastMode": true` in your settings does nothing on Fable 5.2 until you run `/fast` once while you're on Fable 5.2. If you switch to Fable 5.2 from another model with fast mode on, fast mode turns off. That keeps a saved setting from putting you on the most expensive option without a deliberate choice.
 
 ### Turn on usage credits first
 
-On a subscription, fast mode only works with usage credits switched on. Run `/usage-credits`, or turn them on in **Settings > Usage** on claude.ai. On Team and Enterprise, an Owner has to enable fast mode for the organization first.
+On a subscription, fast mode only works with usage credits switched on. Run `/usage-credits`, or turn them on in **Settings > Usage** on claude.ai. On Team and Enterprise, an Owner has to enable fast mode for the organization first. [When you run out of usage](/docs/foundations/usage-limits) explains how usage credits are billed.
 
 If your credits run out mid-session, Claude Code shows "Fast mode disabled · Out of usage credits" and carries on at standard speed. Since 2.1.321, when fast serving fails for another reason it first retries the same model at standard speed.
+
+## When /fast says no
+
+| Message | Cause | Fix |
+|---|---|---|
+| "Fast mode requires usage credits" | You're on a subscription with usage credits off. | Run `/usage-credits` and turn them on. |
+| "Fast mode has been disabled by your organization" | On Team and Enterprise, fast mode is off until an Owner enables it. Managed settings can also block it. | Ask an Owner to enable it under **Organization settings > Claude Code**. |
+| "Fast mode is not available on this provider" | You're on Amazon Bedrock, Microsoft Foundry or Claude Platform on AWS. | None. Those providers don't offer it. |
+| "Fast mode unavailable during evaluation. Please purchase credits." | Your Claude Console organization is on the free Evaluation plan. | Buy credits in the Console billing settings. |
+
+A gray ↯ icon means you hit fast mode's own rate limit, which is separate from the standard one. Claude Code falls back to standard speed and standard price, then turns fast mode back on when the cooldown ends. To stop waiting for it, run `/fast` again.
+
+## Where the bill shows up
+
+- **Pro, Max and Ultra:** **Settings > Usage** on claude.ai, in the **Usage credits** section. The figure includes fast mode but doesn't break it out.
+- **Team and Enterprise:** your organization pays from its usage credits. Run `/usage` to see your own usage-credits spend.
+- **Claude Console (API key):** on the Console Usage and Cost pages, pick **Speed** in the **Group by** menu to separate fast from standard.
+
+Not sure which you are? Run `/status`. A `Login method` row means a subscription. An `API key` row means the Console.
 
 ## Opus 4.8 fast mode was removed November 30
 
@@ -55,3 +116,55 @@ Normally `/fast` saves your choice, so new sessions start fast too. Two settings
 - [Which model should I use?](/docs/foundations/model-selection)
 - [When you run out of usage](/docs/foundations/usage-limits)
 - [Cost optimization](/docs/foundations/cost-optimization)
+
+## Fast mode questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'How much does fast mode cost in Claude Code?',
+      answer:
+        'Twice the standard token price. On Fable 5.2 that is $16 input and $80 output per million tokens, against $8 and $40 at standard speed. On a Pro, Max or Ultra plan it is billed to usage credits, on top of your subscription.',
+    },
+    {
+      question: 'Is fast mode included in Claude Pro or Max?',
+      answer:
+        'No. On Pro, Max, Ultra, Team and Enterprise, fast mode draws from usage credits even when your plan still has usage left. You have to turn usage credits on before /fast will work.',
+    },
+    {
+      question: 'How do I turn on fast mode in Claude Code?',
+      answer:
+        'Type /fast, press Space to toggle it and Enter to confirm, or type /fast on. A lightning icon appears next to the prompt while it is on. Turn it on at the start of a conversation, because switching mid-conversation bills the whole conversation again at the fast price.',
+    },
+    {
+      question: 'Which models support fast mode?',
+      answer:
+        'On the Anthropic API and subscription plans: Fable 5.2, the Opus release before Opus 5.6, and Opus 5 as a research preview. Opus 5.6 runs fast only on Google Cloud. Sonnet and Haiku have no fast mode.',
+    },
+    {
+      question: 'Is fast mode a different or weaker model?',
+      answer:
+        'No. Anthropic describes it as the same model quality with lower latency and a higher cost. One catch: turning fast mode on can switch you to a different model that supports it, so check /model afterwards.',
+    },
+  ]}
+/>
+
+### How much does fast mode cost in Claude Code?
+
+Twice the standard token price. On Fable 5.2 that is $16 input and $80 output per million tokens, against $8 and $40 at standard speed. On a Pro, Max or Ultra plan it is billed to usage credits, on top of your subscription.
+
+### Is fast mode included in Claude Pro or Max?
+
+No. On Pro, Max, Ultra, Team and Enterprise, fast mode draws from usage credits even when your plan still has usage left. You have to turn usage credits on before `/fast` will work.
+
+### How do I turn on fast mode in Claude Code?
+
+Type `/fast`, press Space to toggle it and Enter to confirm, or type `/fast on`. A ↯ icon appears next to the prompt while it is on. Turn it on at the start of a conversation, because switching mid-conversation bills the whole conversation again at the fast price.
+
+### Which models support fast mode?
+
+On the Anthropic API and subscription plans: Fable 5.2, Opus 5.5, and Opus 5 as a research preview. Opus 5.6 runs fast only on Google Cloud. Sonnet and Haiku have no fast mode. {/* factory:allow-5.5 */}
+
+### Is fast mode a different or weaker model?
+
+No. Anthropic describes it as the same model quality with lower latency and a higher cost. One catch: turning fast mode on can switch you to a different model that supports it, so check `/model` afterwards.

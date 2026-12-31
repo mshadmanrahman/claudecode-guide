@@ -1,6 +1,7 @@
 ---
 title: Claude Code vs GitHub Copilot
-description: "Copilot now has a CLI and cloud agents on every plan, not just autocomplete. Where it overlaps with Claude Code, and where the two still differ."
+seoTitle: "Claude Code vs GitHub Copilot: Price and Which to Pick"
+description: "Verdict first, then a checked table: Copilot and Claude Code prices, AI credits, limits, models and where each runs. Who should pick which."
 targetKeyword: "claude code vs github copilot"
 comparisonEntities:
   - "Claude Code"
@@ -18,17 +19,53 @@ relatedLinks:
   - title: "Team Adoption Workflow"
     href: "/docs/workflows/team-adoption"
     description: "Use a rollout checklist to move teams from pilot to production safely."
+checkedOn: "2026-12-31"
+sources:
+  - title: "GitHub Copilot plans and pricing"
+    url: "https://github.com/features/copilot/plans"
+  - title: "Plans for GitHub Copilot (GitHub Docs)"
+    url: "https://docs.github.com/en/copilot/get-started/plans"
+  - title: "Usage-based billing for individuals (GitHub Docs)"
+    url: "https://docs.github.com/en/copilot/concepts/billing/usage-based-billing-for-individuals"
+  - title: "About customizing Copilot responses (GitHub Docs)"
+    url: "https://docs.github.com/en/copilot/concepts/prompting/response-customization"
+  - title: "About third-party agents (GitHub Docs)"
+    url: "https://docs.github.com/en/copilot/concepts/agents/about-third-party-agents"
+  - title: "About GitHub Copilot CLI (GitHub Docs)"
+    url: "https://docs.github.com/en/copilot/concepts/agents/copilot-cli/about-copilot-cli"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Claude Code overview"
+    url: "https://code.claude.com/docs/en/overview"
+  - title: "Claude Code model configuration"
+    url: "https://code.claude.com/docs/en/model-config"
 ---
 
 import { FaqSchema } from '@/components/faq-schema';
 
-GitHub Copilot is no longer just autocomplete. Every plan now includes cloud agents, and there is a Copilot CLI, so it can take a task and work on it much like Claude Code does. Pick Copilot if your team already lives on GitHub and wants the lowest price per seat. Pick Claude Code if you want Claude's models with `CLAUDE.md`, hooks, skills and MCP built around them.
+GitHub Copilot is no longer just autocomplete. Every plan includes the Copilot CLI, and every paid plan includes agents that work in the cloud, so it can take a task and work on it much like Claude Code does. Pick Copilot (from $10 a month) if your team already lives on GitHub, you want inline suggestions while you type, or you want the lowest price per seat. Pick Claude Code (from $20 a month) if you want Claude's best models included in the plan, with `CLAUDE.md`, hooks, skills and MCP built around them.
 
-A year ago this was an apples-to-oranges comparison: Copilot finished your lines, Claude Code did the work. That split has mostly closed. Both tools now have agents that plan, edit files and run commands. The differences are where they run, which models they use, and how you shape them.
+## Claude Code vs GitHub Copilot at a glance
+
+Every cell was checked on December 31, 2026 against GitHub's and Anthropic's own pages, listed under Sources.
+
+| | Claude Code | GitHub Copilot |
+|---|---|---|
+| **Price** | No free plan. Claude Pro $20/month ($17/month if you pay $200 for the year), Max $100, Ultra $200. Team seats $20 or $100 a month billed annually | Free $0, Pro $10, Pro+ $39, Max $100 a month. Business $19 and Enterprise $39 per seat |
+| **Where it runs** | Terminal, VS Code and JetBrains extensions, desktop app, the web at claude.ai/code, the Claude app on iOS and Android | Your IDE, GitHub.com, GitHub Mobile, the Copilot CLI and the Copilot app |
+| **Best at** | Multi-file tasks on Claude's models, with usage included in the plan | Inline suggestions while you type, and work that starts from GitHub issues and pull requests |
+| **Limits** | A 5-hour limit and a weekly limit. Max is 5x Pro usage, Ultra is 10x Pro weekly with no 5-hour limit for verified accounts | Monthly AI credits (1 credit is $0.01): 1,500 on Pro, 7,000 on Pro+, 20,000 on Max. They reset on the first of the month and do not carry over. Free allows 2,000 completions a month |
+| **Models** | Opus 5.6 (the default), Sonnet 5.6, Haiku 5.5 and Fable 5.2. On Pro, Fable is paid with usage credits | Claude, GPT and Gemini models. Pro includes Sonnet 5.6 and Haiku 5.5. Opus 5.6 and Fable 5.2 need Pro+ or Max. Free is auto model selection only |
+| **Project instructions** | `CLAUDE.md`, or `AGENTS.md` when the repo has no `CLAUDE.md` | `.github/copilot-instructions.md`, plus `AGENTS.md`, `CLAUDE.md` or `GEMINI.md` in the features that support them |
+| **Multi-file edits and commands** | Yes, core strength | Yes, through agent mode, the CLI and Copilot in the cloud |
+
+One caveat on Copilot Free: GitHub's plan table marks Copilot in the cloud and pull request reviews as not included, and agent use is limited. Inline suggestions on the paid plans are unlimited and do not use credits.
+
+A year ago this was an apples-to-oranges comparison: Copilot finished your lines, Claude Code did the work. That split has mostly closed. Both tools now have agents that plan, edit files and run commands. The differences are where they run, which models they use, and how you pay.
 
 ## The Core Difference
 
-**GitHub Copilot** grew up inside your editor, offering to finish the line you were typing. It still does that. It now also has a CLI for the terminal and cloud agents that work on a task in the background, on every plan. It sits close to GitHub itself: your repos, issues and pull requests.
+**GitHub Copilot** grew up inside your editor, offering to finish the line you were typing. It still does that. It now also has a CLI for the terminal and Copilot in the cloud, which works on a task on GitHub's side and can create a pull request for you to review. It sits close to GitHub itself: your repos, issues and pull requests.
 
 **Claude Code** waits for you to describe a task, then plans and executes it. It reads your codebase, creates files, runs commands, and verifies the result. It runs in the terminal, the desktop app, the web, IDE extensions and the Claude mobile app, with Claude's models underneath.
 
@@ -43,34 +80,27 @@ A year ago this was an apples-to-oranges comparison: Copilot finished your lines
   { kind: 'say', text: 'Signup now checks the email in the form and in the API route.\n3 new tests, all passing.' },
 ]} />
 
-## Side by Side
+## What is the same in both
 
-| | Claude Code | GitHub Copilot |
-|---|---|---|
-| **What it does** | Plans and executes coding tasks | Inline suggestions, chat, a CLI and cloud agents |
-| **Interaction model** | You describe a task, it does the work | Both: it completes your code, or its agents take a task |
-| **Where it runs** | Terminal, desktop app, web, IDE extensions, phone | Your editor, the Copilot CLI, cloud agents |
-| **Multi-file edits** | Yes, core strength | Yes, through its agents |
-| **Runs commands** | Yes (tests, builds, git, etc.) | Yes, in the CLI and cloud agents |
-| **Project instructions** | `CLAUDE.md` and memory files | See GitHub's docs for current options |
-| **Editor support** | Editor-agnostic | VS Code, JetBrains, Neovim, etc. |
+The Copilot CLI has a plan mode, hooks, skills, custom agents and MCP servers. Claude Code has [plan mode](/docs/foundations/plan-mode), [hooks](/docs/patterns/hooks), [skills](/docs/patterns/skills), subagents and [MCP servers](/docs/patterns/mcp-servers). So the building blocks will not decide this. The models, the billing and where your work starts will.
 
 ## Pricing
 
-Copilot prices are per user per month (prices checked December 2026).
+Copilot prices are per user per month (prices checked December 31, 2026).
 
 | Plan | Cost | Notes |
 |---|---|---|
-| **Copilot Pro** | $10/month | Includes $15 in credits |
-| **Copilot Pro+** | $39/month | Includes $70 in credits |
+| **Copilot Free** | $0 | 2,000 completions a month, limited chat and agent use |
+| **Copilot Pro** | $10/month | Includes $15 in credits (1,500 AI credits) |
+| **Copilot Pro+** | $39/month | Includes $70 in credits, adds Opus and Fable models |
 | **Copilot Max** | $100/month | Includes $200 in credits |
-| **Copilot Business** | $19/user/month | For organizations |
-| **Copilot Enterprise** | $39/user/month | For larger organizations |
-| **Claude Pro** (for Claude Code) | $20/month | Moderate daily agentic usage |
+| **Copilot Business** | $19/user/month | For organizations, 1,900 credits per user in a shared pool |
+| **Copilot Enterprise** | $39/user/month | For larger organizations, 3,900 credits per user in a shared pool |
+| **Claude Pro** (for Claude Code) | $20/month | Claude Code included, with 5-hour and weekly limits |
 | **Claude Max** | $100/month | 5x Pro usage |
 | **Claude Ultra** | $200/month | 10x Pro weekly usage, no 5-hour limit for verified accounts |
 
-Copilot is cheaper at the entry level, and its cloud agents come with every plan. Claude Code costs more to start, and you pay for Claude's models and the setup around them.
+Copilot is cheaper at the entry level. The two bill differently: Copilot gives you a dollar amount of AI credits each month, and a long agent session on a frontier model uses more of them. Claude plans give you usage limits that reset every 5 hours and every week. For the Claude side in detail, see [Claude Pro vs Max vs API](/docs/comparisons/pro-vs-max).
 
 ## What Each Is Actually Good At
 
@@ -79,6 +109,7 @@ Copilot is cheaper at the entry level, and its cloud agents come with every plan
 - Handing a task to a cloud agent from GitHub and reviewing the result later
 - Staying in flow while writing, with inline suggestions in your editor
 - A low price per seat for a whole organization
+- Trying several labs' models in one tool, including Claude, GPT and Gemini
 
 **Claude Code shines for:**
 - "Add authentication to this app" (multi-file, multi-step, cross-cutting change)
@@ -89,17 +120,26 @@ Copilot is cheaper at the entry level, and its cloud agents come with every plan
 
 ## The Real Question
 
-Both tools can now take a task and run with it. So the question is less "autocomplete or agent?" and more "which agent, and on which models?"
+Both tools can now take a task and run with it. So the question is less "autocomplete or agent?" and more "which agent, on which models, billed how?"
 
-If your work already flows through GitHub and you want one low per-seat price, Copilot covers a lot. If you want Claude's models and a setup you shape over time with `CLAUDE.md`, hooks, skills and MCP servers, Claude Code is built for that.
+If your work already flows through GitHub and you want one low per-seat price, Copilot covers a lot. If you want Opus 5.6 as the default model at $20 a month, and a setup you shape over time with `CLAUDE.md`, hooks, skills and MCP servers, Claude Code is built for that.
 
 ## Can You Use Both?
 
-Yes. Many developers keep Copilot's inline suggestions on while they type and hand bigger requests to Claude Code: build this feature, fix this bug across the codebase, add tests to this module. The two don't conflict.
+Yes. Keep Copilot's inline suggestions on while you type and hand bigger requests to Claude Code: build this feature, fix this bug across the codebase, add tests to this module. The two don't conflict.
+
+To set them up on one repo:
+
+1. Keep Copilot on in your editor for inline suggestions.
+2. Install Claude Code. On macOS, Linux or WSL, run `curl -fsSL https://claude.ai/install.sh | bash`. This needs Claude Pro or higher, or an API key.
+3. In your project folder, run `claude` and give it a multi-file task.
+4. Share one instruction file. Copilot's docs list `AGENTS.md` and `CLAUDE.md` as agent instruction files, though not every Copilot feature reads them. Claude Code reads `CLAUDE.md`, or `AGENTS.md` when there is no `CLAUDE.md`.
+
+There is a second way to combine them. Copilot Pro and higher can hand a task to a Claude coding agent inside Copilot, powered by your Copilot subscription. GitHub marks this as a public preview. It is built on the Claude Agent SDK and runs on GitHub, so it is not the Claude Code app with your local setup.
 
 ## Recommendation
 
-If you've never used an AI coding tool, Copilot Pro at $10/month is an easy, low-cost start, and it already includes cloud agents. If you want Claude's models doing the work, or you want to build a setup around `CLAUDE.md`, hooks and skills, add Claude Code. Plenty of developers keep both.
+If you've never used an AI coding tool, Copilot Pro at $10/month is an easy, low-cost start, and it already includes Copilot in the cloud. If you want Claude's models doing the work, or you want to build a setup around `CLAUDE.md`, hooks and skills, add Claude Code. Running both costs $30 a month at the entry plans.
 
 ## Claude Code vs GitHub Copilot questions
 
@@ -108,22 +148,32 @@ If you've never used an AI coding tool, Copilot Pro at $10/month is an easy, low
     {
       question: 'Is Claude Code better than GitHub Copilot?',
       answer:
-        'They overlap more than they used to, since Copilot now has a CLI and cloud agents on every plan. Copilot is cheaper and sits close to GitHub. Claude Code is the better pick if you want Claude models and a setup built on CLAUDE.md, hooks, skills and MCP.',
+        'They overlap more than they used to, since Copilot now has a CLI on every plan and cloud agents on every paid plan. Copilot is cheaper and sits close to GitHub. Claude Code is the better pick if you want Claude models included in the plan and a setup built on CLAUDE.md, hooks, skills and MCP.',
     },
     {
       question: 'What is the difference between Claude Code and GitHub Copilot?',
       answer:
-        'Copilot started as autocomplete and now also has a CLI and cloud agents. Claude Code is a coding agent built on Claude models: you describe a task, and it reads your codebase, creates files, runs commands and verifies the result.',
+        'Copilot started as autocomplete and now also has a CLI and cloud agents, billed with monthly AI credits. Claude Code is a coding agent built on Claude models: you describe a task, and it reads your codebase, creates files, runs commands and verifies the result, within the usage limits of your Claude plan.',
+    },
+    {
+      question: 'How much does GitHub Copilot cost compared with Claude Code?',
+      answer:
+        'Copilot has a free plan, then Pro at $10, Pro+ at $39 and Max at $100 a month, with Business at $19 and Enterprise at $39 per seat. Claude Code has no free plan. It comes with Claude Pro at $20 a month, Max at $100 and Ultra at $200.',
+    },
+    {
+      question: 'Can I use Claude models in GitHub Copilot?',
+      answer:
+        'Yes. Copilot Pro includes Claude Sonnet 5.6 and Haiku 5.5. Claude Opus 5.6 and Fable 5.2 need Copilot Pro+ at $39 a month or Max. Usage is paid from your monthly AI credits.',
     },
     {
       question: 'Can I use GitHub Copilot and Claude Code together?',
       answer:
-        'Yes, and it is a common setup. Copilot handles inline suggestions while you write, and Claude Code handles bigger requests like building a feature, fixing a bug across the codebase or adding tests to a module.',
+        'Yes. Copilot handles inline suggestions while you write, and Claude Code handles bigger requests like building a feature, fixing a bug across the codebase or adding tests to a module. The two do not conflict.',
     },
     {
       question: 'Does GitHub Copilot have agents?',
       answer:
-        'Yes. Every Copilot plan includes cloud agents, and there is also a Copilot CLI that works in your terminal.',
+        'Yes. Every plan includes agent mode and the Copilot CLI, which works in your terminal. Copilot in the cloud, which works on a task in the background, is on the paid plans.',
     },
     {
       question: 'Should I start with Copilot or Claude Code?',
@@ -135,19 +185,27 @@ If you've never used an AI coding tool, Copilot Pro at $10/month is an easy, low
 
 ### Is Claude Code better than GitHub Copilot?
 
-They overlap more than they used to, since Copilot now has a CLI and cloud agents on every plan. Copilot is cheaper and sits close to GitHub. Claude Code is the better pick if you want Claude models and a setup built on CLAUDE.md, hooks, skills and MCP.
+They overlap more than they used to, since Copilot now has a CLI on every plan and cloud agents on every paid plan. Copilot is cheaper and sits close to GitHub. Claude Code is the better pick if you want Claude models included in the plan and a setup built on CLAUDE.md, hooks, skills and MCP.
 
 ### What is the difference between Claude Code and GitHub Copilot?
 
-Copilot started as autocomplete and now also has a CLI and cloud agents. Claude Code is a coding agent built on Claude models: you describe a task, and it reads your codebase, creates files, runs commands and verifies the result.
+Copilot started as autocomplete and now also has a CLI and cloud agents, billed with monthly AI credits. Claude Code is a coding agent built on Claude models: you describe a task, and it reads your codebase, creates files, runs commands and verifies the result, within the usage limits of your Claude plan.
+
+### How much does GitHub Copilot cost compared with Claude Code?
+
+Copilot has a free plan, then Pro at $10, Pro+ at $39 and Max at $100 a month, with Business at $19 and Enterprise at $39 per seat. Claude Code has no free plan. It comes with Claude Pro at $20 a month, Max at $100 and Ultra at $200.
+
+### Can I use Claude models in GitHub Copilot?
+
+Yes. Copilot Pro includes Claude Sonnet 5.6 and Haiku 5.5. Claude Opus 5.6 and Fable 5.2 need Copilot Pro+ at $39 a month or Max. Usage is paid from your monthly AI credits.
 
 ### Can I use GitHub Copilot and Claude Code together?
 
-Yes, and it is a common setup. Copilot handles inline suggestions while you write, and Claude Code handles bigger requests like building a feature, fixing a bug across the codebase or adding tests to a module.
+Yes. Copilot handles inline suggestions while you write, and Claude Code handles bigger requests like building a feature, fixing a bug across the codebase or adding tests to a module. The two do not conflict.
 
 ### Does GitHub Copilot have agents?
 
-Yes. Every Copilot plan includes cloud agents, and there is also a Copilot CLI that works in your terminal.
+Yes. Every plan includes agent mode and the Copilot CLI, which works in your terminal. Copilot in the cloud, which works on a task in the background, is on the paid plans.
 
 ### Should I start with Copilot or Claude Code?
 

@@ -1,7 +1,40 @@
 ---
 title: "Claude Code Cost Optimization"
-description: "The honest breakdown: what each plan actually costs you, what you're probably wasting right now, and when it genuinely makes sense to upgrade."
+seoTitle: "How to Reduce Claude Code Costs and Token Usage"
+description: "Spend less on Claude Code: clear between tasks, match the model and effort to the job, trim what loads every turn, and read /usage to see where it goes."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Manage costs effectively"
+    url: "https://code.claude.com/docs/en/costs"
+  - title: "Claude pricing"
+    url: "https://claude.com/pricing"
+  - title: "Model configuration"
+    url: "https://code.claude.com/docs/en/model-config"
+  - title: "Use Claude Code with your Pro, Max, or Ultra plan"
+    url: "https://support.claude.com/en/articles/11145838-using-claude-code-with-your-pro-or-max-plan"
+  - title: "Claude Code changelog"
+    url: "https://code.claude.com/docs/en/changelog"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+Claude Code costs scale with how much context it processes, so the way to spend less is to keep context small. Run `/clear` when you switch tasks, use Sonnet for lighter work (`/model`), lower the effort level on simple jobs (`/effort`), and run `/usage` to see what is using your allowance. On a subscription the same habits make your 5-hour and weekly limits last longer.
+
+For a sense of scale: Anthropic says that across enterprise deployments the average is around $13 per developer per active day, and under $30 a day for 90% of users.
+
+## The short list
+
+| Habit | How | Why it saves |
+|---|---|---|
+| Clear between tasks | `/clear` | Every message re-sends the whole conversation. Old tasks ride along until you clear them. |
+| Match the model to the job | `/model` | Sonnet costs half of what Opus does per token. Haiku costs far less again. |
+| Lower effort on simple work | `/effort` | Thinking is billed as output, the most expensive kind of token. |
+| See what is costing you | `/usage`, then `f` | It names the skills, subagents, plugins and MCP servers behind your usage. |
+| Plan before big changes | `Shift+Tab` to plan mode | A wrong approach gets caught before the code is written twice. |
+| Trim what loads every turn | Shorter CLAUDE.md, fewer MCP servers | It is sent again on every request. |
+| Stop a wrong turn early | `Esc`, then `/rewind` | You stop paying for work you will throw away. |
+
+This page is about spending less. Picking a plan is in [Pro vs Max vs Ultra](/docs/comparisons/pro-vs-max), and what to do when you hit a limit is in [when you run out of usage](/docs/foundations/usage-limits).
 
 ## The Question Everyone's Thinking
 
@@ -21,13 +54,95 @@ Let me break down the real math.
 
 The banner at the top names your plan, here Claude Pro. Pro is enough for most people; upgrade only when you hit limits.
 
+## See where it goes first
+
+Run `/usage` before you change anything. It has two parts.
+
+**The Session block** shows token counts and an `Estimated cost` for this session. That figure is computed at API list prices. On Pro, Max and Ultra it isn't your bill; it is there for people paying per token.
+
+**The plan breakdown** (on a subscription) shows what counted against your limits: skills, subagents, plugins and each MCP server, as a share of recent usage. Under it are recommendations, one per row, for anything behind 10% or more. Press `d` or `w` to switch between the last 24 hours and the last 7 days.
+
+Since v2.1.299 it warns about the usual suspects: max effort, workflows, always-on context and large tool results. When the footer shows a hint such as `f to fix 2 of 3`, press `f` and Claude Code applies the fixes it can (v2.1.305 or later).
+
+Two caveats. The breakdown is built from session history on this machine, so usage from other devices or claude.ai isn't in it. And the percentage on each row is how much of your usage the row applies to, not how much the fix saves.
+
+For what is filling the current conversation, run `/context`. [Context window](/docs/foundations/context-window) walks through reading it.
+
+## You're Probably Wasting Tokens Right Now
+
+Here's the thing nobody tells you: most people burn through their quota way faster than they need to. Not because they're using Claude Code too much, but because they're using it inefficiently.
+
+### The #1 waste: Monster sessions
+
+You open Claude Code Monday morning and don't close it until Tuesday. By the afternoon, the context window is stuffed with 15 different tasks, old code, abandoned ideas, and a bunch of context that has nothing to do with what you're working on right now. Claude Code is spending tokens processing all of it just to answer your next question.
+
+**Fix:** Run `/clear` when you switch to unrelated work. It costs nothing. Use handoffs to carry context forward. A new session with a handoff is cheaper and more focused than a bloated session that's been running for 6 hours.
+
+A pause makes it worse. Your first message after a long break misses the prompt cache, so the whole conversation is reprocessed at the full price. [Prompt caching](/docs/foundations/prompt-caching) explains the timing.
+
+### The #2 waste: Pasting instead of pointing
+
+You copy your entire 500-line component and paste it into the chat. Now all 500 lines sit in the conversation and get re-sent with every message after it.
+
+**Fix:** Say "read `src/components/Dashboard.tsx`" and say what you want from it. Claude Code can search the file and read the part that matters. The same goes for prompts: "add input validation to the login function in auth.ts" costs less than "improve this codebase", because a vague request sends Claude scanning.
+
+### The #3 waste: Trial and error instead of planning
+
+You ask Claude Code to build something. It writes code. "That's not what I wanted." It rewrites. "Closer but the styling is wrong." It rewrites again. Three attempts, three times the tokens.
+
+**Fix:** Use [plan mode](/docs/foundations/plan-mode). Claude Code outlines the approach first. You review, adjust, then it executes once. Anthropic doesn't give a percentage for the saving. Its cost guide says plan mode prevents expensive re-work when the first direction is wrong. Sounds slower. It's actually faster AND cheaper.
+
+If Claude is already heading the wrong way, press `Esc` to stop it right away, and use `/rewind` to put the code and conversation back.
+
+### The #4 waste: Avoiding sub-agents to "save tokens"
+
+Sub-agents feel expensive because you're spinning up another Claude instance. They aren't free: a sub-agent's requests draw on your usage like any others. What they save is your main conversation. Test runs, log files and fetched docs stay in the sub-agent's context, and only a summary comes back, so every later message in your main session is smaller.
+
+**Fix:** Delegate. Research in a sub-agent. Code review in a sub-agent. Keep the main session for decisions and high-level work. For simple sub-agent jobs, set `model: haiku` in the sub-agent's configuration so the side work runs on the cheapest model.
+
+Agent teams are the exception. Anthropic says they use about 7x the tokens of a standard session when teammates run in plan mode, because each teammate is a separate Claude with its own context. Keep teams small.
+
+### The #5 waste: The wrong model and effort for the job
+
+Opus on `max` effort for a rename is money for nothing. Anthropic's guidance is to start with Opus for complex, multi-step work and switch to Sonnet for lighter, well-scoped tasks.
+
+**Fix:** Run `/model` to switch. Press `s` in the picker to switch for this session only. Run `/effort` to lower thinking for simple work: `low` suits quick exchanges and small changes, and `max` is prone to overthinking. Thinking tokens are billed as output, so effort moves the bill without changing models. [Which model should I use](/docs/foundations/model-selection) has the full comparison.
+
+One warning: switching models mid-conversation starts a fresh prompt cache, so the next request re-reads everything. Switch at the start of a task, not in the middle.
+
+### The #6 waste: Things that load on every turn
+
+Your CLAUDE.md is loaded into context at the start of every session. So are the names and instructions of every connected MCP server.
+
+**Fix:**
+
+- Keep CLAUDE.md under 200 lines. Move instructions for specific workflows, like PR reviews or database migrations, into [skills](/docs/patterns/skills), which load only when used.
+- Run `/mcp` and disable servers you aren't using.
+- Prefer a CLI such as `gh` or `aws` over an MCP server when one exists. It adds no tool listing to your context.
+
+### The #7 waste: Work that runs while you're away
+
+A session you left open can keep spending. A scheduled task or `/loop` fires on its interval and sends your full context each time, even when the session is idle.
+
+**Fix:** Check the **Loops** rows in `/usage`, and stop tasks you no longer need. Leave [fast mode](/docs/foundations/fast-mode) off for background work: it doubles the token price and bills to usage credits.
+
 ## The Plans (Honest Assessment)
+
+Prices from [claude.com/pricing](https://claude.com/pricing). They don't include tax.
+
+| Plan | Price | Usage | Extras |
+|---|---|---|---|
+| Pro | $20/month, or $17/month billed annually ($200 up front) | More than Free, every 5 hours and every week | Fable paid with usage credits |
+| Max | $100/month | 5x Pro, every 5 hours and every week | Fable up to half your weekly limit, $100 a month in API credits |
+| Ultra | $200/month | 10x Pro every week, no 5-hour limit for verified accounts | $200 a month in API credits |
+
+The monthly API credits on Max and Ultra are for building on the Claude Platform. They can't be spent in Claude Code.
 
 ### Pro: $20/month ($17/month billed annually)
 
 This is where you start. For most people, it's enough.
 
-Pro raises the Free plan's limits; it doesn't remove them. Usage resets every 5 hours, with a weekly limit on top, and Claude Code shares that pool with your Claude chats. On a normal day (a coding session, meeting prep, some research, a few sub-agent tasks), you'll usually be fine.
+Pro raises the Free plan's limits; it doesn't remove them, and Claude Code shares that pool with your Claude chats. On a normal day (a coding session, meeting prep, some research, a few sub-agent tasks), you'll usually be fine.
 
 Where it gets tight: heavy refactoring days, large codebase exploration, or running multiple sub-agents in parallel. If you're debugging something complex end-to-end, you might hit the 5-hour limit before it resets.
 
@@ -35,53 +150,35 @@ Frankly speaking, if you use Claude Code for one focused project and aren't runn
 
 ### Max: $100/month
 
-For people who've made Claude Code part of their daily workflow. You get 5x Pro's usage, both per 5-hour window and per week. Max also includes Fable for up to half your weekly limit, plus $100 a month in API credits for the Claude Platform. If you use Claude Code as your primary development partner, this is the sweet spot.
+For people who've made Claude Code part of their daily workflow. If you use Claude Code as your primary development partner, this is the sweet spot.
 
 **When it's worth it:** You hit Pro limits more than twice a week. You're splitting tasks across multiple days because you ran out of quota. The lost momentum is costing you more than the $80 upgrade.
 
 ### Ultra: $200/month
 
-Ultra gives you 10x Pro's weekly usage and, for verified accounts, no 5-hour limit. It also includes $200 a month in API credits. It's for people who run Claude Code across multiple projects, use autonomous loops, or have it as their primary work tool for 8+ hours a day.
+It's for people who run Claude Code across multiple projects, use autonomous loops, or have it as their primary work tool for 8+ hours a day.
 
 **When it's worth it:** You manage multiple codebases. You run overnight autonomous tasks. You use it for both coding AND project management workflows.
 
 **When it's NOT worth it:** You're on Ultra "just in case." If you're not consistently maxing out Max, you're overpaying.
 
+[Pro vs Max vs Ultra](/docs/comparisons/pro-vs-max) is the full comparison.
+
 ### API: Pay-per-token
 
 Not a "plan" in the traditional sense. You pay exactly for what you use. Best for building applications that use Claude under the hood, or for automated pipelines where you want granular cost control.
 
-Costs depend on the model: Opus 5.6 is $4 input / $20 output per million tokens, Sonnet 5.6 is $2 input / $10 output, and Haiku 5.5 is $0.10 input / $0.50 output for prompts up to 100K tokens ($0.50 / $2.50 above that). Thinking bills as output, so the effort level moves the bill too: lowering it with `/effort` cuts spend without switching models. A heavy session on Sonnet might cost $1-5. Short focused tasks cost $0.05-0.50 each.
+| Model | Input | Output | Cached read |
+|---|---|---|---|
+| Fable 5.2 | $8 | $40 | $0.20 |
+| Opus 5.6 | $4 | $20 | $0.20 |
+| Sonnet 5.6 | $2 | $10 | $0.10 |
+| Haiku 5.5 (prompts up to 100K tokens) | $0.10 | $0.50 | $0.01 |
+| Haiku 5.5 (prompts over 100K tokens) | $0.50 | $2.50 | $0.05 |
 
-## You're Probably Wasting Tokens Right Now
+Prices are per million tokens. Thinking bills as output, so the effort level moves the bill too: lowering it with `/effort` cuts spend without switching models. The cached-read column is why a session that keeps hitting the prompt cache is the cheap kind of long session.
 
-Here's the thing nobody tells you: most people burn through their quota way faster than they need to. Not because they're using Claude Code too much, but because they're using it inefficiently.
-
-Run `/usage` first. Since v2.1.299 it warns about the usual suspects: max effort, workflows, always-on context and large tool results. When the footer shows a hint such as `f to fix 2 of 3`, press `f` and Claude Code applies the fixes it can (v2.1.305 or later).
-
-### The #1 waste: Monster sessions
-
-You open Claude Code Monday morning and don't close it until Tuesday. By the afternoon, the context window is stuffed with 15 different tasks, old code, abandoned ideas, and a bunch of context that has nothing to do with what you're working on right now. Claude Code is spending tokens processing all of it just to answer your next question.
-
-**Fix:** Start fresh sessions for new tasks. Use handoffs to carry context forward. A new session with a handoff is cheaper and more focused than a bloated session that's been running for 6 hours.
-
-### The #2 waste: Pasting instead of pointing
-
-You copy your entire 500-line component and paste it into the chat. Claude Code reads the whole thing. Costs tokens. Even though it could have just read the file directly.
-
-**Fix:** Say "read `src/components/Dashboard.tsx`" instead of pasting it. Claude Code reads files on demand and only processes what it needs.
-
-### The #3 waste: Trial and error instead of planning
-
-You ask Claude Code to build something. It writes code. "That's not what I wanted." It rewrites. "Closer but the styling is wrong." It rewrites again. Three attempts, three times the tokens.
-
-**Fix:** Use plan mode. Claude Code outlines the approach first. You review, adjust, then it executes once. This typically uses 30-40% fewer tokens than the trial-and-error loop. Sounds slower. It's actually faster AND cheaper.
-
-### The #4 waste: Avoiding sub-agents to "save tokens"
-
-Sub-agents feel expensive because you're spinning up another Claude instance. But a sub-agent that handles a focused research task uses fewer tokens than going back and forth in the main conversation trying to do the same thing yourself.
-
-**Fix:** Delegate. Research in a sub-agent. Code review in a sub-agent. Keep the main session for decisions and high-level work.
+Anthropic doesn't publish a typical cost per session. Its one published figure is the enterprise average: around $13 per developer per active day, or $150 to $250 per developer per month.
 
 ## When to Upgrade (Clear Signals)
 
@@ -91,6 +188,8 @@ Stop debating and upgrade when:
 - You're splitting work across days because you ran out of quota. Lost momentum costs more than the plan price.
 - You're avoiding sub-agents to conserve tokens. Sub-agents make you faster. Skipping them is a false economy.
 - You catch yourself thinking "I should just do this manually." If cost anxiety is pushing you back to manual work, the plan is too small.
+
+Before you upgrade, try the fixes above for a week. If `/usage` shows one habit behind most of your usage, the fix is free and the upgrade isn't.
 
 ## The Real Math
 
@@ -103,3 +202,55 @@ If it saves you 30 minutes per day at $30/hour, that's still $300/month in value
 The cheapest plan is the one that lets you use the tool without thinking about limits. The moment you're rationing your usage, you're losing more in productivity than you're saving in subscription fees.
 
 Simple as that.
+
+## Claude Code cost questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'How do I reduce Claude Code token usage?',
+      answer:
+        'Keep the context small. Run /clear between unrelated tasks, use Sonnet for lighter work, lower the effort level for simple jobs, keep CLAUDE.md short and disable MCP servers you are not using. Run /usage to see which of these is costing you the most.',
+    },
+    {
+      question: 'How much does Claude Code cost per month?',
+      answer:
+        'On a subscription: Pro is $20 a month ($17 a month billed annually), Max is $100 and Ultra is $200. On the API you pay per token. Anthropic reports an enterprise average of about $13 per developer per active day, or $150 to $250 per developer per month.',
+    },
+    {
+      question: 'How do I see how much Claude Code is costing me?',
+      answer:
+        'Run /usage. The Session block shows token counts and an estimated cost at API list prices. On a subscription it also shows your plan usage and a breakdown of which skills, subagents, plugins and MCP servers used it. The estimated cost is not your bill on Pro, Max or Ultra.',
+    },
+    {
+      question: 'Does plan mode save tokens in Claude Code?',
+      answer:
+        'It can on complex tasks. Anthropic says plan mode prevents expensive re-work when the first direction is wrong, but gives no percentage. On a small task the plan is extra cost, so skip it there.',
+    },
+    {
+      question: 'Is Sonnet cheaper than Opus in Claude Code?',
+      answer:
+        'Yes. At API prices Sonnet 5.6 is $2 input and $10 output per million tokens, and Opus 5.6 is $4 and $20. On a subscription you do not see those prices, but lighter models use up your plan limits more slowly.',
+    },
+  ]}
+/>
+
+### How do I reduce Claude Code token usage?
+
+Keep the context small. Run `/clear` between unrelated tasks, use Sonnet for lighter work, lower the effort level for simple jobs, keep CLAUDE.md short and disable MCP servers you are not using. Run `/usage` to see which of these is costing you the most.
+
+### How much does Claude Code cost per month?
+
+On a subscription: Pro is $20 a month ($17 a month billed annually), Max is $100 and Ultra is $200. On the API you pay per token. Anthropic reports an enterprise average of about $13 per developer per active day, or $150 to $250 per developer per month.
+
+### How do I see how much Claude Code is costing me?
+
+Run `/usage`. The Session block shows token counts and an estimated cost at API list prices. On a subscription it also shows your plan usage and a breakdown of which skills, subagents, plugins and MCP servers used it. The estimated cost is not your bill on Pro, Max or Ultra.
+
+### Does plan mode save tokens in Claude Code?
+
+It can on complex tasks. Anthropic says plan mode prevents expensive re-work when the first direction is wrong, but gives no percentage. On a small task the plan is extra cost, so skip it there.
+
+### Is Sonnet cheaper than Opus in Claude Code?
+
+Yes. At API prices Sonnet 5.6 is $2 input and $10 output per million tokens, and Opus 5.6 is $4 and $20. On a subscription you do not see those prices, but lighter models use up your plan limits more slowly.

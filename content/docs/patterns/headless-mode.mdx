@@ -1,13 +1,38 @@
 ---
 title: "Claude Code Headless Mode & CI/CD"
-description: "Claude Code without a human at the keyboard. Pipe mode turns it into a build tool you can wire into GitHub Actions, pre-commit hooks, and nightly jobs."
+seoTitle: "Claude Code Headless Mode: claude -p, Flags, JSON Output"
+description: "Run Claude Code with no chat window: claude -p, the flags that matter, text and JSON output, permissions when nobody can click Allow, and bare mode."
+checkedOn: "2026-12-31"
+sources:
+  - title: "Run Claude Code programmatically"
+    url: "https://code.claude.com/docs/en/headless"
+  - title: "CLI reference"
+    url: "https://code.claude.com/docs/en/cli-reference"
+  - title: "Choose a permission mode"
+    url: "https://code.claude.com/docs/en/permission-modes"
+  - title: "Model configuration"
+    url: "https://code.claude.com/docs/en/model-config"
+  - title: "Error reference"
+    url: "https://code.claude.com/docs/en/errors"
+  - title: "Authentication: generate a long-lived token"
+    url: "https://code.claude.com/docs/en/authentication"
 ---
+
+import { FaqSchema } from '@/components/faq-schema';
+
+Headless mode is `claude -p "your prompt"`. The `-p` flag (short for `--print`) runs Claude Code once with no chat window, prints the answer to your terminal and exits, so you can use it in scripts, cron jobs and CI. Nobody is there to click Allow, so name the tools the job may use with `--allowedTools`, and add `--bare` in CI. Anthropic's docs call this non-interactive mode.
+
+```bash
+claude -p "Find and fix the bug in auth.py" --allowedTools "Read,Edit,Bash"
+```
+
+It needs the terminal version of Claude Code. If you have not installed it, start with [installation](/docs/foundations/installation).
 
 ## Claude Code doesn't need you watching
 
 Everything so far has been interactive: you type, Claude responds, you approve. That's the normal mode.
 
-But Claude Code also runs without you. You pipe in a prompt, it does the work, and pipes out the result. No chat, no approval prompts, no human in the loop.
+But Claude Code also runs without you. You pipe in a prompt, it does the work, and pipes out the result. No chat and no human in the loop.
 
 This is how Claude Code becomes part of your build pipeline.
 
@@ -33,9 +58,87 @@ claude -p "generate a changelog from recent commits" > CHANGELOG.md
 git diff | claude -p "review this diff" | claude -p "format as markdown table"
 ```
 
-Key differences from interactive mode: nobody is there to click Allow, so any tool call that would have asked for permission is denied. Pre-approve what the job needs with `--allowedTools`, for example `claude -p "fix the failing test" --allowedTools "Read,Edit,Bash(npm test *)"`. Output goes to stdout, and that includes failures such as missing authentication, which print as the result. You can script around it like any other Unix tool.
+Three things behave differently from a chat session:
 
-For CI, add `--bare`. It skips auto-discovery of hooks, skills, plugins, MCP servers, auto memory and `CLAUDE.md`, so the run starts faster and behaves the same on every machine. Without it, a `-p` run in a cloned repo runs that repo's hooks and connects its MCP servers, even in a folder you never trusted. Bare mode needs `ANTHROPIC_API_KEY` set.
+- **Output goes to stdout.** You can redirect it or pipe it like any other Unix tool. Some failures inside the run, such as missing authentication, also print as the result on stdout.
+- **The exit code tells you if it worked.** Claude Code exits with 0 on success and a non-zero code when the run fails. An invalid flag is reported on stderr before the run starts.
+- **Piped input is capped at 10MB.** For anything bigger, write it to a file and name the file path in your prompt.
+
+## The flags you will use most
+
+| Flag | What it does |
+| --- | --- |
+| `-p`, `--print` | Run once without the chat window and print the result |
+| `--allowedTools` | Tools Claude may use without asking, for example `"Read,Edit,Bash(npm test *)"` |
+| `--permission-mode` | Starting permission mode: `default`, `acceptEdits`, `plan`, `auto`, `dontAsk` or `bypassPermissions` |
+| `--permission-prompts none` | Deny anything that would wait for an answer (v2.1.259 or later) |
+| `--bare` | Skip auto-discovery of hooks, skills, MCP servers, memory and `CLAUDE.md` |
+| `--output-format` | `text` (default), `json` or `stream-json` |
+| `--json-schema` | Return JSON that matches a schema you supply |
+| `--model` | An alias such as `haiku`, `sonnet`, `opus` or `fable`, or a full model name |
+| `--max-turns` | Stop after this many agentic turns. No limit by default |
+| `--max-budget-usd` | Stop once estimated API spend reaches this amount |
+| `--continue`, `--resume` | Carry on the most recent conversation, or a specific session ID |
+| `--append-system-prompt` | Add instructions on top of Claude Code's default system prompt |
+
+Three of these (`--max-turns`, `--max-budget-usd` and `--json-schema`) work only with `-p`. The full list is in Anthropic's [CLI reference](https://code.claude.com/docs/en/cli-reference).
+
+## Permissions when nobody can click Allow
+
+A `-p` run starts in Manual mode unless something sets another mode (Claude Code v2.1.302 or later). File reads in the working folder and a set of read-only commands run without asking. Any other call that needs approval is denied, because nobody is there to approve it. You have three ways to let the job do its work:
+
+1. **List the tools.** `--allowedTools "Read,Edit,Bash(npm test *)"` approves exactly those. The rules use the same syntax as [permission rules](/docs/foundations/permissions). Keep the space before `*`: `Bash(git commit *)` matches `git commit`, while `Bash(git commit*)` would also match `git commit-tree`.
+2. **Set a mode for the whole run.** `--permission-mode acceptEdits` lets Claude write files and run common file commands such as `mkdir` and `mv`. `--permission-mode auto` has a classifier review most actions instead of you. `--permission-mode dontAsk` denies every call that would otherwise ask, which suits a locked-down CI job.
+3. **Deny instead of waiting.** `--permission-prompts none` matters when your run has something that answers prompts for it, such as an Agent SDK app or a `--permission-prompt-tool`. With the flag, the run never waits on that host.
+
+```bash
+claude -p "Update the dependency pins and run the tests" \
+  --permission-mode auto --permission-prompts none
+```
+
+If a run of yours sits still or comes back with nothing done, [why unattended runs stop](/docs/patterns/unattended-runs) walks through each cause and its fix.
+
+## Bare mode for CI and scripts
+
+Add `--bare` and Claude Code skips auto-discovery of hooks, skills, custom commands, subagents, MCP servers, auto memory and `CLAUDE.md`. The run starts faster and behaves the same on every machine. Anthropic recommends it for scripted calls that do not need hooks, and says it will become the default for `-p` in a future release.
+
+```bash
+claude --bare -p "Summarize README.md" --allowedTools "Read"
+```
+
+<Callout type="warn" title="A plain -p run trusts the folder it is in">
+A plain `claude -p` in a cloned repository runs the hooks in that repo's `.claude/settings.json` and connects the MCP servers in its `.mcp.json`, even in a folder you never trusted. There is no trust dialog and no approval prompt.
+</Callout>
+
+What to know before you rely on it:
+
+- **It needs an API key.** Bare mode does not use your claude.ai login or a `CLAUDE_CODE_OAUTH_TOKEN`. Set `ANTHROPIC_API_KEY`, or pass an `apiKeyHelper` in `--settings`. Amazon Bedrock, Google Cloud and Microsoft Foundry keep using their own credentials.
+- **Claude gets Bash, file read and file edit tools.** Load anything else with a flag: `--mcp-config` for MCP servers, `--settings` for settings, `--agents` for custom agents, `--append-system-prompt` for instructions.
+- **Hooks never run in bare mode**, even when you pass them with `--settings`. Do not use it for a job that depends on a hook.
+- **No background tasks.** Claude can't start background commands or background subagents in a bare run.
+
+## Output formats
+
+| Format | What you get | Use it for |
+| --- | --- | --- |
+| `text` | The answer as plain text | Reading it, or piping into another tool |
+| `json` | One JSON object with `result`, `session_id`, `total_cost_usd`, `is_error` and more | Scripts that parse the answer |
+| `stream-json` | One JSON object per line as the run happens | Showing progress live. Pair it with `--verbose` |
+
+```bash
+claude -p "Summarize this project" --output-format json | jq -r '.result'
+```
+
+Check `is_error` before you trust `result`. If a failed sign-in or a rate limit ends the run, `is_error` is `true` while the `subtype` field still says `"success"`.
+
+To get data in a fixed shape, add `--json-schema` with a JSON Schema. The answer arrives in the `structured_output` field. If the run ends without valid structured output, that field is missing, so check for it first.
+
+```bash
+claude -p "Extract the main function names from auth.py" \
+  --output-format json \
+  --json-schema '{"type":"object","properties":{"functions":{"type":"array","items":{"type":"string"}}},"required":["functions"]}' \
+  | jq '.structured_output'
+```
 
 ### Read the whole answer from JSON output
 
@@ -50,37 +153,37 @@ claude -p "Run the test suite in the background and report the result" \
 
 Source: Anthropic's [headless page](https://code.claude.com/docs/en/headless#read-answers-when-background-work-starts-another-turn), read December 31, 2026.
 
+### Background work has a 10-minute wait
+
+After Claude finishes its turn, a `-p` run can stay open to wait for background work it started. By default Claude Code stops that work 10 minutes after Claude's most recent turn and discards its partial results. If a run exits with code 0 but a background subagent's work is missing, look on stderr for a line that starts with `Background tasks still running`. To wait longer, set `CLAUDE_CODE_PRINT_BG_WAIT_CEILING_MS` in milliseconds, for example `1800000` for 30 minutes.
+
+## Continue a conversation
+
+Each `-p` call is a new conversation unless you say otherwise.
+
+```bash
+# Carry on the most recent conversation
+claude -p "Review this codebase for performance issues"
+claude -p "Now focus on the database queries" --continue
+
+# Or keep a session ID and return to that exact one
+session_id=$(claude -p "Start a review" --output-format json | jq -r '.session_id')
+claude -p "Continue that review" --resume "$session_id"
+```
+
+Your own skills and custom commands work too: start the prompt with the name, as in `claude -p "/my-skill"`. Built-in commands that only make sense in the chat window, such as `/login`, are not available.
+
 ### Restricted mode for evaluation harnesses
 
 `claude --restricted -p "query"` (v2.1.248 or later) removes WebFetch and built-in tools that run commands or code. It confines built-in file tools to working directories and some of Claude Code's own files, loads only managed settings and `--settings`, and refuses bypass permissions and new cloud sessions.
 
 This is not an operating-system sandbox. Hooks, plugins, and MCP servers passed with flags can still run commands, and naming a removed tool individually in `--tools` keeps it available. Use it for evaluation harnesses that need those limits, not as a guarantee that untrusted code can't execute. See [`--restricted` in the official CLI reference](https://code.claude.com/docs/en/cli-reference#cli-flags).
 
-## CI/CD integration
+## Where to run it
 
-### GitHub Actions
+### GitHub Actions and GitLab CI
 
-```yaml
-# .github/workflows/review.yml
-name: AI Code Review
-on: [pull_request]
-
-jobs:
-  review:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Install Claude Code
-        run: npm install -g @anthropic-ai/claude-code
-      - name: Review PR
-        run: |
-          git diff origin/main...HEAD | claude -p "Review this diff for bugs, 
-          security issues, and style violations. Be concise." > review.md
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-      - name: Post review
-        run: gh pr comment ${{ github.event.number }} --body-file review.md
-```
+You can call `claude -p` from any pipeline step, but for GitHub there is an official action that handles the setup, the `@claude` mentions and the pull request comments for you. [Claude Code in CI/CD pipelines](/docs/workflows/ci-cd) has the setup steps, a working workflow file, the secrets to add and what a run costs.
 
 ### Pre-commit hook
 
@@ -101,6 +204,10 @@ npm test 2>&1 | claude -p "Analyze these test results.
   For each failure, explain the likely cause and suggest a fix."
 ```
 
+### On a schedule
+
+A cron job that calls `claude -p` works. Claude Code also has its own scheduling: `/loop` inside a session, scheduled tasks in the desktop app, and scheduled tasks that run in Anthropic's cloud. [Autonomous loops](/docs/patterns/autonomous-loops) compares them.
+
 ## Model selection for headless
 
 Use the `--model` flag to match the model to the job:
@@ -116,7 +223,11 @@ git diff | claude -p --model sonnet "review this diff"
 claude -p --model opus "audit this codebase for security vulnerabilities"
 ```
 
-Haiku for high-volume automated checks. Sonnet for standard CI tasks. Opus only when the stakes justify the cost. Measured on 2026-10-08 with Claude Code v2.1.293, one short diff review cost $0.01 to $0.02 on Haiku 5.5 ($0.0121 and $0.0204 over two runs). On 2026-09-27 the same kind of review cost about $0.08 on Haiku 4.5 and $0.24 on Sonnet 5. Most of that is Claude Code writing its own system prompt and tools into the cache, not your diff. So a pipeline with 2 Haiku calls and 1 Sonnet call runs about $0.28 ($0.02 x 2 + $0.24). Use v2.1.293 or later: on older versions `--model haiku` still runs Haiku 4.5. Fewer tools and MCP servers in the runner means a smaller prompt and a smaller bill.
+Haiku for high-volume automated checks. Sonnet for standard CI tasks. Opus only when the stakes justify the cost. Measured on 2026-10-08 with Claude Code v2.1.293, one short diff review cost $0.01 to $0.02 on Haiku 5.5 ($0.0121 and $0.0204 over two runs). On 2026-09-27 the same kind of review cost about $0.08 on Haiku 4.5 and $0.24 on Sonnet 5. Most of that is Claude Code writing its own system prompt and tools into the cache, not your diff. So a pipeline with 2 Haiku calls and 1 Sonnet call runs about $0.28 ($0.02 x 2 + $0.24). Use v2.1.293 or later: that release made Haiku 5.5 the default Haiku model on the Anthropic API. Fewer tools and MCP servers in the runner means a smaller prompt and a smaller bill.
+
+On the Anthropic API the aliases point to Opus 5.6, Sonnet 5.6 and Haiku 5.5. On Claude Platform on AWS and on Google Cloud, `haiku` still gives you Haiku 4.5.
+
+Two flags put a ceiling on a run. `--max-turns 10` stops it after ten agentic turns. `--max-budget-usd 1.00` stops it once estimated spend reaches a dollar. That cap is checked against Claude Code's own cost estimate and spend can pass it a little, so leave headroom. To track spend yourself, read `total_cost_usd` from the JSON output.
 
 ```bash
 # Three steps in a GitHub Actions workflow
@@ -150,12 +261,69 @@ claude -p "Analyze this project for: dead code, unused dependencies,
   Output as a checklist." | tee health-report.md
 ```
 
+## When you need more than a command
+
+`claude -p` is the command-line face of the Claude Agent SDK. The same agent loop is available as Python and TypeScript packages, with tool approval callbacks, structured outputs and native message objects. Reach for those when a shell script stops being enough. Start at Anthropic's [Agent SDK overview](https://code.claude.com/docs/en/agent-sdk/overview).
+
 ## Security: don't skip this section
 
-Headless mode runs with whatever API key is in the environment. In CI:
+Headless mode runs with whatever credentials are in the environment, and with whatever file access the machine has.
 
-- **Use secrets management.** Never hardcode API keys in workflow files.
-- **Scope permissions.** Use project-level API keys with limited access.
+- **Use secrets management.** Never hardcode API keys in workflow files or scripts.
+- **Use `--bare` in any folder you did not write.** Without it, the repo's own hooks and MCP servers run with no trust dialog.
+- **Allow the least you can.** Prefer `--allowedTools "Bash(npm test *)"` over a bare `Bash`.
 - **Review outputs.** Automated Claude output should be reviewed before merging or deploying.
-- **Cap how long retries wait.** With unattended retry mode on (`CLAUDE_CODE_RETRY_WATCHDOG`), set `CLAUDE_CODE_RETRY_WATCHDOG_MAX_USAGE_LIMIT_WAIT_MS` (v2.1.301 or later) so a run that hits a usage limit resetting hours away ends instead of sitting there waiting.
-- **Watch your costs.** Automated pipelines can spend fast. Use Haiku for high-frequency checks, set spend alerts in the Anthropic console.
+- **Cap how long retries wait.** With unattended retry mode on (`CLAUDE_CODE_RETRY_WATCHDOG`), a run can wait hours for a usage limit to reset. [Why unattended runs stop](/docs/patterns/unattended-runs) lists the variables that cap the wait.
+- **Watch your costs.** Automated pipelines can spend fast. Use Haiku for high-frequency checks and put `--max-budget-usd` on every run.
+
+## Headless mode questions
+
+<FaqSchema
+  items={[
+    {
+      question: 'What is headless mode in Claude Code?',
+      answer:
+        'Headless mode is running Claude Code with the -p flag, as in claude -p "your prompt". It runs once with no chat window, prints the result and exits, so you can use it in scripts, cron jobs and CI. Anthropic calls it non-interactive mode.',
+    },
+    {
+      question: 'How do I run Claude Code without permission prompts?',
+      answer:
+        'In a -p run nobody can answer a prompt, so calls that need approval are denied. Pre-approve tools with --allowedTools, set a mode such as --permission-mode acceptEdits or auto, or pass --permission-prompts none so anything that would wait is denied and the run continues.',
+    },
+    {
+      question: 'What does the --bare flag do?',
+      answer:
+        'It skips auto-discovery of hooks, skills, custom commands, subagents, MCP servers, auto memory and CLAUDE.md, so a scripted run starts faster and behaves the same on every machine. Bare mode needs ANTHROPIC_API_KEY or an apiKeyHelper. It does not use your claude.ai login.',
+    },
+    {
+      question: 'How do I get JSON output from Claude Code?',
+      answer:
+        'Add --output-format json. The answer is in the result field, next to session_id, total_cost_usd and is_error. For data in a fixed shape, add --json-schema with a JSON Schema and read the structured_output field.',
+    },
+    {
+      question: 'Can I use headless mode with a Claude subscription instead of an API key?',
+      answer:
+        'Yes, a plain claude -p run uses the login you already have. For CI, claude setup-token creates a long-lived token to store as CLAUDE_CODE_OAUTH_TOKEN. Bare mode is the exception: it needs an API key.',
+    },
+  ]}
+/>
+
+### What is headless mode in Claude Code?
+
+Headless mode is running Claude Code with the `-p` flag, as in `claude -p "your prompt"`. It runs once with no chat window, prints the result and exits, so you can use it in scripts, cron jobs and CI. Anthropic calls it non-interactive mode.
+
+### How do I run Claude Code without permission prompts?
+
+In a `-p` run nobody can answer a prompt, so calls that need approval are denied. Pre-approve tools with `--allowedTools`, set a mode such as `--permission-mode acceptEdits` or `auto`, or pass `--permission-prompts none` so anything that would wait is denied and the run continues.
+
+### What does the `--bare` flag do?
+
+It skips auto-discovery of hooks, skills, custom commands, subagents, MCP servers, auto memory and `CLAUDE.md`, so a scripted run starts faster and behaves the same on every machine. Bare mode needs `ANTHROPIC_API_KEY` or an `apiKeyHelper`. It does not use your claude.ai login.
+
+### How do I get JSON output from Claude Code?
+
+Add `--output-format json`. The answer is in the `result` field, next to `session_id`, `total_cost_usd` and `is_error`. For data in a fixed shape, add `--json-schema` with a JSON Schema and read the `structured_output` field.
+
+### Can I use headless mode with a Claude subscription instead of an API key?
+
+Yes, a plain `claude -p` run uses the login you already have. For CI, `claude setup-token` creates a long-lived token to store as `CLAUDE_CODE_OAUTH_TOKEN`. Bare mode is the exception: it needs an API key.
