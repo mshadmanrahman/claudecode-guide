@@ -686,7 +686,7 @@ npx serve .`,
       ],
       nextLink: {
         label: "আপনার জন্য কোন Claude interface ঠিক, জেনে নিন",
-        href: "/docs/foundations/which-interface",
+        href: "/bn/docs/foundations/which-interface",
       },
     },
   },
