@@ -8,7 +8,7 @@ import { SayHiPill } from "@/components/say-hi-pill";
 import { KineticText } from "@/components/kinetic-text";
 import { ogImage } from "@/lib/og/image";
 import { ICONS } from "@/lib/engraving-manifest";
-import { AudienceDemoPanel } from "@/components/audience-demo-panel";
+import { JobDesk } from "@/components/home/job-desk";
 import { JobCards } from "@/components/job-cards";
 import { topicObjectSrc } from "@/data/card-objects";
 import { SOCIAL } from "@/lib/site";
@@ -160,12 +160,6 @@ const FIRST_READS: ReadonlyArray<LinkCard & { object: string }> = [
   },
 ];
 
-const JOURNEY_STEPS = [
-  { title: "Pick your job", text: "Open the page for the work you do. Most start in the normal Claude app at claude.ai." },
-  { title: "Copy a prompt", text: "Start with a prompt that already works, then change it to fit your own task." },
-  { title: "Leave with finished work", text: "A lesson plan, a job post, a status report. Check it, fix what is off, and use it." },
-] as const;
-
 /** The card's engraved icon, named after the last segment of its link, once rendered. */
 function CardIcon({ href, size }: { href: string; size: number }) {
   const name = href.split("/").pop() ?? "";
@@ -218,53 +212,56 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* 1. Hero: the line, then the jobs, all on the first screen */}
+      {/* 1. Hero: the line, then the desk. Picking a job, copying a prompt and
+          leaving with work all happen on the first screen. */}
       <section
         aria-labelledby="home-title"
-        className="mx-auto flex max-w-[1440px] flex-col gap-5 px-4 pt-7 md:gap-7 md:px-16 md:pt-12"
+        className="mx-auto flex max-w-[1440px] flex-col gap-6 px-4 pt-7 md:gap-8 md:px-16 md:pt-11"
       >
-        <div className="flex flex-col items-start gap-3 md:gap-4">
+        <div className="flex flex-col items-start gap-3 md:gap-3.5">
           <h1
             id="home-title"
-            className="m-0 max-w-[20ch] text-balance text-[clamp(34px,6.4vw,72px)] font-semibold leading-[1.04] tracking-[-0.045em]"
+            className="m-0 text-balance text-[clamp(34px,5.2vw,70px)] font-semibold leading-[1.04] tracking-[-0.045em]"
           >
             <KineticText>{heroTagline}</KineticText>
           </h1>
-          <p className="hm-rise m-0 max-w-[640px] text-body leading-[1.5] text-[var(--ink)] md:text-lead">{heroSupport}</p>
-          <p className="hm-rise [--d:0.2s] m-0 font-mono text-caption leading-normal text-[var(--muted)]">{trustLine}</p>
+          <div className="flex w-full flex-col gap-2 lg:flex-row lg:items-baseline lg:justify-between lg:gap-8">
+            <p className="hm-rise m-0 max-w-[640px] text-body leading-[1.5] text-[var(--ink)] md:text-lead">{heroSupport}</p>
+            <p className="hm-rise [--d:0.2s] m-0 font-mono text-caption leading-normal text-[var(--muted)]">{trustLine}</p>
+          </div>
         </div>
-        <JobCards className="hm-rise [--d:0.3s]" />
-        <p className="m-0 text-body text-[var(--muted)]">
-          Not sure which AI app to use?{" "}
-          <Link href="/docs/comparisons/claude-vs-chatgpt-vs-gemini" className="font-medium text-[var(--ink)] underline underline-offset-4">
-            Claude vs ChatGPT vs Gemini, in plain words
-          </Link>
-        </p>
-      </section>
-
-      {/* 2. How it works, next to the live demo */}
-      <section
-        aria-labelledby="home-how"
-        className="mx-auto mt-14 grid max-w-[1440px] items-center gap-10 px-4 md:mt-20 md:grid-cols-2 md:gap-12 md:px-16"
-      >
-        <div className="flex flex-col items-start gap-6">
-          <h2 id="home-how" className={h2Class}>
-            Three steps, no install
-          </h2>
-          <ol className="m-0 flex list-none flex-col gap-3 p-0">
-            {JOURNEY_STEPS.map((step, i) => (
-              <li key={step.title} className="flex gap-4">
-                <span className="mt-1 font-mono text-xs text-[var(--acc)]" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span className="flex flex-col gap-1">
-                  <span className="text-lead font-semibold leading-snug tracking-[-0.015em]">{step.title}</span>
-                  <span className="text-ui leading-normal text-[var(--muted)]">{step.text}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
-          <div className="flex w-full max-w-[520px] flex-col items-stretch gap-3 sm:flex-row">
+        <JobCards className="hm-rise [--d:0.3s] md:hidden" />
+        <div className="hm-rise [--d:0.3s]">
+          <JobDesk />
+        </div>
+        <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <SayHiPill
+              href={SOCIAL.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              hoverText="Let's connect"
+              label="Shadman Rahman, principal PM, writes every page. Connect on LinkedIn."
+              className={`!w-[272px] ${focusRing}`}
+              idleClassName="justify-start gap-3 pl-1.5 pr-4 text-left"
+              idle={
+                <>
+                  <AuthorPhoto variant="avatar" size={36} />
+                  <span className="flex flex-col leading-tight">
+                    <span className="text-ui font-medium">Shadman Rahman</span>
+                    <span className="text-caption font-normal text-[var(--muted)]">Principal PM, writes every page</span>
+                  </span>
+                </>
+              }
+            />
+            <p className="m-0 text-ui text-[var(--muted)]">
+              Not sure which AI app to use?{" "}
+              <Link href="/docs/comparisons/claude-vs-chatgpt-vs-gemini" className="font-medium text-[var(--ink)] underline underline-offset-4">
+                Claude vs ChatGPT vs Gemini, in plain words
+              </Link>
+            </p>
+          </div>
+          <div className="flex w-full flex-col items-stretch gap-3 sm:flex-row lg:w-auto">
             <Link
               href={JOURNEY_HREF}
               className={`btn-primary flex h-12 items-center justify-center px-6 text-ui font-medium ${focusRing}`}
@@ -278,42 +275,18 @@ export default async function HomePage() {
               Browse tutorials
             </Link>
           </div>
-          <SayHiPill
-            href={SOCIAL.linkedin}
+        </div>
+        {latest ? (
+          <a
+            href={latest.link}
             target="_blank"
             rel="noopener noreferrer"
-            hoverText="Let's connect"
-            label="Shadman Rahman, principal PM, writes every page. Connect on LinkedIn."
-            className={`!w-[272px] ${focusRing}`}
-            idleClassName="justify-start gap-3 pl-1.5 pr-4 text-left"
-            idle={
-              <>
-                <AuthorPhoto variant="avatar" size={36} />
-                <span className="flex flex-col leading-tight">
-                  <span className="text-ui font-medium">Shadman Rahman</span>
-                  <span className="text-caption font-normal text-[var(--muted)]">Principal PM, writes every page</span>
-                </span>
-              </>
-            }
-          />
-          {latest ? (
-            <a
-              href={latest.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`glass max-w-[560px] rounded-lg px-4 py-2 text-ui leading-snug transition-colors hover:bg-[var(--glass2)] ${focusRing}`}
-            >
-              <span className="text-[var(--muted)]">New on {SUBSTACK_NAME}: </span>
-              <span className="font-medium underline underline-offset-4">{latest.title}</span>
-            </a>
-          ) : null}
-        </div>
-
-        <AudienceDemoPanel
-          audience="home"
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="h-[660px] rounded-3xl border border-[var(--line)] md:h-[540px]"
-        />
+            className={`glass self-start rounded-lg px-4 py-2 text-ui leading-snug transition-colors hover:bg-[var(--glass2)] ${focusRing}`}
+          >
+            <span className="text-[var(--muted)]">New on {SUBSTACK_NAME}: </span>
+            <span className="font-medium underline underline-offset-4">{latest.title}</span>
+          </a>
+        ) : null}
       </section>
 
       {/* 2b. Read these first */}
